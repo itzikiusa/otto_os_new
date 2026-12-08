@@ -1,0 +1,82 @@
+[
+  {
+    "name": "duplicate",
+    "content": "---\ntitle: first\ntitle: last\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "integer",
+    "content": "---\ntitle: 42\ntags: [123, -2, 1.0, true]\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "yaml12",
+    "content": "---\ntitle: yes\nno: off\nbool: true\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "bigint",
+    "content": "---\ntitle: 18446744073709551616\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "float",
+    "content": "---\ntitle: 1.0\ntags: [1.0, 1e3, .nan, .inf]\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "nonstring_keys",
+    "content": "---\n1: one\ntrue: two\nnull: three\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "complex_key",
+    "content": "---\n? [a,b]\n: value\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "tagged",
+    "content": "---\ntitle: !custom tagged\nother: !!str 12\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "merge",
+    "content": "---\nbase: &base {title: base, tags: [a]}\n<<: *base\ntitle: explicit\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "aliases",
+    "content": "---\nfirst: &x [a,b]\ntags: *x\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "nested",
+    "content": "---\na:\n  b: [1,true,null]\ntags: foo, bar\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "empty",
+    "content": "---\n\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "nonmapping",
+    "content": "---\n[a,b]\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "quoted",
+    "content": "---\ntitle: \"\\u03A3\"\naliases: \"a,b,a\"\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "multidoc",
+    "content": "---\ntitle: first\n...\n---\ntitle: second\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "bad",
+    "content": "---\nx: [unclosed\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "timestamp",
+    "content": "---\ntitle: 2026-10-23\ndate: 2026-10-23T12:34:56Z\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "numbers",
+    "content": "---\na: 0xFF\nb: 0o77\nc: 012\nd: +42\ne: -0.0\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "nested_dupe",
+    "content": "---\na: {x: first, x: second}\n---\n# Heading\n[[Target]] #tag"
+  },
+  {
+    "name": "null",
+    "content": "---\ntags: null\nalias: [a]\naliases: null\n---\n# Heading\n[[Target]] #tag"
+  }
+]

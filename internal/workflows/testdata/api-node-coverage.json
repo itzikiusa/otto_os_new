@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "status": "Actual API adapter/private concrete host and final combined mounted/helper selection verified; root shared API application pointer remains coordinator-owned",
+  "leaf_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/workflows ./internal/workflowhttp ./internal/providerresolve -count=1",
+    "path": "internal/workflows/testdata/api-node-race.jsonl",
+    "sha256": "7d331a75b6050d1a9a48ff41aed0baf28efbc7c95bcfd074ebf772a3964a9d01",
+    "exit_code": 0,
+    "passing_events": 127,
+    "packages": [
+      {
+        "package": "otto/internal/workflowhttp",
+        "seconds": 7.13
+      },
+      {
+        "package": "otto/internal/providerresolve",
+        "seconds": 1.428
+      },
+      {
+        "package": "otto/internal/workflows",
+        "seconds": 18.32
+      }
+    ]
+  },
+  "helper_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/daemon -run '^TestWorkflowHostBorrowsExactAPI' -count=1",
+    "exit_code": 0,
+    "seconds": 1.976,
+    "retained_log": null
+  },
+  "combined_daemon_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/daemon -run '^Test(IntegratedWorkflowsMounted|WorkflowHost)' -count=1",
+    "exit_code": 0,
+    "tests_executed": true,
+    "path": "internal/workflows/testdata/api-node-daemon-race.jsonl",
+    "sha256": "b73f9270268790f50adab03f0b3dff5318ae6d3ffc1e8618eebd54d65712edbc",
+    "passing_test_events": 15,
+    "seconds": 3.605
+  },
+  "files": [
+    {
+      "path": "internal/workflows/nodes_api.go",
+      "sha256": "eea7653556b2e99cbdf94f7cfe26cc605d5fa94cb7b5912c5ca2905426bc1716"
+    },
+    {
+      "path": "internal/workflows/nodes_api_test.go",
+      "sha256": "3414ba0e81124c29c20a9ffdc9b7cf896df2621ddda8412d0969da0ed70c675d"
+    },
+    {
+      "path": "internal/workflows/service.go",
+      "sha256": "67cbc7aa51eb79ebd34977adf32de2f9207c077e6230349befae6951ecb86548"
+    },
+    {
+      "path": "internal/workflows/driver.go",
+      "sha256": "3fc3f09c750b2cf153b5c311d2d63098c83cd9003c68008b6ea4b0baae868018"
+    },
+    {
+      "path": "internal/workflows/clock.go",
+      "sha256": "ba0ca297eeb1e1b05b627c7ea96613c8a977779bfcce32ad27c8c2d1d68242fa"
+    },
+    {
+      "path": "internal/daemon/workflows.go",
+      "sha256": "2c4637b52f10574e0b9bca70700cc00fb09bd077eeff01112403daebe9fdb92a"
+    },
+    {
+      "path": "internal/daemon/workflows_api_host_test.go",
+      "sha256": "9e62da717357149184a269d51aa3619861dc2d7b74516be46c82f4bbc431873f"
+    },
+    {
+      "path": "internal/workflows/service_test.go",
+      "sha256": "4bdb33eb6f3b088d57380c727c9e98420afe2eda3f68f9467b3b428808a0f812"
+    },
+    {
+      "path": "internal/daemon/workflows_mount_test.go",
+      "sha256": "fe68b97175a96c317f08f30f056c24f15c9839758eacbfa34274442034943fed"
+    },
+    {
+      "path": "internal/workflows/API_NODE.md",
+      "sha256": "c1d64c9a99d79b98b9e96ffd5f4c79ee5a066f84bf7aff24b4ef73b487063df1"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "crates/otto-server/src/workflow_api_request.rs",
+      "sha256": "5afc1123bec05580d292c8ffc61a16e4b9b6d6311242eb70c0123664f77d79b5"
+    },
+    {
+      "path": "crates/otto-core/src/api/api_client.rs",
+      "sha256": "10c1067f0be1366967ec5403996583de2b083f91ad196916e3353082046520b2"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/identity.rs",
+      "sha256": "a49c1c948e1495982bf1864e77d085c8f2486436df562b04515ce86b6837aa58"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine.rs",
+      "sha256": "ebc6a318988dc05654651d3897c1d3a1428f5801d45831f4a5d741b2bcf2e38f"
+    },
+    {
+      "path": "crates/otto-apiclient/src/engine/execute.rs",
+      "sha256": "a95c6d7560038006e8bfc59984eeaf154c91dbfc9fffed2c602345ef230e6460"
+    },
+    {
+      "path": "crates/otto-apiclient/src/engine/send.rs",
+      "sha256": "d6ecd5f1399eca7ad0b6d7eda15b9743dec077110dd25542f7b61cf6ae87afc7"
+    },
+    {
+      "path": "crates/otto-apiclient/src/secrets.rs",
+      "sha256": "489a3e78b33b8c5428008a3e2a4f4249b258613e66f965dbc5155a611bf0a4e3"
+    }
+  ],
+  "shared_executor_owner_files": [
+    {
+      "path": "internal/apiclient/http.go",
+      "sha256": "dc353dbb618efe5cf438b5d768f57b47586d9713c8150bbf476ecf7a7ab603fd"
+    },
+    {
+      "path": "internal/apiclient/lifecycle.go",
+      "sha256": "04242bc7d24bc84901c3df87c3d87eaf8fa2416206b6de6b7f4d9296ac9bbb02"
+    }
+  ],
+  "immutable_inventory_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "configured_executor_kinds": 10,
+  "nil_executor_kinds": 9,
+  "unsupported_other_kinds": 16,
+  "application_mount_proof": "coordinator-owned, not claimed here",
+  "source_assertion_certification": false,
+  "rust_differential_capture": false,
+  "initial_combined_daemon_failure": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/daemon -run '^Test(IntegratedWorkflowsMounted|WorkflowHost)' -count=1",
+    "exit_code": 1,
+    "tests_executed": false,
+    "failure": "otto go-cache: database or disk is full; GOCACHEPROG exited pre-Close with 2 pending requests",
+    "output_file_empty": true
+  },
+  "start_admitted_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -run '^TestStartAdmitted' -count=1",
+    "exit_code": 0,
+    "seconds": 2.095,
+    "test_first": "undefined StartAdmitted observed after cache resume",
+    "files": [
+      {
+        "path": "internal/workflows/service_admitted.go",
+        "sha256": "ce92afcdb7c5e7433fb4e991ac7e58d6fc016807f9a68617da92fd19dfe6bc4d"
+      },
+      {
+        "path": "internal/workflows/service_admitted_test.go",
+        "sha256": "92c8945b309676336cf9909451ec5ec5057479e459db8939b7cbf57096a9260f"
+      }
+    ]
+  }
+}

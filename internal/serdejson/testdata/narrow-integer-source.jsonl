@@ -1,0 +1,124 @@
+{"id":"i32-0","ok":true,"value":0}
+{"id":"I32Req-0","ok":true,"value":{"value":0}}
+{"id":"i32-1","ok":true,"value":1}
+{"id":"I32Req-1","ok":true,"value":{"value":1}}
+{"id":"i32-2","ok":true,"value":-1}
+{"id":"I32Req-2","ok":true,"value":{"value":-1}}
+{"id":"i32-3","ok":false,"error":"invalid type: floating point `-0.0`, expected i32 at line 1 column 2","message":"invalid type: floating point `-0.0`, expected i32 at line 1 column 2","path":".","line":1,"column":2}
+{"id":"I32Req-3","ok":false,"error":"value: invalid type: floating point `-0.0`, expected i32 at line 1 column 11","message":"invalid type: floating point `-0.0`, expected i32 at line 1 column 11","path":"value","line":1,"column":11}
+{"id":"i32-4","ok":true,"value":32767}
+{"id":"I32Req-4","ok":true,"value":{"value":32767}}
+{"id":"i32-5","ok":true,"value":65535}
+{"id":"I32Req-5","ok":true,"value":{"value":65535}}
+{"id":"i32-6","ok":true,"value":65536}
+{"id":"I32Req-6","ok":true,"value":{"value":65536}}
+{"id":"i32-7","ok":true,"value":2147483647}
+{"id":"I32Req-7","ok":true,"value":{"value":2147483647}}
+{"id":"i32-8","ok":false,"error":"invalid value: integer `2147483648`, expected i32 at line 1 column 10","message":"invalid value: integer `2147483648`, expected i32 at line 1 column 10","path":".","line":1,"column":10}
+{"id":"I32Req-8","ok":false,"error":"value: invalid value: integer `2147483648`, expected i32 at line 1 column 19","message":"invalid value: integer `2147483648`, expected i32 at line 1 column 19","path":"value","line":1,"column":19}
+{"id":"i32-9","ok":true,"value":-2147483648}
+{"id":"I32Req-9","ok":true,"value":{"value":-2147483648}}
+{"id":"i32-10","ok":false,"error":"invalid value: integer `-2147483649`, expected i32 at line 1 column 11","message":"invalid value: integer `-2147483649`, expected i32 at line 1 column 11","path":".","line":1,"column":11}
+{"id":"I32Req-10","ok":false,"error":"value: invalid value: integer `-2147483649`, expected i32 at line 1 column 20","message":"invalid value: integer `-2147483649`, expected i32 at line 1 column 20","path":"value","line":1,"column":20}
+{"id":"i32-11","ok":false,"error":"invalid value: integer `9223372036854775807`, expected i32 at line 1 column 19","message":"invalid value: integer `9223372036854775807`, expected i32 at line 1 column 19","path":".","line":1,"column":19}
+{"id":"I32Req-11","ok":false,"error":"value: invalid value: integer `9223372036854775807`, expected i32 at line 1 column 28","message":"invalid value: integer `9223372036854775807`, expected i32 at line 1 column 28","path":"value","line":1,"column":28}
+{"id":"i32-12","ok":false,"error":"invalid value: integer `9223372036854775808`, expected i32 at line 1 column 19","message":"invalid value: integer `9223372036854775808`, expected i32 at line 1 column 19","path":".","line":1,"column":19}
+{"id":"I32Req-12","ok":false,"error":"value: invalid value: integer `9223372036854775808`, expected i32 at line 1 column 28","message":"invalid value: integer `9223372036854775808`, expected i32 at line 1 column 28","path":"value","line":1,"column":28}
+{"id":"i32-13","ok":false,"error":"invalid value: integer `-9223372036854775808`, expected i32 at line 1 column 20","message":"invalid value: integer `-9223372036854775808`, expected i32 at line 1 column 20","path":".","line":1,"column":20}
+{"id":"I32Req-13","ok":false,"error":"value: invalid value: integer `-9223372036854775808`, expected i32 at line 1 column 29","message":"invalid value: integer `-9223372036854775808`, expected i32 at line 1 column 29","path":"value","line":1,"column":29}
+{"id":"i32-14","ok":false,"error":"invalid type: floating point `-9.223372036854776e+18`, expected i32 at line 1 column 20","message":"invalid type: floating point `-9.223372036854776e+18`, expected i32 at line 1 column 20","path":".","line":1,"column":20}
+{"id":"I32Req-14","ok":false,"error":"value: invalid type: floating point `-9.223372036854776e+18`, expected i32 at line 1 column 29","message":"invalid type: floating point `-9.223372036854776e+18`, expected i32 at line 1 column 29","path":"value","line":1,"column":29}
+{"id":"i32-15","ok":false,"error":"invalid value: integer `18446744073709551615`, expected i32 at line 1 column 20","message":"invalid value: integer `18446744073709551615`, expected i32 at line 1 column 20","path":".","line":1,"column":20}
+{"id":"I32Req-15","ok":false,"error":"value: invalid value: integer `18446744073709551615`, expected i32 at line 1 column 29","message":"invalid value: integer `18446744073709551615`, expected i32 at line 1 column 29","path":"value","line":1,"column":29}
+{"id":"i32-16","ok":false,"error":"invalid type: floating point `1.8446744073709552e+19`, expected i32 at line 1 column 20","message":"invalid type: floating point `1.8446744073709552e+19`, expected i32 at line 1 column 20","path":".","line":1,"column":20}
+{"id":"I32Req-16","ok":false,"error":"value: invalid type: floating point `1.8446744073709552e+19`, expected i32 at line 1 column 29","message":"invalid type: floating point `1.8446744073709552e+19`, expected i32 at line 1 column 29","path":"value","line":1,"column":29}
+{"id":"i32-17","ok":false,"error":"invalid type: floating point `1.0`, expected i32 at line 1 column 3","message":"invalid type: floating point `1.0`, expected i32 at line 1 column 3","path":".","line":1,"column":3}
+{"id":"I32Req-17","ok":false,"error":"value: invalid type: floating point `1.0`, expected i32 at line 1 column 12","message":"invalid type: floating point `1.0`, expected i32 at line 1 column 12","path":"value","line":1,"column":12}
+{"id":"i32-18","ok":false,"error":"invalid type: floating point `100.0`, expected i32 at line 1 column 3","message":"invalid type: floating point `100.0`, expected i32 at line 1 column 3","path":".","line":1,"column":3}
+{"id":"I32Req-18","ok":false,"error":"value: invalid type: floating point `100.0`, expected i32 at line 1 column 12","message":"invalid type: floating point `100.0`, expected i32 at line 1 column 12","path":"value","line":1,"column":12}
+{"id":"i32-19","ok":false,"error":"number out of range at line 1 column 5","message":"number out of range at line 1 column 5","path":".","line":1,"column":5}
+{"id":"I32Req-19","ok":false,"error":"value: number out of range at line 1 column 14","message":"number out of range at line 1 column 14","path":"value","line":1,"column":14}
+{"id":"i32-20","ok":false,"error":"invalid type: string \"1\", expected i32 at line 1 column 3","message":"invalid type: string \"1\", expected i32 at line 1 column 3","path":".","line":1,"column":3}
+{"id":"I32Req-20","ok":false,"error":"value: invalid type: string \"1\", expected i32 at line 1 column 12","message":"invalid type: string \"1\", expected i32 at line 1 column 12","path":"value","line":1,"column":12}
+{"id":"i32-21","ok":false,"error":"invalid type: boolean `true`, expected i32 at line 1 column 4","message":"invalid type: boolean `true`, expected i32 at line 1 column 4","path":".","line":1,"column":4}
+{"id":"I32Req-21","ok":false,"error":"value: invalid type: boolean `true`, expected i32 at line 1 column 13","message":"invalid type: boolean `true`, expected i32 at line 1 column 13","path":"value","line":1,"column":13}
+{"id":"i32-22","ok":false,"error":"invalid type: null, expected i32 at line 1 column 4","message":"invalid type: null, expected i32 at line 1 column 4","path":".","line":1,"column":4}
+{"id":"I32Req-22","ok":false,"error":"value: invalid type: null, expected i32 at line 1 column 13","message":"invalid type: null, expected i32 at line 1 column 13","path":"value","line":1,"column":13}
+{"id":"i32-23","ok":false,"error":"invalid type: sequence, expected i32 at line 1 column 0","message":"invalid type: sequence, expected i32 at line 1 column 0","path":".","line":1,"column":0}
+{"id":"I32Req-23","ok":false,"error":"value: invalid type: sequence, expected i32 at line 1 column 9","message":"invalid type: sequence, expected i32 at line 1 column 9","path":"value","line":1,"column":9}
+{"id":"i32-24","ok":false,"error":"invalid type: map, expected i32 at line 1 column 0","message":"invalid type: map, expected i32 at line 1 column 0","path":".","line":1,"column":0}
+{"id":"I32Req-24","ok":false,"error":"value: invalid type: map, expected i32 at line 1 column 9","message":"invalid type: map, expected i32 at line 1 column 9","path":"value","line":1,"column":9}
+{"id":"i32-25","ok":false,"error":"invalid type: sequence, expected i32 at line 1 column 0","message":"invalid type: sequence, expected i32 at line 1 column 0","path":".","line":1,"column":0}
+{"id":"I32Req-25","ok":false,"error":"value: invalid type: sequence, expected i32 at line 1 column 9","message":"invalid type: sequence, expected i32 at line 1 column 9","path":"value","line":1,"column":9}
+{"id":"i32-26","ok":false,"error":"invalid type: map, expected i32 at line 1 column 0","message":"invalid type: map, expected i32 at line 1 column 0","path":".","line":1,"column":0}
+{"id":"I32Req-26","ok":false,"error":"value: invalid type: map, expected i32 at line 1 column 9","message":"invalid type: map, expected i32 at line 1 column 9","path":"value","line":1,"column":9}
+{"id":"i32-27","ok":false,"error":"invalid number at line 1 column 2","message":"invalid number at line 1 column 2","path":".","line":1,"column":2}
+{"id":"I32Req-27","ok":false,"error":"value: invalid number at line 1 column 11","message":"invalid number at line 1 column 11","path":"value","line":1,"column":11}
+{"id":"i32-28","ok":false,"error":"expected value at line 1 column 1","message":"expected value at line 1 column 1","path":".","line":1,"column":1}
+{"id":"I32Req-28","ok":false,"error":"value: expected value at line 1 column 10","message":"expected value at line 1 column 10","path":"value","line":1,"column":10}
+{"id":"i32-29","ok":false,"error":"EOF while parsing a value at line 1 column 2","message":"EOF while parsing a value at line 1 column 2","path":".","line":1,"column":2}
+{"id":"I32Req-29","ok":false,"error":"value: invalid number at line 1 column 12","message":"invalid number at line 1 column 12","path":"value","line":1,"column":12}
+{"id":"i32-30","ok":false,"error":"EOF while parsing a value at line 1 column 0","message":"EOF while parsing a value at line 1 column 0","path":".","line":1,"column":0}
+{"id":"I32Req-30","ok":false,"error":"value: expected value at line 1 column 10","message":"expected value at line 1 column 10","path":"value","line":1,"column":10}
+{"id":"u16-0","ok":true,"value":0}
+{"id":"U16Req-0","ok":true,"value":{"value":0}}
+{"id":"u16-1","ok":true,"value":1}
+{"id":"U16Req-1","ok":true,"value":{"value":1}}
+{"id":"u16-2","ok":false,"error":"invalid value: integer `-1`, expected u16 at line 1 column 2","message":"invalid value: integer `-1`, expected u16 at line 1 column 2","path":".","line":1,"column":2}
+{"id":"U16Req-2","ok":false,"error":"value: invalid value: integer `-1`, expected u16 at line 1 column 11","message":"invalid value: integer `-1`, expected u16 at line 1 column 11","path":"value","line":1,"column":11}
+{"id":"u16-3","ok":false,"error":"invalid type: floating point `-0.0`, expected u16 at line 1 column 2","message":"invalid type: floating point `-0.0`, expected u16 at line 1 column 2","path":".","line":1,"column":2}
+{"id":"U16Req-3","ok":false,"error":"value: invalid type: floating point `-0.0`, expected u16 at line 1 column 11","message":"invalid type: floating point `-0.0`, expected u16 at line 1 column 11","path":"value","line":1,"column":11}
+{"id":"u16-4","ok":true,"value":32767}
+{"id":"U16Req-4","ok":true,"value":{"value":32767}}
+{"id":"u16-5","ok":true,"value":65535}
+{"id":"U16Req-5","ok":true,"value":{"value":65535}}
+{"id":"u16-6","ok":false,"error":"invalid value: integer `65536`, expected u16 at line 1 column 5","message":"invalid value: integer `65536`, expected u16 at line 1 column 5","path":".","line":1,"column":5}
+{"id":"U16Req-6","ok":false,"error":"value: invalid value: integer `65536`, expected u16 at line 1 column 14","message":"invalid value: integer `65536`, expected u16 at line 1 column 14","path":"value","line":1,"column":14}
+{"id":"u16-7","ok":false,"error":"invalid value: integer `2147483647`, expected u16 at line 1 column 10","message":"invalid value: integer `2147483647`, expected u16 at line 1 column 10","path":".","line":1,"column":10}
+{"id":"U16Req-7","ok":false,"error":"value: invalid value: integer `2147483647`, expected u16 at line 1 column 19","message":"invalid value: integer `2147483647`, expected u16 at line 1 column 19","path":"value","line":1,"column":19}
+{"id":"u16-8","ok":false,"error":"invalid value: integer `2147483648`, expected u16 at line 1 column 10","message":"invalid value: integer `2147483648`, expected u16 at line 1 column 10","path":".","line":1,"column":10}
+{"id":"U16Req-8","ok":false,"error":"value: invalid value: integer `2147483648`, expected u16 at line 1 column 19","message":"invalid value: integer `2147483648`, expected u16 at line 1 column 19","path":"value","line":1,"column":19}
+{"id":"u16-9","ok":false,"error":"invalid value: integer `-2147483648`, expected u16 at line 1 column 11","message":"invalid value: integer `-2147483648`, expected u16 at line 1 column 11","path":".","line":1,"column":11}
+{"id":"U16Req-9","ok":false,"error":"value: invalid value: integer `-2147483648`, expected u16 at line 1 column 20","message":"invalid value: integer `-2147483648`, expected u16 at line 1 column 20","path":"value","line":1,"column":20}
+{"id":"u16-10","ok":false,"error":"invalid value: integer `-2147483649`, expected u16 at line 1 column 11","message":"invalid value: integer `-2147483649`, expected u16 at line 1 column 11","path":".","line":1,"column":11}
+{"id":"U16Req-10","ok":false,"error":"value: invalid value: integer `-2147483649`, expected u16 at line 1 column 20","message":"invalid value: integer `-2147483649`, expected u16 at line 1 column 20","path":"value","line":1,"column":20}
+{"id":"u16-11","ok":false,"error":"invalid value: integer `9223372036854775807`, expected u16 at line 1 column 19","message":"invalid value: integer `9223372036854775807`, expected u16 at line 1 column 19","path":".","line":1,"column":19}
+{"id":"U16Req-11","ok":false,"error":"value: invalid value: integer `9223372036854775807`, expected u16 at line 1 column 28","message":"invalid value: integer `9223372036854775807`, expected u16 at line 1 column 28","path":"value","line":1,"column":28}
+{"id":"u16-12","ok":false,"error":"invalid value: integer `9223372036854775808`, expected u16 at line 1 column 19","message":"invalid value: integer `9223372036854775808`, expected u16 at line 1 column 19","path":".","line":1,"column":19}
+{"id":"U16Req-12","ok":false,"error":"value: invalid value: integer `9223372036854775808`, expected u16 at line 1 column 28","message":"invalid value: integer `9223372036854775808`, expected u16 at line 1 column 28","path":"value","line":1,"column":28}
+{"id":"u16-13","ok":false,"error":"invalid value: integer `-9223372036854775808`, expected u16 at line 1 column 20","message":"invalid value: integer `-9223372036854775808`, expected u16 at line 1 column 20","path":".","line":1,"column":20}
+{"id":"U16Req-13","ok":false,"error":"value: invalid value: integer `-9223372036854775808`, expected u16 at line 1 column 29","message":"invalid value: integer `-9223372036854775808`, expected u16 at line 1 column 29","path":"value","line":1,"column":29}
+{"id":"u16-14","ok":false,"error":"invalid type: floating point `-9.223372036854776e+18`, expected u16 at line 1 column 20","message":"invalid type: floating point `-9.223372036854776e+18`, expected u16 at line 1 column 20","path":".","line":1,"column":20}
+{"id":"U16Req-14","ok":false,"error":"value: invalid type: floating point `-9.223372036854776e+18`, expected u16 at line 1 column 29","message":"invalid type: floating point `-9.223372036854776e+18`, expected u16 at line 1 column 29","path":"value","line":1,"column":29}
+{"id":"u16-15","ok":false,"error":"invalid value: integer `18446744073709551615`, expected u16 at line 1 column 20","message":"invalid value: integer `18446744073709551615`, expected u16 at line 1 column 20","path":".","line":1,"column":20}
+{"id":"U16Req-15","ok":false,"error":"value: invalid value: integer `18446744073709551615`, expected u16 at line 1 column 29","message":"invalid value: integer `18446744073709551615`, expected u16 at line 1 column 29","path":"value","line":1,"column":29}
+{"id":"u16-16","ok":false,"error":"invalid type: floating point `1.8446744073709552e+19`, expected u16 at line 1 column 20","message":"invalid type: floating point `1.8446744073709552e+19`, expected u16 at line 1 column 20","path":".","line":1,"column":20}
+{"id":"U16Req-16","ok":false,"error":"value: invalid type: floating point `1.8446744073709552e+19`, expected u16 at line 1 column 29","message":"invalid type: floating point `1.8446744073709552e+19`, expected u16 at line 1 column 29","path":"value","line":1,"column":29}
+{"id":"u16-17","ok":false,"error":"invalid type: floating point `1.0`, expected u16 at line 1 column 3","message":"invalid type: floating point `1.0`, expected u16 at line 1 column 3","path":".","line":1,"column":3}
+{"id":"U16Req-17","ok":false,"error":"value: invalid type: floating point `1.0`, expected u16 at line 1 column 12","message":"invalid type: floating point `1.0`, expected u16 at line 1 column 12","path":"value","line":1,"column":12}
+{"id":"u16-18","ok":false,"error":"invalid type: floating point `100.0`, expected u16 at line 1 column 3","message":"invalid type: floating point `100.0`, expected u16 at line 1 column 3","path":".","line":1,"column":3}
+{"id":"U16Req-18","ok":false,"error":"value: invalid type: floating point `100.0`, expected u16 at line 1 column 12","message":"invalid type: floating point `100.0`, expected u16 at line 1 column 12","path":"value","line":1,"column":12}
+{"id":"u16-19","ok":false,"error":"number out of range at line 1 column 5","message":"number out of range at line 1 column 5","path":".","line":1,"column":5}
+{"id":"U16Req-19","ok":false,"error":"value: number out of range at line 1 column 14","message":"number out of range at line 1 column 14","path":"value","line":1,"column":14}
+{"id":"u16-20","ok":false,"error":"invalid type: string \"1\", expected u16 at line 1 column 3","message":"invalid type: string \"1\", expected u16 at line 1 column 3","path":".","line":1,"column":3}
+{"id":"U16Req-20","ok":false,"error":"value: invalid type: string \"1\", expected u16 at line 1 column 12","message":"invalid type: string \"1\", expected u16 at line 1 column 12","path":"value","line":1,"column":12}
+{"id":"u16-21","ok":false,"error":"invalid type: boolean `true`, expected u16 at line 1 column 4","message":"invalid type: boolean `true`, expected u16 at line 1 column 4","path":".","line":1,"column":4}
+{"id":"U16Req-21","ok":false,"error":"value: invalid type: boolean `true`, expected u16 at line 1 column 13","message":"invalid type: boolean `true`, expected u16 at line 1 column 13","path":"value","line":1,"column":13}
+{"id":"u16-22","ok":false,"error":"invalid type: null, expected u16 at line 1 column 4","message":"invalid type: null, expected u16 at line 1 column 4","path":".","line":1,"column":4}
+{"id":"U16Req-22","ok":false,"error":"value: invalid type: null, expected u16 at line 1 column 13","message":"invalid type: null, expected u16 at line 1 column 13","path":"value","line":1,"column":13}
+{"id":"u16-23","ok":false,"error":"invalid type: sequence, expected u16 at line 1 column 0","message":"invalid type: sequence, expected u16 at line 1 column 0","path":".","line":1,"column":0}
+{"id":"U16Req-23","ok":false,"error":"value: invalid type: sequence, expected u16 at line 1 column 9","message":"invalid type: sequence, expected u16 at line 1 column 9","path":"value","line":1,"column":9}
+{"id":"u16-24","ok":false,"error":"invalid type: map, expected u16 at line 1 column 0","message":"invalid type: map, expected u16 at line 1 column 0","path":".","line":1,"column":0}
+{"id":"U16Req-24","ok":false,"error":"value: invalid type: map, expected u16 at line 1 column 9","message":"invalid type: map, expected u16 at line 1 column 9","path":"value","line":1,"column":9}
+{"id":"u16-25","ok":false,"error":"invalid type: sequence, expected u16 at line 1 column 0","message":"invalid type: sequence, expected u16 at line 1 column 0","path":".","line":1,"column":0}
+{"id":"U16Req-25","ok":false,"error":"value: invalid type: sequence, expected u16 at line 1 column 9","message":"invalid type: sequence, expected u16 at line 1 column 9","path":"value","line":1,"column":9}
+{"id":"u16-26","ok":false,"error":"invalid type: map, expected u16 at line 1 column 0","message":"invalid type: map, expected u16 at line 1 column 0","path":".","line":1,"column":0}
+{"id":"U16Req-26","ok":false,"error":"value: invalid type: map, expected u16 at line 1 column 9","message":"invalid type: map, expected u16 at line 1 column 9","path":"value","line":1,"column":9}
+{"id":"u16-27","ok":false,"error":"invalid number at line 1 column 2","message":"invalid number at line 1 column 2","path":".","line":1,"column":2}
+{"id":"U16Req-27","ok":false,"error":"value: invalid number at line 1 column 11","message":"invalid number at line 1 column 11","path":"value","line":1,"column":11}
+{"id":"u16-28","ok":false,"error":"expected value at line 1 column 1","message":"expected value at line 1 column 1","path":".","line":1,"column":1}
+{"id":"U16Req-28","ok":false,"error":"value: expected value at line 1 column 10","message":"expected value at line 1 column 10","path":"value","line":1,"column":10}
+{"id":"u16-29","ok":false,"error":"EOF while parsing a value at line 1 column 2","message":"EOF while parsing a value at line 1 column 2","path":".","line":1,"column":2}
+{"id":"U16Req-29","ok":false,"error":"value: invalid number at line 1 column 12","message":"invalid number at line 1 column 12","path":"value","line":1,"column":12}
+{"id":"u16-30","ok":false,"error":"EOF while parsing a value at line 1 column 0","message":"EOF while parsing a value at line 1 column 0","path":".","line":1,"column":0}
+{"id":"U16Req-30","ok":false,"error":"value: expected value at line 1 column 10","message":"expected value at line 1 column 10","path":"value","line":1,"column":10}

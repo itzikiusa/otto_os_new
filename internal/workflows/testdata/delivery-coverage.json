@@ -1,0 +1,130 @@
+{
+  "source": "crates/otto-server/src/workflow_engine.rs",
+  "source_sha256": "ebc6a318988dc05654651d3897c1d3a1428f5801d45831f4a5d741b2bcf2e38f",
+  "source_cases": [
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:run_summary_has_status_steps_and_score",
+      "line": 956,
+      "body_sha256": "79e4546132a85699cae79fd8298237f5bc7f43ac0bb4815f90eed2c03ee00a77",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:999:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1000:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1001:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1002:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1003:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1004:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1005:assert"
+      ],
+      "destination_test": "TestSourceWorkflowDeliveryOriginalSummaryAssertions",
+      "status": "all source assertions mapped; focused private race passed"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:brief_summary_collapses_and_truncates",
+      "line": 1042,
+      "body_sha256": "8dab592a43708ac38a3e07cbc3ca198a0e7ce1660eaca29cf065e6ce250b39a3",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1045:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1049:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1050:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1052:assert"
+      ],
+      "destination_test": "TestSourceWorkflowDeliveryOriginalBriefAndReportableAssertions",
+      "status": "all source assertions mapped; focused private race passed"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:reportable_skips_structural_and_review",
+      "line": 1056,
+      "body_sha256": "97483933f03d420b27242aa11ad914a5d4fa7d87eec1a0fc42fa4ea341d1e5dc",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1057:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1058:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1059:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1060:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1062:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1063:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1064:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1065:assert"
+      ],
+      "destination_test": "TestSourceWorkflowDeliveryOriginalBriefAndReportableAssertions",
+      "status": "all source assertions mapped; focused private race passed"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:chat_target_resolves_origin_and_override",
+      "line": 1069,
+      "body_sha256": "7c153c1344577877c518b87a23065315d2b90306a953f95dc820d5c6b0fc8339",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1093:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1094:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1095:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1096:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1106:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1107:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1108:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1110:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1111:assert"
+      ],
+      "destination_test": "TestSourceWorkflowDeliveryOriginalChatTargetAssertions",
+      "status": "all source assertions mapped; focused private race passed"
+    }
+  ],
+  "status": "pure helpers, actual pump/sender and top-level driver ordering privately verified; inner loop and rich node source posts pending",
+  "pending": [
+    "node-specific richer Review/Improve posts",
+    "full immutable source assertion reconciliation",
+    "actual root application shared Delivery/Proof pointers and mounted gate",
+    "source cancellation/timeout delivery lifecycle expanded cases"
+  ],
+  "pure_gate": {
+    "race_seconds": 1.728,
+    "red": "undefined BuildWorkflowRunSummary/WorkflowBriefSummary/WorkflowReportable/ResolveWorkflowChatTarget",
+    "scope": "all assertions in four original source cases plus source strict case/empty-string/override/thread isolation/signed score/type checks"
+  },
+  "standalone_pump_gate": {
+    "race_seconds": 2.142,
+    "red": "undefined newWorkflowProgress",
+    "scope": "actual private Slack three-step upload; ordered text/file/text; actual credential delegate counted once; redaction;1MiB UTF-8 clipping; full context unchanged; canceled actual send joined"
+  },
+  "metadata_identity_gate": {
+    "race_seconds": 1.92,
+    "red": "undefined IntegrationsRepo.UsesStore",
+    "scope": "nil/uninitialized/foreign/copied-store facades rejected; exact selected initialized Store accepted"
+  },
+  "shared_delivery_ownership": "Root owns one actual ReportDelivery; optional Automation host supplied pointer is borrowed and closes only after Workflow and Automation join. Application wiring root-owned, not certified here.",
+  "final_sender_gate": {
+    "race_seconds": 2.232,
+    "red": "undefined deliverWorkflowResult",
+    "scope": "actual private Slack formatted send/upload and guarded webhook; source second adapter credential read; lossy UTF-8/redaction, preferred webhook, chat failure still webhook; corrected fixture email token whitespace delimiter because pinned source redactor does not trim Markdown star"
+  },
+  "proof_gate": {
+    "race_seconds": 2.299,
+    "red": "undefined ServiceOptions.Proof/assembleWorkflowProof",
+    "scope": "actual migrated SQLite/Proof upsert/recompute; same selected Store and bus; empty-but-present approver, duplicate-title source upsert, whitespace title, absent/null output distinction"
+  },
+  "driver_gate": {
+    "race_seconds": 1.961,
+    "red": "actual driver never opened source progress",
+    "scope": "actual budget node + private Slack peer; blocked first send does not block node execution; run remains Running until queue drains; actual terminal CAS and linked Proof precede final result; terminal event follows real result response"
+  },
+  "loop_gate": {
+    "red": "actual executeLoop emitted no source iteration/checkpoint progress",
+    "race_seconds": 1.989,
+    "scope": "actual SQLite checkpoint/budget node loop; two source iteration lines/inner started+done and real handoff upload attempts; private peer rejects uploads honestly"
+  },
+  "full_ordinary_workflow_gate": {
+    "seconds": 38.502,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -count=1",
+    "scope": "no native/provider opt-in flags; before later loop/Product slice"
+  },
+  "latest_full_ordinary_gate": {
+    "workflows_seconds": 40.515,
+    "workflowhttp_seconds": 8.861,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows ./internal/workflowhttp -count=1",
+    "scope": "includes later loop/Product/Swarm/game/verifier slices; no native/provider opt-in flags"
+  },
+  "shared_owner_daemon_gate": {
+    "seconds": 2.659,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/daemon -run '^(TestWorkflowHostOwnsActualChannelTriggerAndClosesIt|TestAutomationHostBorrowsExactRootDeliveryAndPreservesStandaloneOwnership)$' -count=1",
+    "scope": "actual private SQLite host lifetime and same root sender borrowed/standalone behavior, no actual provider or CLI"
+  },
+  "source_human_progress": "nodes/human_approval.rs has no direct ProgressSink posts; existing common reportable start/done/file delivery applies. Publication preview exposure is separate pending Product publication policy, not an unimplemented custom chat sender."
+}

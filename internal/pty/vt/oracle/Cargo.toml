@@ -1,0 +1,13 @@
+[package]
+name = "otto-rewrite-vt-oracle"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+vt100 = { path = "../../../../.reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/vendor/vt100" }
+serde_json = "=1.0.151"
+unicode-width = "=0.2.2"
+vte = "=0.15.0"

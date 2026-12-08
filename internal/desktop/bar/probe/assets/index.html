@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Actual bar provider fixture</title><body>Owned assistant bar native provider<script>
+window.barDocument=crypto.randomUUID();window.barFirstBridge=typeof __OTTO_NATIVE__==='object';window.barShown=[];window.barHidden=0;window.barVoice=[];window.trayShown=0;
+__OTTO_NATIVE__.context().then(c=>window.barContext=c);
+__OTTO_NATIVE__.listen('otto://bar-shown',e=>barShown.push(e));
+__OTTO_NATIVE__.listen('otto://bar-hidden',()=>barHidden++);
+__OTTO_NATIVE__.listen('otto://assistant-voice',e=>barVoice.push(e.pressed));
+__OTTO_NATIVE__.listen('otto://tray-shown',()=>trayShown++);
+</script>

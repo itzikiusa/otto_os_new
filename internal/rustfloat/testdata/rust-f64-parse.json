@@ -1,0 +1,119 @@
+{
+  "source": "use std::io::{self,BufRead}; fn main(){for line in io::stdin().lock().lines(){let s=line.unwrap();match s.parse::<f64>() {Ok(v)=>println!(\"{:016x}\",v.to_bits()),Err(_)=>println!(\"None\")}}}",
+  "source_sha256": "818eb2a205dee3b4476f9cc9ecc30a2b87bbd8e7200179b753e2af694c02f1f3",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "cases": [
+    {
+      "input": "inf",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "Inf",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "INF",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "infinity",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "Infinity",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "INFINITY",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "+Inf",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "-NaN",
+      "bits_hex_or_none": "fff8000000000000"
+    },
+    {
+      "input": "+nan",
+      "bits_hex_or_none": "7ff8000000000000"
+    },
+    {
+      "input": "1e999",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "-1e999",
+      "bits_hex_or_none": "fff0000000000000"
+    },
+    {
+      "input": "1e-999",
+      "bits_hex_or_none": "0000000000000000"
+    },
+    {
+      "input": "0x1p2",
+      "bits_hex_or_none": "None"
+    },
+    {
+      "input": "1_000",
+      "bits_hex_or_none": "None"
+    },
+    {
+      "input": " .5",
+      "bits_hex_or_none": "None"
+    },
+    {
+      "input": "1.",
+      "bits_hex_or_none": "3ff0000000000000"
+    },
+    {
+      "input": "+1",
+      "bits_hex_or_none": "3ff0000000000000"
+    },
+    {
+      "input": "1f64",
+      "bits_hex_or_none": "None"
+    },
+    {
+      "input": "1e+2",
+      "bits_hex_or_none": "4059000000000000"
+    },
+    {
+      "input": ".5",
+      "bits_hex_or_none": "3fe0000000000000"
+    },
+    {
+      "input": "NaN",
+      "bits_hex_or_none": "7ff8000000000000"
+    },
+    {
+      "input": "nan",
+      "bits_hex_or_none": "7ff8000000000000"
+    },
+    {
+      "input": "NAN",
+      "bits_hex_or_none": "7ff8000000000000"
+    },
+    {
+      "input": "-inf",
+      "bits_hex_or_none": "fff0000000000000"
+    },
+    {
+      "input": "+infinity",
+      "bits_hex_or_none": "7ff0000000000000"
+    },
+    {
+      "input": "\t1",
+      "bits_hex_or_none": "None"
+    },
+    {
+      "input": "1 ",
+      "bits_hex_or_none": "None"
+    },
+    {
+      "input": "-0",
+      "bits_hex_or_none": "8000000000000000"
+    }
+  ]
+}

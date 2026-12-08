@@ -1,0 +1,14 @@
+VALIDATION — STRICTLY READ-ONLY. You are checking a freshly-implemented change in this worktree against one quality dimension. You MUST NOT edit, create, or delete any file except the findings file described below, and MUST NOT run commands that mutate the repo.
+
+Dimension: dim
+What to check (and how to judge it):
+criteria
+
+Inspect the implemented code (use `git diff` / `git status` and read the changed files).
+Report problems for THIS dimension only. For each problem, give the concrete fix you would suggest.
+
+Output ONLY a JSON array (no prose, no markdown fence) written to this absolute file path, overwriting any existing content:
+
+/tmp/out
+
+Each element: {"severity":"fail"|"warn"|"info", "issue":"what is wrong or missing", "suggestion":"the concrete fix", "location":"file:line or symbol (optional)"}. Use "fail" only for real violations of the dimension. Output [] if the implementation fully satisfies this dimension. Writing the file is the LAST thing you do.

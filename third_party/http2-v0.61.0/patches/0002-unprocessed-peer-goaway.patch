@@ -1,0 +1,84 @@
+--- a/http2/transport.go
++++ b/http2/transport.go
+@@ -202,11 +202,11 @@
+ 	idleTimeout time.Duration // or 0 for never
+ 	idleTimer   *time.Timer
+ 
+-	mu               sync.Mutex // guards following
+-	cond             *sync.Cond // hold mu; broadcast on flow/closed changes
++	mu               sync.Mutex  // guards following
++	cond             *sync.Cond  // hold mu; broadcast on flow/closed changes
+ 	flow             connOutflow // our conn-level flow control quota (cs.outflow is per stream)
+-	inflow           inflow     // peer's conn-level flow control
+-	doNotReuse       bool       // whether conn is marked to not be reused for any future requests
++	inflow           inflow      // peer's conn-level flow control
++	doNotReuse       bool        // whether conn is marked to not be reused for any future requests
+ 	closing          bool
+ 	closed           bool
+ 	closedOnIdle     bool                     // true if conn was closed for idleness
+@@ -600,16 +600,17 @@
+ 			// without doing so. Either way, leave the stream alone for now.
+ 			continue
+ 		}
++		var cause error = errClientConnGotGoAway
+ 		if streamID == 1 && cc.goAway.ErrCode != ErrCodeNo {
+ 			// Don't retry the first stream on a connection if we get a non-NO error.
+ 			// If the server is sending an error on a new connection,
+ 			// retrying the request on a new one probably isn't going to work.
+-			cs.abortStreamLocked(fmt.Errorf("http2: Transport received GOAWAY from server ErrCode:%v", cc.goAway.ErrCode))
+-		} else {
+-			// Aborting the stream with errClentConnGotGoAway indicates that
+-			// the request should be retried on a new connection.
+-			cs.abortStreamLocked(errClientConnGotGoAway)
+-		}
++			cause = fmt.Errorf("http2: Transport received GOAWAY from server ErrCode:%v", cc.goAway.ErrCode)
++		}
++		// The guard above proved this exact stream exceeds LastStreamID.
++		// Preserve the original cause while exposing peer-owned proof to an
++		// external caller with a stricter retry policy than this transport.
++		cs.abortStreamLocked(&UnprocessedPeerGoAwayError{Code: cc.goAway.ErrCode, LastStreamID: last, StreamID: streamID, DebugData: cc.goAwayDebug, cause: cause})
+ 	}
+ }
+ 
+--- a/http2/transport_common.go
++++ b/http2/transport_common.go
+@@ -425,7 +425,7 @@
+ }
+ 
+ func canRetryError(err error) bool {
+-	if err == errClientConnUnusable || err == errClientConnGotGoAway {
++	if err == errClientConnUnusable || errors.Is(err, errClientConnGotGoAway) {
+ 		return true
+ 	}
+ 	if se, ok := err.(StreamError); ok {
+--- /dev/null
++++ b/http2/unprocessed_goaway.go
+@@ -0,0 +1,28 @@
++// Otto rewrite addition to the pinned x/net HTTP2 leaf.
++// Distributed under the BSD-style license in ../LICENSE.
++
++package http2
++
++import "fmt"
++
++// UnprocessedPeerGoAwayError is emitted only after a peer GOAWAY excludes this
++// request's actual stream ID. A connection-wide GOAWAY snapshot does not prove
++// non-delivery. Code may be non-NO_ERROR: retry policy belongs to the caller.
++type UnprocessedPeerGoAwayError struct {
++	Code         ErrCode
++	LastStreamID uint32
++	StreamID     uint32
++	DebugData    string
++	cause        error
++}
++
++func (e *UnprocessedPeerGoAwayError) Error() string {
++	if e.cause != nil {
++		return e.cause.Error()
++	}
++	return fmt.Sprintf("http2: peer GOAWAY %v excludes stream %d (last %d)", e.Code, e.StreamID, e.LastStreamID)
++}
++
++// Unwrap preserves the pinned transport's existing internal retry/error
++// behavior. Applications classify this public typed proof, never that cause.
++func (e *UnprocessedPeerGoAwayError) Unwrap() error { return e.cause }

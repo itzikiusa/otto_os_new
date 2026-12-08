@@ -1,0 +1,252 @@
+{
+  "scope": "review_run pure gate11 original cases and actual launch helper; node dispatch and runtime certification pending",
+  "sources": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/review_run.rs",
+      "sha256": "e252d524fb0ca3e579858e28f82fb144637ad80eb2ee423f28a9f608736648a9"
+    },
+    {
+      "path": "crates/otto-server/src/review_launch.rs",
+      "sha256": "6b8010da5a72ffdd964b2730432721b8ca7068f343c050bf60f85c342c7f688e"
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "sha256": "f979f5a809aeaf86f94f8801a120d9b0c54a01ebb4afda07222d7cf6af8a53ad"
+    }
+  ],
+  "pure_gate": {
+    "seconds": 1.929,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -run '^(TestSourceWorkflowReview|TestWorkflowReview)' -count=1",
+    "scope": "11 original pure gate cases +mode/check reviewer/coverage delegation/target priority/frozen checkpoint/sourcefocused additional tests; native optin fixture skipped; source registry-ID match beats worktree match even when base absent (behavioralRED0.476\u2192GREEN)"
+  },
+  "source_cases": [
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:three_bugs_score_forty_and_scoring_overrides_apply",
+      "source_body_sha256": "cbb5614ffbc77e53b8fc879eb131d415a3191e374739aa20f63905eef452036c",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1853:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1854:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1855:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1861:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/three_bugs_score_forty_and_scoring_overrides_apply",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:the_goals_grade_is_averaged_into_the_review_score",
+      "source_body_sha256": "4dc5b62ef79004cad2bf94387cc211b18d09b428e5878d82316cdd9d3492b346",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1866:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1867:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1872:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1873:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/the_goals_grade_is_averaged_into_the_review_score",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:scoring_params_override_the_weights_and_bad_values_keep_the_defaults",
+      "source_body_sha256": "89e6fac0dbf61b536b550ad33e55ea226e8a0a18692e405969075fd9c7308592",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1880:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1888:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1892:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1898:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/scoring_params_override_the_weights_and_bad_values_keep_the_defaults",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:an_empty_diff_scores_zero_not_a_clean_hundred",
+      "source_body_sha256": "2bc930722c8b9c3a49eb6595529451fe821426cd9522b247957c1abc7057601e",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1903:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/an_empty_diff_scores_zero_not_a_clean_hundred",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:a_score_at_the_threshold_passes_and_one_below_fails",
+      "source_body_sha256": "2e7bddf70e8c7afa8d08925a10f4685425d4c756e959d2b53f9bf5926b456b60",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1909:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1910:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1912:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1913:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/a_score_at_the_threshold_passes_and_one_below_fails",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:an_incomplete_review_never_reads_as_below_threshold",
+      "source_body_sha256": "ae32d4156ec934f51a0ff48db7d885661ca1a0d0ea8b5f62ed65a53b95bc9e2b",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1919:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1920:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1922:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1923:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1929:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1930:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/an_incomplete_review_never_reads_as_below_threshold",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:the_worst_score_wins_and_one_failing_repo_fails_all",
+      "source_body_sha256": "4b7e9375833259481dae3586b9c22c1331ea057dfd6798e4f0829fcb027fbaa0",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1943:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1944:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1945:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1946:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1951:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1952:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1954:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1955:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/the_worst_score_wins_and_one_failing_repo_fails_all",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:fewer_outputs_than_targets_fails_the_union",
+      "source_body_sha256": "2c003a485fd0b408fce40f6ea02c8fa71da08893df58e5ed6dfe976568faaaf5",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1963:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1964:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/fewer_outputs_than_targets_fails_the_union",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:a_single_target_keeps_its_own_verdict",
+      "source_body_sha256": "48b2fef4c775c6b736f44d8543659b6174eb473f0fc2a71a6f6da7e9a18837f1",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1970:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1971:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1972:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/a_single_target_keeps_its_own_verdict",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:goals_reply_skips_a_decoy_object_before_the_real_one",
+      "source_body_sha256": "5bc82bbc21e29c25a7519ecc08d34fc61e1d7bc911b5832520f6f0a83521aaee",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1980:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1985:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/goals_reply_skips_a_decoy_object_before_the_real_one",
+      "status": "mapped source-focused private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_engine.rs:goals_reply_without_a_score_is_flagged_not_silently_ignored",
+      "source_body_sha256": "7e00a69d62dc45f4cfa8da70df34585ef30ae4958639fba1ff63030e21297446",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1991:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1992:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1997:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1999:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:2000:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:2005:assert_eq"
+      ],
+      "destination_test": "TestSourceWorkflowReviewGateOriginalAssertions/goals_reply_without_a_score_is_flagged_not_silently_ignored",
+      "status": "mapped source-focused private race passed"
+    }
+  ],
+  "pending": [
+    "166 actual Rust differential vectors; code-only packet retained, no Rust rebuild requested",
+    "source progress/result delivery and full Review/workflow/UI/resource assertion certification",
+    "mounted actual managed Review driver beyond closed borrowed authority"
+  ],
+  "actual_launch": {
+    "seconds": 2.229,
+    "test_seconds": 0.52,
+    "coordinator": true,
+    "scope": "actual disposable Git/Review DAO; frozen Prepare\u2192Create\u2192workflow checkpoint\u2192Start; emptydiff no reviewer agent executed; same request adopts one row, changed request newrow",
+    "report": "reports/local/workflow-review-actual-prepare-adoption.log"
+  },
+  "execution_plan": {
+    "red": "overlay undefined BuildWorkflowReviewPlan",
+    "green_race_seconds": 1.722,
+    "scope": "source defaults/unsigned threshold cast/timeoutfloor/await/providers/lenses+skills/richconfig/checks/nullpriority/real context files/optout"
+  },
+  "actual_empty_driver": {
+    "seconds": 2.533,
+    "fixture_seconds": 0.82,
+    "report": "reports/local/workflow-review-actual-driver-green.log",
+    "scope": "real registered driver source emptydiff score0/passedfalse/done/reason, actual child checkpoint+ReviewID/no reviewer sessions, report success and require_pass error retaining output"
+  },
+  "observed_actual_red": [
+    {
+      "seconds": 1.249,
+      "report": "reports/local/workflow-review-actual-driver-red.log",
+      "reason": "both actual emptydiff-driver modes unsupported before dispatch"
+    },
+    {
+      "seconds": 4.872,
+      "report": "reports/local/workflow-review-actual-managed-driver.log",
+      "reason": "all actual findings/status/twoagents/score80/passedtrue/coverage/sessions passed; fixture incorrectly expected Some(false) instead of source None fallback; corrected fixture awaits actualrerun"
+    },
+    {
+      "seconds": 1.125,
+      "report": "reports/local/workflow-review-actual-budget-child-red.log",
+      "reason": "actual await=false child remained Running when independent active-budget context expired; source stop-before-terminal +owned defer fixed, actualrerun pending"
+    },
+    {
+      "seconds": 50.566,
+      "report": "reports/local/workflow-review-actual-managed-goals.log",
+      "reason": "actual goal100+review80 blended90 but summarizer fallback/coverage incomplete; new Claude helper omitted read acknowledgments present in passing private pipeline, causing paste-before-Enter echo deadlock. Fixture-only per-line read acknowledgment added, exact require_pass/coverage/three sessions retained; rerun pending"
+    }
+  ],
+  "actual_corrected_partial_gate": {
+    "package_seconds": 6.69,
+    "report": "reports/local/workflow-review-actual-all-source-corrected.log",
+    "overall": "failed only incorrect normal-transfer fixture coverage expectation; corrected source vacuous-all fixture awaits rerun",
+    "passed_cases": {
+      "managed_reviewer_and_summary": {
+        "fixture_seconds": 3.21,
+        "assertions": "real finding/done/two agents/score80/pass/coverage/session associations; SummaryFallback None"
+      },
+      "active_budget_cancel_join": {
+        "fixture_seconds": 0.4,
+        "assertions": "independent budget context expiry cancels and joins real child before terminal run"
+      },
+      "explicit_cancel_and_close": {
+        "fixture_seconds": 0.79,
+        "assertions": "actual children canceled and joined"
+      },
+      "adoption": {
+        "fixture_seconds": 0.5
+      },
+      "empty_diff_modes": {
+        "fixture_seconds": 0.71
+      }
+    }
+  },
+  "actual_final_gate": {
+    "seconds": 8.298,
+    "report": "reports/local/workflow-review-actual-all-source-final.log",
+    "scope": "all actual Review source fixture tests, no filter exclusion; managed findings/summary, emptydiff both modes, adoption, active-budget child cleanup, explicit Cancel/Close, normal ownership transfer"
+  },
+  "actual_application_binding": {
+    "red_seconds": 1.398,
+    "green_seconds": 2.364,
+    "report": "reports/local/workflow-review-actual-app-shared-binding-green.log",
+    "scope": "same actual closed Review runtime borrowed by mounted workflow; refusal before Git/provider, zero children/no repository writes"
+  },
+  "actual_managed_goals": {
+    "seconds": 26.97,
+    "report": "reports/local/workflow-review-actual-private-goals-provider-model.log",
+    "coordinator": true,
+    "test": "TestWorkflowReviewActualManagedGoalsBlendAndProviderModelSource",
+    "scope": "three actual private managed reviewer/summarizer/goal turns; Review80+Goals100 blended90; complete coverage/require_pass; source provider selection and model non-forwarding; session association",
+    "fixture": "internal/workflows/review_goals_native_test.go",
+    "sha256": "ecaabe91fb3356fdcd3edc9ecf69faa42022ea41c49a86866d032251f71862db",
+    "guard": "OTTO_WORKFLOW_GIT_NATIVE=1 and OTTO_WORKFLOW_AGENT_NATIVE=1; ordinary suite skips actual fixture"
+  },
+  "actual_summary_handshake": {
+    "seconds": 23.769,
+    "report": "reports/local/workflow-review-actual-private-summary-source-idle.log",
+    "scope": "accepted real user transcript/result/assistant end_turn; actual source20s idle confirmation; focused bound derives45s submission +20s idle +cleanup margin"
+  }
+}

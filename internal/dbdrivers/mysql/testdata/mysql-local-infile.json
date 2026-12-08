@@ -1,0 +1,6869 @@
+{
+  "parser_version": "0.63.0",
+  "source": "mysql.rs local_infile_detection_and_filename_escaping plus explicit lexical/quote mode regressions",
+  "cases": [
+    {
+      "dialect": "mysql",
+      "sql": "LOAD DATA LOCAL INFILE '/tmp/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/tmp/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 32
+              }
+            },
+            "display": "'/tmp/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 32
+              },
+              "end": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 33
+              },
+              "end": {
+                "line": 1,
+                "column": 37
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 37
+              },
+              "end": {
+                "line": 1,
+                "column": 38
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 38
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 44
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 44
+              },
+              "end": {
+                "line": 1,
+                "column": 45
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "SELECT 1; LOAD /* source */ DATA LOW_PRIORITY LOCAL INFILE '/tmp/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "1"
+          },
+          {
+            "token": "SemiColon",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": ";"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Whitespace": {
+                "MultiLineComment": " source "
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 28
+              }
+            },
+            "display": "/* source */"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 28
+              },
+              "end": {
+                "line": 1,
+                "column": 29
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 29
+              },
+              "end": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 33
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOW_PRIORITY",
+                "quote_style": null,
+                "keyword": "LOW_PRIORITY"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 34
+              },
+              "end": {
+                "line": 1,
+                "column": 46
+              }
+            },
+            "display": "LOW_PRIORITY"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 46
+              },
+              "end": {
+                "line": 1,
+                "column": 47
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 47
+              },
+              "end": {
+                "line": 1,
+                "column": 52
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 52
+              },
+              "end": {
+                "line": 1,
+                "column": 53
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 53
+              },
+              "end": {
+                "line": 1,
+                "column": 59
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 59
+              },
+              "end": {
+                "line": 1,
+                "column": 60
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/tmp/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 60
+              },
+              "end": {
+                "line": 1,
+                "column": 68
+              }
+            },
+            "display": "'/tmp/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 68
+              },
+              "end": {
+                "line": 1,
+                "column": 69
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 69
+              },
+              "end": {
+                "line": 1,
+                "column": 73
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 73
+              },
+              "end": {
+                "line": 1,
+                "column": 74
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 74
+              },
+              "end": {
+                "line": 1,
+                "column": 79
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 79
+              },
+              "end": {
+                "line": 1,
+                "column": 80
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 80
+              },
+              "end": {
+                "line": 1,
+                "column": 81
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "LOAD XML LOCAL INFILE '/tmp/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "XML",
+                "quote_style": null,
+                "keyword": "XML"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "XML"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/tmp/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 31
+              }
+            },
+            "display": "'/tmp/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 31
+              },
+              "end": {
+                "line": 1,
+                "column": 32
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 32
+              },
+              "end": {
+                "line": 1,
+                "column": 36
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 36
+              },
+              "end": {
+                "line": 1,
+                "column": 37
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 37
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 44
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "SELECT 'LOAD DATA LOCAL INFILE x'",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "LOAD DATA LOCAL INFILE x"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": "'LOAD DATA LOCAL INFILE x'"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "LOAD DATA INFILE '/server/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 18
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/server/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 18
+              },
+              "end": {
+                "line": 1,
+                "column": 29
+              }
+            },
+            "display": "'/server/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 29
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 34
+              },
+              "end": {
+                "line": 1,
+                "column": 35
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 35
+              },
+              "end": {
+                "line": 1,
+                "column": 40
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 40
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "-- LOAD DATA LOCAL INFILE 'x'\nSELECT 1",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Whitespace": {
+                "SingleLineComment": {
+                  "comment": " LOAD DATA LOCAL INFILE 'x'",
+                  "prefix": "--"
+                }
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": "-- LOAD DATA LOCAL INFILE 'x'\n"
+          },
+          {
+            "token": {
+              "Whitespace": "Newline"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 2,
+                "column": 1
+              }
+            },
+            "display": "\n"
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 2,
+                "column": 1
+              },
+              "end": {
+                "line": 2,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 2,
+                "column": 7
+              },
+              "end": {
+                "line": 2,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 2,
+                "column": 8
+              },
+              "end": {
+                "line": 2,
+                "column": 9
+              }
+            },
+            "display": "1"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "LOAD DATA LOCAL INFILE 'a\\nb' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "a\\nb"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": "'a\\nb'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 1,
+                "column": 31
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 31
+              },
+              "end": {
+                "line": 1,
+                "column": 35
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 35
+              },
+              "end": {
+                "line": 1,
+                "column": 36
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 36
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "LOAD DATA LOCAL INFILE \"a\\nb\" INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "DoubleQuotedString": "a\\nb"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": "\"a\\nb\""
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 1,
+                "column": 31
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 31
+              },
+              "end": {
+                "line": 1,
+                "column": 35
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 35
+              },
+              "end": {
+                "line": 1,
+                "column": 36
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 36
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "LOAD DATA CONCURRENT LOCAL INFILE 'a''b' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "CONCURRENT",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 21
+              }
+            },
+            "display": "CONCURRENT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 21
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 27
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 27
+              },
+              "end": {
+                "line": 1,
+                "column": 28
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 28
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 34
+              },
+              "end": {
+                "line": 1,
+                "column": 35
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "a''b"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 35
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": "'a''b'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 46
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 46
+              },
+              "end": {
+                "line": 1,
+                "column": 47
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 47
+              },
+              "end": {
+                "line": 1,
+                "column": 52
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 52
+              },
+              "end": {
+                "line": 1,
+                "column": 53
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 53
+              },
+              "end": {
+                "line": 1,
+                "column": 54
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "LOAD DATA LOCAL INFILE 'a' 'unterminated",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 27
+              }
+            },
+            "display": "'a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 27
+              },
+              "end": {
+                "line": 1,
+                "column": 28
+              }
+            },
+            "display": " "
+          }
+        ],
+        "lex_error": {
+          "kind": "tokenize",
+          "message": "Unterminated string literal at Line: 1, Column: 28"
+        }
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "LOAD DATA LOCAL INFILE filename INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "filename",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 32
+              }
+            },
+            "display": "filename"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 32
+              },
+              "end": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 33
+              },
+              "end": {
+                "line": 1,
+                "column": 37
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 37
+              },
+              "end": {
+                "line": 1,
+                "column": 38
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 38
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 44
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 44
+              },
+              "end": {
+                "line": 1,
+                "column": 45
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "LOAD DATA LOCAL INFILE '/tmp/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/tmp/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 32
+              }
+            },
+            "display": "'/tmp/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 32
+              },
+              "end": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 33
+              },
+              "end": {
+                "line": 1,
+                "column": 37
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 37
+              },
+              "end": {
+                "line": 1,
+                "column": 38
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 38
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 44
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 44
+              },
+              "end": {
+                "line": 1,
+                "column": 45
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "SELECT 1; LOAD /* source */ DATA LOW_PRIORITY LOCAL INFILE '/tmp/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "1"
+          },
+          {
+            "token": "SemiColon",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": ";"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Whitespace": {
+                "MultiLineComment": " source "
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 28
+              }
+            },
+            "display": "/* source */"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 28
+              },
+              "end": {
+                "line": 1,
+                "column": 29
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 29
+              },
+              "end": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 33
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOW_PRIORITY",
+                "quote_style": null,
+                "keyword": "LOW_PRIORITY"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 34
+              },
+              "end": {
+                "line": 1,
+                "column": 46
+              }
+            },
+            "display": "LOW_PRIORITY"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 46
+              },
+              "end": {
+                "line": 1,
+                "column": 47
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 47
+              },
+              "end": {
+                "line": 1,
+                "column": 52
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 52
+              },
+              "end": {
+                "line": 1,
+                "column": 53
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 53
+              },
+              "end": {
+                "line": 1,
+                "column": 59
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 59
+              },
+              "end": {
+                "line": 1,
+                "column": 60
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/tmp/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 60
+              },
+              "end": {
+                "line": 1,
+                "column": 68
+              }
+            },
+            "display": "'/tmp/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 68
+              },
+              "end": {
+                "line": 1,
+                "column": 69
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 69
+              },
+              "end": {
+                "line": 1,
+                "column": 73
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 73
+              },
+              "end": {
+                "line": 1,
+                "column": 74
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 74
+              },
+              "end": {
+                "line": 1,
+                "column": 79
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 79
+              },
+              "end": {
+                "line": 1,
+                "column": 80
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 80
+              },
+              "end": {
+                "line": 1,
+                "column": 81
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "LOAD XML LOCAL INFILE '/tmp/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "XML",
+                "quote_style": null,
+                "keyword": "XML"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "XML"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/tmp/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 31
+              }
+            },
+            "display": "'/tmp/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 31
+              },
+              "end": {
+                "line": 1,
+                "column": 32
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 32
+              },
+              "end": {
+                "line": 1,
+                "column": 36
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 36
+              },
+              "end": {
+                "line": 1,
+                "column": 37
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 37
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 44
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "SELECT 'LOAD DATA LOCAL INFILE x'",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "LOAD DATA LOCAL INFILE x"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": "'LOAD DATA LOCAL INFILE x'"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "LOAD DATA INFILE '/server/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 18
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/server/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 18
+              },
+              "end": {
+                "line": 1,
+                "column": 29
+              }
+            },
+            "display": "'/server/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 29
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 34
+              },
+              "end": {
+                "line": 1,
+                "column": 35
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 35
+              },
+              "end": {
+                "line": 1,
+                "column": 40
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 40
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "-- LOAD DATA LOCAL INFILE 'x'\nSELECT 1",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Whitespace": {
+                "SingleLineComment": {
+                  "comment": " LOAD DATA LOCAL INFILE 'x'",
+                  "prefix": "--"
+                }
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": "-- LOAD DATA LOCAL INFILE 'x'\n"
+          },
+          {
+            "token": {
+              "Whitespace": "Newline"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 2,
+                "column": 1
+              }
+            },
+            "display": "\n"
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 2,
+                "column": 1
+              },
+              "end": {
+                "line": 2,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 2,
+                "column": 7
+              },
+              "end": {
+                "line": 2,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 2,
+                "column": 8
+              },
+              "end": {
+                "line": 2,
+                "column": 9
+              }
+            },
+            "display": "1"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "LOAD DATA LOCAL INFILE 'a\\nb' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "a\\nb"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": "'a\\nb'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 1,
+                "column": 31
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 31
+              },
+              "end": {
+                "line": 1,
+                "column": 35
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 35
+              },
+              "end": {
+                "line": 1,
+                "column": 36
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 36
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "LOAD DATA LOCAL INFILE \"a\\nb\" INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "a\\nb",
+                "quote_style": "\"",
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": "\"a\\nb\""
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 1,
+                "column": 31
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 31
+              },
+              "end": {
+                "line": 1,
+                "column": 35
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 35
+              },
+              "end": {
+                "line": 1,
+                "column": 36
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 36
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "LOAD DATA CONCURRENT LOCAL INFILE 'a''b' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "CONCURRENT",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 21
+              }
+            },
+            "display": "CONCURRENT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 21
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 27
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 27
+              },
+              "end": {
+                "line": 1,
+                "column": 28
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 28
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 34
+              },
+              "end": {
+                "line": 1,
+                "column": 35
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "a''b"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 35
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": "'a''b'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 46
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 46
+              },
+              "end": {
+                "line": 1,
+                "column": 47
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 47
+              },
+              "end": {
+                "line": 1,
+                "column": 52
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 52
+              },
+              "end": {
+                "line": 1,
+                "column": 53
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 53
+              },
+              "end": {
+                "line": 1,
+                "column": 54
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "LOAD DATA LOCAL INFILE 'a' 'unterminated",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 27
+              }
+            },
+            "display": "'a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 27
+              },
+              "end": {
+                "line": 1,
+                "column": 28
+              }
+            },
+            "display": " "
+          }
+        ],
+        "lex_error": {
+          "kind": "tokenize",
+          "message": "Unterminated string literal at Line: 1, Column: 28"
+        }
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "LOAD DATA LOCAL INFILE filename INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "filename",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 32
+              }
+            },
+            "display": "filename"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 32
+              },
+              "end": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 33
+              },
+              "end": {
+                "line": 1,
+                "column": 37
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 37
+              },
+              "end": {
+                "line": 1,
+                "column": 38
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 38
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 44
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 44
+              },
+              "end": {
+                "line": 1,
+                "column": 45
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "SELECT 1",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "1"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "LOAD /* source */ DATA LOW_PRIORITY LOCAL INFILE '/tmp/a' INTO TABLE t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "LOAD",
+                "quote_style": null,
+                "keyword": "LOAD"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "LOAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Whitespace": {
+                "MultiLineComment": " source "
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 18
+              }
+            },
+            "display": "/* source */"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 18
+              },
+              "end": {
+                "line": 1,
+                "column": 19
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "DATA",
+                "quote_style": null,
+                "keyword": "DATA"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 19
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "DATA"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 24
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOW_PRIORITY",
+                "quote_style": null,
+                "keyword": "LOW_PRIORITY"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 24
+              },
+              "end": {
+                "line": 1,
+                "column": 36
+              }
+            },
+            "display": "LOW_PRIORITY"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 36
+              },
+              "end": {
+                "line": 1,
+                "column": 37
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LOCAL",
+                "quote_style": null,
+                "keyword": "LOCAL"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 37
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": "LOCAL"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INFILE",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 49
+              }
+            },
+            "display": "INFILE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 49
+              },
+              "end": {
+                "line": 1,
+                "column": 50
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "/tmp/a"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 50
+              },
+              "end": {
+                "line": 1,
+                "column": 58
+              }
+            },
+            "display": "'/tmp/a'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 58
+              },
+              "end": {
+                "line": 1,
+                "column": 59
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "INTO",
+                "quote_style": null,
+                "keyword": "INTO"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 59
+              },
+              "end": {
+                "line": 1,
+                "column": 63
+              }
+            },
+            "display": "INTO"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 63
+              },
+              "end": {
+                "line": 1,
+                "column": 64
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "TABLE",
+                "quote_style": null,
+                "keyword": "TABLE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 64
+              },
+              "end": {
+                "line": 1,
+                "column": 69
+              }
+            },
+            "display": "TABLE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 69
+              },
+              "end": {
+                "line": 1,
+                "column": 70
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 70
+              },
+              "end": {
+                "line": 1,
+                "column": 71
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "SELECT * FROM t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": "Mul",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "*"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FROM",
+                "quote_style": null,
+                "keyword": "FROM"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 14
+              }
+            },
+            "display": "FROM"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 14
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "SELECT id FROM t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "id",
+                "quote_style": null,
+                "keyword": "ID"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "id"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FROM",
+                "quote_style": null,
+                "keyword": "FROM"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "FROM"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "SET @fixture=1",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SET",
+                "quote_style": null,
+                "keyword": "SET"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 4
+              }
+            },
+            "display": "SET"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 4
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "@fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 13
+              }
+            },
+            "display": "@fixture"
+          },
+          {
+            "token": "Eq",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 13
+              },
+              "end": {
+                "line": 1,
+                "column": 14
+              }
+            },
+            "display": "="
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 14
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "1"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "mysql",
+      "sql": "SELECT * FROM t; SET @fixture=1; SELECT id FROM t",
+      "unescape": false,
+      "retain_partial": true,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": "Mul",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "*"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FROM",
+                "quote_style": null,
+                "keyword": "FROM"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 14
+              }
+            },
+            "display": "FROM"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 14
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "t"
+          },
+          {
+            "token": "SemiColon",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": ";"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 18
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "SET",
+                "quote_style": null,
+                "keyword": "SET"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 18
+              },
+              "end": {
+                "line": 1,
+                "column": 21
+              }
+            },
+            "display": "SET"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 21
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "@fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": "@fixture"
+          },
+          {
+            "token": "Eq",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 1,
+                "column": 31
+              }
+            },
+            "display": "="
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 31
+              },
+              "end": {
+                "line": 1,
+                "column": 32
+              }
+            },
+            "display": "1"
+          },
+          {
+            "token": "SemiColon",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 32
+              },
+              "end": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "display": ";"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 33
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 34
+              },
+              "end": {
+                "line": 1,
+                "column": 40
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 40
+              },
+              "end": {
+                "line": 1,
+                "column": 41
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "id",
+                "quote_style": null,
+                "keyword": "ID"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 41
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": "id"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 44
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FROM",
+                "quote_style": null,
+                "keyword": "FROM"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 44
+              },
+              "end": {
+                "line": 1,
+                "column": 48
+              }
+            },
+            "display": "FROM"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 48
+              },
+              "end": {
+                "line": 1,
+                "column": 49
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 49
+              },
+              "end": {
+                "line": 1,
+                "column": 50
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "SELECT id FROM t",
+      "unescape": true,
+      "retain_partial": false,
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "id",
+                "quote_style": null,
+                "keyword": "ID"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": "id"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FROM",
+                "quote_style": null,
+                "keyword": "FROM"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 11
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "FROM"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "t",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": "t"
+          }
+        ],
+        "lex_error": null
+      }
+    }
+  ]
+}

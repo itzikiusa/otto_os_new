@@ -1,0 +1,7 @@
+{
+  "source_path": "/Users/otto-dev/claude_ade/crates/otto-core/src/secret_paths.rs",
+  "source_sha256": "7466286b020d05d2d4ed7ce5ca487e2d12c4b8f7576ecf94c6eeaaa05690c8e0",
+  "harness_path": "internal/serdejson/testdata/oracle/src/bin/secret_paths.rs",
+  "execution": "pending coordinator offline existing shared oracle target",
+  "scope": "Synthetic inputs and stat-only source policy, no source app/profile/listing/file reads."
+}

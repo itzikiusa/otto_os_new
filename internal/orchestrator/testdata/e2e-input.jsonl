@@ -1,0 +1,15 @@
+{"id":"routes.discovery","prompt":"foo OTTO_TASK: discovery_chat bar"}
+{"id":"routes.canvas","prompt":"x OTTO_TASK: canvas_assist y"}
+{"id":"routes.mockup-html","prompt":"OTTO_TASK: mockup_assist edit `mockup.html`"}
+{"id":"routes.mockup-mermaid","prompt":"OTTO_TASK: mockup_assist edit `mockup.mmd`"}
+{"id":"routes.db","prompt":"OTTO_TASK: db_assist read SCHEMA.md"}
+{"id":"routes.scheduled","prompt":"OTTO_TASK: scheduled_task run the job"}
+{"id":"routes.none","prompt":"no sentinel"}
+{"id":"design.html","prompt":"OTTO_TASK: design_assist edit `design.html`\n[R1] Hero (site)\n"}
+{"id":"design.mermaid","prompt":"OTTO_TASK: design_assist edit `source.mmd`"}
+{"id":"design.scene","prompt":"OTTO_TASK: design_assist edit `scene.json`"}
+{"id":"design.critique","prompt":"OTTO_TASK: design_assist MODE: critique `design.html`"}
+{"id":"spawn.custom","prompt":"schema: {\"action\":\"spawn_sessions\",\"provider\":\"claude\"|\"codex\"|\"grok\",\"count\":<1-255>}\n\nInstruction: open grok session"}
+{"id":"spawn.none","prompt":"schema: {\"action\":\"spawn_sessions\",\"provider\":\"claude\"|\"codex\",\"count\":<1-255>}\n\nInstruction: do something vague"}
+{"id":"canvas.excalidraw","prompt":"OTTO_TASK: canvas_assist edit `canvas.json` please"}
+{"id":"canvas.d2","prompt":"OTTO_TASK: canvas_assist edit the D2 file `canvas.d2`"}

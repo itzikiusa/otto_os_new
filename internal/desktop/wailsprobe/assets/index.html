@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Otto Wails native probe</title></head>
+<body><h1>Stable Wails native integration probe</h1><p>This temporary window closes after verification.</p>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  // The Wails asset server injects its own runtime and IPC scripts.
+  window.runtime.EventsOn('otto-probe:echo', value => window.go.main.Probe.Ack(value));
+  window.go.main.Probe.Ping().then(value => { document.body.dataset.binding = value; });
+});
+</script></body></html>

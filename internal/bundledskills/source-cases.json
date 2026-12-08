@@ -1,0 +1,749 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Bundled registry/drift/files/copy/install/backup/provider ownership. General Library CRUD was already mounted; existing source context HTTP/workspace-preview assertions are not relabeled as new port work. Macro counts are static, including macros in loops once, not runtime assertion cardinality or certification.",
+  "sources": [
+    {
+      "path": "crates/otto-skills/src/lib.rs",
+      "sha256": "3d3bfe34239d880381266b962afe5172525056212ebaa66a58f0e95a7400bf84",
+      "case_count": 12
+    },
+    {
+      "path": "crates/otto-skills/src/http.rs",
+      "sha256": "ca62f5592fd88648a5cba0ee957efc897ac6a60432b718dd31158879d65b1369",
+      "case_count": 5
+    },
+    {
+      "path": "crates/otto-context/src/user_skills.rs",
+      "sha256": "b58b2efd9432bcce567d0bb09fd1114106a274febcb8e30659c83d5d8e409fb9",
+      "case_count": 7
+    }
+  ],
+  "cases": [
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "frontmatter_parses_scalars",
+      "source_line": 309,
+      "assertions": [
+        {
+          "source_line": 312,
+          "expression": "assert_eq!(\n            frontmatter_value(body, \"category\").as_deref(),\n            Some(\"review\")\n        )"
+        },
+        {
+          "source_line": 316,
+          "expression": "assert_eq!(frontmatter_value(body, \"version\").as_deref(), Some(\"3\"))"
+        },
+        {
+          "source_line": 317,
+          "expression": "assert_eq!(\n            frontmatter_value(body, \"description\").as_deref(),\n            Some(\"Hunt bugs\")\n        )"
+        },
+        {
+          "source_line": 321,
+          "expression": "assert_eq!(frontmatter_value(body, \"missing\"), None)"
+        },
+        {
+          "source_line": 322,
+          "expression": "assert_eq!(frontmatter_value(\"no frontmatter\", \"version\"), None)"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceFrontmatterParsesScalars",
+      "go_line": 29
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "skill_spec_metadata_semver_drives_bundled_version",
+      "source_line": 325,
+      "assertions": [
+        {
+          "source_line": 337,
+          "expression": "assert_eq!(frontmatter_version(body), Some(3))"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceSkillSpecMetadataSemverDrivesBundledVersion",
+      "go_line": 41
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "okf_authoring_bundles_hard_static_enforcement",
+      "source_line": 340,
+      "assertions": [
+        {
+          "source_line": 346,
+          "expression": "assert_eq!(skill.version, 3)"
+        },
+        {
+          "source_line": 349,
+          "expression": "assert!(body.contains(\"## Hard static enforcement\"))"
+        },
+        {
+          "source_line": 350,
+          "expression": "assert!(body.contains(\"scripts/check_vault.py\"))"
+        },
+        {
+          "source_line": 351,
+          "expression": "assert!(body.contains(\"validate_okf.py ROOT --strict\"))"
+        },
+        {
+          "source_line": 360,
+          "expression": "assert!(\n                files.iter().any(|path| path == expected),\n                \"missing {expected}\"\n            )"
+        },
+        {
+          "source_line": 367,
+          "expression": "assert!(evals.contains(\"static-link-enforcement\"))"
+        },
+        {
+          "source_line": 368,
+          "expression": "assert!(evals.contains(\"strict-completion-gate\"))"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceOKFAuthoringBundlesHardStaticEnforcement",
+      "go_line": 47
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "bundled_review_skills_are_well_formed",
+      "source_line": 371,
+      "assertions": [
+        {
+          "source_line": 375,
+          "expression": "assert!(all\n            .iter()\n            .any(|s| s.name == \"grill\" && s.category == \"review\"))"
+        },
+        {
+          "source_line": 380,
+          "expression": "assert!(!s.description.is_empty(), \"{} missing description\", s.name)"
+        },
+        {
+          "source_line": 381,
+          "expression": "assert!(s.version >= 1, \"{} bad version\", s.name)"
+        },
+        {
+          "source_line": 382,
+          "expression": "assert!(!s.category.is_empty(), \"{} missing category\", s.name)"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceBundledReviewSkillsAreWellFormed",
+      "go_line": 72
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "skills_reviewer_is_bundled_and_readable",
+      "source_line": 386,
+      "assertions": [
+        {
+          "source_line": 393,
+          "expression": "assert_eq!(sr.category, \"review\")"
+        },
+        {
+          "source_line": 394,
+          "expression": "assert!(sr.version >= 1)"
+        },
+        {
+          "source_line": 395,
+          "expression": "assert!(sr.description.to_lowercase().contains(\"skill\"))"
+        },
+        {
+          "source_line": 398,
+          "expression": "assert!(body.contains(\"# Skills Reviewer\"))"
+        },
+        {
+          "source_line": 400,
+          "expression": "assert!(files.iter().any(|f| f == \"SKILL.md\"))"
+        },
+        {
+          "source_line": 401,
+          "expression": "assert!(files.iter().any(|f| f == \"references/review-rubric.md\"))"
+        },
+        {
+          "source_line": 402,
+          "expression": "assert!(bundled_file(\"skills-reviewer\", \"references/review-rubric.md\").is_some())"
+        },
+        {
+          "source_line": 404,
+          "expression": "assert!(bundled_file(\"skills-reviewer\", \"../grill/SKILL.md\").is_none())"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceSkillsReviewerIsBundledAndReadable",
+      "go_line": 89
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "bundled_development_commit_pr_skills_present",
+      "source_line": 407,
+      "assertions": [
+        {
+          "source_line": 415,
+          "expression": "assert_eq!(s.category, \"development\", \"{name} wrong category\")"
+        },
+        {
+          "source_line": 416,
+          "expression": "assert!(!s.description.is_empty(), \"{name} missing description\")"
+        },
+        {
+          "source_line": 421,
+          "expression": "assert!(\n            d2.description.contains(\"diagram\"),\n            \"d2-diagram trigger wording\"\n        )"
+        },
+        {
+          "source_line": 425,
+          "expression": "assert!(\n            d2.description.contains(\"otto-canvas\"),\n            \"d2-diagram canvas deferral\"\n        )"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceBundledDevelopmentCommitPRSkillsPresent",
+      "go_line": 118
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "reviewer_skills_are_complete_packages",
+      "source_line": 431,
+      "assertions": [
+        {
+          "source_line": 446,
+          "expression": "assert_eq!(skill.category, \"development\", \"{name} wrong category\")"
+        },
+        {
+          "source_line": 448,
+          "expression": "assert!(\n                files.iter().any(|path| path == \"SKILL.md\"),\n                \"{name} missing SKILL.md\"\n            )"
+        },
+        {
+          "source_line": 452,
+          "expression": "assert!(\n                files.iter().any(|path| path.starts_with(\"references/\")),\n                \"{name} missing checklist\"\n            )"
+        },
+        {
+          "source_line": 456,
+          "expression": "assert!(\n                files.iter().any(|path| path.starts_with(\"examples/\")),\n                \"{name} missing example\"\n            )"
+        },
+        {
+          "source_line": 460,
+          "expression": "assert!(\n                files.iter().any(|path| path == \"evals/evals.json\"),\n                \"{name} missing evals\"\n            )"
+        },
+        {
+          "source_line": 465,
+          "expression": "assert!(\n                body.contains(\"JSON\"),\n                \"{name} missing JSON finding contract\"\n            )"
+        },
+        {
+          "source_line": 469,
+          "expression": "assert!(body.contains(\"[]\"), \"{name} missing clean verdict contract\")"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceReviewerSkillsAreCompletePackages",
+      "go_line": 136
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "install_commit_message_skill_round_trip",
+      "source_line": 473,
+      "assertions": [
+        {
+          "source_line": 477,
+          "expression": "assert!(install_into(&lib, \"commit-message\").unwrap())"
+        },
+        {
+          "source_line": 479,
+          "expression": "assert!(dir.path().join(\"skills/commit-message/SKILL.md\").exists())"
+        },
+        {
+          "source_line": 480,
+          "expression": "assert!(dir\n            .path()\n            .join(\"skills/commit-message/references/commit-conventions.md\")\n            .exists())"
+        },
+        {
+          "source_line": 487,
+          "expression": "assert!(script.exists())"
+        },
+        {
+          "source_line": 491,
+          "expression": "assert!(std::fs::metadata(&script).unwrap().permissions().mode() & 0o111 != 0)"
+        }
+      ],
+      "go_file": "internal/bundledskills/source_test.go",
+      "go_test": "TestSourceInstallCommitMessageSkillRoundTrip",
+      "go_line": 39
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "install_and_state_round_trip",
+      "source_line": 495,
+      "assertions": [
+        {
+          "source_line": 500,
+          "expression": "assert_eq!(\n            install_state(&lib, \"grill\"),\n            Some(InstallState::NotInstalled)\n        )"
+        },
+        {
+          "source_line": 504,
+          "expression": "assert!(install_into(&lib, \"grill\").unwrap())"
+        },
+        {
+          "source_line": 508,
+          "expression": "assert!(md.exists())"
+        },
+        {
+          "source_line": 510,
+          "expression": "assert!(script.exists())"
+        },
+        {
+          "source_line": 514,
+          "expression": "assert!(std::fs::metadata(&script).unwrap().permissions().mode() & 0o111 != 0)"
+        },
+        {
+          "source_line": 517,
+          "expression": "assert_eq!(install_state(&lib, \"grill\"), Some(InstallState::UpToDate))"
+        },
+        {
+          "source_line": 518,
+          "expression": "assert!(!install_into(&lib, \"not-a-skill\").unwrap())"
+        }
+      ],
+      "go_file": "internal/bundledskills/source_test.go",
+      "go_test": "TestSourceInstallAndStateRoundTrip",
+      "go_line": 55
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "bundled_skill_tree_materializes_all_files",
+      "source_line": 521,
+      "assertions": [
+        {
+          "source_line": 525,
+          "expression": "assert!(copy_bundled_into(\"skills-reviewer\", &dest).unwrap())"
+        },
+        {
+          "source_line": 526,
+          "expression": "assert!(dest.join(\"SKILL.md\").is_file())"
+        },
+        {
+          "source_line": 527,
+          "expression": "assert!(dest.join(\"references/review-rubric.md\").is_file())"
+        },
+        {
+          "source_line": 528,
+          "expression": "assert!(dest.join(\"scripts/skill_review.py\").is_file())"
+        },
+        {
+          "source_line": 529,
+          "expression": "assert!(dest.join(\"examples/excellent-skill/SKILL.md\").is_file())"
+        },
+        {
+          "source_line": 530,
+          "expression": "assert!(!copy_bundled_into(\"../skills-reviewer\", &dest).unwrap())"
+        },
+        {
+          "source_line": 531,
+          "expression": "assert!(!copy_bundled_into(\"/skills-reviewer\", &dest).unwrap())"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceBundledSkillTreeMaterializesAllFiles",
+      "go_line": 172
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "bundled_skill_tree_rejects_symlink_destination",
+      "source_line": 534,
+      "assertions": [
+        {
+          "source_line": 546,
+          "expression": "assert_eq!(err.kind(), io::ErrorKind::InvalidInput)"
+        },
+        {
+          "source_line": 547,
+          "expression": "assert!(!outside.join(\"SKILL.md\").exists())"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceBundledSkillTreeRejectsSymlinkDestination",
+      "go_line": 188
+    },
+    {
+      "source_file": "crates/otto-skills/src/lib.rs",
+      "source_test": "bundled_skill_tree_preserves_executable_scripts",
+      "source_line": 551,
+      "assertions": [
+        {
+          "source_line": 555,
+          "expression": "assert!(copy_bundled_into(\"commit-message\", &dest).unwrap())"
+        },
+        {
+          "source_line": 557,
+          "expression": "assert!(script.is_file())"
+        },
+        {
+          "source_line": 561,
+          "expression": "assert_ne!(\n                std::fs::metadata(script).unwrap().permissions().mode() & 0o111,\n                0\n            )"
+        }
+      ],
+      "go_file": "internal/skills/catalog_source_test.go",
+      "go_test": "TestSourceBundledSkillTreePreservesExecutableScripts",
+      "go_line": 206
+    },
+    {
+      "source_file": "crates/otto-skills/src/http.rs",
+      "source_test": "consecutive_backups_never_reuse_the_same_directory",
+      "source_line": 510,
+      "assertions": [
+        {
+          "source_line": 515,
+          "expression": "assert_ne!(\n            first, second,\n            \"a later install must not overwrite the earlier safety copy\"\n        )"
+        },
+        {
+          "source_line": 521,
+          "expression": "assert_eq!(\n            std::fs::read_to_string(first.join(\"SKILL.md\")).unwrap(),\n            \"original\"\n        )"
+        },
+        {
+          "source_line": 526,
+          "expression": "assert_eq!(\n            std::fs::read_dir(dir.path().join(\"skills-backup\"))\n                .unwrap()\n                .count(),\n            1\n        )"
+        }
+      ],
+      "go_file": "internal/bundledskills/source_test.go",
+      "go_test": "TestSourceConsecutiveBackupsNeverReuseSameDirectory",
+      "go_line": 78
+    },
+    {
+      "source_file": "crates/otto-skills/src/http.rs",
+      "source_test": "prune_backups_keeps_newest_n_for_that_skill_only",
+      "source_line": 534,
+      "assertions": [
+        {
+          "source_line": 556,
+          "expression": "assert_eq!(left, vec![\"grill-5\", \"grill-9\", \"grill-x-2\", \"other-1\"])"
+        }
+      ],
+      "go_file": "internal/bundledskills/source_test.go",
+      "go_test": "TestSourcePruneBackupsKeepsNewestNForSkillOnly",
+      "go_line": 103
+    },
+    {
+      "source_file": "crates/otto-skills/src/http.rs",
+      "source_test": "bulk_retry_repairs_provider_mirrors_after_library_was_installed",
+      "source_line": 559,
+      "assertions": [
+        {
+          "source_line": 568,
+          "expression": "assert!(first\n            .failed\n            .iter()\n            .any(|failure| failure.name == skill.name))"
+        },
+        {
+          "source_line": 572,
+          "expression": "assert_eq!(\n            install_state(&lib, &skill.name),\n            Some(InstallState::UpToDate)\n        )"
+        },
+        {
+          "source_line": 578,
+          "expression": "assert!(retry.failed.is_empty(), \"{:?}\", retry.failed)"
+        },
+        {
+          "source_line": 580,
+          "expression": "assert_eq!(\n                std::fs::read(provider.join(&skill.name).join(\"SKILL.md\")).unwrap(),\n                std::fs::read(lib.root.join(\"skills\").join(&skill.name).join(\"SKILL.md\")).unwrap()\n            )"
+        },
+        {
+          "source_line": 584,
+          "expression": "assert!(std::fs::read_to_string(provider.join(\".otto-managed.json\"))\n                .unwrap()\n                .contains(&skill.name))"
+        },
+        {
+          "source_line": 588,
+          "expression": "assert!(\n            !lib.root.join(\"skills-backup\").exists(),\n            \"retry must not rewrite current Library copies\"\n        )"
+        }
+      ],
+      "go_file": "internal/bundledskills/source_test.go",
+      "go_test": "TestSourceBulkRetryRepairsProviderMirrorsAfterLibraryInstalled",
+      "go_line": 124
+    },
+    {
+      "source_file": "crates/otto-skills/src/http.rs",
+      "source_test": "bulk_reconciliation_preserves_ahead_and_user_owned_skills",
+      "source_line": 594,
+      "assertions": [
+        {
+          "source_line": 611,
+          "expression": "assert!(result.skipped.contains(&skill.name))"
+        },
+        {
+          "source_line": 612,
+          "expression": "assert_eq!(\n            std::fs::read_to_string(installed.join(\"SKILL.md\")).unwrap(),\n            ahead\n        )"
+        },
+        {
+          "source_line": 616,
+          "expression": "assert!(\n            !provider.join(&skill.name).exists(),\n            \"ahead copies must remain opt-in\"\n        )"
+        },
+        {
+          "source_line": 621,
+          "expression": "assert!(install_into(&lib, &skill.name).unwrap())"
+        },
+        {
+          "source_line": 631,
+          "expression": "assert!(result.failed.is_empty())"
+        },
+        {
+          "source_line": 632,
+          "expression": "assert!(result\n            .user_owned\n            .contains(&provider.join(&skill.name).to_string_lossy().into_owned()))"
+        },
+        {
+          "source_line": 635,
+          "expression": "assert_eq!(\n            std::fs::read_to_string(provider.join(&skill.name).join(\"SKILL.md\")).unwrap(),\n            \"user copy\"\n        )"
+        }
+      ],
+      "go_file": "internal/bundledskills/source_test.go",
+      "go_test": "TestSourceBulkReconciliationPreservesAheadAndUserOwnedSkills",
+      "go_line": 171
+    },
+    {
+      "source_file": "crates/otto-skills/src/http.rs",
+      "source_test": "install_many_skips_up_to_date_skills",
+      "source_line": 641,
+      "assertions": [
+        {
+          "source_line": 650,
+          "expression": "assert!(install_into(&lib, &b.name).unwrap())"
+        },
+        {
+          "source_line": 659,
+          "expression": "assert!(r.skipped.contains(&first.name), \"{r:?}\")"
+        },
+        {
+          "source_line": 660,
+          "expression": "assert!(r.installed.is_empty() && r.backed_up.is_empty() && r.failed.is_empty())"
+        }
+      ],
+      "go_file": "internal/bundledskills/source_test.go",
+      "go_test": "TestSourceInstallManySkipsUpToDateSkills",
+      "go_line": 210
+    },
+    {
+      "source_file": "crates/otto-context/src/user_skills.rs",
+      "source_test": "failed_new_install_does_not_leave_an_unowned_partial_tree",
+      "source_line": 198,
+      "assertions": [
+        {
+          "source_line": 205,
+          "expression": "assert!(install_into_dirs(std::slice::from_ref(&provider), \"grill\", &src).is_err())"
+        },
+        {
+          "source_line": 206,
+          "expression": "assert!(!provider.join(\"grill\").exists())"
+        },
+        {
+          "source_line": 208,
+          "expression": "assert!(\n            install_into_dirs(std::slice::from_ref(&provider), \"grill\", &src)\n                .unwrap()\n                .is_empty()\n        )"
+        },
+        {
+          "source_line": 213,
+          "expression": "assert!(provider.join(\"grill/SKILL.md\").is_file())"
+        },
+        {
+          "source_line": 214,
+          "expression": "assert_eq!(merge::read_manifest(&provider), [\"grill\"])"
+        }
+      ],
+      "go_file": "internal/contextengine/user_skills_test.go",
+      "go_test": "TestSourceFailedNewInstallDoesNotLeaveUnownedPartialTree",
+      "go_line": 34
+    },
+    {
+      "source_file": "crates/otto-context/src/user_skills.rs",
+      "source_test": "failure_in_another_provider_preserves_user_owned_content",
+      "source_line": 217,
+      "assertions": [
+        {
+          "source_line": 226,
+          "expression": "assert!(install_into_dirs(&[mine.clone(), broken.clone()], \"grill\", &src).is_err())"
+        },
+        {
+          "source_line": 227,
+          "expression": "assert_eq!(\n            fs::read_to_string(mine.join(\"grill/SKILL.md\")).unwrap(),\n            \"user-authored\"\n        )"
+        },
+        {
+          "source_line": 231,
+          "expression": "assert!(!broken.join(\"grill\").exists())"
+        },
+        {
+          "source_line": 232,
+          "expression": "assert!(merge::read_manifest(&mine).is_empty())"
+        }
+      ],
+      "go_file": "internal/contextengine/user_skills_test.go",
+      "go_test": "TestSourceFailureAnotherProviderPreservesUserOwnedContent",
+      "go_line": 57
+    },
+    {
+      "source_file": "crates/otto-context/src/user_skills.rs",
+      "source_test": "malformed_manifest_refuses_instead_of_disowning",
+      "source_line": 237,
+      "assertions": [
+        {
+          "source_line": 248,
+          "expression": "assert_eq!(err.kind(), io::ErrorKind::InvalidData)"
+        },
+        {
+          "source_line": 249,
+          "expression": "assert!(install_into_dirs(std::slice::from_ref(&d), \"other\", &other).is_err())"
+        },
+        {
+          "source_line": 250,
+          "expression": "assert!(!d.join(\"other\").exists(), \"new tree cleaned up\")"
+        },
+        {
+          "source_line": 251,
+          "expression": "assert!(uninstall_from_dirs(std::slice::from_ref(&d), \"grill\").is_err())"
+        },
+        {
+          "source_line": 252,
+          "expression": "assert!(d.join(\"grill/SKILL.md\").is_file(), \"nothing removed\")"
+        },
+        {
+          "source_line": 253,
+          "expression": "assert_eq!(\n            fs::read_to_string(d.join(\".otto-managed.json\")).unwrap(),\n            \"{\\\"skills\\\": [\\\"gri\",\n            \"a malformed manifest is never rewritten\"\n        )"
+        }
+      ],
+      "go_file": "internal/contextengine/user_skills_test.go",
+      "go_test": "TestSourceMalformedManifestRefusesInsteadOfDisowning",
+      "go_line": 77
+    },
+    {
+      "source_file": "crates/otto-context/src/user_skills.rs",
+      "source_test": "install_copies_full_tree_and_records_manifest",
+      "source_line": 269,
+      "assertions": [
+        {
+          "source_line": 280,
+          "expression": "assert!(d.join(\"grill/SKILL.md\").is_file())"
+        },
+        {
+          "source_line": 281,
+          "expression": "assert!(d.join(\"grill/references/notes.md\").is_file())"
+        },
+        {
+          "source_line": 282,
+          "expression": "assert_eq!(merge::read_manifest(d), vec![\"grill\".to_string()])"
+        }
+      ],
+      "go_file": "internal/contextengine/user_skills_test.go",
+      "go_test": "TestSourceInstallCopiesFullTreeAndRecordsManifest",
+      "go_line": 109
+    },
+    {
+      "source_file": "crates/otto-context/src/user_skills.rs",
+      "source_test": "update_clean_overwrites_and_manifest_is_idempotent",
+      "source_line": 286,
+      "assertions": [
+        {
+          "source_line": 298,
+          "expression": "assert!(!d.join(\"grill/STALE.md\").exists())"
+        },
+        {
+          "source_line": 299,
+          "expression": "assert!(d.join(\"grill/SKILL.md\").is_file())"
+        },
+        {
+          "source_line": 300,
+          "expression": "assert_eq!(merge::read_manifest(&d), vec![\"grill\".to_string()])"
+        }
+      ],
+      "go_file": "internal/contextengine/user_skills_test.go",
+      "go_test": "TestSourceUpdateCleanOverwritesAndManifestIdempotent",
+      "go_line": 127
+    },
+    {
+      "source_file": "crates/otto-context/src/user_skills.rs",
+      "source_test": "install_never_replaces_an_unmanaged_or_symlinked_provider_skill",
+      "source_line": 303,
+      "assertions": [
+        {
+          "source_line": 329,
+          "expression": "assert_eq!(\n            fs::read_to_string(mine.join(\"grill/SKILL.md\")).unwrap(),\n            \"my own grill\\n\"\n        )"
+        },
+        {
+          "source_line": 333,
+          "expression": "assert!(merge::read_manifest(&mine).is_empty(), \"not claimed\")"
+        },
+        {
+          "source_line": 336,
+          "expression": "assert!(fs::symlink_metadata(linked.join(\"grill\"))\n                .unwrap()\n                .file_type()\n                .is_symlink())"
+        },
+        {
+          "source_line": 340,
+          "expression": "assert_eq!(\n                fs::read_to_string(repo.join(\"SKILL.md\")).unwrap(),\n                \"synced\\n\"\n            )"
+        },
+        {
+          "source_line": 344,
+          "expression": "assert!(skipped.contains(&linked))"
+        },
+        {
+          "source_line": 346,
+          "expression": "assert!(skipped.contains(&mine))"
+        },
+        {
+          "source_line": 347,
+          "expression": "assert!(fresh.join(\"grill/references/notes.md\").is_file())"
+        },
+        {
+          "source_line": 348,
+          "expression": "assert!(!skipped.contains(&fresh))"
+        }
+      ],
+      "go_file": "internal/contextengine/user_skills_test.go",
+      "go_test": "TestSourceInstallNeverReplacesUnmanagedOrSymlinkProviderSkill",
+      "go_line": 148
+    },
+    {
+      "source_file": "crates/otto-context/src/user_skills.rs",
+      "source_test": "uninstall_only_removes_managed_skills",
+      "source_line": 351,
+      "assertions": [
+        {
+          "source_line": 364,
+          "expression": "assert!(!d.join(\"grill\").exists())"
+        },
+        {
+          "source_line": 365,
+          "expression": "assert!(merge::read_manifest(&d).is_empty())"
+        },
+        {
+          "source_line": 367,
+          "expression": "assert!(d.join(\"mine/SKILL.md\").is_file())"
+        },
+        {
+          "source_line": 371,
+          "expression": "assert!(d.join(\"mine/SKILL.md\").is_file())"
+        }
+      ],
+      "go_file": "internal/contextengine/user_skills_test.go",
+      "go_test": "TestSourceUninstallOnlyRemovesManagedSkills",
+      "go_line": 198
+    }
+  ],
+  "asset_provenance": {
+    "pinned_tracked_files": 278,
+    "byte_identical_files": 278,
+    "sorted_relative_path_and_sha256_digest": "ed854b1ab8317b5612f954968609b61e691e08a22da18898d6cf14d40d97c979",
+    "extra_copied_paths": [],
+    "tracked_hidden_files": [
+      "review/skills-reviewer/assets/.gitkeep"
+    ],
+    "embedding": "Existing single bundled FS; one explicit tracked .gitkeep pattern added after omission regression. No source untracked DS_Store/pycache copied."
+  },
+  "case_count": 24,
+  "assertion_macro_count": 113,
+  "verification": {
+    "original_case_groups": 24,
+    "literal_source_assertion_macros": 113,
+    "leaf_race_log": "/tmp/otto-bundled-library-full-scoped-race.log",
+    "helper_final_race_log": "/tmp/otto-bundledskills-host-final-race.log",
+    "missing_mount_red_log": "/tmp/otto-bundledskills-actual-app-missing-mount-red.log",
+    "independently_reviewed": false,
+    "application_mount": {
+      "log": "reports/local/bundled-insights-actual-app-mounted.log",
+      "sha256": "635cb20c73d828eb55352d1ea22cfe44a6a6499928ce3f259acd66ce83da10b1",
+      "observed_output": "ok otto/internal/daemon 6.392s",
+      "scope": "Root-owned actual mounted gate, predates extra raw-path correction; no broader certification."
+    },
+    "author_snapshot": "/tmp/otto-bundledskills-author-snapshot.json",
+    "extra_raw_path_regression": {
+      "test": "TestSourceProviderLibraryRetainsRawSymlinkParentHome",
+      "red": "/tmp/otto-library-provider-raw-root-red.log",
+      "fixture": "internal/libraryhttp/provider_raw_root_test.go",
+      "status": "Closed within actual private fixture scope: all four focused race package outputs PASS. Shell footer failed on reserved zsh status variable after tests; no command exit-0 claim.",
+      "green": "/tmp/otto-library-provider-raw-root-green.log"
+    }
+  }
+}

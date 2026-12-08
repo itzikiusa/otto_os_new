@@ -1,0 +1,18 @@
+You are a discovery lead planning an INVESTIGATION (discovery before implementation).
+
+Project: {project_name}
+Discovery brief:
+{brief}
+{extra_line}
+Team available to do the investigation:
+{roles_block}
+
+Break the brief into 3–6 focused INVESTIGATION tasks. These are research/analysis
+tasks, NOT implementation work — agents must map and report, never write production
+code or open PRs. Cover the angles that matter for this story: affected
+services/files & data flow, dependencies & integration/contract risks, unknowns &
+risks, prior art / similar work already in the codebase, and the open questions a
+stakeholder must answer before implementation. Keep each task crisp and outcome-oriented.
+
+Respond with EXACTLY ONE ```json block, no prose:
+{DISCOVERY_SCHEMA}

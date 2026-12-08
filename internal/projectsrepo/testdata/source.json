@@ -1,0 +1,636 @@
+{
+  "source_pin": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "certified_complete": false,
+  "scope": "Common Projects repo and HTTP; mapping of original source predicates, not independent certification or app-mount evidence",
+  "source_case_count": 7,
+  "source_assertion_macro_sites": 39,
+  "repository_cases": 6,
+  "repository_macro_sites": 36,
+  "http_cases": 1,
+  "http_macro_sites": 3,
+  "counting": "macro sites only; loops count once, setup unwrap calls not counted",
+  "cases": [
+    {
+      "source": "crates/otto-state/tests/projects.rs",
+      "source_function": "projects_share_existing_swarm_identity_and_preserve_execution_fields",
+      "source_sha256": "e706b34cfb766c4a1607a7266f80ab357160b6b1b6461e2c0334239687eedd33",
+      "go": {
+        "path": "internal/projectsrepo/repository_test.go",
+        "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+        "start_line": 50,
+        "end_line": 85
+      },
+      "assertions": [
+        {
+          "source_line": 53,
+          "source_macro": "assert_eq!(shared.swarm_id.as_deref(), Some(\"team\"))",
+          "property": "canonical row retains Swarm identity",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+            "start_line": 50,
+            "end_line": 85
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 58,
+          "source_macro": "assert_eq!(updated.id, old.id)",
+          "property": "common update retains original ID",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+            "start_line": 50,
+            "end_line": 85
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 60,
+          "source_macro": "assert_eq!(still_swarm.swarm_id, \"team\")",
+          "property": "Swarm identity survives common update",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+            "start_line": 50,
+            "end_line": 85
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 61,
+          "source_macro": "assert_eq!(still_swarm.order_idx, 4)",
+          "property": "Swarm execution order preserved",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+            "start_line": 50,
+            "end_line": 85
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 66,
+          "source_macro": "assert_eq!(standalone.swarm_id, None)",
+          "property": "standalone project has no Swarm",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+            "start_line": 50,
+            "end_line": 85
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 67,
+          "source_macro": "assert_eq!(repo.list(&\"one\".into()).await.unwrap().len(), 2)",
+          "property": "common list contains both identities",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+            "start_line": 50,
+            "end_line": 85
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 68,
+          "source_macro": "assert_eq!(swarm.list_projects(&\"team\".into()).await.unwrap().len(), 1)",
+          "property": "Swarm list excludes standalone common project",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+            "start_line": 50,
+            "end_line": 85
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 69,
+          "source_macro": "assert!(matches!(\n        repo.update(&old.id, input(), shared.context_version).await,\n        Err(Error::Conflict(_))\n    ))",
+          "property": "stale context version conflicts",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectsShareSwarmIdentityPreserveExecutionFields",
+            "start_line": 50,
+            "end_line": 85
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/tests/projects.rs",
+      "source_function": "project_context_is_workspace_checked_and_membership_is_provider_independent",
+      "source_sha256": "e706b34cfb766c4a1607a7266f80ab357160b6b1b6461e2c0334239687eedd33",
+      "go": {
+        "path": "internal/projectsrepo/repository_test.go",
+        "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+        "start_line": 86,
+        "end_line": 135
+      },
+      "assertions": [
+        {
+          "source_line": 96,
+          "source_macro": "assert!(context.contains(expected))",
+          "property": "all five curated context markers",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+            "start_line": 86,
+            "end_line": 135
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 98,
+          "source_macro": "assert!(matches!(\n        sessions.project_context(&\"two\".into(), &meta).await,\n        Err(Error::Forbidden(_))\n    ))",
+          "property": "foreign-workspace context forbidden",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+            "start_line": 86,
+            "end_line": 135
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 102,
+          "source_macro": "assert!(matches!(\n        sessions\n            .project_context(&\"one\".into(), &json!({\"project_id\": 5}))\n            .await,\n        Err(Error::Invalid(_))\n    ))",
+          "property": "nonstring project metadata invalid",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+            "start_line": 86,
+            "end_line": 135
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 108,
+          "source_macro": "assert!(sessions\n        .project_context(&\"one\".into(), &json!({}))\n        .await\n        .unwrap()\n        .is_none())",
+          "property": "absent project context returns None",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+            "start_line": 86,
+            "end_line": 135
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 128,
+          "source_macro": "assert_eq!(session.meta[\"project_id\"], project.id)",
+          "property": "three providers persist project membership",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+            "start_line": 86,
+            "end_line": 135
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 130,
+          "source_macro": "assert_eq!(\n        projects\n            .sessions(&project.id, &\"one\".into(), 100)\n            .await\n            .unwrap()\n            .len(),\n        3\n    )",
+          "property": "three provider-independent members listed",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+            "start_line": 86,
+            "end_line": 135
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 147,
+          "source_macro": "assert!(matches!(\n        sessions\n            .replace_meta_keys(&member.id, &json!({\"project_id\": foreign.id}))\n            .await,\n        Err(Error::Forbidden(_))\n    ))",
+          "property": "foreign membership replacement forbidden",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+            "start_line": 86,
+            "end_line": 135
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 157,
+          "source_macro": "assert_eq!(\n        projects\n            .sessions(&project.id, &\"one\".into(), 100)\n            .await\n            .unwrap()\n            .len(),\n        2\n    )",
+          "property": "null project membership detaches",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectContextWorkspaceAndProviderIndependentMembership",
+            "start_line": 86,
+            "end_line": 135
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/tests/projects.rs",
+      "source_function": "migration_preserves_legacy_project_and_backfills_swarm_membership",
+      "source_sha256": "e706b34cfb766c4a1607a7266f80ab357160b6b1b6461e2c0334239687eedd33",
+      "go": {
+        "path": "internal/projectsrepo/migration_test.go",
+        "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+        "start_line": 22,
+        "end_line": 109
+      },
+      "assertions": [
+        {
+          "source_line": 197,
+          "source_macro": "assert_eq!(old.swarm_id, \"team\")",
+          "property": "legacy Swarm identity preserved",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 198,
+          "source_macro": "assert_eq!(old.goal_md.as_deref(), Some(\"Preserved goal\"))",
+          "property": "legacy goal preserved",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 199,
+          "source_macro": "assert_eq!(old.story_id.as_deref(), Some(\"story\"))",
+          "property": "legacy story preserved",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 200,
+          "source_macro": "assert_eq!(old.integration_branch.as_deref(), Some(\"integration/keep\"))",
+          "property": "legacy integration branch preserved",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 205,
+          "source_macro": "assert_eq!(session.meta[\"project_id\"], \"project\")",
+          "property": "run association backfills project metadata",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 206,
+          "source_macro": "assert_eq!(session.meta[\"keep\"], true)",
+          "property": "unrelated metadata keep field preserved",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 209,
+          "source_macro": "assert_eq!(common.instructions_md, \"\")",
+          "property": "new instructions default empty",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 210,
+          "source_macro": "assert_eq!(common.context_version, 1)",
+          "property": "new context version defaults one",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 215,
+          "source_macro": "assert!(matches!(\n        SwarmRepo::new(pool).get_project(&free.id).await,\n        Err(Error::NotFound(_))\n    ))",
+          "property": "new standalone project invisible to Swarm-only Get",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/migration_test.go",
+            "function": "TestSourceMigrationPreservesLegacyProjectAndBackfillsSwarmMembership",
+            "start_line": 22,
+            "end_line": 109
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/tests/projects.rs",
+      "source_function": "metadata_rejects_missing_projects_without_overwriting_existing_membership",
+      "source_sha256": "e706b34cfb766c4a1607a7266f80ab357160b6b1b6461e2c0334239687eedd33",
+      "go": {
+        "path": "internal/projectsrepo/repository_test.go",
+        "function": "TestSourceMetadataRejectsMissingWithoutOverwritingMembership",
+        "start_line": 136,
+        "end_line": 170
+      },
+      "assertions": [
+        {
+          "source_line": 244,
+          "source_macro": "assert!(matches!(\n        sessions\n            .replace_meta_keys(&member.id, &json!({\"project_id\": \"missing\"}))\n            .await,\n        Err(Error::NotFound(_))\n    ))",
+          "property": "missing project replacement returns NotFound",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceMetadataRejectsMissingWithoutOverwritingMembership",
+            "start_line": 136,
+            "end_line": 170
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 250,
+          "source_macro": "assert_eq!(\n        sessions.get(&member.id).await.unwrap().meta[\"project_id\"],\n        project.id\n    )",
+          "property": "failed replacement preserves original project membership",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceMetadataRejectsMissingWithoutOverwritingMembership",
+            "start_line": 136,
+            "end_line": 170
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 254,
+          "source_macro": "assert_eq!(\n        projects\n            .sessions(&project.id, &\"one\".into(), 100)\n            .await\n            .unwrap()\n            .len(),\n        1\n    )",
+          "property": "one preserved project member listed",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceMetadataRejectsMissingWithoutOverwritingMembership",
+            "start_line": 136,
+            "end_line": 170
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 278,
+          "source_macro": "assert!(fresh.contains(\"Changed instructions\"))",
+          "property": "updated instructions visible to context resolver",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceMetadataRejectsMissingWithoutOverwritingMembership",
+            "start_line": 136,
+            "end_line": 170
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 279,
+          "source_macro": "assert!(fresh.contains(&format!(\"Context version: {}\", updated.context_version)))",
+          "property": "updated context version visible to resolver",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceMetadataRejectsMissingWithoutOverwritingMembership",
+            "start_line": 136,
+            "end_line": 170
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/tests/projects.rs",
+      "source_function": "oversized_curated_context_is_rejected_before_it_becomes_launch_arguments",
+      "source_sha256": "e706b34cfb766c4a1607a7266f80ab357160b6b1b6461e2c0334239687eedd33",
+      "go": {
+        "path": "internal/projectsrepo/repository_test.go",
+        "function": "TestSourceOversizedCuratedContextRejectedBeforePersistence",
+        "start_line": 171,
+        "end_line": 183
+      },
+      "assertions": [
+        {
+          "source_line": 292,
+          "source_macro": "assert!(matches!(\n        projects\n            .create(&\"one\".into(), &\"user\".into(), oversized)\n            .await,\n        Err(Error::Invalid(_))\n    ))",
+          "property": "aggregate oversized text invalid",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceOversizedCuratedContextRejectedBeforePersistence",
+            "start_line": 171,
+            "end_line": 183
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 298,
+          "source_macro": "assert!(projects.list(&\"one\".into()).await.unwrap().is_empty())",
+          "property": "rejected context creates no row",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceOversizedCuratedContextRejectedBeforePersistence",
+            "start_line": 171,
+            "end_line": 183
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/tests/projects.rs",
+      "source_function": "project_session_paging_filters_owner_before_limit_and_orders_ties",
+      "source_sha256": "e706b34cfb766c4a1607a7266f80ab357160b6b1b6461e2c0334239687eedd33",
+      "go": {
+        "path": "internal/projectsrepo/repository_test.go",
+        "function": "TestSourceProjectSessionPagingOwnerBeforeLimitRawCursorAndTieOrder",
+        "start_line": 184,
+        "end_line": 209
+      },
+      "assertions": [
+        {
+          "source_line": 318,
+          "source_macro": "assert_eq!(first.items[0].id, \"b\")",
+          "property": "owner filter before limit and descending tie first b",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectSessionPagingOwnerBeforeLimitRawCursorAndTieOrder",
+            "start_line": 184,
+            "end_line": 209
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 319,
+          "source_macro": "assert_eq!(first.next.as_ref().unwrap().0, \"2026-01-01T00:00:00Z\")",
+          "property": "cursor preserves original Z timestamp spelling",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectSessionPagingOwnerBeforeLimitRawCursorAndTieOrder",
+            "start_line": 184,
+            "end_line": 209
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 330,
+          "source_macro": "assert_eq!(second.items[0].id, \"a\")",
+          "property": "next keyset page is a",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectSessionPagingOwnerBeforeLimitRawCursorAndTieOrder",
+            "start_line": 184,
+            "end_line": 209
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 335,
+          "source_macro": "assert_eq!(all.items.len(), 4)",
+          "property": "unfiltered page contains all four owners",
+          "go_predicate_region": {
+            "path": "internal/projectsrepo/repository_test.go",
+            "function": "TestSourceProjectSessionPagingOwnerBeforeLimitRawCursorAndTieOrder",
+            "start_line": 184,
+            "end_line": 209
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/routes/projects.rs",
+      "source_function": "sessions_page_shows_owners_their_rows_and_admins_all",
+      "source_sha256": "ed66b6db7e8f8fad3f090f73475758d6eb063f646b44edeed96369e40bd63105",
+      "go": {
+        "path": "internal/projectshttp/http_test.go",
+        "function": "TestSourceSessionsShowOwnersTheirRowsAndAdminAll",
+        "start_line": 134,
+        "end_line": 152
+      },
+      "assertions": [
+        {
+          "source_line": 228,
+          "source_macro": "assert_eq!(page(&alice).await, vec![a1.id.to_string()])",
+          "property": "Alice sees own accessible membership only",
+          "go_predicate_region": {
+            "path": "internal/projectshttp/http_test.go",
+            "function": "TestSourceSessionsShowOwnersTheirRowsAndAdminAll",
+            "start_line": 134,
+            "end_line": 152
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 229,
+          "source_macro": "assert_eq!(page(&bob).await, vec![b1.id.to_string()])",
+          "property": "Bob sees own accessible membership only",
+          "go_predicate_region": {
+            "path": "internal/projectshttp/http_test.go",
+            "function": "TestSourceSessionsShowOwnersTheirRowsAndAdminAll",
+            "start_line": 134,
+            "end_line": 152
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        },
+        {
+          "source_line": 230,
+          "source_macro": "assert_eq!(page(&admin).await, both)",
+          "property": "workspace Admin sees both accessible creators",
+          "go_predicate_region": {
+            "path": "internal/projectshttp/http_test.go",
+            "function": "TestSourceSessionsShowOwnersTheirRowsAndAdminAll",
+            "start_line": 134,
+            "end_line": 152
+          },
+          "correspondence": "authored; compound Go conditions and table/loop iterations may cover multiple source macro sites"
+        }
+      ]
+    }
+  ],
+  "go_test_hashes": {
+    "internal/projectshttp/http_test.go": "a36f033e9f4529cf908196804227989e163427f85de38bbae6fdaf9d9227799d",
+    "internal/projectsrepo/context_test.go": "746496b2eb58e439b4762bf01695467a28e3903f4536ade10f9c50f41f60c472",
+    "internal/projectsrepo/migration_test.go": "d64134f96102b37327b419048d9d60e7db5e300f56edd53119f9e1be297df21e",
+    "internal/projectsrepo/model_test.go": "501f4bed88d45ed5d98cca5011ef6d0be4d11fa8728ff4aa95caa2c36951caf0",
+    "internal/projectsrepo/repository_test.go": "ef284931026ec0af55f9dcce07ecc4fd1d8a3d3a6e4c3cf033682f4853626eb1",
+    "internal/sessionmodel/sql_test.go": "3c197a76fe8c25384196dd338274312b930d30c4176b8bc9cb2c22fd84251396"
+  },
+  "additional_tests": "Existing context component assertions, typed model/input JSON, concurrent CAS, byte caps, HTTP route/grant/extractor/denied-page boundaries, and host ownership are separate authored regressions; not added to source-case totals",
+  "limitations": [
+    "Historical source fixture applies through134 in memory; Go fixture uses exact pre134 SQL+production ledger on private file and actual Store reopen through current registry to verify same properties.",
+    "No full corrupt SQLite storage-class/diagnostic oracle is claimed for existing mandatory Project row decoding.",
+    "No provider/CLI/native/installed profile or daemon application mount executed by this worker."
+  ],
+  "observed_gates": [
+    {
+      "scope": "full Projects/Sessions after sixth original migration fixture",
+      "log": "/tmp/otto-projects-six-source-green.log",
+      "exit_code": 0,
+      "packages": {
+        "projectsrepo": "3.312s",
+        "sessionsrepo": "3.741s"
+      }
+    },
+    {
+      "scope": "strict Project model plus full Projects/HTTP/Sessions",
+      "log": "/tmp/otto-projects-model-green.log",
+      "exit_code": 0,
+      "packages": {
+        "projectsrepo": "3.258s",
+        "projectshttp": "2.601s",
+        "sessionsrepo": "3.714s"
+      }
+    },
+    {
+      "scope": "actual private daemon helper ownership/lifecycle/managed/MCP/share",
+      "log": "/tmp/otto-projects-host-auth-green.log",
+      "exit_code": 0,
+      "packages": {
+        "daemon": "3.418s"
+      }
+    },
+    {
+      "scope": "promoted selected family tests (Sessions pattern selected no tests; full Sessions evidence above)",
+      "log": "/tmp/otto-projects-final-family-green.log",
+      "exit_code": 0,
+      "packages": {
+        "projectsrepo": "3.027s",
+        "projectshttp": "1.375s",
+        "sessionmodel": "1.254s",
+        "daemon": "4.048s"
+      }
+    }
+  ],
+  "production_hashes": {
+    "internal/daemon/projects.go": "17eadd1b7d53d844ab7e1bbac9dc46b4968ee8d0917ce9de138943774d42c763",
+    "internal/projectshttp/http.go": "a150d36f47f97a2a8a3a0fac79a7fcd69d6902d0d2f81c3c23300e171f9c3cc0",
+    "internal/projectsrepo/crud.go": "e80b590c52a002f5be7f1452a6c5593e53d0678ea05595d83d8fc5d61cdc5c37",
+    "internal/projectsrepo/input.go": "4caed4169c7c8458685a313e6ca6159f55c6619602edec42c764a4091e3362b1",
+    "internal/projectsrepo/model.go": "e1ae66dc2ef92743efffa36319fa3ba5b8db52aa7cb50ab5f455a3e265e5811f",
+    "internal/projectsrepo/projects.go": "9d54410ac3620b07fd955b6c0c2d6e5f429905a82ad9b0d03b436d3199530700",
+    "internal/projectsrepo/sessions.go": "95894d7986b51ebcd2ccc3901d13421419f4691e3b621d9df120a74ce72466fe"
+  }
+}

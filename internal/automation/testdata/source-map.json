@@ -1,0 +1,5730 @@
+{
+  "source_ref": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "extraction": "Lexical author inventory with byte offsets/slice SHA. Mapping associates source assertions with focused Go tests; independent per-assertion review and complete runtime/UI coverage remain pending. No aggregate count is certification.",
+  "files": [
+    {
+      "path": "crates/otto-automation/src/agent.rs",
+      "sha256": "5caccce54d71d0f383e2e4e8be58a3f2804bc03c2f11f0c47e0ab8ab0580c261",
+      "bytes": 1097
+    },
+    {
+      "path": "crates/otto-automation/src/cadence.rs",
+      "sha256": "52e5fda4945ddd67d664b3455ea94263c6a444e9d0b1e9f65732334faddb44be",
+      "bytes": 187
+    },
+    {
+      "path": "crates/otto-automation/src/cancel_signal.rs",
+      "sha256": "1bbdc5e6a8979c66f989cff63a28082ca4fb9a5433ea22d5807d563ebd2bc22c",
+      "bytes": 175
+    },
+    {
+      "path": "crates/otto-automation/src/command_output.rs",
+      "sha256": "10c588e0c76c703f9f6bdd3c5db3ae77fdb4f13f80f3442b8ae641ec77be621b",
+      "bytes": 925
+    },
+    {
+      "path": "crates/otto-automation/src/ctx.rs",
+      "sha256": "cbd4d596a4b545a1a6b8456b12ed8cfe5ca72b5ce2f1c780f1627e5bbb331976",
+      "bytes": 7150
+    },
+    {
+      "path": "crates/otto-automation/src/goal_loop.rs",
+      "sha256": "e8babc3936c5d50feaa358204ac786d15fe6d237db225f12456ed3b7e05ebd2b",
+      "bytes": 90474
+    },
+    {
+      "path": "crates/otto-automation/src/goal_loop_commands.rs",
+      "sha256": "9e99f2043ef3f0d99eb8954ab0c404801f81fb3b72a5e0781ad762fb02ac6d81",
+      "bytes": 5290
+    },
+    {
+      "path": "crates/otto-automation/src/goal_loop_parse.rs",
+      "sha256": "0528f71102289ef1bccec851032baf17d659bf61aa923c8a93d8ca4e4a106c2f",
+      "bytes": 7218
+    },
+    {
+      "path": "crates/otto-automation/src/goal_loop_policy.rs",
+      "sha256": "6c515609bea1d18b71998c26c58440398adce519d398ef717ef33b24ea013ef9",
+      "bytes": 5538
+    },
+    {
+      "path": "crates/otto-automation/src/goal_loop_roles.rs",
+      "sha256": "c06572a7c12767d86ba934c6dcc11c7931697856039be8f47a7b706ccfbbeffb",
+      "bytes": 6763
+    },
+    {
+      "path": "crates/otto-automation/src/goal_loop_workspace.rs",
+      "sha256": "d4e87cfad0a9ae16e589b86dd1ee43f1047ad21f7169d4cd176a71679fcf72f2",
+      "bytes": 15980
+    },
+    {
+      "path": "crates/otto-automation/src/lib.rs",
+      "sha256": "5ada0ba9d69afbd21339bca15d4508ac49ff29e87781f55d20530887db0996a6",
+      "bytes": 956
+    },
+    {
+      "path": "crates/otto-automation/src/report_delivery.rs",
+      "sha256": "b5af438027c060719d62ac36271359761b0302998f63c687d057c9548cf6784f",
+      "bytes": 13361
+    },
+    {
+      "path": "crates/otto-automation/src/scheduled_tasks_engine.rs",
+      "sha256": "909915a781119e0b60754166881aa7f983403c3c38856fb92ae2c62c9988693a",
+      "bytes": 105368
+    },
+    {
+      "path": "crates/otto-automation/src/scheduled_tasks_scheduler.rs",
+      "sha256": "c55eabbf60c9b0b9b8efae45a89628f34ed8a8e585040111dcab05a8cbd152ee",
+      "bytes": 8111
+    },
+    {
+      "path": "crates/otto-core/src/api/goal_loops.rs",
+      "sha256": "93a67c745ad3ad984cf3485f32b8ad9c8c275805a095cd33ce610681e0ae7373",
+      "bytes": 2908
+    },
+    {
+      "path": "crates/otto-core/src/domain.rs",
+      "sha256": "9893269e516c03a9e0d11fc1d8e9d577a0a56bff94802d06c72978d35864fa30",
+      "bytes": 106268
+    },
+    {
+      "path": "crates/otto-server/src/routes/goal_loops.rs",
+      "sha256": "91f2adee5a69e52fb9b853c225bd72a69362bf2b252b0302d8bf520f451e25ef",
+      "bytes": 31993
+    },
+    {
+      "path": "crates/otto-server/src/routes/scheduled_tasks.rs",
+      "sha256": "9dda35ed728f861dea7634a6fd14d7c989c70abadb4b17f76aeb6c681b20d493",
+      "bytes": 32476
+    },
+    {
+      "path": "crates/otto-state/src/goal_loops.rs",
+      "sha256": "9b59930a727b488bc840b9a2fa109c23c01d7e2902786ff0155b1b7f54df23a4",
+      "bytes": 42920
+    },
+    {
+      "path": "crates/otto-state/src/scheduled_tasks.rs",
+      "sha256": "1e49fe827cbae8a0aa651cba2e4dcd12007e90d43452dbc414a06a8d0e0afac1",
+      "bytes": 65879
+    },
+    {
+      "path": "crates/otto-server/src/run_notices.rs",
+      "sha256": "a8374e2a2ed87750fcaf1af3169b4f62f70b761d7fa2172b1e16c56fa3af1752",
+      "bytes": 12511
+    },
+    {
+      "path": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs",
+      "sha256": "0813f235372263f4e52a43f38996bccb9081b1fcdf32ef4a1dc0138b380f6444",
+      "bytes": 8038
+    }
+  ],
+  "cases": [
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:a_spent_budget_does_not_start_work_and_supersede_interrupts",
+      "name": "a_spent_budget_does_not_start_work_and_supersede_interrupts",
+      "line": 2214,
+      "byte_start": 78974,
+      "byte_end": 79770,
+      "slice_sha256": "4f1d21ba3cadd353dbdeae63a77885abaaa0cb0b809d1b9be10ee96f054afcbb",
+      "go_tests": [
+        {
+          "name": "TestGoalControlSourceSpentBudgetAndSupersede",
+          "file": "internal/automation/goal_control_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2216,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlSourceSpentBudgetAndSupersede"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2217,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlSourceSpentBudgetAndSupersede"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2218,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlSourceSpentBudgetAndSupersede"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2219,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlSourceSpentBudgetAndSupersede"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2220,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlSourceSpentBudgetAndSupersede"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2224,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlSourceSpentBudgetAndSupersede"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2227,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlSourceSpentBudgetAndSupersede"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2228,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlSourceSpentBudgetAndSupersede"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:a_blank_verify_command_is_not_a_passing_check",
+      "name": "a_blank_verify_command_is_not_a_passing_check",
+      "line": 2234,
+      "byte_start": 79776,
+      "byte_end": 80082,
+      "slice_sha256": "a7c1c22de8e90fc8b888c1df556916eefe666fb66dd764830f50d993aef9f39f",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerSourceBlankCommandAndStopParkingOwnership",
+          "file": "internal/automation/goal_controller_policy_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2236,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceBlankCommandAndStopParkingOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2237,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceBlankCommandAndStopParkingOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2238,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceBlankCommandAndStopParkingOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2239,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerSourceBlankCommandAndStopParkingOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:prompt_write_replaces_a_symlink_without_truncating_its_target",
+      "name": "prompt_write_replaces_a_symlink_without_truncating_its_target",
+      "line": 2242,
+      "byte_start": 80088,
+      "byte_end": 81156,
+      "slice_sha256": "a8d6b180678ca9b8507fcca9087e3a243d6d6442d19ae9f030f4a688692af245",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement",
+          "file": "internal/automation/goal_controller_policy_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2258,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2260,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2261,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:tmp_files_stay_directly_in_the_temp_dir",
+      "name": "tmp_files_stay_directly_in_the_temp_dir",
+      "line": 2267,
+      "byte_start": 81162,
+      "byte_end": 81901,
+      "slice_sha256": "c30b42cb94d09ef6e9546a56593ca48eaa488c86e9e49408b50eadabb075d62f",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement",
+          "file": "internal/automation/goal_controller_policy_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2271,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2272,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2275,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2276,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2278,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerSourceTemporaryPathsAndFinalSymlinkReplacement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:recovery_executor_completion_requires_nonempty_summary",
+      "name": "recovery_executor_completion_requires_nonempty_summary",
+      "line": 2297,
+      "byte_start": 82646,
+      "byte_end": 83027,
+      "slice_sha256": "dddcae70a4f9bf7e1e5e3d9a49b37ce9714492bbcff0524dd122544436235ec5",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes",
+          "file": "internal/automation/goal_controller_policy_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2299,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2300,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2301,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2302,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:recovery_retry_resumes_evaluation_at_iteration_cap",
+      "name": "recovery_retry_resumes_evaluation_at_iteration_cap",
+      "line": 2307,
+      "byte_start": 83033,
+      "byte_end": 83483,
+      "slice_sha256": "82c50171631250f2dfec57b1503a1057fa69ffa573508c28b7b363baaf36ca43",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes",
+          "file": "internal/automation/goal_controller_policy_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2310,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2311,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:recovery_stale_continuation_cannot_skip_new_iteration",
+      "name": "recovery_stale_continuation_cannot_skip_new_iteration",
+      "line": 2315,
+      "byte_start": 83489,
+      "byte_end": 83817,
+      "slice_sha256": "845d46b784c1a74e31a54c4a00aa16cee4a0b8c51cb1cbf8fd651e889e5f036b",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes",
+          "file": "internal/automation/goal_controller_policy_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2318,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2319,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceRetryEvaluationContinuationAndExecutorEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:a_stop_during_parking_is_settled_by_the_controller",
+      "name": "a_stop_during_parking_is_settled_by_the_controller",
+      "line": 2327,
+      "byte_start": 83968,
+      "byte_end": 84447,
+      "slice_sha256": "f860210e4cb2ffbc4af21252654b374fd108786fab570fc3a6fb5136d3ba2346",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerSourceBlankCommandAndStopParkingOwnership",
+          "file": "internal/automation/goal_controller_policy_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2330,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceBlankCommandAndStopParkingOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2332,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceBlankCommandAndStopParkingOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2336,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerSourceBlankCommandAndStopParkingOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:recovery_active_work_stops_at_runtime_budget_and_cleans_up",
+      "name": "recovery_active_work_stops_at_runtime_budget_and_cleans_up",
+      "line": 2342,
+      "byte_start": 84453,
+      "byte_end": 85358,
+      "slice_sha256": "f0ad000ba2a51ded3ed12072cb5fe98bdac2927e7cc8691c09159e795c303d32",
+      "go_tests": [
+        {
+          "name": "TestGoalBudgetSourceActiveWorkInterruptsAndJoinsCooperativeCleanup",
+          "file": "internal/automation/goal_budget_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2360,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalBudgetSourceActiveWorkInterruptsAndJoinsCooperativeCleanup"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2364,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalBudgetSourceActiveWorkInterruptsAndJoinsCooperativeCleanup"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:recovery_exhausted_budget_never_starts_more_work",
+      "name": "recovery_exhausted_budget_never_starts_more_work",
+      "line": 2370,
+      "byte_start": 85364,
+      "byte_end": 85866,
+      "slice_sha256": "cb4470b5e6b9c950966d062c3a250d334959471e6a1b023aa8c3b3f2ee1f5b30",
+      "go_tests": [
+        {
+          "name": "TestGoalBudgetSourceZeroNeverStartsAndCompletionDoesNotInterrupt",
+          "file": "internal/automation/goal_budget_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2383,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalBudgetSourceZeroNeverStartsAndCompletionDoesNotInterrupt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2384,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalBudgetSourceZeroNeverStartsAndCompletionDoesNotInterrupt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:recovery_completion_does_not_interrupt_later_phases",
+      "name": "recovery_completion_does_not_interrupt_later_phases",
+      "line": 2387,
+      "byte_start": 85872,
+      "byte_end": 86319,
+      "slice_sha256": "79d01fd560d88fd070b6dad993e58a40af5ae29cef0cea67f435a57b3f640c24",
+      "go_tests": [
+        {
+          "name": "TestGoalBudgetSourceZeroNeverStartsAndCompletionDoesNotInterrupt",
+          "file": "internal/automation/goal_budget_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2390,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalBudgetSourceZeroNeverStartsAndCompletionDoesNotInterrupt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2400,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalBudgetSourceZeroNeverStartsAndCompletionDoesNotInterrupt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:recovery_uncooperative_work_cannot_hold_cleanup_open",
+      "name": "recovery_uncooperative_work_cannot_hold_cleanup_open",
+      "line": 2403,
+      "byte_start": 86325,
+      "byte_end": 86882,
+      "slice_sha256": "6443d5101a9895de5ed1c6a4a50b59aa03fb16a45ec7d62edc0f3d67e67e4c12",
+      "go_tests": [
+        {
+          "name": "TestGoalBudgetSourceUncooperativeWorkCannotHoldBoundaryButRemainsOwned",
+          "file": "internal/automation/goal_budget_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2416,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalBudgetSourceUncooperativeWorkCannotHoldBoundaryButRemainsOwned"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2417,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalBudgetSourceUncooperativeWorkCannotHoldBoundaryButRemainsOwned"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:until_flag_wakes_on_ring_and_backstops_a_silent_store",
+      "name": "until_flag_wakes_on_ring_and_backstops_a_silent_store",
+      "line": 2423,
+      "byte_start": 87112,
+      "byte_end": 88644,
+      "slice_sha256": "740db2dcb3c7b26b906a71da2c9636730ab128fc527f1c00ffd0fea2dece942e",
+      "go_tests": [
+        {
+          "name": "TestGoalControlFlagBellWakeAndSilentStoreBackstop",
+          "file": "internal/automation/goal_control_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2433,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlFlagBellWakeAndSilentStoreBackstop"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2440,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlFlagBellWakeAndSilentStoreBackstop"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2453,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlFlagBellWakeAndSilentStoreBackstop"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2454,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlFlagBellWakeAndSilentStoreBackstop"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2455,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlFlagBellWakeAndSilentStoreBackstop"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:lifecycle_operations_serialize_retry_approval_and_resume",
+      "name": "lifecycle_operations_serialize_retry_approval_and_resume",
+      "line": 2461,
+      "byte_start": 88650,
+      "byte_end": 89147,
+      "slice_sha256": "92e6eba1e1c6084659db868516e4a56aaa943215dda16d77449dfcc39c9dd2fd",
+      "go_tests": [
+        {
+          "name": "TestGoalControlOperationSerializesSameLoopWithoutBlockingOthers",
+          "file": "internal/automation/goal_control_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2467,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlOperationSerializesSameLoopWithoutBlockingOthers"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2469,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlOperationSerializesSameLoopWithoutBlockingOthers"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2471,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControlOperationSerializesSameLoopWithoutBlockingOthers"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop.rs:executor_prompt_requires_explicit_commit_permission",
+      "name": "executor_prompt_requires_explicit_commit_permission",
+      "line": 2474,
+      "byte_start": 89153,
+      "byte_end": 90471,
+      "slice_sha256": "4d83318a8eb89bd9eea8ecb7d12b77e0b5d41074ec1fa62e17d9026498fec0d8",
+      "go_tests": [
+        {
+          "name": "TestGoalSourceExecutorPromptRequiresExplicitCommitPermission",
+          "file": "internal/automation/goal_prompts_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2493,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalSourceExecutorPromptRequiresExplicitCommitPermission"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2494,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalSourceExecutorPromptRequiresExplicitCommitPermission"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2503,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalSourceExecutorPromptRequiresExplicitCommitPermission"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2504,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalSourceExecutorPromptRequiresExplicitCommitPermission"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_commands.rs:output_capture_is_bounded_but_drains_both_pipes",
+      "name": "output_capture_is_bounded_but_drains_both_pipes",
+      "line": 90,
+      "byte_start": 3241,
+      "byte_end": 3961,
+      "slice_sha256": "b6137bdf1db8ffcf46ea194d0e42f6f238831913bb667195844513594774aff0",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 100,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 101,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 102,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 107,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_commands.rs:cancellation_before_spawn_does_not_execute_verification",
+      "name": "cancellation_before_spawn_does_not_execute_verification",
+      "line": 110,
+      "byte_start": 3967,
+      "byte_end": 4418,
+      "slice_sha256": "c78e2b6325016c44f9e681aa0d8129cd94c3f4654d12f1dca76bba651517cf4a",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 121,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 122,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_commands.rs:cancellation_kills_verification_descendants",
+      "name": "cancellation_kills_verification_descendants",
+      "line": 124,
+      "byte_start": 4423,
+      "byte_end": 5287,
+      "slice_sha256": "44e724fa61579e1f9b95b1a9e29d789b295e69ef3e9cb989208bf8c8434873d8",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 141,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 142,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 144,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:extracts_object_from_fences_and_prose",
+      "name": "extracts_object_from_fences_and_prose",
+      "line": 131,
+      "byte_start": 4162,
+      "byte_end": 4383,
+      "slice_sha256": "ca66fb22c83dba26fa13cd459ba6f0cb405d9069d45163dd52f66240a0d677e8",
+      "go_tests": [
+        {
+          "name": "TestGoalParseFindsBalancedObjectSourceCases",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 134,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFindsBalancedObjectSourceCases"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:ignores_braces_inside_strings",
+      "name": "ignores_braces_inside_strings",
+      "line": 137,
+      "byte_start": 4389,
+      "byte_end": 4554,
+      "slice_sha256": "99fbf41541edbe5e27c6c4bc986d774b4f8c57f16078114ca7ec3806c5b47082",
+      "go_tests": [
+        {
+          "name": "TestGoalParseFindsBalancedObjectSourceCases",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 140,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFindsBalancedObjectSourceCases"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:handles_nested_objects",
+      "name": "handles_nested_objects",
+      "line": 143,
+      "byte_start": 4560,
+      "byte_end": 4734,
+      "slice_sha256": "9d8e28d1a0802604b0fcc119a5a54e63172b4256b5802ab4297cebc68231cd11",
+      "go_tests": [
+        {
+          "name": "TestGoalParseFindsBalancedObjectSourceCases",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 146,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFindsBalancedObjectSourceCases"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:none_when_no_object",
+      "name": "none_when_no_object",
+      "line": 149,
+      "byte_start": 4740,
+      "byte_end": 4901,
+      "slice_sha256": "a6f225e26cc977269bd9f2e87ca758400f9eb74a7df1bd0a71ce1dfb383c98ac",
+      "go_tests": [
+        {
+          "name": "TestGoalParseFindsBalancedObjectSourceCases",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 151,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalParseFindsBalancedObjectSourceCases"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 152,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalParseFindsBalancedObjectSourceCases"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:a_prose_placeholder_before_the_object_no_longer_hides_it",
+      "name": "a_prose_placeholder_before_the_object_no_longer_hides_it",
+      "line": 155,
+      "byte_start": 4907,
+      "byte_end": 5280,
+      "slice_sha256": "661c2c922df4d0ee598b44a2af6a92c2c8bf45b132e64d4c110f2888c5c41058",
+      "go_tests": [
+        {
+          "name": "TestGoalParseFindsBalancedObjectSourceCases",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 160,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFindsBalancedObjectSourceCases"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:parse_evaluation_roundtrip",
+      "name": "parse_evaluation_roundtrip",
+      "line": 163,
+      "byte_start": 5286,
+      "byte_end": 5800,
+      "slice_sha256": "c8aa5e4491cc5ac5dbc09f3455dccc50b6e195128885d15682372025b9a2e912",
+      "go_tests": [
+        {
+          "name": "TestGoalParseEvaluationAndExecutorSourceRoundtrip",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 169,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseEvaluationAndExecutorSourceRoundtrip"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 170,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseEvaluationAndExecutorSourceRoundtrip"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 171,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseEvaluationAndExecutorSourceRoundtrip"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 172,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalParseEvaluationAndExecutorSourceRoundtrip"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:a_fenced_note_does_not_hide_the_later_verdict",
+      "name": "a_fenced_note_does_not_hide_the_later_verdict",
+      "line": 175,
+      "byte_start": 5806,
+      "byte_end": 6405,
+      "slice_sha256": "1f62df7d23ee491721b15caf545ba7481d278ec0890205f3537489e5b52f0b55",
+      "go_tests": [
+        {
+          "name": "TestGoalParseFencedNotesDoNotHideVerdictExecutorReview",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 179,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFencedNotesDoNotHideVerdictExecutorReview"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 180,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFencedNotesDoNotHideVerdictExecutorReview"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 183,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFencedNotesDoNotHideVerdictExecutorReview"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:a_fenced_note_does_not_hide_the_later_review",
+      "name": "a_fenced_note_does_not_hide_the_later_review",
+      "line": 186,
+      "byte_start": 6411,
+      "byte_end": 6855,
+      "slice_sha256": "4b8e2668ea6a068db70205fa766286abba0a90c024bcedbf0c3d2c5902797659",
+      "go_tests": [
+        {
+          "name": "TestGoalParseFencedNotesDoNotHideVerdictExecutorReview",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 190,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFencedNotesDoNotHideVerdictExecutorReview"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 191,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseFencedNotesDoNotHideVerdictExecutorReview"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 192,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalParseFencedNotesDoNotHideVerdictExecutorReview"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_parse.rs:parse_executor_result_roundtrip",
+      "name": "parse_executor_result_roundtrip",
+      "line": 195,
+      "byte_start": 6861,
+      "byte_end": 7215,
+      "slice_sha256": "7665946f85e52d9f6057936f23c1e719549cca9d7c7b43736c11c3b2651a96f0",
+      "go_tests": [
+        {
+          "name": "TestGoalParseEvaluationAndExecutorSourceRoundtrip",
+          "file": "internal/automation/goal_parse_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 199,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseEvaluationAndExecutorSourceRoundtrip"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 200,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalParseEvaluationAndExecutorSourceRoundtrip"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 201,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalParseEvaluationAndExecutorSourceRoundtrip"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_policy.rs:required_proof_has_no_budget_exhaustion_exception",
+      "name": "required_proof_has_no_budget_exhaustion_exception",
+      "line": 101,
+      "byte_start": 3706,
+      "byte_end": 4108,
+      "slice_sha256": "5102ee3ae3cbd6ccae594df4a77ef2aa3d41919c82cc3aec662cb0f74bf25b2a",
+      "go_tests": [
+        {
+          "name": "TestGoalDomainDefaultsRevisionsAndHumanPolicy",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 105,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 107,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 108,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_policy.rs:model_cannot_satisfy_human_criterion",
+      "name": "model_cannot_satisfy_human_criterion",
+      "line": 110,
+      "byte_start": 4113,
+      "byte_end": 4396,
+      "slice_sha256": "3528ef68da83cad911fa3cc81771f0c84d8f3fdfe019562e622d7309d9466ead",
+      "go_tests": [
+        {
+          "name": "TestGoalDomainDefaultsRevisionsAndHumanPolicy",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 114,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 115,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 116,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_policy.rs:revised_criteria_invalidate_human_approval",
+      "name": "revised_criteria_invalidate_human_approval",
+      "line": 118,
+      "byte_start": 4401,
+      "byte_end": 5118,
+      "slice_sha256": "3b3d6e397fc28a6ee848bd2524efcdb35cd0b785b5bf01f0bcb2a936f0d9dd49",
+      "go_tests": [
+        {
+          "name": "TestGoalDomainDefaultsRevisionsAndHumanPolicy",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 131,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 134,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_policy.rs:repeated_identical_failure_blocks_but_new_evidence_resets",
+      "name": "repeated_identical_failure_blocks_but_new_evidence_resets",
+      "line": 136,
+      "byte_start": 5123,
+      "byte_end": 5535,
+      "slice_sha256": "d278db460f91587692e1e42c6c5293f12ef05c345f02d0470f8549665dc4f67e",
+      "go_tests": [
+        {
+          "name": "TestGoalDomainDefaultsRevisionsAndHumanPolicy",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 141,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 142,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 144,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalDomainDefaultsRevisionsAndHumanPolicy"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_roles.rs:accepts_only_complete_role_envelopes",
+      "name": "accepts_only_complete_role_envelopes",
+      "line": 166,
+      "byte_start": 6463,
+      "byte_end": 6760,
+      "slice_sha256": "ba1de932df828c677f4f166aa612f58d8e004d969306b04007a3f99fcb6b4221",
+      "go_tests": [
+        {
+          "name": "TestGoalRoleCompleteSourceEnvelopes",
+          "file": "internal/automation/goal_roles_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 168,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalRoleCompleteSourceEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 169,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalRoleCompleteSourceEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 170,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalRoleCompleteSourceEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 171,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalRoleCompleteSourceEnvelopes"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_workspace.rs:captures_staged_and_untracked_without_commits",
+      "name": "captures_staged_and_untracked_without_commits",
+      "line": 297,
+      "byte_start": 11279,
+      "byte_end": 12173,
+      "slice_sha256": "8925a6c750f9c1b9a8ce01441c72451e9b00e0e11644049da7b9954a38867125",
+      "go_tests": [
+        {
+          "name": "TestGoalCaptureRuntimeSourceStagedAndUntrackedWithoutCommits",
+          "file": "internal/automation/goal_capture_runtime_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 307,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceStagedAndUntrackedWithoutCommits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 309,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceStagedAndUntrackedWithoutCommits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 314,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceStagedAndUntrackedWithoutCommits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 315,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceStagedAndUntrackedWithoutCommits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 316,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceStagedAndUntrackedWithoutCommits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_workspace.rs:capture_does_not_run_a_clean_filter",
+      "name": "capture_does_not_run_a_clean_filter",
+      "line": 323,
+      "byte_start": 12380,
+      "byte_end": 14314,
+      "slice_sha256": "8ca61bd96fa698a2f14f964a2b049bebc698eac2d7f4c63bbb531cea4d410412",
+      "go_tests": [
+        {
+          "name": "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun",
+          "file": "internal/automation/goal_capture_runtime_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 334,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 335,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 338,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 340,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 341,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 352,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 364,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 365,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceCleanFiltersNeverRun"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/goal_loop_workspace.rs:capture_skips_fifos_and_never_runs_repo_fsmonitor",
+      "name": "capture_skips_fifos_and_never_runs_repo_fsmonitor",
+      "line": 371,
+      "byte_start": 14485,
+      "byte_end": 15977,
+      "slice_sha256": "bff0459cb1bd5608f41745670b1c2875fa329e0eb717c39872ad7cf7ac651838",
+      "go_tests": [
+        {
+          "name": "TestGoalCaptureRuntimeSourceSkipsFIFOAndRepoFSMonitor",
+          "file": "internal/automation/goal_capture_runtime_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 381,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceSkipsFIFOAndRepoFSMonitor"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 387,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceSkipsFIFOAndRepoFSMonitor"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 391,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceSkipsFIFOAndRepoFSMonitor"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 404,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceSkipsFIFOAndRepoFSMonitor"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 405,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalCaptureRuntimeSourceSkipsFIFOAndRepoFSMonitor"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/report_delivery.rs:recovery_report_prompt_publishes_atomically_as_last_action",
+      "name": "recovery_report_prompt_publishes_atomically_as_last_action",
+      "line": 317,
+      "byte_start": 11599,
+      "byte_end": 11915,
+      "slice_sha256": "1fac7b164a6f1620361ee67c2bc176e23b0902688cda439afba9bfbef8f4aa3c",
+      "go_tests": [
+        {
+          "name": "TestReportSourceSummaryAndPrompt",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 320,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 321,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 322,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/report_delivery.rs:report_hash_is_stable_and_whitespace_insensitive",
+      "name": "report_hash_is_stable_and_whitespace_insensitive",
+      "line": 328,
+      "byte_start": 12120,
+      "byte_end": 12461,
+      "slice_sha256": "37551b7d460d3d90af0b1327205ab778047e365dc89239d29bd050a6e2fabee7",
+      "go_tests": [
+        {
+          "name": "TestReportSourceHashAndLegacyCompatibility",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 330,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 331,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 335,
+          "macro": "assert_ne",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/report_delivery.rs:report_hash_matches_legacy_values",
+      "name": "report_hash_matches_legacy_values",
+      "line": 341,
+      "byte_start": 12702,
+      "byte_end": 13358,
+      "slice_sha256": "7928b065717ab87fb19c5fbb1fe837cb754e2172af8f0bd98b8959ac57c10466",
+      "go_tests": [
+        {
+          "name": "TestReportSourceHashAndLegacyCompatibility",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 348,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 349,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 351,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 352,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:settle_retry_recovers_from_a_transient_cursor_write_failure",
+      "name": "settle_retry_recovers_from_a_transient_cursor_write_failure",
+      "line": 1847,
+      "byte_start": 72356,
+      "byte_end": 73341,
+      "slice_sha256": "d04810f4c4a160d6b5919de0d88bebc3063460aeb67ea6fa683684bf1156985c",
+      "go_tests": [
+        {
+          "name": "TestScheduledSourceSettleRetryRecoversTransientCursorFault",
+          "file": "internal/automation/scheduled_settle_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1854,
+          "macro": "assert_eq",
+          "go_tests": [
+            {
+              "name": "TestScheduledSourceSettleRetryRecoversTransientCursorFault",
+              "file": "internal/automation/scheduled_settle_test.go"
+            }
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 1864,
+          "macro": "assert_eq",
+          "go_tests": [
+            {
+              "name": "TestScheduledSourceSettleRetryRecoversTransientCursorFault",
+              "file": "internal/automation/scheduled_settle_test.go"
+            }
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:settle_retry_makes_a_final_attempt_after_the_hold",
+      "name": "settle_retry_makes_a_final_attempt_after_the_hold",
+      "line": 1874,
+      "byte_start": 73481,
+      "byte_end": 74481,
+      "slice_sha256": "849f3e13304939466e782447017295b05534ef4217acd2203c94d9b970818cac",
+      "go_tests": [
+        {
+          "name": "TestScheduledSourceSettleFinalAttemptAfterFiveFaultsAndHold",
+          "file": "internal/automation/scheduled_settle_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1882,
+          "macro": "assert_eq",
+          "go_tests": [
+            {
+              "name": "TestScheduledSourceSettleFinalAttemptAfterFiveFaultsAndHold",
+              "file": "internal/automation/scheduled_settle_test.go"
+            }
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 1895,
+          "macro": "assert_eq",
+          "go_tests": [
+            {
+              "name": "TestScheduledSourceSettleFinalAttemptAfterFiveFaultsAndHold",
+              "file": "internal/automation/scheduled_settle_test.go"
+            }
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:review4_once_pause_ok_settlement_before_resume",
+      "name": "review4_once_pause_ok_settlement_before_resume",
+      "line": 1982,
+      "byte_start": 77325,
+      "byte_end": 77460,
+      "slice_sha256": "3c108bbbfa8f712815d7582bef42e8eea46377569e19cf79c8672578e1b59591",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": []
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:review4_once_pause_ok_resume_before_settlement",
+      "name": "review4_once_pause_ok_resume_before_settlement",
+      "line": 1987,
+      "byte_start": 77466,
+      "byte_end": 77600,
+      "slice_sha256": "64f5f88b8206cdf713c3e9c1185a88e11801ab8ee8b078bf013d281f18578ff1",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": []
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:review4_once_pause_error_settlement_before_resume",
+      "name": "review4_once_pause_error_settlement_before_resume",
+      "line": 1992,
+      "byte_start": 77606,
+      "byte_end": 77747,
+      "slice_sha256": "53035e77820a6fde7755655ba4ce4b848e13e5e8057102f0c0cd3778c21dc103",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": []
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:review4_once_pause_error_resume_before_settlement",
+      "name": "review4_once_pause_error_resume_before_settlement",
+      "line": 1997,
+      "byte_start": 77753,
+      "byte_end": 77893,
+      "slice_sha256": "21759275f3116059d7b3b53afa2a938b3e7e63c75b48bbe12a3823def538777a",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": []
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:review4_once_pause_canceled_settlement_before_resume",
+      "name": "review4_once_pause_canceled_settlement_before_resume",
+      "line": 2002,
+      "byte_start": 77899,
+      "byte_end": 78046,
+      "slice_sha256": "c24c928e532eb67d95608b8859b72aa597743c44395086fcb3724d6b8a5c4200",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": []
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:review4_once_pause_canceled_resume_before_settlement",
+      "name": "review4_once_pause_canceled_resume_before_settlement",
+      "line": 2007,
+      "byte_start": 78052,
+      "byte_end": 78198,
+      "slice_sha256": "66a56be8d077ea47256b08dfb9cdbbec51123b930536b5aafd9907f075cb341f",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": []
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:record_finish_falls_back_to_a_minimal_error_row",
+      "name": "record_finish_falls_back_to_a_minimal_error_row",
+      "line": 2015,
+      "byte_start": 78415,
+      "byte_end": 80095,
+      "slice_sha256": "fc8bc9b52c69aafdf086c9542b6ae4b71c84f075717d8449d249b9c8942ca51e",
+      "go_tests": [
+        {
+          "name": "TestScheduledSourceRecordFinishMinimalErrorFallback",
+          "file": "internal/automation/scheduled_settle_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2051,
+          "macro": "assert_eq",
+          "go_tests": [
+            {
+              "name": "TestScheduledSourceRecordFinishMinimalErrorFallback",
+              "file": "internal/automation/scheduled_settle_test.go"
+            }
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 2053,
+          "macro": "assert",
+          "go_tests": [
+            {
+              "name": "TestScheduledSourceRecordFinishMinimalErrorFallback",
+              "file": "internal/automation/scheduled_settle_test.go"
+            }
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 2054,
+          "macro": "assert",
+          "go_tests": [
+            {
+              "name": "TestScheduledSourceRecordFinishMinimalErrorFallback",
+              "file": "internal/automation/scheduled_settle_test.go"
+            }
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:review4_old_settlement_does_not_consume_retimed_once",
+      "name": "review4_old_settlement_does_not_consume_retimed_once",
+      "line": 2057,
+      "byte_start": 80101,
+      "byte_end": 82811,
+      "slice_sha256": "755bfb96191744d770d050921439af0d0bac0ef4732806431ee77bfb5a7c7c31",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2110,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2114,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2118,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2125,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:wrap_prompt_embeds_sentinel_rule_and_user_prompt",
+      "name": "wrap_prompt_embeds_sentinel_rule_and_user_prompt",
+      "line": 2129,
+      "byte_start": 82817,
+      "byte_end": 83108,
+      "slice_sha256": "5078045c58923ccd1af4be050e28a3ed526436947e15014a4d6a419a30a16a9d",
+      "go_tests": [
+        {
+          "name": "TestReportSourceSummaryAndPrompt",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2132,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2133,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2134,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2135,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:extract_summary_splits_on_rule",
+      "name": "extract_summary_splits_on_rule",
+      "line": 2138,
+      "byte_start": 83114,
+      "byte_end": 83377,
+      "slice_sha256": "0cc954a19f43cabe0fd79464d0e3985f872b3afed329081d6aca1022194ce0fe",
+      "go_tests": [
+        {
+          "name": "TestReportSourceSummaryAndPrompt",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2141,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:extract_summary_splits_on_stars",
+      "name": "extract_summary_splits_on_stars",
+      "line": 2147,
+      "byte_start": 83383,
+      "byte_end": 83541,
+      "slice_sha256": "c5b19fab9bc1474d2b69e66f6097b653420db46d50f51e76d6cc249d817f14f8",
+      "go_tests": [
+        {
+          "name": "TestReportSourceSummaryAndPrompt",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2150,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:extract_summary_falls_back_to_truncation",
+      "name": "extract_summary_falls_back_to_truncation",
+      "line": 2153,
+      "byte_start": 83547,
+      "byte_end": 83769,
+      "slice_sha256": "9e69d3a5ff352081d2e1b34683f2284f4bdacdc4605d1c73e8d3263de027b174",
+      "go_tests": [
+        {
+          "name": "TestReportSourceSummaryAndPrompt",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2157,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2158,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:extract_summary_short_report_unchanged",
+      "name": "extract_summary_short_report_unchanged",
+      "line": 2161,
+      "byte_start": 83775,
+      "byte_end": 83897,
+      "slice_sha256": "08ffff3a7fc3459b9ed0e1601180859acd185148e6ac3536b7ecd37a37650638",
+      "go_tests": [
+        {
+          "name": "TestReportSourceSummaryAndPrompt",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2163,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:report_rel_uses_task_id_and_stamp",
+      "name": "report_rel_uses_task_id_and_stamp",
+      "line": 2166,
+      "byte_start": 83903,
+      "byte_end": 84173,
+      "slice_sha256": "04f789c5b0854a5fc466708bdea01802d04c0d0e58437bd754b1f4a160fee391",
+      "go_tests": [
+        {
+          "name": "TestReportRelativeNamesDestinationsAndSourcePolicies",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2169,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:quality_reports_at_same_instant_keep_distinct_content",
+      "name": "quality_reports_at_same_instant_keep_distinct_content",
+      "line": 2175,
+      "byte_start": 84179,
+      "byte_end": 86964,
+      "slice_sha256": "02e301183639c358f9f637b9377ff7f1616f81186969ed60b1b197d0cd6736b7",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2223,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2227,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2231,
+          "macro": "assert_ne",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2233,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2237,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2238,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2242,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:destination_kind_defaults_none",
+      "name": "destination_kind_defaults_none",
+      "line": 2245,
+      "byte_start": 86970,
+      "byte_end": 87156,
+      "slice_sha256": "89c1600c73d518eacae11d68b8da68e1076123e51dd6cb0509b2dccb8ccfdc99",
+      "go_tests": [
+        {
+          "name": "TestReportRelativeNamesDestinationsAndSourcePolicies",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2247,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2248,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:delivery_message_has_name_and_summary",
+      "name": "delivery_message_has_name_and_summary",
+      "line": 2251,
+      "byte_start": 87162,
+      "byte_end": 87368,
+      "slice_sha256": "7fe880e6658af98d45522f3d0d83b23ce164423dd3a7c0f6a1904b77fac9a495",
+      "go_tests": [
+        {
+          "name": "TestReportRelativeNamesDestinationsAndSourcePolicies",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2254,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2255,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:webhook_to_loopback_is_blocked_by_netguard",
+      "name": "webhook_to_loopback_is_blocked_by_netguard",
+      "line": 2258,
+      "byte_start": 87374,
+      "byte_end": 87799,
+      "slice_sha256": "e88c906ffb79ea7a3c77732356137262f1b9006516f86d6c1c4d34f3d03b8f46",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": []
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:webhook_blank_url_errors",
+      "name": "webhook_blank_url_errors",
+      "line": 2268,
+      "byte_start": 87805,
+      "byte_end": 87942,
+      "slice_sha256": "72cdedf943b912cb62a5909cbd0f8946cd506a8034bbf4d627c7ad45dbfe74bc",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2270,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:report_hash_ignores_whitespace_noise",
+      "name": "report_hash_ignores_whitespace_noise",
+      "line": 2273,
+      "byte_start": 87948,
+      "byte_end": 88354,
+      "slice_sha256": "dfd32b38dafa7cdd6fa975fa297d8bc229f9d21992e2865ec4acd94635522538",
+      "go_tests": [
+        {
+          "name": "TestReportSourceHashAndLegacyCompatibility",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2278,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2281,
+          "macro": "assert_ne",
+          "go_tests": [
+            "TestReportSourceHashAndLegacyCompatibility"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:augment_report_prompt_names_the_file",
+      "name": "augment_report_prompt_names_the_file",
+      "line": 2284,
+      "byte_start": 88360,
+      "byte_end": 88614,
+      "slice_sha256": "1ae81b20e8fdb7a4e16ca1373225cc5d55d3247abf5cb0962d8916f1ff92ad71",
+      "go_tests": [
+        {
+          "name": "TestReportSourceSummaryAndPrompt",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2287,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2288,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2289,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportSourceSummaryAndPrompt"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:shell_report_has_command_and_streams",
+      "name": "shell_report_has_command_and_streams",
+      "line": 2292,
+      "byte_start": 88620,
+      "byte_end": 89090,
+      "slice_sha256": "078aa5e49eb3b4bb87a0eee7580151736d8e48e6db1cf2d7afdcd5f3d27a0280",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2300,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2301,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2302,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2303,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:short_truncates_to_8",
+      "name": "short_truncates_to_8",
+      "line": 2306,
+      "byte_start": 89096,
+      "byte_end": 89241,
+      "slice_sha256": "041ac269f56e8022eda1506ff4b4283f5cdb7f07d92af532dbb482429e5be7db",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2308,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2309,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:a_narration_turn_is_not_the_scheduled_report",
+      "name": "a_narration_turn_is_not_the_scheduled_report",
+      "line": 2312,
+      "byte_start": 89247,
+      "byte_end": 89667,
+      "slice_sha256": "a664600d74fcfe99339f2e29a194d4b4f03c84b327bcf3286a5e62c318ac28af",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2314,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2317,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:skipped_overlap_does_not_settle_and_a_real_run_does",
+      "name": "skipped_overlap_does_not_settle_and_a_real_run_does",
+      "line": 2323,
+      "byte_start": 89673,
+      "byte_end": 89962,
+      "slice_sha256": "1b8f3966cd0abeea2c61b85585e266164a6e133e9f680ae76a1bd92cc12e3b94",
+      "go_tests": [
+        {
+          "name": "TestReportRelativeNamesDestinationsAndSourcePolicies",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2325,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2326,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2327,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2328,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:stop_arms_the_run_flag_and_kills_a_session_the_row_does_not_name",
+      "name": "stop_arms_the_run_flag_and_kills_a_session_the_row_does_not_name",
+      "line": 2331,
+      "byte_start": 89968,
+      "byte_end": 91052,
+      "slice_sha256": "e26f340d012ce0b7fdb10a83b3ffbe20f4823c8afa8dd72d36d26babe2ddedba",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2335,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2342,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2346,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2350,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2352,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:headless_fallback_only_for_claude",
+      "name": "headless_fallback_only_for_claude",
+      "line": 2358,
+      "byte_start": 91058,
+      "byte_end": 91498,
+      "slice_sha256": "dd2d2a6141cbf0da308f52511705b717370bf10692bdb04fafe2c3bcf64e5386",
+      "go_tests": [
+        {
+          "name": "TestReportRelativeNamesDestinationsAndSourcePolicies",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2361,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2362,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2363,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2364,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2365,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2366,
+          "macro": "assert",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:in_flight_claim_is_exclusive_and_released_on_drop",
+      "name": "in_flight_claim_is_exclusive_and_released_on_drop",
+      "line": 2369,
+      "byte_start": 91504,
+      "byte_end": 91973,
+      "slice_sha256": "5829b237f224b97c33b5644a293749b4ddd02f72f1f04eda4bd4e66cfb27a097",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2373,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2379,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:in_flight_claim_is_released_when_the_run_panics",
+      "name": "in_flight_claim_is_released_when_the_run_panics",
+      "line": 2383,
+      "byte_start": 91979,
+      "byte_end": 92344,
+      "slice_sha256": "4dc428e7b104fd11bd22a9cae3cb10a4ba1224df2eec1bd439a00e7e45c458ee",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2391,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2392,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:canceled_and_failed_workflows_are_run_errors",
+      "name": "canceled_and_failed_workflows_are_run_errors",
+      "line": 2395,
+      "byte_start": 92350,
+      "byte_end": 92768,
+      "slice_sha256": "3dc9096e68dfec9ecddd162c15ffebdca01a267009a2baeff448a105a770c744",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2397,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2399,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2401,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:failure_finish_keeps_what_the_run_produced",
+      "name": "failure_finish_keeps_what_the_run_produced",
+      "line": 2404,
+      "byte_start": 92774,
+      "byte_end": 93831,
+      "slice_sha256": "cdc26febe2e0de4febb66ba93906b38a03959f2572160e32054f84a14c6c7b94",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2422,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2423,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2424,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2425,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2426,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2427,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2428,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2429,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:plan_cwd_decision",
+      "name": "plan_cwd_decision",
+      "line": 2432,
+      "byte_start": 93837,
+      "byte_end": 94188,
+      "slice_sha256": "4bd1c5ffad98202edf479720fe229a8715ca6d557678f6de2bf596192712d8ef",
+      "go_tests": [
+        {
+          "name": "TestReportRelativeNamesDestinationsAndSourcePolicies",
+          "file": "internal/automation/report_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 2434,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2435,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2436,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2437,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 2438,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestReportRelativeNamesDestinationsAndSourcePolicies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:shell_output_is_bounded_and_both_pipes_are_drained",
+      "name": "shell_output_is_bounded_and_both_pipes_are_drained",
+      "line": 2441,
+      "byte_start": 94194,
+      "byte_end": 94782,
+      "slice_sha256": "4a52bd0cbf90ab6cfac42ee240511a57ca868081072342d186472511849c3466",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2451,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2453,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2454,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:sandboxed_shell_task_is_confined_to_its_cwd",
+      "name": "sandboxed_shell_task_is_confined_to_its_cwd",
+      "line": 2461,
+      "byte_start": 94970,
+      "byte_end": 96258,
+      "slice_sha256": "8cafe871aba20e12731fd6e826ad62d015465f9ad4868ef41bf51004cbad586d",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2484,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2485,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2486,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:sandboxed_shell_tasks_wrap_sh_and_scrub_the_env",
+      "name": "sandboxed_shell_tasks_wrap_sh_and_scrub_the_env",
+      "line": 2496,
+      "byte_start": 96533,
+      "byte_end": 98020,
+      "slice_sha256": "fadb1661d14821b23e524ebba12442760deed1c26b9abf960a66924386fac9f9",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2509,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2510,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2522,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2531,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:shell_retry_counts_attempts_and_stops_on_success",
+      "name": "shell_retry_counts_attempts_and_stops_on_success",
+      "line": 2538,
+      "byte_start": 98167,
+      "byte_end": 99273,
+      "slice_sha256": "464b0906bf8a24bf11f7babfba1f947bd47f204802d7a7ce8e7813cff6c71371",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2547,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2549,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2553,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2554,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2558,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:shell_timeout_kills_the_whole_process_group",
+      "name": "shell_timeout_kills_the_whole_process_group",
+      "line": 2564,
+      "byte_start": 99481,
+      "byte_end": 100299,
+      "slice_sha256": "14e4fa86ebba5b1c5ec665dc47059c7b30708cd1b0a3ecfef655075b40dce691",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2576,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2577,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2580,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:worktree_gc_keeps_newest_and_deletes_old_branches",
+      "name": "worktree_gc_keeps_newest_and_deletes_old_branches",
+      "line": 2586,
+      "byte_start": 100305,
+      "byte_end": 102856,
+      "slice_sha256": "7317d0aecce6353abd1ae6e92213a4a7d621704abde4cdea72fc961442054d1d",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2639,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2644,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2645,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2646,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:a_deleted_workflow_pauses_its_task_once",
+      "name": "a_deleted_workflow_pauses_its_task_once",
+      "line": 2654,
+      "byte_start": 103068,
+      "byte_end": 104125,
+      "slice_sha256": "6327e3a4fc024d39d54f3edcedaa1dfafe94a54d2cf89f9f307f47c0cdd0ee07",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2663,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2665,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2666,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2673,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2674,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_engine.rs:an_unwritable_report_is_recorded_as_the_runs_error",
+      "name": "an_unwritable_report_is_recorded_as_the_runs_error",
+      "line": 2679,
+      "byte_start": 104274,
+      "byte_end": 105365,
+      "slice_sha256": "82b93c6f404e6f49a2829fc0119e6ffc4e7c454022bf9d99e64fe5a24d87eabf",
+      "go_tests": [],
+      "status": "pending",
+      "assertions": [
+        {
+          "line": 2691,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2692,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2693,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2703,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2704,
+          "macro": "assert_eq",
+          "go_tests": [],
+          "status": "pending"
+        },
+        {
+          "line": 2705,
+          "macro": "assert",
+          "go_tests": [],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_scheduler.rs:parse_ts_roundtrips",
+      "name": "parse_ts_roundtrips",
+      "line": 163,
+      "byte_start": 6932,
+      "byte_end": 7112,
+      "slice_sha256": "8da9eede1706983f16985bb9005412a2f20fb1ebb39c24cdab225c35417470e2",
+      "go_tests": [
+        {
+          "name": "TestScheduledDueUsesSourceArmCreationAndOnceCursor",
+          "file": "internal/automation/scheduled_scheduler_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 166,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledDueUsesSourceArmCreationAndOnceCursor"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 167,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledDueUsesSourceArmCreationAndOnceCursor"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-automation/src/scheduled_tasks_scheduler.rs:awaiting_tick_does_not_launch_after_stop",
+      "name": "awaiting_tick_does_not_launch_after_stop",
+      "line": 173,
+      "byte_start": 7326,
+      "byte_end": 8108,
+      "slice_sha256": "d01053a7ad309ce8ac8f1a5bf8ae78cd826135b25de3065a75933468e9e5bad4",
+      "go_tests": [
+        {
+          "name": "TestScheduledTickStoppedDuringRealReaderWaitNeverLaunches",
+          "file": "internal/automation/scheduled_scheduler_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 188,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledTickStoppedDuringRealReaderWaitNeverLaunches"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 189,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledTickStoppedDuringRealReaderWaitNeverLaunches"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/routes/goal_loops.rs:only_the_owner_or_an_admin_changes_a_loop_config",
+      "name": "only_the_owner_or_an_admin_changes_a_loop_config",
+      "line": 653,
+      "byte_start": 24538,
+      "byte_end": 28129,
+      "slice_sha256": "0a6552029e87a55afad86d406dd6018e17ab9751473d5787c0cefb7f0ff67d36",
+      "go_tests": [
+        {
+          "name": "TestGoalHTTPWorkspaceExemptCRUDOwnerAndAtomicSettings",
+          "file": "internal/automation/goal_http_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 712,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalHTTPWorkspaceExemptCRUDOwnerAndAtomicSettings"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 716,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPWorkspaceExemptCRUDOwnerAndAtomicSettings"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 725,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalHTTPWorkspaceExemptCRUDOwnerAndAtomicSettings"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 733,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalHTTPWorkspaceExemptCRUDOwnerAndAtomicSettings"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 738,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalHTTPWorkspaceExemptCRUDOwnerAndAtomicSettings"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/routes/goal_loops.rs:a_blocked_budget_refuses_to_start_a_loop_and_leaves_it_a_draft",
+      "name": "a_blocked_budget_refuses_to_start_a_loop_and_leaves_it_a_draft",
+      "line": 754,
+      "byte_start": 28484,
+      "byte_end": 31080,
+      "slice_sha256": "33795bef654213e78b25d8a924f89a9946261826a58abb7a08f97416acd01085",
+      "go_tests": [
+        {
+          "name": "TestGoalHTTPLifecycleBindingsAndBudgetFailBeforeAgent",
+          "file": "internal/automation/goal_http_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 804,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalHTTPLifecycleBindingsAndBudgetFailBeforeAgent"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 809,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPLifecycleBindingsAndBudgetFailBeforeAgent"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 810,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPLifecycleBindingsAndBudgetFailBeforeAgent"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 811,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalHTTPLifecycleBindingsAndBudgetFailBeforeAgent"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/routes/goal_loops.rs:managed_author_token_cannot_record_human_decisions",
+      "name": "managed_author_token_cannot_record_human_decisions",
+      "line": 821,
+      "byte_start": 31148,
+      "byte_end": 31518,
+      "slice_sha256": "46257e136685fb19e22f8216eac90169c58ba7f428fe37b5b837ef4121f12cf3",
+      "go_tests": [
+        {
+          "name": "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits",
+          "file": "internal/automation/goal_http_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 823,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 824,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 825,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 826,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/routes/goal_loops.rs:an_overflowing_phase_timeout_is_rejected",
+      "name": "an_overflowing_phase_timeout_is_rejected",
+      "line": 829,
+      "byte_start": 31524,
+      "byte_end": 31990,
+      "slice_sha256": "c64a697b0169fe32dc843ce7a83687c0a89f95906ca883c8d9438e35f3c9793f",
+      "go_tests": [
+        {
+          "name": "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits",
+          "file": "internal/automation/goal_http_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 833,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 835,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 837,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalHTTPSourceHumanCredentialAndOverflowingPhaseLimits"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:mark_running_does_not_revive_a_stopped_loop",
+      "name": "mark_running_does_not_revive_a_stopped_loop",
+      "line": 793,
+      "byte_start": 30637,
+      "byte_end": 31274,
+      "slice_sha256": "ecfaa81a0c183d888cb940648314228b481d891672c24b44421c65b7fd712255",
+      "go_tests": [
+        {
+          "name": "TestGoalTerminalCASAndNoDoubleBank",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 805,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 807,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 808,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:recovery_retry_continuation_survives_ledger_edits_and_restart",
+      "name": "recovery_retry_continuation_survives_ledger_edits_and_restart",
+      "line": 811,
+      "byte_start": 31280,
+      "byte_end": 32269,
+      "slice_sha256": "8d7482bfb3043cbfc280081b399cedc1e0510ac9f951a3b0849f796c481cd3dd",
+      "go_tests": [
+        {
+          "name": "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 826,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 829,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 830,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:summary_detail_keeps_only_the_newest_bodies",
+      "name": "summary_detail_keeps_only_the_newest_bodies",
+      "line": 838,
+      "byte_start": 32409,
+      "byte_end": 34123,
+      "slice_sha256": "80ca1fd6ca6e39cec126f5268dec8530a1b5b3ca8e1c5c337d262c265d32448e",
+      "go_tests": [
+        {
+          "name": "TestGoalSummaryKeepsOnlyNewestBodies",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 856,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalSummaryKeepsOnlyNewestBodies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 861,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalSummaryKeepsOnlyNewestBodies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 862,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalSummaryKeepsOnlyNewestBodies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 865,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalSummaryKeepsOnlyNewestBodies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 870,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalSummaryKeepsOnlyNewestBodies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 876,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalSummaryKeepsOnlyNewestBodies"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:create_get_and_iterations_roundtrip",
+      "name": "create_get_and_iterations_roundtrip",
+      "line": 884,
+      "byte_start": 34129,
+      "byte_end": 35425,
+      "slice_sha256": "16584adf8f617a4bb7632952b7437bbc598c02df4d8e85fc6da7c2f10a126846",
+      "go_tests": [
+        {
+          "name": "TestGoalCreateIterationsAndStableRoleSlots",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 890,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 891,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 895,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 903,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 904,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 912,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 913,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 914,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:ledger_and_role_slots_survive_reload_without_moving_executors",
+      "name": "ledger_and_role_slots_survive_reload_without_moving_executors",
+      "line": 920,
+      "byte_start": 35431,
+      "byte_end": 37170,
+      "slice_sha256": "51280a1d3a772816be0a6844b47bdee2327edfc296de3be0b2c6fb1450dbea93",
+      "go_tests": [
+        {
+          "name": "TestGoalCreateIterationsAndStableRoleSlots",
+          "file": "internal/automation/goals_test.go"
+        },
+        {
+          "name": "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 941,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots",
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 943,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots",
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 947,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots",
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 948,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots",
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 956,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots",
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 960,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalCreateIterationsAndStableRoleSlots",
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:fail_running_returns_and_flips_rows",
+      "name": "fail_running_returns_and_flips_rows",
+      "line": 963,
+      "byte_start": 37176,
+      "byte_end": 37874,
+      "slice_sha256": "d47ca76b353fcefffbe3605868990daad8977b8c8d20dc02c05b8a03239dc344",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 979,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 981,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 982,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:fail_running_leaves_user_paused_loops_alone",
+      "name": "fail_running_leaves_user_paused_loops_alone",
+      "line": 988,
+      "byte_start": 38097,
+      "byte_end": 39462,
+      "slice_sha256": "0f92b3a8d6db20765c7988d8225547a9c86c51ceefdb6f6ea8594dff736efc43",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 994,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 996,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 998,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 999,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1000,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1001,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1006,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1008,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1014,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1015,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:interrupted_window_stops_at_the_last_sign_of_life",
+      "name": "interrupted_window_stops_at_the_last_sign_of_life",
+      "line": 1020,
+      "byte_start": 39610,
+      "byte_end": 40105,
+      "slice_sha256": "336c472ef6ca3bc1e63e4ebc3007cd518f25ae05789c33e6c27b05d72a88cd57",
+      "go_tests": [
+        {
+          "name": "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1025,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1027,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalRecoveryBanksLastAliveAndKeepsBlockedLedger"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:controller_runtime_write_needs_a_running_loop",
+      "name": "controller_runtime_write_needs_a_running_loop",
+      "line": 1032,
+      "byte_start": 40207,
+      "byte_end": 41351,
+      "slice_sha256": "be317b5b86a8c848cf6961cdd51d3771d97e2f44d863b2ce396a840d2ae0a8d7",
+      "go_tests": [
+        {
+          "name": "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1046,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1050,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1060,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1065,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1066,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalControllerCannotRevivePausedAndRecoverySkipsUserPause"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/goal_loops.rs:pause_never_overwrites_finalize_or_double_banks",
+      "name": "pause_never_overwrites_finalize_or_double_banks",
+      "line": 1072,
+      "byte_start": 41546,
+      "byte_end": 42917,
+      "slice_sha256": "62a533d3c5ca7df03b9d92e8dd8fc70c2db51392ed910ee1bf3de877a0f929e9",
+      "go_tests": [
+        {
+          "name": "TestGoalTerminalCASAndNoDoubleBank",
+          "file": "internal/automation/goals_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1082,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1087,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1088,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1093,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1097,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1102,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1103,
+          "macro": "assert",
+          "go_tests": [
+            "TestGoalTerminalCASAndNoDoubleBank"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:recovery_handoff_link_failure_leaves_no_orphan_child",
+      "name": "recovery_handoff_link_failure_leaves_no_orphan_child",
+      "line": 958,
+      "byte_start": 37194,
+      "byte_end": 37957,
+      "slice_sha256": "4863de20ce2e262bd4848e78ef2c5ca4035023ab6aff197651de556d17c55041",
+      "go_tests": [
+        {
+          "name": "TestScheduledHandoffFailedLinkRollsBackChild",
+          "file": "internal/automation/handoff_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 962,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHandoffFailedLinkRollsBackChild"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 970,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHandoffFailedLinkRollsBackChild"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:recovery_handoff_cancel_fences_late_admission",
+      "name": "recovery_handoff_cancel_fences_late_admission",
+      "line": 976,
+      "byte_start": 37963,
+      "byte_end": 38502,
+      "slice_sha256": "75f0fdc13ceb31b56646fba87d489281ce182e46f89f108619a4c87430b36953",
+      "go_tests": [
+        {
+          "name": "TestScheduledHandoffCancelFencesLateAdmission",
+          "file": "internal/automation/handoff_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 980,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHandoffCancelFencesLateAdmission"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 988,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHandoffCancelFencesLateAdmission"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:recovery_handoff_cancel_observes_admitted_child",
+      "name": "recovery_handoff_cancel_observes_admitted_child",
+      "line": 991,
+      "byte_start": 38508,
+      "byte_end": 39326,
+      "slice_sha256": "e8f017c35e09c2d548ed50137aa90fbe92a581b5ca542ac93759540e68f90ad3",
+      "go_tests": [
+        {
+          "name": "TestScheduledHandoffCancelObservesAdmittedChild",
+          "file": "internal/automation/handoff_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1000,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHandoffCancelObservesAdmittedChild"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1001,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHandoffCancelObservesAdmittedChild"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1006,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHandoffCancelObservesAdmittedChild"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:recovery_handoff_admission_racing_cancel_never_leaves_live_child",
+      "name": "recovery_handoff_admission_racing_cancel_never_leaves_live_child",
+      "line": 1013,
+      "byte_start": 39332,
+      "byte_end": 40176,
+      "slice_sha256": "90805062dbbc4a152b53ec15d4264f17c69f2f59eb8a7d395beddf47a63608d8",
+      "go_tests": [
+        {
+          "name": "TestScheduledHandoffRaceNeverLeavesLiveChild",
+          "file": "internal/automation/handoff_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1020,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHandoffRaceNeverLeavesLiveChild"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1027,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHandoffRaceNeverLeavesLiveChild"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1029,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHandoffRaceNeverLeavesLiveChild"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:review5_scheduled_admission_insert_failure_rolls_back_claim",
+      "name": "review5_scheduled_admission_insert_failure_rolls_back_claim",
+      "line": 1036,
+      "byte_start": 40182,
+      "byte_end": 41432,
+      "slice_sha256": "d302b34ca12d8358db45baa26c3794c617d8251626049d2fd022c47e0024b71f",
+      "go_tests": [
+        {
+          "name": "TestScheduledAdmissionRollbackReplayAndManualDisabled",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1050,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1052,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1053,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1054,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1055,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:review5_scheduled_admission_consumed_snapshot_cannot_replay_before_settlement",
+      "name": "review5_scheduled_admission_consumed_snapshot_cannot_replay_before_settlement",
+      "line": 1063,
+      "byte_start": 41438,
+      "byte_end": 42648,
+      "slice_sha256": "cf289e3c7772bce61486dc40a2a23ae9a47b91b6ad6893abc814661506896202",
+      "go_tests": [
+        {
+          "name": "TestScheduledAdmissionRollbackReplayAndManualDisabled",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1087,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1088,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1090,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1091,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledAdmissionRollbackReplayAndManualDisabled"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:tick_scan_is_one_query_for_any_n",
+      "name": "tick_scan_is_one_query_for_any_n",
+      "line": 1096,
+      "byte_start": 42784,
+      "byte_end": 43288,
+      "slice_sha256": "36749be4aa3bbbfae5ab41ad13359df4d879d3d6b07b809009363f0c3694f2a4",
+      "go_tests": [
+        {
+          "name": "TestScheduledSourceTickScanIsOneQueryForAnyN",
+          "file": "internal/automation/scheduled_source_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1108,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSourceTickScanIsOneQueryForAnyN"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1109,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSourceTickScanIsOneQueryForAnyN"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:create_get_list",
+      "name": "create_get_list",
+      "line": 1112,
+      "byte_start": 43294,
+      "byte_end": 43810,
+      "slice_sha256": "2888e6ec4412455cad3fa4606cf9f3e340fdfb5d15a12c8d0b56ce7b85810b0c",
+      "go_tests": [
+        {
+          "name": "TestScheduledCreateGetListEnabledAndWire",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1118,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledCreateGetListEnabledAndWire"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1119,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledCreateGetListEnabledAndWire"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1121,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledCreateGetListEnabledAndWire"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1123,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledCreateGetListEnabledAndWire"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:list_enabled_excludes_disabled",
+      "name": "list_enabled_excludes_disabled",
+      "line": 1126,
+      "byte_start": 43816,
+      "byte_end": 44325,
+      "slice_sha256": "71fbff945299b6f7c26a0826f7c05ad2dcb7cbaf57cb7ec632c19850f3477301",
+      "go_tests": [
+        {
+          "name": "TestScheduledCreateGetListEnabledAndWire",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1136,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledCreateGetListEnabledAndWire"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1137,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledCreateGetListEnabledAndWire"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:update_changes_fields_and_clears_skill",
+      "name": "update_changes_fields_and_clears_skill",
+      "line": 1140,
+      "byte_start": 44331,
+      "byte_end": 45197,
+      "slice_sha256": "fe1403660d545f392c7d33bb8729d904c69e98d34accce1429da11c6a72cf62b",
+      "go_tests": [
+        {
+          "name": "TestScheduledPatchNullGenerationsAndAtomicNext",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1148,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledPatchNullGenerationsAndAtomicNext"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1161,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledPatchNullGenerationsAndAtomicNext"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1162,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledPatchNullGenerationsAndAtomicNext"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1163,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledPatchNullGenerationsAndAtomicNext"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:set_runtime_persists_cursor",
+      "name": "set_runtime_persists_cursor",
+      "line": 1166,
+      "byte_start": 45203,
+      "byte_end": 45852,
+      "slice_sha256": "ab796644de03e4f9fd1da6985befd4d6545701007873da7275033f3e63b3981a",
+      "go_tests": [
+        {
+          "name": "TestScheduledTimingGenerationOnceAndStaleSettlement",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1181,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledTimingGenerationOnceAndStaleSettlement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1182,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledTimingGenerationOnceAndStaleSettlement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1183,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledTimingGenerationOnceAndStaleSettlement"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:runs_create_finish_list",
+      "name": "runs_create_finish_list",
+      "line": 1186,
+      "byte_start": 45858,
+      "byte_end": 47527,
+      "slice_sha256": "a305b4874d1754bc05f0ae4fc0aaae59d5eb372f6f2a11d627b4132b486d7813",
+      "go_tests": [
+        {
+          "name": "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+          "file": "internal/automation/scheduled_repo_test.go"
+        },
+        {
+          "name": "TestScheduledLegacyRecoveryOnlyUnchanged",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1200,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1218,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1219,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1220,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1221,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1222,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1228,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1230,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:notification_baseline_does_not_hide_failed_delivery",
+      "name": "notification_baseline_does_not_hide_failed_delivery",
+      "line": 1233,
+      "byte_start": 47533,
+      "byte_end": 49114,
+      "slice_sha256": "5b3cfd3154b858892636dac27a8dde128da8cf1403c1d3cbf28c7935299c0749",
+      "go_tests": [
+        {
+          "name": "TestScheduledNotificationBaselineDeliveryAndDestination",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1269,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledNotificationBaselineDeliveryAndDestination"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:notification_baseline_is_bound_to_the_admitted_destination",
+      "name": "notification_baseline_is_bound_to_the_admitted_destination",
+      "line": 1279,
+      "byte_start": 49120,
+      "byte_end": 50341,
+      "slice_sha256": "43481c5e5c0aa85c2597985f6b06acd195da1ef04a61b8267148fb93b337f14a",
+      "go_tests": [
+        {
+          "name": "TestScheduledNotificationBaselineDeliveryAndDestination",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1299,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledNotificationBaselineDeliveryAndDestination"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1307,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledNotificationBaselineDeliveryAndDestination"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:prune_keeps_recent_and_returns_paths",
+      "name": "prune_keeps_recent_and_returns_paths",
+      "line": 1315,
+      "byte_start": 50347,
+      "byte_end": 51382,
+      "slice_sha256": "54b31a715d8728ce193861c134401277fc187dc96c12ccd12b7692fcfd428443",
+      "go_tests": [
+        {
+          "name": "TestScheduledPruneKeepsRecentAndReturnsSortedUnownedPaths",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1342,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledPruneKeepsRecentAndReturnsSortedUnownedPaths"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1343,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledPruneKeepsRecentAndReturnsSortedUnownedPaths"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:quality_report_ownership_lookup_does_not_scan_run_history",
+      "name": "quality_report_ownership_lookup_does_not_scan_run_history",
+      "line": 1346,
+      "byte_start": 51388,
+      "byte_end": 52046,
+      "slice_sha256": "b3c0046a2f96202369b6c7e39bfdaf57da837bcd4ddb0c47ec556626671ebafa",
+      "go_tests": [
+        {
+          "name": "TestScheduledReportOwnershipQueryUsesIndex",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1357,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledReportOwnershipQueryUsesIndex"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:quality_admission_snapshot_preserves_nonzero_epochs_and_original_content",
+      "name": "quality_admission_snapshot_preserves_nonzero_epochs_and_original_content",
+      "line": 1364,
+      "byte_start": 52052,
+      "byte_end": 54324,
+      "slice_sha256": "085caaa9a89579edb15851a37279cbdadf8367b31a850690e9aeea602add981d",
+      "go_tests": [
+        {
+          "name": "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1381,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1382,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1398,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1399,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1416,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1417,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1421,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:quality_old_insert_read_finish_paths_remain_compatible_with_snapshot_schema",
+      "name": "quality_old_insert_read_finish_paths_remain_compatible_with_snapshot_schema",
+      "line": 1427,
+      "byte_start": 54330,
+      "byte_end": 55668,
+      "slice_sha256": "ace65fb3b9708ddcf00e58fefea0c953a273fe4272919cf2ecc0ef3530816833",
+      "go_tests": [
+        {
+          "name": "TestScheduledLegacyRecoveryOnlyUnchanged",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1448,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1449,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1464,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:legacy_run_recovers_from_an_unchanged_task_only",
+      "name": "legacy_run_recovers_from_an_unchanged_task_only",
+      "line": 1471,
+      "byte_start": 55974,
+      "byte_end": 57752,
+      "slice_sha256": "d5a23438c032c48725d6f6c2a4994c599e04de8ba5d2b7cbfa713c2ce5cc9d34",
+      "go_tests": [
+        {
+          "name": "TestScheduledLegacyRecoveryOnlyUnchanged",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1486,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1487,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1495,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1513,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledLegacyRecoveryOnlyUnchanged"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:quality_invalid_admission_snapshots_are_rejected_without_current_task_fallback",
+      "name": "quality_invalid_admission_snapshots_are_rejected_without_current_task_fallback",
+      "line": 1522,
+      "byte_start": 57758,
+      "byte_end": 59647,
+      "slice_sha256": "cfb3754d6043b131cddf02bceb1f060c561a44f2b4ade1f72f5f3173a7ed7831",
+      "go_tests": [
+        {
+          "name": "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1564,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1565,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledSnapshotPreservesDefinitionEpochsAndRejectsInvalid"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:quality_prune_preserves_reports_still_owned_by_retained_runs",
+      "name": "quality_prune_preserves_reports_still_owned_by_retained_runs",
+      "line": 1569,
+      "byte_start": 59653,
+      "byte_end": 61186,
+      "slice_sha256": "6bd30511fc33e1c561c7a9cfbfff81fb56f6e1684cc47e6e309d344d901fcaf3",
+      "go_tests": [
+        {
+          "name": "TestScheduledPruneRetainsOtherTaskReportOwnership",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1601,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledPruneRetainsOtherTaskReportOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1605,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledPruneRetainsOtherTaskReportOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1606,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledPruneRetainsOtherTaskReportOwnership"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:reap_flips_running_to_error",
+      "name": "reap_flips_running_to_error",
+      "line": 1612,
+      "byte_start": 61192,
+      "byte_end": 62592,
+      "slice_sha256": "b1f95f64ca3516209d7bbfd3b1229c26b8107bf4a5ade1571b39751064ea61ad",
+      "go_tests": [
+        {
+          "name": "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1640,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1641,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1642,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1644,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1645,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1646,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:tasks_are_armed_at_creation_and_rearmable",
+      "name": "tasks_are_armed_at_creation_and_rearmable",
+      "line": 1649,
+      "byte_start": 62598,
+      "byte_end": 63872,
+      "slice_sha256": "cc1fb747c76172badbf3ea0e615b30a9d8bb7c5c3ec34b491243d0e015700278",
+      "go_tests": [
+        {
+          "name": "TestScheduledSourceArmedCreationRearmAndManualStatus",
+          "file": "internal/automation/scheduled_source_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1655,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSourceArmedCreationRearmAndManualStatus"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1663,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSourceArmedCreationRearmAndManualStatus"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1664,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSourceArmedCreationRearmAndManualStatus"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1671,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledSourceArmedCreationRearmAndManualStatus"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1675,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledSourceArmedCreationRearmAndManualStatus"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1676,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledSourceArmedCreationRearmAndManualStatus"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:finish_without_session_keeps_the_live_one",
+      "name": "finish_without_session_keeps_the_live_one",
+      "line": 1679,
+      "byte_start": 63878,
+      "byte_end": 65273,
+      "slice_sha256": "f3020a8268b4913d0c038b63c514beadedaf0bb1ff4ef3626878f699a0a9636a",
+      "go_tests": [
+        {
+          "name": "TestScheduledFinishKeepsSessionWorkflowAndAttempts",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1705,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1706,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1719,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledFinishKeepsSessionWorkflowAndAttempts"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-state/src/scheduled_tasks.rs:delete_cascades_runs",
+      "name": "delete_cascades_runs",
+      "line": 1722,
+      "byte_start": 65279,
+      "byte_end": 65876,
+      "slice_sha256": "882627cc2b088010e1bd1d66e8225574626491a60c33c30e6de9bc7a42fff8d2",
+      "go_tests": [
+        {
+          "name": "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades",
+          "file": "internal/automation/scheduled_repo_test.go"
+        }
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 1736,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        },
+        {
+          "line": 1737,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledReapKeepsWorkflowHandoffAndDeleteCascades"
+          ],
+          "status": "author-mapped-needs-independent-assertion-review"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/run_notices.rs:one_notice_per_failure_streak",
+      "name": "one_notice_per_failure_streak",
+      "line": 302,
+      "byte_start": 10063,
+      "byte_end": 10452,
+      "slice_sha256": "aef32c7b2f10da2fbebec7a5808df72a104fc24a6db914dbebc0eba9e3fb9815",
+      "go_tests": [
+        "TestRunNoticesSourceStreakPerEntityClearAndClip"
+      ],
+      "status": "author_mapped",
+      "assertions": [
+        {
+          "line": 304,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceStreakPerEntityClearAndClip"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 305,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceStreakPerEntityClearAndClip"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 306,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceStreakPerEntityClearAndClip"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 308,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceStreakPerEntityClearAndClip"
+          ],
+          "status": "author_mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/run_notices.rs:streaks_are_per_entity",
+      "name": "streaks_are_per_entity",
+      "line": 313,
+      "byte_start": 10466,
+      "byte_end": 10733,
+      "slice_sha256": "647cb2a7b08cb5082a05116d0668ff87e334d19ce08aebf3d7d2681384cb42f4",
+      "go_tests": [
+        "TestRunNoticesSourceStreakPerEntityClearAndClip"
+      ],
+      "status": "author_mapped",
+      "assertions": [
+        {
+          "line": 316,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceStreakPerEntityClearAndClip"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 317,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceStreakPerEntityClearAndClip"
+          ],
+          "status": "author_mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/run_notices.rs:workflow_events_map_to_verdicts",
+      "name": "workflow_events_map_to_verdicts",
+      "line": 323,
+      "byte_start": 10747,
+      "byte_end": 11224,
+      "slice_sha256": "a6947aa6c386decd54543fa970e23d445b59010df0a652fa32fea4dfa9555ad6",
+      "go_tests": [
+        "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+      ],
+      "status": "author_mapped",
+      "assertions": [
+        {
+          "line": 324,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 325,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 326,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 327,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 329,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/run_notices.rs:a_settled_run_drops_its_approval_gate_keys",
+      "name": "a_settled_run_drops_its_approval_gate_keys",
+      "line": 333,
+      "byte_start": 11238,
+      "byte_end": 11926,
+      "slice_sha256": "bffc49241aacba505364362adff62dff5ac52633c399f581b082649dda5daaeb",
+      "go_tests": [
+        "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+      ],
+      "status": "author_mapped",
+      "assertions": [
+        {
+          "line": 337,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 339,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 340,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 341,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/run_notices.rs:goal_loop_statuses_worth_a_notice",
+      "name": "goal_loop_statuses_worth_a_notice",
+      "line": 347,
+      "byte_start": 11940,
+      "byte_end": 12349,
+      "slice_sha256": "c4db9043513c3cc381110ab24feb4c4f14009067a29c3c7261752068b3855df4",
+      "go_tests": [
+        "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+      ],
+      "status": "author_mapped",
+      "assertions": [
+        {
+          "line": 348,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 349,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 350,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 351,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 352,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 353,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 354,
+          "macro": "assert",
+          "go_tests": [
+            "TestRunNoticesSourceVerdictsAndApprovalGateCleanup"
+          ],
+          "status": "author_mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/src/run_notices.rs:clip_flattens_and_truncates",
+      "name": "clip_flattens_and_truncates",
+      "line": 358,
+      "byte_start": 12363,
+      "byte_end": 12508,
+      "slice_sha256": "1dd2840b6e34d3d4ceb646e068567ca549a89aec2d6a9d4b6c6427daa40bea40",
+      "go_tests": [
+        "TestRunNoticesSourceStreakPerEntityClearAndClip"
+      ],
+      "status": "author_mapped",
+      "assertions": [
+        {
+          "line": 359,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestRunNoticesSourceStreakPerEntityClearAndClip"
+          ],
+          "status": "author_mapped"
+        },
+        {
+          "line": 360,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestRunNoticesSourceStreakPerEntityClearAndClip"
+          ],
+          "status": "author_mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs:non_owner_editor_cannot_retarget_a_task",
+      "name": "non_owner_editor_cannot_retarget_a_task",
+      "line": 7,
+      "byte_start": 251,
+      "byte_end": 3010,
+      "slice_sha256": "9bad61b1e391d02d3bf7d46138d90d05e51b3582d83fef20c4ee7adadc9a703a",
+      "go_tests": [
+        "TestScheduledHTTPActualCRUDSourceOwnerBoundaryAndRoleOrder"
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 55,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPActualCRUDSourceOwnerBoundaryAndRoleOrder"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 56,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPActualCRUDSourceOwnerBoundaryAndRoleOrder"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 60,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPActualCRUDSourceOwnerBoundaryAndRoleOrder"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 65,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPActualCRUDSourceOwnerBoundaryAndRoleOrder"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 69,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPActualCRUDSourceOwnerBoundaryAndRoleOrder"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 73,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPActualCRUDSourceOwnerBoundaryAndRoleOrder"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs:deleting_a_task_stops_its_running_run_first",
+      "name": "deleting_a_task_stops_its_running_run_first",
+      "line": 80,
+      "byte_start": 3212,
+      "byte_end": 5282,
+      "slice_sha256": "9ceb42efa27e85207c3d0b7bfbfea97006a4a8487006e4c47d4b834772f1ad48",
+      "go_tests": [
+        "TestScheduledHTTPRealQueuedRunCancelAndDeleteFirstSettles"
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 123,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPRealQueuedRunCancelAndDeleteFirstSettles"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 124,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPRealQueuedRunCancelAndDeleteFirstSettles"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 126,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPRealQueuedRunCancelAndDeleteFirstSettles"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 127,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPRealQueuedRunCancelAndDeleteFirstSettles"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs:provider_check_allows_known_and_custom_slugs",
+      "name": "provider_check_allows_known_and_custom_slugs",
+      "line": 131,
+      "byte_start": 5292,
+      "byte_end": 5595,
+      "slice_sha256": "17a9b4c6b692d683a8b7b6e06672786ce26d14072421564ec3806f5c3a864ddf",
+      "go_tests": [
+        "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 133,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 138,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs:field_validators",
+      "name": "field_validators",
+      "line": 142,
+      "byte_start": 5605,
+      "byte_end": 6212,
+      "slice_sha256": "47ba63d1edff4a8853208fcca9178c708a458b39152b6b76aa4e0980a6e7821b",
+      "go_tests": [
+        "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 143,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 144,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 145,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 146,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 147,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 148,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 149,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 150,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 151,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 152,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 153,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 154,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 155,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs:preview_lists_the_cron_weekday_actually_typed",
+      "name": "preview_lists_the_cron_weekday_actually_typed",
+      "line": 159,
+      "byte_start": 6222,
+      "byte_end": 6967,
+      "slice_sha256": "f4ec0cdf6c324357c1241a5bfdb9862d572a2327b91e013ecc643db1cdb40fd4",
+      "go_tests": [
+        "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 166,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 168,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 169,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 170,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs:preview_respects_timezone_and_spent_once",
+      "name": "preview_respects_timezone_and_spent_once",
+      "line": 174,
+      "byte_start": 6977,
+      "byte_end": 7557,
+      "slice_sha256": "8989e466477bb44fade8746e4598dd2f97b78bfe56abe6dd68f81e63b9555633",
+      "go_tests": [
+        "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 180,
+          "macro": "assert_eq",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 182,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    },
+    {
+      "source_case": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs:presets_present_and_shaped",
+      "name": "presets_present_and_shaped",
+      "line": 186,
+      "byte_start": 7567,
+      "byte_end": 8037,
+      "slice_sha256": "03c2cfee0ef177b4cf69323dc6a61f6dfac7c1272ec9619bd83af192fb052be0",
+      "go_tests": [
+        "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+      ],
+      "status": "implemented-bounded-assertions-author-mapped",
+      "assertions": [
+        {
+          "line": 188,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 189,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 190,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 191,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        },
+        {
+          "line": 194,
+          "macro": "assert",
+          "go_tests": [
+            "TestScheduledHTTPSourceValidatorsPreviewAndPresets"
+          ],
+          "status": "implemented-bounded-assertions-author-mapped"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "source_cases": 134,
+    "assertion_macros": 453,
+    "author_mapped_cases": 105,
+    "author_mapped_assertion_macros": 371,
+    "go_test_functions": 142,
+    "staged_root_only_process_test_functions": 5,
+    "root_only_process_test_functions": 5,
+    "root_only_case_alias_test_functions": 1,
+    "root_only_goal_git_test_functions": 1,
+    "root_only_worktree_test_functions": 2,
+    "root_only_goal_role_test_functions": 2,
+    "root_only_goal_capture_test_functions": 4,
+    "root_only_goal_controller_test_functions": 3,
+    "staged_root_only_goal_controller_http_test_functions": 0
+  },
+  "runtime_checkpoint": "Root all3 complete Goal controller fixtures PASS16.672s after biased cancellation selection repair: original2 plus actual HTTP Define/autostart/research command verification, reports/local/goal-controller-http-actual-private-pty-proof.log. Selected service/retry/HTTP/selection private race6.128s and production build exit0; new3 source settlement actualSQLite trigger controls PASS9.200s. Earlier full default automation27.622s/budget1.958s precedes those additions. No independent/full-family certification."
+}

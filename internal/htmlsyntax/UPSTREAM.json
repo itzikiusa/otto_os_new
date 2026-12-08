@@ -1,0 +1,24 @@
+{
+  "module": "golang.org/x/net",
+  "version": "v0.61.0",
+  "module_zip_hash": "h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=",
+  "source": "installed immutable Go module cache, production html/*.go only; atom remains official module",
+  "original_sha256": {
+    "const.go": "44c814afac4b0206a4f2af92607f93a72b93919ec2c3884d372edcdc24507584",
+    "doc.go": "e5d486a3b703d17efdf30cc9b3af6649b262c89e74cd4de285e0f079797b3c6f",
+    "doctype.go": "b629b17ed04bcab8d832d8caaee00f458c180fd31b6838e318a439a4bf87fffe",
+    "entity.go": "680a9bb55e7eca9bc0cbee59755591ab9f97abf3fe39490211eb088cc2cd62c2",
+    "escape.go": "d0dfaa8c3b36ef9d4578dfdf9480c654252afc6a09128d96d570e74c563c82c9",
+    "foreign.go": "d227ce6839726bb85fc88ec95df265901da8a04d7e2f7261101bdc7b4d1af1ad",
+    "iter.go": "54299c163639df83f3dd22ff31643b6b6cedbedb0c388b1f53020146a10d7504",
+    "node.go": "3acf739c450f61abd0fc45ccb19e4ddde2982b798791037a6a03c78603b6176f",
+    "nodetype_string.go": "747f99ad7577bc2e790097bf591b7e66c1856a496a5a2e515a40324659e0266c",
+    "parse.go": "ab68a3276498d29551d38faebd93a622c4d1d908f6f1dad00bce438e74110726",
+    "render.go": "c53cd811db01490a88a3932ad97e0d0622fa87a8533662fb9810bc06814c4af8",
+    "token.go": "28e4cab66406c656cd2ae007517bac998b3d68d18fce0e0717ed98bed44ed336",
+    "LICENSE": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+    "PATENTS": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+  },
+  "archive_sha256": "f6843a98d608298e48a6ca287292c9a6fae066284050ce174d5ffb781c9b3dcf",
+  "verification": "Every selected upstream file compared byte-for-byte SHA256 to installed official module ZIP; copied licenses unchanged."
+}

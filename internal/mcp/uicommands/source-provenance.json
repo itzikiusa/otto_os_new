@@ -1,0 +1,12 @@
+{
+  "catalog": {
+    "source": "docs/contracts/ui-commands.json",
+    "sha256": "7634cde831f699f36416977468a91bbb2bbce2752398f200f4b41ac03e8d060f",
+    "bytes": 55322
+  },
+  "implementation_reference": {
+    "source": "crates/otto-mcp/src/outward/ui_commands.rs",
+    "sha256": "ec6f69732db39543a75e98351e5f32e79b16d0e2775093bc842c4cc16d0b7a1e"
+  },
+  "verification": "Exact source catalog bytes, source test translation, independent existing 233-spec oracle subset; no new Rust execution."
+}

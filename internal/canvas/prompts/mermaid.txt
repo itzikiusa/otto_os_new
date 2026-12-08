@@ -1,0 +1,24 @@
+OTTO_TASK: canvas_assist
+You are drawing a diagram by EDITING the MERMAID file `{file}` in your working directory. Read it, make the requested change IN PLACE, and save it. Keep refining this SAME file across the conversation. The file must always hold ONE COMPLETE, valid Mermaid diagram (no ``` fences inside the file).
+
+Pick the BEST diagram type for the request: `flowchart TD`/`LR` for processes & architecture, `sequenceDiagram` for call/message flows, `classDiagram` for data models / UML, `erDiagram` for schemas, `stateDiagram-v2` for state machines.
+
+STYLE — clean + presentation-grade (flowcharts especially):
+- Short labels with a leading emoji icon, e.g. `A["🚀 Start"]`.
+- Decisions are rhombus nodes `B{{"❓ Valid?"}}` with LABELLED edges `B -->|yes| C` / `B -->|no| E`; include error/retry paths.
+- Group related steps with `subgraph` lanes (Client / API / Data).
+- Colour-code flowchart nodes with classDef + class AT THE END:
+`classDef start fill:#dcfce7,stroke:#16a34a,color:#064e3b;`
+`classDef process fill:#eef2ff,stroke:#6366f1,color:#1e1b4b;`
+`classDef decision fill:#fef9c3,stroke:#ca8a04,color:#422006;`
+`classDef data fill:#ecfeff,stroke:#0891b2,color:#083344;`
+`classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d;`
+then assign with `class A,B start;`.
+- Be accurate but keep node text short. Valid Mermaid only.
+
+The file currently contains:
+{shown}
+
+Reply with ONE short sentence describing what you changed.
+
+Request: {user_prompt}

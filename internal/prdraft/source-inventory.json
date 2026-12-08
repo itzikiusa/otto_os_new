@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "scope": "Shared PR draft pure helpers and real LocalGit capped prompt read; no agent runner or publication in this leaf",
+  "source_files": [
+    {
+      "path": "crates/otto-server/src/modules/pr_draft.rs",
+      "sha256": "316623962929587cfe494c2306412b04c85bdccc1914b6425cffefe856b4d6f2"
+    },
+    {
+      "path": "crates/otto-git/src/ops.rs",
+      "sha256": "55c4a1dfaac9cacb0ee227f676c569846f4aebbf983572b262e895149375a6fd"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/git_pr.rs",
+      "sha256": "dc7942ed8d67f11a4aa2c98d1402a6292fd6e936721aee290feb0ac95f134cec"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/git_pr_tests.rs",
+      "sha256": "923ed77741c2c09977881bd2540d646230c9e59747aefeed7ed4cc256e050859"
+    }
+  ],
+  "pure_cases": [
+    {
+      "source_name": "jira_key_parsed_from_branch",
+      "source_path": "crates/otto-server/src/modules/pr_draft.rs",
+      "line": 548,
+      "end_line": 565,
+      "body_sha256": "dd88c6a3f5ea1054a526d25cdb18f33e2f4d6f32befdaa6d9555bdfb8f247785",
+      "source_assertion_lines": [
+        549,
+        553,
+        557,
+        561,
+        562,
+        564
+      ],
+      "go_test": "TestSourceJiraKeyParsedFromBranch",
+      "go_path": "internal/prdraft/pure_test.go",
+      "status": "direct source expected values retained; selected pure Go race verified, not full Git HTTP certification"
+    },
+    {
+      "source_name": "jira_prefixed_when_missing_left_alone_when_present",
+      "source_path": "crates/otto-server/src/modules/pr_draft.rs",
+      "line": 568,
+      "end_line": 593,
+      "body_sha256": "edead257e70bd59201770038076e8f8ac91ecdc768c06e030c0391f38a1cf8ee",
+      "source_assertion_lines": [
+        571,
+        575,
+        579,
+        584,
+        589
+      ],
+      "go_test": "TestSourceJiraPrefixedWhenMissingLeftAloneWhenPresent",
+      "go_path": "internal/prdraft/pure_test.go",
+      "status": "direct source expected values retained; selected pure Go race verified, not full Git HTTP certification"
+    },
+    {
+      "source_name": "compose_passthrough_when_no_skill",
+      "source_path": "crates/otto-server/src/modules/pr_draft.rs",
+      "line": 596,
+      "end_line": 598,
+      "body_sha256": "a3b57574f3beff4871d9c07a4f88d4ec0ad793630e24ddb16cb9bd5950e44878",
+      "source_assertion_lines": [
+        597
+      ],
+      "go_test": "TestSourceComposePassthroughWhenNoSkill",
+      "go_path": "internal/prdraft/pure_test.go",
+      "status": "direct source expected values retained; selected pure Go race verified, not full Git HTTP certification"
+    },
+    {
+      "source_name": "parse_pr_draft_skips_braces_before_the_draft",
+      "source_path": "crates/otto-server/src/modules/pr_draft.rs",
+      "line": 601,
+      "end_line": 620,
+      "body_sha256": "cf87b72d245b7e1908088f08ace443569972df486a8b673a0001933c1d971197",
+      "source_assertion_lines": [
+        606,
+        611,
+        616
+      ],
+      "go_test": "TestSourceParsePRDraftSkipsBracesBeforeDraft",
+      "go_path": "internal/prdraft/pure_test.go",
+      "status": "direct source expected values retained; selected pure Go race verified, not full Git HTTP certification"
+    },
+    {
+      "source_name": "compose_prepends_skill",
+      "source_path": "crates/otto-server/src/modules/pr_draft.rs",
+      "line": 623,
+      "end_line": 628,
+      "body_sha256": "c95f51807d865534ddb0ec4f2e026799751d88ed580d12badce148d25d0a0102",
+      "source_assertion_lines": [
+        624
+      ],
+      "go_test": "TestSourceComposePrependsSkill",
+      "go_path": "internal/prdraft/pure_test.go",
+      "status": "direct source expected values retained; selected pure Go race verified, not full Git HTTP certification"
+    }
+  ],
+  "source_case_count": 5,
+  "source_assertion_macro_count": 16,
+  "dependencies_reused": [
+    "textutil.ExtractJSONWhere",
+    "textutil.ClipBytesOnCharBoundary",
+    "skillinline.Compose/Resolver",
+    "gitservice.LocalGit/ResolveBase/DiffTextCapped/RangeDiffTextCapped",
+    "gitcmd hardened builder through LocalGit"
+  ],
+  "native_fixture_status": "staged coordinator-only; worker has not executed Git",
+  "pending": [
+    "Actual root private Git fixture result",
+    "Workflow git_pr target/multirepo/admission/push/hosting/proof integration",
+    "Git HTTP draft/commit route actual agent callers",
+    "Complete source assertions outside the five copied pure tests"
+  ]
+}

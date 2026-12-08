@@ -1,0 +1,10 @@
+syntax = "proto2";
+package oracle;
+message Message {
+ required string text = 1;
+ optional Message child = 15;
+ optional group Legacy = 20 { optional string group_text = 1; }
+ extensions 100 to max;
+}
+extend Message { optional string extra = 100; }
+service Service { rpc Call(Message) returns (Message); }

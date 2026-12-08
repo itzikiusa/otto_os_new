@@ -1,0 +1,404 @@
+{
+  "source": "chrono0.4.45/src/format/parse.rs test_rfc3339",
+  "source_sha256": "0114cc8f7cee11af7fd091f874c609c71e2ba094e2d793459f440150bb3cb1ed",
+  "scope": "Literal static original source table, not executed oracle output",
+  "vectors": [
+    {
+      "input": "2015-01-20T17:35:20-08:00",
+      "source_line": 1857,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        0,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20T17:35:20−08:00",
+      "source_line": 1858,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        0,
+        -8
+      ]
+    },
+    {
+      "input": "1944-06-06T04:04:00Z",
+      "source_line": 1859,
+      "local_fields": [
+        1944,
+        6,
+        6,
+        4,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2001-09-11T09:45:00-08:00",
+      "source_line": 1860,
+      "local_fields": [
+        2001,
+        9,
+        11,
+        9,
+        45,
+        0,
+        0,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20T17:35:20.001-08:00",
+      "source_line": 1861,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        1000000,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20T17:35:20.001−08:00",
+      "source_line": 1862,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        1000000,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20T17:35:20.000031-08:00",
+      "source_line": 1863,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        31000,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20T17:35:20.000000004-08:00",
+      "source_line": 1864,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        4,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20T17:35:20.000000004−08:00",
+      "source_line": 1865,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        4,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20T17:35:20.000000000452-08:00",
+      "source_line": 1866,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        0,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20T17:35:20.000000000452−08:00",
+      "source_line": 1870,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        0,
+        -8
+      ]
+    },
+    {
+      "input": "2023-11-05T01:30:00-04:00",
+      "source_line": 1874,
+      "local_fields": [
+        2023,
+        11,
+        5,
+        1,
+        30,
+        0,
+        0,
+        -4
+      ]
+    },
+    {
+      "input": "2015-01-20 17:35:20-08:00",
+      "source_line": 1875,
+      "local_fields": [
+        2015,
+        1,
+        20,
+        17,
+        35,
+        20,
+        0,
+        -8
+      ]
+    },
+    {
+      "input": "2015-01-20_17:35:20-08:00",
+      "source_line": 1876,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015/01/20T17:35:20.001-08:00",
+      "source_line": 1877,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01/20T17:35:20.001-08:00",
+      "source_line": 1878,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17-35-20.001-08:00",
+      "source_line": 1879,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17-35:20.001-08:00",
+      "source_line": 1880,
+      "error": "INVALID"
+    },
+    {
+      "input": "-01-20T17:35:20-08:00",
+      "source_line": 1881,
+      "error": "INVALID"
+    },
+    {
+      "input": "99-01-20T17:35:20-08:00",
+      "source_line": 1882,
+      "error": "INVALID"
+    },
+    {
+      "input": "99999-01-20T17:35:20-08:00",
+      "source_line": 1883,
+      "error": "INVALID"
+    },
+    {
+      "input": "-2000-01-20T17:35:20-08:00",
+      "source_line": 1884,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-00-30T17:35:20-08:00",
+      "source_line": 1885,
+      "error": "OUT_OF_RANGE"
+    },
+    {
+      "input": "2015-02-30T17:35:20-08:00",
+      "source_line": 1886,
+      "error": "OUT_OF_RANGE"
+    },
+    {
+      "input": "2015-01-20T25:35:20-08:00",
+      "source_line": 1887,
+      "error": "OUT_OF_RANGE"
+    },
+    {
+      "input": "2015-01-20T17:65:20-08:00",
+      "source_line": 1888,
+      "error": "OUT_OF_RANGE"
+    },
+    {
+      "input": "2015-01-20T17:35:90-08:00",
+      "source_line": 1889,
+      "error": "OUT_OF_RANGE"
+    },
+    {
+      "input": "2015-01-20T17:35:20-24:00",
+      "source_line": 1890,
+      "error": "OUT_OF_RANGE"
+    },
+    {
+      "input": "15-01-20T17:35:20-08:00",
+      "source_line": 1891,
+      "error": "INVALID"
+    },
+    {
+      "input": "15-01-20T17:35:20-08:00:00",
+      "source_line": 1892,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:2008:00",
+      "source_line": 1893,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20 08:00",
+      "source_line": 1894,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20Zulu",
+      "source_line": 1895,
+      "error": "TOO_LONG"
+    },
+    {
+      "input": "2015-01-20T17:35:20 Zulu",
+      "source_line": 1896,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20GMT",
+      "source_line": 1897,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20 GMT",
+      "source_line": 1898,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20+GMT",
+      "source_line": 1899,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20++08:00",
+      "source_line": 1900,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20--08:00",
+      "source_line": 1901,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20−−08:00",
+      "source_line": 1902,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20±08:00",
+      "source_line": 1903,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20-08-00",
+      "source_line": 1904,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20-08;00",
+      "source_line": 1905,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20-0800",
+      "source_line": 1906,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20-08:0",
+      "source_line": 1907,
+      "error": "TOO_SHORT"
+    },
+    {
+      "input": "2015-01-20T17:35:20-08:AA",
+      "source_line": 1908,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20-08:ZZ",
+      "source_line": 1909,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20.001-08 : 00",
+      "source_line": 1910,
+      "error": "INVALID"
+    },
+    {
+      "input": "2015-01-20T17:35:20-08:00:00",
+      "source_line": 1911,
+      "error": "TOO_LONG"
+    },
+    {
+      "input": "2015-01-20T17:35:20+08:",
+      "source_line": 1912,
+      "error": "TOO_SHORT"
+    },
+    {
+      "input": "2015-01-20T17:35:20-08:",
+      "source_line": 1913,
+      "error": "TOO_SHORT"
+    },
+    {
+      "input": "2015-01-20T17:35:20−08:",
+      "source_line": 1914,
+      "error": "TOO_SHORT"
+    },
+    {
+      "input": "2015-01-20T17:35:20-08",
+      "source_line": 1915,
+      "error": "TOO_SHORT"
+    },
+    {
+      "input": "2015-01-20T",
+      "source_line": 1916,
+      "error": "TOO_SHORT"
+    },
+    {
+      "input": "2015-01-20T00:00:1",
+      "source_line": 1917,
+      "error": "TOO_SHORT"
+    },
+    {
+      "input": "2015-01-20T00:00:1-08:00",
+      "source_line": 1918,
+      "error": "INVALID"
+    }
+  ]
+}

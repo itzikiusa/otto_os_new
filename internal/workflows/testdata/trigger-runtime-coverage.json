@@ -1,0 +1,344 @@
+{
+  "scope": "actual explicit-start schedule/event runtime; not app startup/recovery/chat/result delivery",
+  "sources": [
+    {
+      "path": "crates/otto-workflows/src/triggers.rs",
+      "sha256": "229736553ee25b9259cd805263ea05eede8f3da31f6b6fe93fdbe977acb631cd"
+    },
+    {
+      "path": "crates/otto-workflows/src/triggers/schedule.rs",
+      "sha256": "6a5f475edaa96a7184ff6cbcb68d7e824abee8340e90f76db4d512f8df176526"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_trigger_scheduler.rs",
+      "sha256": "b7f68958730734a8ceebcb42a27e91811e381d2c1c174c1f9cfa9cbf8b59d016"
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "sha256": "5e5b865480e77d04a0347ca47d7b5def3e1866cd860e30a75291447dd8f88f5d"
+    }
+  ],
+  "implementation": [
+    "internal/workflows/trigger_runtime.go",
+    "internal/expr/value_equal.go (delegates existing source Value equality)",
+    "existing actual Store/TriggersStore/Service.StartAdmitted"
+  ],
+  "observed_red": [
+    "undefined runtime/source helper APIs",
+    "actual canceled-tick before/during database wait wrongly returned context canceled"
+  ],
+  "observed_green": {
+    "focused_runtime_seconds": 3.73,
+    "combined_new_nodes_runtime_seconds": 5.081,
+    "shared_expr_full_race_seconds": 1.195,
+    "shared_cadence_full_race_seconds": 1.398,
+    "scope": "source input/mapping/filter, actual SQLite admission/CAS/active cursor guard, real bus scope/lag/storm, immediate and60s clock, blocked writer Close cancel/join; source cancellation no-op regressions retained"
+  },
+  "source_cases": [
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:cancelled_schedule_tick_preserves_unclaimed_occurrence",
+      "source_body_sha256": "e533257ccece734596c53e614a5026295dde3b01c6aba2ea860db9e81c52eb59",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:15:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:16:assert"
+      ],
+      "destination_test": "TestSourceCancelledWorkflowScheduleTickPreservesUnclaimedOccurrence",
+      "status": "mapped private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:schedule_tick_cancelled_during_database_wait_does_not_admit",
+      "source_body_sha256": "98ab43699275a0e991c191dbcdd9f12b3adea782d0190194ba43b78ce1e7a29c",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:31:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:47:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:54:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:55:assert"
+      ],
+      "destination_test": "TestSourceWorkflowScheduleTickCanceledDuringActualDatabaseWaitDoesNotAdmit",
+      "status": "mapped private race passed"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_rejects_retime",
+      "source_body_sha256": "3d2d69eccdf30bd0c13934be2a25b9a9ea1d6ce29af2ea2f2d84bc0e9a96c11b",
+      "source_assertions": [],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_rejects_disable",
+      "source_body_sha256": "07d864991d97a42cf9f305823ceae20c12c51f3b18ba4f71f6ddebbf07f65d59",
+      "source_assertions": [],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_rejects_retime_away_back",
+      "source_body_sha256": "7848d353f060ebe8dc0a8d98ced0fc7cd2fbb8a6cc2e4a86d73008939ee54c8a",
+      "source_assertions": [],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_rejects_disable_enable",
+      "source_body_sha256": "9d4da9a2039611f0defde80cc1f77700bd5894befdd8a8df57db35608e3db657",
+      "source_assertions": [],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_failure_does_not_consume_occurrence",
+      "source_body_sha256": "27b693d91d34daf1578ccb703687228df28273842cb44f82408caacd12631581",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:172:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:185:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:189:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_same_snapshot_concurrent_admission_queues_once",
+      "source_body_sha256": "8cf00a0188e3fdb9f171924af5fbd1c81c627f3cb25bf7264dd3778f1a40eaf0",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:206:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:207:assert_eq"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_current_due_admission_preserves_pinned_definition",
+      "source_body_sha256": "6b33bf15f27a26dd44650be86de071c6cc75545551eb030a2f4c56d4b5a4a837",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:221:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:237:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:242:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:247:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:253:assert_eq"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_overlap_is_checked_inside_admission_transaction",
+      "source_body_sha256": "e02e79f82f4ffe58f4b64a34b8b7085d27b816aa0b67fcd2174256da70cb5a87",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:282:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:288:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:294:assert_eq"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_captured_cursor_stays_stale_after_run_finishes",
+      "source_body_sha256": "40001a18c32343d8b97d2bafb473bf50e2824903bb95f3606654fd44df340ade",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:323:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:330:assert_eq"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_due_when_never_run",
+      "source_body_sha256": "58dab945c591fc9bc5e3e266120e290a83ea13ca035b7ca44321631575bb5af9",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:343:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_not_due_within_window",
+      "source_body_sha256": "baacd770114f79b8399ca67039e2b5b770984f93e6892ffca4b454c264e7e4b6",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:350:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_due_after_window",
+      "source_body_sha256": "b1921cfc49b5dadf766a217bb267059b77862701a49d7da36b3c63905216c11a",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:358:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:unknown_cadence_is_never_due",
+      "source_body_sha256": "289626bd96a3eb74038a43776d16740447a57d14aa32944e5e8a6d5fef2ec7da",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:364:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:cron_cadence_supported_via_shared_engine",
+      "source_body_sha256": "714989c269393c5cc591bca046031a57a5f90495a4241af9aae0d7f55138ad35",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:373:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:380:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:never_run_cron_catches_up_its_first_fire_from_creation",
+      "source_body_sha256": "dbcef9f3722ff68622cd0cf1c0a4e8857d7e5cc02b44d31e9e1b1606b28e06ff",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:390:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:391:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:394:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:resumed_trigger_does_not_fire_its_missed_run",
+      "source_body_sha256": "c339fb12a99103f5917bab986907e223df4ea3a9631e2dfb5eaa50388829d0a2",
+      "source_assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:404:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:406:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:407:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:415:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:417:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:timezone_is_threaded_through",
+      "source_body_sha256": "0dde827a8ae0a67abefc23c71df63ed3b50da38806631ab5a46f36050857230c",
+      "source_assertions": [],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers.rs:workflow_run_updated_is_not_a_fireable_event_kind",
+      "source_body_sha256": "a9943c776dd3dd5c7f9ecd890a954c7d0612770045b316c7fc04e67b53f2b32a",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers.rs:484:assert_eq"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers.rs:filter_json_matches_flat_fields",
+      "source_body_sha256": "0c9902d5bb9a8f449993f45743cf2e593310e6b5f38458a65a8bd68a6985483b",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers.rs:490:assert",
+        "crates/otto-workflows/src/triggers.rs:491:assert",
+        "crates/otto-workflows/src/triggers.rs:492:assert",
+        "crates/otto-workflows/src/triggers.rs:493:assert",
+        "crates/otto-workflows/src/triggers.rs:497:assert",
+        "crates/otto-workflows/src/triggers.rs:501:assert",
+        "crates/otto-workflows/src/triggers.rs:503:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers.rs:result_destinations_copy_only_nonempty_strings",
+      "source_body_sha256": "9efd83e3a5e0f00ce5f13825b0cb1ef021b1443c0cc53a76c7983d6ac0bd4da1",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers.rs:516:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:517:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:518:assert",
+        "crates/otto-workflows/src/triggers.rs:519:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers.rs:reserved_input_keys_are_stripped_per_source",
+      "source_body_sha256": "5e31a0a6bb1ae861420ff989a2d078375d434bd24b51f37279a35af7c51a5cda",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers.rs:541:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:542:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:553:assert",
+        "crates/otto-workflows/src/triggers.rs:565:assert",
+        "crates/otto-workflows/src/triggers.rs:569:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers.rs:location_defaults_come_from_the_trigger_spec",
+      "source_body_sha256": "e356ec90a6670eae8328d6c9c529704bfa0f5e3accbfcd0ae3251ad7e0a3513a",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers.rs:580:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:582:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:583:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:584:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:585:assert",
+        "crates/otto-workflows/src/triggers.rs:586:assert_eq",
+        "crates/otto-workflows/src/triggers.rs:587:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers.rs:fireable_event_kinds_are_exactly_what_the_listener_maps",
+      "source_body_sha256": "703bc7fd7014d09267aae8694728585827b42927f21d59c5e8df7d8239853fc4",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers.rs:640:assert",
+        "crates/otto-workflows/src/triggers.rs:649:assert",
+        "crates/otto-workflows/src/triggers.rs:650:assert",
+        "crates/otto-workflows/src/triggers.rs:652:assert",
+        "crates/otto-workflows/src/triggers.rs:653:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers.rs:the_ui_event_kinds_match_the_fireable_list",
+      "source_body_sha256": "bc4e608309b8ee36bf35b6ae9c3e937c57004a66e3f9740130dc673f2de1a828",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers.rs:689:assert_eq"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers.rs:trigger_validation_accepts_canonical_events_and_rejects_bad_destinations",
+      "source_body_sha256": "5cbdce29dfa929e751d9ec5104dbe33f4401609859103d5d269cddfb14a0030b",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers.rs:697:assert",
+        "crates/otto-workflows/src/triggers.rs:702:assert",
+        "crates/otto-workflows/src/triggers.rs:703:assert",
+        "crates/otto-workflows/src/triggers.rs:708:assert",
+        "crates/otto-workflows/src/triggers.rs:709:assert",
+        "crates/otto-workflows/src/triggers.rs:710:assert",
+        "crates/otto-workflows/src/triggers.rs:711:assert",
+        "crates/otto-workflows/src/triggers.rs:712:assert",
+        "crates/otto-workflows/src/triggers.rs:718:assert"
+      ],
+      "destination_test": null,
+      "status": "pending exact assertion mapping"
+    },
+    {
+      "source_id": "crates/otto-workflows/src/triggers/schedule.rs:run_input_carries_prompt_and_result_destinations_only",
+      "source_body_sha256": "3087f6bca166290b120b2b0bbb7eb7d0038b8aa1f9576758c2122f372c8700c7",
+      "source_assertions": [
+        "crates/otto-workflows/src/triggers/schedule.rs:204:assert_eq",
+        "crates/otto-workflows/src/triggers/schedule.rs:205:assert_eq",
+        "crates/otto-workflows/src/triggers/schedule.rs:206:assert_eq",
+        "crates/otto-workflows/src/triggers/schedule.rs:207:assert",
+        "crates/otto-workflows/src/triggers/schedule.rs:209:assert"
+      ],
+      "destination_test": "TestWorkflowTriggerSourceInputAndTypedEventRules",
+      "status": "mapped private race passed"
+    }
+  ],
+  "pending": [
+    "root explicit startup/copy adoption gates and recovery before starting timers",
+    "source chat/notification result delivery",
+    "runtime orphan and stale worktree/retention sweep",
+    "remaining exact scheduler/event source assertions",
+    "full workflow parity"
+  ]
+}

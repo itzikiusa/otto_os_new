@@ -1,0 +1,1398 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Complete functions and declared test names for run*.rs production modules, source core/state/routes/runs, and run*.rs unit suites; additional integration/transport consumer inventory still in progress. No inferred passing mappings.",
+  "files": [
+    {
+      "source": "crates/otto-server/src/run_callback.rs",
+      "sha256": "c6c3a9137b840d587f0bb6f5de8b3bd617cf30104f396f7497cf4f096457ff05",
+      "lines": 287,
+      "functions": [
+        {
+          "name": "build_payload",
+          "line": 32
+        },
+        {
+          "name": "deliver",
+          "line": 58
+        },
+        {
+          "name": "record",
+          "line": 110
+        },
+        {
+          "name": "run_fixture",
+          "line": 129
+        },
+        {
+          "name": "payload_marks_the_approval_gate",
+          "line": 177
+        },
+        {
+          "name": "payload_marks_completed_with_draft",
+          "line": 191
+        },
+        {
+          "name": "payload_carries_error_for_failed_runs",
+          "line": 204
+        },
+        {
+          "name": "seed_repo",
+          "line": 214
+        },
+        {
+          "name": "new_run",
+          "line": 228
+        },
+        {
+          "name": "deliver_records_ssrf_block_for_loopback_callback",
+          "line": 256
+        },
+        {
+          "name": "deliver_is_noop_without_callback_url",
+          "line": 277
+        }
+      ],
+      "tests": [
+        {
+          "name": "payload_marks_the_approval_gate",
+          "line": 176,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/callback_test.go",
+          "test": "TestSourceCallbackPayloadMarksApprovalGate",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "payload_marks_completed_with_draft",
+          "line": 190,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/callback_test.go",
+          "test": "TestSourceCallbackPayloadMarksCompletedWithDraft",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "payload_carries_error_for_failed_runs",
+          "line": 203,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/callback_test.go",
+          "test": "TestSourceCallbackPayloadCarriesErrorForFailedRun",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "deliver_records_ssrf_block_for_loopback_callback",
+          "line": 255,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/callback_test.go",
+          "test": "TestSourceCallbackRecordsSSRFBlockForLoopback",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "deliver_is_noop_without_callback_url",
+          "line": 276,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/callback_test.go",
+          "test": "TestSourceCallbackNoopWithoutURL",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/run_channels.rs",
+      "sha256": "75d84a98b5235279e375f230c96a6f498c4d3870c8213377c5119898d9035679",
+      "lines": 196,
+      "functions": [
+        {
+          "name": "new",
+          "line": 24
+        },
+        {
+          "name": "approval_decision",
+          "line": 31
+        },
+        {
+          "name": "run_arg",
+          "line": 42
+        },
+        {
+          "name": "handle",
+          "line": 67
+        },
+        {
+          "name": "approval_decision_parsing",
+          "line": 170
+        },
+        {
+          "name": "run_arg_extraction",
+          "line": 180
+        }
+      ],
+      "tests": [
+        {
+          "name": "approval_decision_parsing",
+          "line": 169,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/channels_test.go",
+          "test": "TestSourceChannelApprovalDecisionParsing",
+          "verification": "reports/local/runwithotto-channels-corrected-green.jsonl"
+        },
+        {
+          "name": "run_arg_extraction",
+          "line": 179,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/channels_test.go",
+          "test": "TestSourceChannelRunArgumentExtraction",
+          "verification": "reports/local/runwithotto-channels-corrected-green.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/run_context.rs",
+      "sha256": "6cc47144098ef1a3f9e3f2771874906d4cd24b4e2e09ed27dd1b62cc590cdedb",
+      "lines": 150,
+      "functions": [
+        {
+          "name": "build_packet",
+          "line": 20
+        },
+        {
+          "name": "repo",
+          "line": 72
+        },
+        {
+          "name": "run",
+          "line": 86
+        },
+        {
+          "name": "packet_includes_goal_body_and_commit_instruction",
+          "line": 134
+        }
+      ],
+      "tests": [
+        {
+          "name": "packet_includes_goal_body_and_commit_instruction",
+          "line": 133,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/source_pure_test.go",
+          "test": "TestSourceContextPacketIncludesGoalBodyAndCommitInstruction",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/run_engine.rs",
+      "sha256": "13f7356377a872edefe8dd49ee1995b483d46a1eac847e6503b4dc8ce76f3e51",
+      "lines": 1477,
+      "functions": [
+        {
+          "name": "drop",
+          "line": 54
+        },
+        {
+          "name": "new",
+          "line": 65
+        },
+        {
+          "name": "token",
+          "line": 70
+        },
+        {
+          "name": "cancel",
+          "line": 79
+        },
+        {
+          "name": "is_inflight",
+          "line": 88
+        },
+        {
+          "name": "wait_idle",
+          "line": 95
+        },
+        {
+          "name": "claim",
+          "line": 107
+        },
+        {
+          "name": "default",
+          "line": 122
+        },
+        {
+          "name": "is_e2e",
+          "line": 129
+        },
+        {
+          "name": "advance",
+          "line": 137
+        },
+        {
+          "name": "resume_after_approval",
+          "line": 178
+        },
+        {
+          "name": "run_stage",
+          "line": 183
+        },
+        {
+          "name": "stage_resolve",
+          "line": 203
+        },
+        {
+          "name": "stage_provision",
+          "line": 256
+        },
+        {
+          "name": "stage_execute",
+          "line": 280
+        },
+        {
+          "name": "execute_single_agent",
+          "line": 287
+        },
+        {
+          "name": "execute_goal_loop",
+          "line": 369
+        },
+        {
+          "name": "stage_prove",
+          "line": 461
+        },
+        {
+          "name": "stage_review",
+          "line": 512
+        },
+        {
+          "name": "stage_draft_pr",
+          "line": 583
+        },
+        {
+          "name": "no_repo",
+          "line": 632
+        },
+        {
+          "name": "reconstruct_resolved",
+          "line": 636
+        },
+        {
+          "name": "e2e_commit_note",
+          "line": 647
+        },
+        {
+          "name": "poll_review",
+          "line": 674
+        },
+        {
+          "name": "any_reviewer_finished",
+          "line": 724
+        },
+        {
+          "name": "review_is_terminal",
+          "line": 732
+        },
+        {
+          "name": "review_outcome",
+          "line": 744
+        },
+        {
+          "name": "poll_goal_loop",
+          "line": 804
+        },
+        {
+          "name": "best_effort_push",
+          "line": 830
+        },
+        {
+          "name": "after_transition",
+          "line": 856
+        },
+        {
+          "name": "fail",
+          "line": 888
+        },
+        {
+          "name": "emit",
+          "line": 923
+        },
+        {
+          "name": "project",
+          "line": 933
+        },
+        {
+          "name": "post_origin",
+          "line": 956
+        },
+        {
+          "name": "stage_message",
+          "line": 978
+        },
+        {
+          "name": "approval_prompt",
+          "line": 993
+        },
+        {
+          "name": "completion_message",
+          "line": 1019
+        },
+        {
+          "name": "review_changed",
+          "line": 1035
+        },
+        {
+          "name": "expired_review_wait_stops_its_child_before_returning_failure",
+          "line": 1046
+        },
+        {
+          "name": "cancelling_a_failed_parent_retires_its_running_review",
+          "line": 1079
+        },
+        {
+          "name": "a_rejection_is_announced_to_open_pages",
+          "line": 1151
+        },
+        {
+          "name": "review_wait_wakes_on_its_event_and_ignores_others",
+          "line": 1234
+        },
+        {
+          "name": "review_wait_falls_back_to_the_safety_recheck_and_the_deadline",
+          "line": 1262
+        },
+        {
+          "name": "review_outcome_only_trusts_done",
+          "line": 1285
+        },
+        {
+          "name": "a_review_with_no_finished_reviewer_reports_no_counts",
+          "line": 1304
+        },
+        {
+          "name": "in_flight_guard_is_exclusive",
+          "line": 1331
+        },
+        {
+          "name": "goal_loop_construction_is_valid",
+          "line": 1346
+        },
+        {
+          "name": "drop",
+          "line": 1376
+        },
+        {
+          "name": "cancel_drops_the_in_flight_stage_then_the_run_goes_idle",
+          "line": 1385
+        },
+        {
+          "name": "approval_prompt_names_the_push_and_its_remote",
+          "line": 1423
+        }
+      ],
+      "tests": [
+        {
+          "name": "expired_review_wait_stops_its_child_before_returning_failure",
+          "line": 1045,
+          "status": "unmapped"
+        },
+        {
+          "name": "cancelling_a_failed_parent_retires_its_running_review",
+          "line": 1078,
+          "status": "unmapped"
+        },
+        {
+          "name": "a_rejection_is_announced_to_open_pages",
+          "line": 1150,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/controls_test.go",
+          "test": "TestSourceRejectionIsAnnouncedToOpenPages",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "review_wait_wakes_on_its_event_and_ignores_others",
+          "line": 1233,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/review_wait_test.go",
+          "test": "TestSourceReviewWaitWakesOnlyOnOwnEvent",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "review_wait_falls_back_to_the_safety_recheck_and_the_deadline",
+          "line": 1261,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/review_wait_test.go",
+          "test": "TestSourceReviewWaitSafetyDeadlineAndClosedBus",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "review_outcome_only_trusts_done",
+          "line": 1284,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/review_wait_test.go",
+          "test": "TestSourceReviewOutcomeOnlyTrustsDone",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "a_review_with_no_finished_reviewer_reports_no_counts",
+          "line": 1303,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/review_wait_test.go",
+          "test": "TestSourceNoFinishedReviewerReportsNoCounts",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "in_flight_guard_is_exclusive",
+          "line": 1330,
+          "status": "unmapped"
+        },
+        {
+          "name": "goal_loop_construction_is_valid",
+          "line": 1345,
+          "status": "unmapped"
+        },
+        {
+          "name": "cancel_drops_the_in_flight_stage_then_the_run_goes_idle",
+          "line": 1384,
+          "status": "unmapped"
+        },
+        {
+          "name": "approval_prompt_names_the_push_and_its_remote",
+          "line": 1422,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/controls_test.go",
+          "test": "TestSourceApprovalPromptNamesPushAndRemote",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/run_notices.rs",
+      "sha256": "a8374e2a2ed87750fcaf1af3169b4f62f70b761d7fa2172b1e16c56fa3af1752",
+      "lines": 362,
+      "functions": [
+        {
+          "name": "streaks",
+          "line": 29
+        },
+        {
+          "name": "begin_streak",
+          "line": 35
+        },
+        {
+          "name": "clear_streak",
+          "line": 43
+        },
+        {
+          "name": "streak_key",
+          "line": 51
+        },
+        {
+          "name": "notify_failure",
+          "line": 70
+        },
+        {
+          "name": "post",
+          "line": 79
+        },
+        {
+          "name": "spawn_listener",
+          "line": 104
+        },
+        {
+          "name": "run_verdict",
+          "line": 150
+        },
+        {
+          "name": "approval_gate_prefix",
+          "line": 161
+        },
+        {
+          "name": "clear_approval_gates",
+          "line": 168
+        },
+        {
+          "name": "on_workflow_run",
+          "line": 174
+        },
+        {
+          "name": "loop_notice",
+          "line": 252
+        },
+        {
+          "name": "on_goal_loop",
+          "line": 261
+        },
+        {
+          "name": "clip",
+          "line": 292
+        },
+        {
+          "name": "one_notice_per_failure_streak",
+          "line": 302
+        },
+        {
+          "name": "streaks_are_per_entity",
+          "line": 313
+        },
+        {
+          "name": "workflow_events_map_to_verdicts",
+          "line": 323
+        },
+        {
+          "name": "a_settled_run_drops_its_approval_gate_keys",
+          "line": 333
+        },
+        {
+          "name": "goal_loop_statuses_worth_a_notice",
+          "line": 347
+        },
+        {
+          "name": "clip_flattens_and_truncates",
+          "line": 358
+        }
+      ],
+      "tests": [
+        {
+          "name": "one_notice_per_failure_streak",
+          "line": 301,
+          "status": "unmapped"
+        },
+        {
+          "name": "streaks_are_per_entity",
+          "line": 312,
+          "status": "unmapped"
+        },
+        {
+          "name": "workflow_events_map_to_verdicts",
+          "line": 322,
+          "status": "unmapped"
+        },
+        {
+          "name": "a_settled_run_drops_its_approval_gate_keys",
+          "line": 332,
+          "status": "unmapped"
+        },
+        {
+          "name": "goal_loop_statuses_worth_a_notice",
+          "line": 346,
+          "status": "unmapped"
+        },
+        {
+          "name": "clip_flattens_and_truncates",
+          "line": 357,
+          "status": "unmapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/run_scheduler.rs",
+      "sha256": "559a60036cc63b562b5178dc10f19efec99fa621a90d792abbc6f6ccedeefb7c",
+      "lines": 122,
+      "functions": [
+        {
+          "name": "spawn",
+          "line": 20
+        },
+        {
+          "name": "run_until_stopped",
+          "line": 26
+        },
+        {
+          "name": "recover_interrupted",
+          "line": 41
+        },
+        {
+          "name": "redrive_resumable",
+          "line": 75
+        },
+        {
+          "name": "stopping_during_run_scan_finishes_before_database_is_released",
+          "line": 101
+        }
+      ],
+      "tests": [
+        {
+          "name": "stopping_during_run_scan_finishes_before_database_is_released",
+          "line": 100,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/scheduler_test.go",
+          "test": "TestSourceSupervisorStopInterruptsBorrowedDatabaseScan",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/run_service.rs",
+      "sha256": "787e77e7ad2596b4ddab940e6c9de33a451e88388b765bb39c004bbff3780ec1",
+      "lines": 757,
+      "functions": [
+        {
+          "name": "launch",
+          "line": 33
+        },
+        {
+          "name": "determine_source",
+          "line": 127
+        },
+        {
+          "name": "default_title",
+          "line": 167
+        },
+        {
+          "name": "approve",
+          "line": 174
+        },
+        {
+          "name": "log_approval",
+          "line": 252
+        },
+        {
+          "name": "check_repo_for_run",
+          "line": 275
+        },
+        {
+          "name": "cancel",
+          "line": 311
+        },
+        {
+          "name": "open_pr_claims",
+          "line": 370
+        },
+        {
+          "name": "claim_open_pr_for_test",
+          "line": 378
+        },
+        {
+          "name": "stop_owned_work",
+          "line": 387
+        },
+        {
+          "name": "stop_run_sessions",
+          "line": 411
+        },
+        {
+          "name": "open_pr",
+          "line": 439
+        },
+        {
+          "name": "is_untracked_runtime_file",
+          "line": 566
+        },
+        {
+          "name": "check_proof_revision",
+          "line": 575
+        },
+        {
+          "name": "cancel_stops_only_the_runs_own_stage_sessions",
+          "line": 625
+        },
+        {
+          "name": "proof_gate_ignores_only_untracked_launcher_and_runtime_files",
+          "line": 689
+        },
+        {
+          "name": "untracked_agy_launcher_file_does_not_block_proof_but_a_tracked_edit_does",
+          "line": 714
+        }
+      ],
+      "tests": [
+        {
+          "name": "cancel_stops_only_the_runs_own_stage_sessions",
+          "line": 624,
+          "status": "unmapped"
+        },
+        {
+          "name": "proof_gate_ignores_only_untracked_launcher_and_runtime_files",
+          "line": 688,
+          "status": "unmapped"
+        },
+        {
+          "name": "untracked_agy_launcher_file_does_not_block_proof_but_a_tracked_edit_does",
+          "line": 713,
+          "status": "unmapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/run_sources.rs",
+      "sha256": "d23abc5dc382444c1a9fb5101e37aa00b4c12fba90a43f058e36f735bcb85537",
+      "lines": 481,
+      "functions": [
+        {
+          "name": "resolve_repo",
+          "line": 30
+        },
+        {
+          "name": "resolve_repo_any",
+          "line": 47
+        },
+        {
+          "name": "provider_for_repo",
+          "line": 98
+        },
+        {
+          "name": "resolve_source",
+          "line": 107
+        },
+        {
+          "name": "clean",
+          "line": 124
+        },
+        {
+          "name": "strip_tags",
+          "line": 139
+        },
+        {
+          "name": "issue_accounts",
+          "line": 156
+        },
+        {
+          "name": "resolve_jira",
+          "line": 210
+        },
+        {
+          "name": "resolve_confluence",
+          "line": 250
+        },
+        {
+          "name": "parse_owner_repo_num",
+          "line": 268
+        },
+        {
+          "name": "resolve_github_pr",
+          "line": 276
+        },
+        {
+          "name": "resolve_github_issue",
+          "line": 303
+        },
+        {
+          "name": "resolve_channel",
+          "line": 321
+        },
+        {
+          "name": "resolve_product_story",
+          "line": 338
+        },
+        {
+          "name": "resolve_finding",
+          "line": 357
+        },
+        {
+          "name": "resolve_test",
+          "line": 382
+        },
+        {
+          "name": "resolve_scheduled_report",
+          "line": 415
+        },
+        {
+          "name": "same_workspace",
+          "line": 439
+        },
+        {
+          "name": "strip_tags_keeps_text",
+          "line": 452
+        },
+        {
+          "name": "clean_truncates_and_redacts",
+          "line": 460
+        },
+        {
+          "name": "a_source_of_another_workspace_reads_as_missing",
+          "line": 468
+        },
+        {
+          "name": "parse_owner_repo_num_works",
+          "line": 477
+        }
+      ],
+      "tests": [
+        {
+          "name": "strip_tags_keeps_text",
+          "line": 451,
+          "status": "unmapped"
+        },
+        {
+          "name": "clean_truncates_and_redacts",
+          "line": 459,
+          "status": "unmapped"
+        },
+        {
+          "name": "a_source_of_another_workspace_reads_as_missing",
+          "line": 467,
+          "status": "unmapped"
+        },
+        {
+          "name": "parse_owner_repo_num_works",
+          "line": 476,
+          "status": "unmapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/run_workspace.rs",
+      "sha256": "ed884a38dfabf34943999157bd28b895e5b05eacfcfa01cf5518f69200b71cd7",
+      "lines": 169,
+      "functions": [
+        {
+          "name": "provision_worktree",
+          "line": 19
+        },
+        {
+          "name": "add_worktree_guarded",
+          "line": 70
+        },
+        {
+          "name": "await_provisioning",
+          "line": 89
+        },
+        {
+          "name": "remove_worktree",
+          "line": 97
+        },
+        {
+          "name": "cancel_during_a_slow_worktree_add_leaves_no_worktree",
+          "line": 112
+        }
+      ],
+      "tests": [
+        {
+          "name": "cancel_during_a_slow_worktree_add_leaves_no_worktree",
+          "line": 111,
+          "status": "unmapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-core/src/run.rs",
+      "sha256": "80f3e1de77f3b12249c39d082043b75e5eeb82ec43fd6d3dad4a2048270feb10",
+      "lines": 738,
+      "functions": [
+        {
+          "name": "as_str",
+          "line": 50
+        },
+        {
+          "name": "parse",
+          "line": 67
+        },
+        {
+          "name": "next_on_success",
+          "line": 89
+        },
+        {
+          "name": "is_terminal",
+          "line": 104
+        },
+        {
+          "name": "is_active",
+          "line": 111
+        },
+        {
+          "name": "is_resumable_on_boot",
+          "line": 121
+        },
+        {
+          "name": "as_str",
+          "line": 150
+        },
+        {
+          "name": "parse",
+          "line": 163
+        },
+        {
+          "name": "as_str",
+          "line": 191
+        },
+        {
+          "name": "parse",
+          "line": 197
+        },
+        {
+          "name": "as_str",
+          "line": 219
+        },
+        {
+          "name": "parse",
+          "line": 229
+        },
+        {
+          "name": "parse_source_ref",
+          "line": 361
+        },
+        {
+          "name": "is_jira_key",
+          "line": 425
+        },
+        {
+          "name": "parse_decision",
+          "line": 449
+        },
+        {
+          "name": "message",
+          "line": 474
+        },
+        {
+          "name": "open_pr_block_reason",
+          "line": 488
+        },
+        {
+          "name": "happy_path_ordering_is_total_and_stops_at_approval",
+          "line": 514
+        },
+        {
+          "name": "terminal_and_boot_classification",
+          "line": 547
+        },
+        {
+          "name": "status_roundtrips",
+          "line": 577
+        },
+        {
+          "name": "enum_roundtrips",
+          "line": 599
+        },
+        {
+          "name": "parse_source_ref_detects_each_kind",
+          "line": 630
+        },
+        {
+          "name": "parse_decision_accepts_synonyms_case_insensitively",
+          "line": 677
+        },
+        {
+          "name": "open_pr_gate_blocks_until_approved_and_proven",
+          "line": 690
+        },
+        {
+          "name": "open_pr_block_messages_are_stable",
+          "line": 729
+        }
+      ],
+      "tests": [
+        {
+          "name": "happy_path_ordering_is_total_and_stops_at_approval",
+          "line": 513,
+          "status": "unmapped"
+        },
+        {
+          "name": "terminal_and_boot_classification",
+          "line": 546,
+          "status": "unmapped"
+        },
+        {
+          "name": "status_roundtrips",
+          "line": 576,
+          "status": "unmapped"
+        },
+        {
+          "name": "enum_roundtrips",
+          "line": 598,
+          "status": "unmapped"
+        },
+        {
+          "name": "parse_source_ref_detects_each_kind",
+          "line": 629,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/source_pure_test.go",
+          "test": "TestSourceParseSourceRefDetectsEachKind",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "parse_decision_accepts_synonyms_case_insensitively",
+          "line": 676,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/source_pure_test.go",
+          "test": "TestSourceParseDecisionAcceptsSynonymsCaseInsensitively",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "open_pr_gate_blocks_until_approved_and_proven",
+          "line": 689,
+          "status": "unmapped"
+        },
+        {
+          "name": "open_pr_block_messages_are_stable",
+          "line": 728,
+          "status": "unmapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/runs.rs",
+      "sha256": "66fb22658bca91ab87a244a93f40078f03baba1fddfdd8059ba239cda3d4b36b",
+      "lines": 691,
+      "functions": [
+        {
+          "name": "row_to_run",
+          "line": 88
+        },
+        {
+          "name": "row_to_event",
+          "line": 139
+        },
+        {
+          "name": "new",
+          "line": 167
+        },
+        {
+          "name": "create",
+          "line": 171
+        },
+        {
+          "name": "get",
+          "line": 207
+        },
+        {
+          "name": "list_by_workspace",
+          "line": 216
+        },
+        {
+          "name": "set_status_cas",
+          "line": 232
+        },
+        {
+          "name": "set_status",
+          "line": 246
+        },
+        {
+          "name": "cancel_if_active",
+          "line": 264
+        },
+        {
+          "name": "set_error",
+          "line": 282
+        },
+        {
+          "name": "set_fields",
+          "line": 298
+        },
+        {
+          "name": "add_event",
+          "line": 358
+        },
+        {
+          "name": "list_events",
+          "line": 385
+        },
+        {
+          "name": "find_awaiting_for_thread",
+          "line": 399
+        },
+        {
+          "name": "list_resumable",
+          "line": 435
+        },
+        {
+          "name": "list_interrupted",
+          "line": 440
+        },
+        {
+          "name": "list_by_statuses",
+          "line": 443
+        },
+        {
+          "name": "mem_pool",
+          "line": 462
+        },
+        {
+          "name": "seed_ws",
+          "line": 475
+        },
+        {
+          "name": "sample",
+          "line": 489
+        },
+        {
+          "name": "create_get_roundtrip",
+          "line": 514
+        },
+        {
+          "name": "cas_blocks_stale_transition",
+          "line": 530
+        },
+        {
+          "name": "cancel_never_overwrites_a_finished_run",
+          "line": 553
+        },
+        {
+          "name": "set_error_never_overwrites_a_terminal_status",
+          "line": 577
+        },
+        {
+          "name": "set_fields_and_events",
+          "line": 595
+        },
+        {
+          "name": "find_awaiting_only_matches_awaiting",
+          "line": 634
+        },
+        {
+          "name": "resumable_vs_interrupted_partition",
+          "line": 662
+        }
+      ],
+      "tests": [
+        {
+          "name": "create_get_roundtrip",
+          "line": 513,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithottorepo/source_cases_test.go",
+          "test": "TestSourceCreateGetRoundtrip",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "cas_blocks_stale_transition",
+          "line": 529,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithottorepo/source_cases_test.go",
+          "test": "TestSourceCASBlocksStaleTransition",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "cancel_never_overwrites_a_finished_run",
+          "line": 552,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithottorepo/source_cases_test.go",
+          "test": "TestSourceCancelNeverOverwritesFinishedRun",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "set_error_never_overwrites_a_terminal_status",
+          "line": 576,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithottorepo/source_cases_test.go",
+          "test": "TestSourceSetErrorNeverOverwritesTerminalStatus",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "set_fields_and_events",
+          "line": 594,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithottorepo/source_cases_test.go",
+          "test": "TestSourceSetFieldsAndEvents",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "find_awaiting_only_matches_awaiting",
+          "line": 633,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithottorepo/source_cases_test.go",
+          "test": "TestSourceFindAwaitingOnlyMatchesAwaiting",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        },
+        {
+          "name": "resumable_vs_interrupted_partition",
+          "line": 661,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithottorepo/source_cases_test.go",
+          "test": "TestSourceResumableVersusInterruptedPartition",
+          "verification": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/routes/runs.rs",
+      "sha256": "73123d5b3f195b6fdc81e292b288d1b50f13e42ead9c4c976693162b1b8bbe33",
+      "lines": 168,
+      "functions": [
+        {
+          "name": "routes",
+          "line": 23
+        },
+        {
+          "name": "list",
+          "line": 38
+        },
+        {
+          "name": "launch",
+          "line": 53
+        },
+        {
+          "name": "detect",
+          "line": 80
+        },
+        {
+          "name": "load_for_role",
+          "line": 94
+        },
+        {
+          "name": "get_one",
+          "line": 106
+        },
+        {
+          "name": "events",
+          "line": 117
+        },
+        {
+          "name": "approve",
+          "line": 127
+        },
+        {
+          "name": "cancel",
+          "line": 147
+        },
+        {
+          "name": "open_pr",
+          "line": 159
+        }
+      ],
+      "tests": []
+    },
+    {
+      "source": "crates/otto-server/tests/unit/run_goal_outcome.rs",
+      "sha256": "a117104bdc243cc295958a00c32d0fe4cdbedffd04a50b93c59d4fb38b6591c2",
+      "lines": 53,
+      "functions": [
+        {
+          "name": "run_goal_loop_only_accepts_successful_terminal_outcome",
+          "line": 5
+        }
+      ],
+      "tests": [
+        {
+          "name": "run_goal_loop_only_accepts_successful_terminal_outcome",
+          "line": 4,
+          "status": "behavioral_port_passed_pending_independent_review",
+          "implementation": "internal/runwithotto/goal_outcome_test.go",
+          "test": "TestSourceRunGoalLoopOnlyAcceptsSuccessfulTerminalOutcome",
+          "verification": "reports/local/runwithotto-goal-outcome-source.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/tests/unit/run_pr_proof.rs",
+      "sha256": "6ba99f043571335ebc33609caec8755aab77e9cf0772fb94909df95a021fb8e2",
+      "lines": 388,
+      "functions": [
+        {
+          "name": "fixture",
+          "line": 4
+        },
+        {
+          "name": "open_pr_rechecks_live_proof_instead_of_cached_run_status",
+          "line": 71
+        },
+        {
+          "name": "git",
+          "line": 110
+        },
+        {
+          "name": "open_pr_rejects_changed_worktree_and_changed_commit_without_mutating_either",
+          "line": 126
+        },
+        {
+          "name": "provisioning_replay_preserves_base_before_worktree_side_effects",
+          "line": 246
+        },
+        {
+          "name": "opening_old_run_pack_applies_its_repositories_configured_policy",
+          "line": 315
+        }
+      ],
+      "tests": [
+        {
+          "name": "open_pr_rechecks_live_proof_instead_of_cached_run_status",
+          "line": 70,
+          "status": "see_actual_source_case_manifest_pending_independent_review",
+          "mapping": "internal/runwithotto/source-tests.json"
+        },
+        {
+          "name": "open_pr_rejects_changed_worktree_and_changed_commit_without_mutating_either",
+          "line": 125,
+          "status": "see_actual_source_case_manifest_pending_independent_review",
+          "mapping": "internal/runwithotto/source-tests.json"
+        },
+        {
+          "name": "provisioning_replay_preserves_base_before_worktree_side_effects",
+          "line": 245,
+          "status": "see_actual_source_case_manifest_pending_independent_review",
+          "mapping": "internal/runwithotto/source-tests.json"
+        },
+        {
+          "name": "opening_old_run_pack_applies_its_repositories_configured_policy",
+          "line": 314,
+          "status": "see_actual_source_case_manifest_pending_independent_review",
+          "mapping": "internal/runwithotto/source-tests.json"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/tests/unit/run_scheduler_boot.rs",
+      "sha256": "459b38138618ee54509042063e54e222cd70719e54980381cbc7b3477f566def",
+      "lines": 122,
+      "functions": [
+        {
+          "name": "live_run",
+          "line": 4
+        },
+        {
+          "name": "run_scheduler_start_waits_for_startup_recovery",
+          "line": 38
+        },
+        {
+          "name": "run_scheduler_recovery_failure_prevents_boot_admission",
+          "line": 79
+        },
+        {
+          "name": "non_critical_recovery_failures_do_not_prevent_boot",
+          "line": 95
+        }
+      ],
+      "tests": [
+        {
+          "name": "run_scheduler_start_waits_for_startup_recovery",
+          "line": 37,
+          "status": "unmapped"
+        },
+        {
+          "name": "run_scheduler_recovery_failure_prevents_boot_admission",
+          "line": 78,
+          "status": "unmapped"
+        },
+        {
+          "name": "non_critical_recovery_failures_do_not_prevent_boot",
+          "line": 94,
+          "status": "unmapped"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/workspaces/{wid}/runs"
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{wid}/runs"
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/{wid}/runs/detect"
+    },
+    {
+      "method": "GET",
+      "path": "/runs/{id}"
+    },
+    {
+      "method": "GET",
+      "path": "/runs/{id}/events"
+    },
+    {
+      "method": "POST",
+      "path": "/runs/{id}/approve"
+    },
+    {
+      "method": "POST",
+      "path": "/runs/{id}/cancel"
+    },
+    {
+      "method": "POST",
+      "path": "/runs/{id}/open-pr"
+    }
+  ],
+  "current_gaps": [
+    "actual full Run Goal-mode pipeline (single-agent complete managed/Review/Proof/approval/draft pipeline rootPASS7.790s separately evidenced)",
+    "actual parent-owned session cancellation/expired review process teardown beyond private-row/source controls",
+    "isolated source E2E commit/review fixture seam",
+    "root daemon application mount and all three whole-boot recovery source cases (NEW concrete helper source barriers privately verified separately)",
+    "full function/assertion mapping and independent whole-feature review; unmapped entries remain gaps",
+    "whole application build/resource/UI acceptance"
+  ]
+}

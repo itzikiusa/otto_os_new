@@ -1,0 +1,33 @@
+{
+  "source_sha256": "865690277b3f5b3245f4d04d6c2f7b69782f8c5852d1507c302bda8267268aa4",
+  "harness_sha256": "06e252c383b4910b07b24d58b1df09b72c39d285100916653025d7baa4a21443",
+  "slices": [
+    {
+      "name": "assembly_node_table",
+      "byte_start": 96368,
+      "byte_end_exclusive": 103595,
+      "line_start": 2342,
+      "line_end": 2549,
+      "sha256": "649bd1069e24f908504e4fc330f3d1f8263d418e4d45b132e2a2716522b26337",
+      "harness_contains_exact_bytes": true
+    },
+    {
+      "name": "interner_finish",
+      "byte_start": 104468,
+      "byte_end_exclusive": 107948,
+      "line_start": 2568,
+      "line_end": 2677,
+      "sha256": "b98da780904d1136a7f4dc73bbc15b24deaa39387a7fd8443d454e23ecb6b19c",
+      "harness_contains_exact_bytes": true
+    },
+    {
+      "name": "check_rel",
+      "byte_start": 43799,
+      "byte_end_exclusive": 44598,
+      "line_start": 1048,
+      "line_end": 1068,
+      "sha256": "f0edc9cfecd8d24adc44a4a95831bcfa93755379d450f19094e97c5cabf7090d",
+      "harness_contains_exact_bytes": true
+    }
+  ]
+}

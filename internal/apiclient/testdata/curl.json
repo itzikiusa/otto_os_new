@@ -1,0 +1,219 @@
+[
+  {
+    "Name": "simple_get",
+    "Input": "curl https://api.example.com/users",
+    "Want": {
+      "method": "GET",
+      "url": "https://api.example.com/users",
+      "auth": {
+        "type": "none"
+      },
+      "headers": [],
+      "query": [],
+      "body_mode": "none",
+      "body": ""
+    }
+  },
+  {
+    "Name": "query",
+    "Input": "curl \"https://api.example.com/search?q=rust&page=2\"",
+    "Want": {
+      "url": "https://api.example.com/search",
+      "query": [
+        {
+          "key": "q",
+          "value": "rust",
+          "enabled": true
+        },
+        {
+          "key": "page",
+          "value": "2",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "Name": "json_bearer",
+    "Input": "curl -X POST https://api.example.com/v1/items -H 'Content-Type: application/json' -H 'Authorization: Bearer abc123' -d '{\"name\":\"widget\",\"qty\":3}'",
+    "Want": {
+      "method": "POST",
+      "body_mode": "json",
+      "auth": {
+        "type": "bearer",
+        "token": "abc123"
+      },
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "Name": "data_implies_post",
+    "Input": "curl https://x.test/submit -d 'a=1&b=2'",
+    "Want": {
+      "method": "POST",
+      "body_mode": "raw",
+      "body": "a=1&b=2"
+    }
+  },
+  {
+    "Name": "urlencode",
+    "Input": "curl https://x.test/f --data-urlencode 'q=a b&c' --data-urlencode '=x/y' --data-urlencode 'plain text'",
+    "Want": {
+      "body_mode": "form",
+      "body": "q=a%20b%26c&x%2Fy&plain%20text"
+    }
+  },
+  {
+    "Name": "basic",
+    "Input": "curl -u alice:secret https://x.test/",
+    "Want": {
+      "auth": {
+        "type": "basic",
+        "username": "alice",
+        "password": "secret"
+      }
+    }
+  },
+  {
+    "Name": "get_data",
+    "Input": "curl -G https://x.test/search -d q=rust -d n=10",
+    "Want": {
+      "method": "GET",
+      "body_mode": "none",
+      "query": [
+        {
+          "key": "q",
+          "value": "rust",
+          "enabled": true
+        },
+        {
+          "key": "n",
+          "value": "10",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "Name": "ansi_c",
+    "Input": "curl https://x.test/ -H $'X-Token: a\\tb'",
+    "Want": {
+      "headers": [
+        {
+          "key": "X-Token",
+          "value": "a\tb",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "Name": "attached",
+    "Input": "curl -XPUT -HAccept:text/plain -ualice:pw -d'{\"a\":1}' https://x.test/a",
+    "Want": {
+      "method": "PUT",
+      "headers": [
+        {
+          "key": "Accept",
+          "value": "text/plain",
+          "enabled": true
+        }
+      ],
+      "body_mode": "json",
+      "auth": {
+        "type": "basic",
+        "username": "alice",
+        "password": "pw"
+      }
+    }
+  },
+  {
+    "Name": "ignored_value_flags",
+    "Input": "curl --cacert ca.pem --resolve x.test:443:1.2.3.4 --retry 3 -c jar.txt --max-redirs 5 -sSL --compressed https://x.test/ok",
+    "Want": {
+      "url": "https://x.test/ok",
+      "method": "GET"
+    }
+  },
+  {
+    "Name": "multipart",
+    "Input": "curl https://x.test/upload -H 'Content-Type: multipart/form-data' -F 'title=Hello world' -F 'file=@/tmp/pics/cat.png;type=image/png' --form-string 'raw=@not-a-file'",
+    "Want": {
+      "method": "POST",
+      "headers": [],
+      "body_mode": "multipart"
+    }
+  },
+  {
+    "Name": "json_flag",
+    "Input": "curl --json '{\"q\":1}' https://x.test/j",
+    "Want": {
+      "body": "{\"q\":1}",
+      "body_mode": "json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json",
+          "enabled": true
+        },
+        {
+          "key": "Accept",
+          "value": "application/json",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "Name": "convenience",
+    "Input": "curl -I -A 'otto/1' -e https://ref.test -b 'sid=1; theme=dark' --oauth2-bearer tok123 https://x.test/",
+    "Want": {
+      "method": "HEAD",
+      "auth": {
+        "type": "bearer",
+        "token": "tok123"
+      },
+      "headers": [
+        {
+          "key": "User-Agent",
+          "value": "otto/1",
+          "enabled": true
+        },
+        {
+          "key": "Referer",
+          "value": "https://ref.test",
+          "enabled": true
+        },
+        {
+          "key": "Cookie",
+          "value": "sid=1; theme=dark",
+          "enabled": true
+        }
+      ]
+    }
+  },
+  {
+    "Name": "cookie_file",
+    "Input": "curl -b cookies.txt https://x.test/",
+    "Want": {
+      "headers": []
+    }
+  },
+  {
+    "Name": "basic_header",
+    "Input": "curl https://x.test/ -H 'Authorization: Basic dXNlcjpwYXNz'",
+    "Want": {
+      "auth": {
+        "type": "basic",
+        "username": "user",
+        "password": "pass"
+      }
+    }
+  }
+]

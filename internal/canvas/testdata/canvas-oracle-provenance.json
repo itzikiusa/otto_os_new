@@ -1,0 +1,208 @@
+{
+  "source_pin": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "harness": "internal/serdejson/testdata/oracle/src/bin/canvas_pure.rs",
+  "harness_sha256": "38e51e861c0de27e6ae5bdbda4acbef6feeb3b530d9750ed0de4c41dc5993ec5",
+  "modules": [
+    {
+      "source_path": "crates/otto-canvas/src/types.rs",
+      "sha256": "84c60a81025108eda9c1cab9779fc379b54a614836684573d30c68c6a1826c26"
+    },
+    {
+      "source_path": "crates/otto-design/src/format/excalidraw.rs",
+      "sha256": "66eb18bf97c29add23cae3cc4cb77384e15c7c90eea036ae8b34c478c54fa06f"
+    },
+    {
+      "source_path": "crates/otto-core/src/text.rs",
+      "sha256": "8939f3ebe8dc34432114e867b99021ae0df6284d4eee141bd6c3766c1e9bf896"
+    },
+    {
+      "source_path": "crates/otto-agent-run/src/fence.rs",
+      "sha256": "abfecbe2a762d3e1ad1622d532ea06a5b89a119564019d20ac8012e61751a38c"
+    }
+  ],
+  "slices": [
+    {
+      "label": "AssistResult",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 3180,
+      "end_byte": 4162,
+      "start_line": 68,
+      "end_line": 88,
+      "slice_sha256": "c329699be3e22deeb4dfbbd190b6fc3b2232e7928294b3009c304d214f2c5a6c"
+    },
+    {
+      "label": "doc_format",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 24656,
+      "end_byte": 24876,
+      "start_line": 624,
+      "end_line": 630,
+      "slice_sha256": "30050176b33aa696be3339a884e0025ba2d395fa24296777b70e56fdb6d93828"
+    },
+    {
+      "label": "current_source",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 24958,
+      "end_byte": 25194,
+      "start_line": 633,
+      "end_line": 639,
+      "slice_sha256": "99492d5cb967c73698af5853335851a8e232bad90765fd6063a1baec48bd5d92"
+    },
+    {
+      "label": "base_source",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 25249,
+      "end_byte": 25588,
+      "start_line": 642,
+      "end_line": 651,
+      "slice_sha256": "41a1f233e60d1d42854462d3e35007e1dee68f8d44a472f68b7143dcde27e4c3"
+    },
+    {
+      "label": "file_name",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 25647,
+      "end_byte": 25817,
+      "start_line": 654,
+      "end_line": 660,
+      "slice_sha256": "5cd2f9999546709a767c9893f8a9f50c5a1549e155171fd43bfbca6723be29d0"
+    },
+    {
+      "label": "build_doc",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 26090,
+      "end_byte": 26540,
+      "start_line": 666,
+      "end_line": 677,
+      "slice_sha256": "e0126f67f7269e216b8f10e6d4cabf8ee97265aedf2e184367221925848a4737"
+    },
+    {
+      "label": "inline_source",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 26800,
+      "end_byte": 27058,
+      "start_line": 684,
+      "end_line": 693,
+      "slice_sha256": "a54fd461a7c683fc4d747433b5051211da1f1ae7a6110d48b637e260aaeff98d"
+    },
+    {
+      "label": "result_for",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 29201,
+      "end_byte": 29598,
+      "start_line": 751,
+      "end_line": 763,
+      "slice_sha256": "97cc05b6f161a31ea32f3a3e3aeeee52e7432ad072780e7cb2fc1b102196940f"
+    },
+    {
+      "label": "build_assist_prompt",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 29964,
+      "end_byte": 36689,
+      "start_line": 771,
+      "end_line": 864,
+      "slice_sha256": "cc479430a5faca92c1a0f37e65ba011ce4cf4f4b39328beb2416df0c46503c39"
+    },
+    {
+      "label": "parse_assist",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 36924,
+      "end_byte": 38699,
+      "start_line": 869,
+      "end_line": 925,
+      "slice_sha256": "d955a9cbe950ed9b64b817ec6a626943ed9a95772333b5bc4b0afca2775a963d"
+    },
+    {
+      "label": "prose_before_fence",
+      "source_path": "crates/otto-canvas/src/assist.rs",
+      "source_sha256": "5b731b14574e102b7310722e445e94ef3575308c62725950c9a8597927fd115f",
+      "start_byte": 38776,
+      "end_byte": 39022,
+      "start_line": 928,
+      "end_line": 936,
+      "slice_sha256": "b2dd5f0e044779803e1ef5712466e41edec3c2ca1c8fa744df58b32eaea2ee37"
+    },
+    {
+      "label": "ExtFile",
+      "source_path": "crates/otto-state/src/canvas.rs",
+      "source_sha256": "e9633685ead02de8739fe81b31ad3a8ae051c5a2d81f44edf83671ae109fb255",
+      "start_byte": 35213,
+      "end_byte": 35291,
+      "start_line": 891,
+      "end_line": 895,
+      "slice_sha256": "4c62e7e10704f5ea134ab9ade81d5781c8844e06a2dca42cd5b33b9efff867f3"
+    },
+    {
+      "label": "Externalized",
+      "source_path": "crates/otto-state/src/canvas.rs",
+      "source_sha256": "e9633685ead02de8739fe81b31ad3a8ae051c5a2d81f44edf83671ae109fb255",
+      "start_byte": 35293,
+      "end_byte": 35485,
+      "start_line": 897,
+      "end_line": 903,
+      "slice_sha256": "5e04328656854930289bcec3d7908d9784303d754d3c22685d49006684b5b292"
+    },
+    {
+      "label": "has_inline_files",
+      "source_path": "crates/otto-state/src/canvas.rs",
+      "source_sha256": "e9633685ead02de8739fe81b31ad3a8ae051c5a2d81f44edf83671ae109fb255",
+      "start_byte": 35641,
+      "end_byte": 35853,
+      "start_line": 907,
+      "end_line": 912,
+      "slice_sha256": "78dda99e3fcda088e3a8857df2dd423a0c83abfe9a094e79df364c77bd552fdb"
+    },
+    {
+      "label": "scan_refs",
+      "source_path": "crates/otto-state/src/canvas.rs",
+      "source_sha256": "e9633685ead02de8739fe81b31ad3a8ae051c5a2d81f44edf83671ae109fb255",
+      "start_byte": 35954,
+      "end_byte": 36292,
+      "start_line": 916,
+      "end_line": 926,
+      "slice_sha256": "c403ee4a9b15e2d0657ad28e565b044a35dae7212bae5e434289ad9cce26ef81"
+    },
+    {
+      "label": "externalize_files",
+      "source_path": "crates/otto-state/src/canvas.rs",
+      "source_sha256": "e9633685ead02de8739fe81b31ad3a8ae051c5a2d81f44edf83671ae109fb255",
+      "start_byte": 39107,
+      "end_byte": 41227,
+      "start_line": 1011,
+      "end_line": 1076,
+      "slice_sha256": "29612ba2928c2ac16657be8b21b49e9b04b8553fe78bcd206b06f833eb3c5cec"
+    },
+    {
+      "label": "rehydrate_files",
+      "source_path": "crates/otto-state/src/canvas.rs",
+      "source_sha256": "e9633685ead02de8739fe81b31ad3a8ae051c5a2d81f44edf83671ae109fb255",
+      "start_byte": 41381,
+      "end_byte": 42512,
+      "start_line": 1080,
+      "end_line": 1107,
+      "slice_sha256": "f3864ae4bd9d142689d6d37fde1bfdc5ec474e59a3545a6bbaabe574bf7f632c"
+    }
+  ],
+  "manually_declared_constants": {
+    "INLINE_SOURCE_MAX": 12000,
+    "FILE_REF_PREFIX": "otto-canvas-file:"
+  },
+  "dependencies": "Existing fixture target already has serde1.0.229 derive, serde_json1.0.151 preserve_order+raw_value, sha2=0.11.0, hex0.4.3. No manifest change/new dependency required. Production ordering must retain preserve_order unification.",
+  "execution_status": "Coordinator actual offline compile passed1.24s after wrapper-only String conversion;61 actual source outputs captured. Original17source slices/modules verified. Go differential first RED9cases, then all61 GREEN1.511s focused race; no source application/profile execution.",
+  "review": "Byte/slice extraction authored here; independent review pending. Wrapper constructs outputs without application/DB/filesystem/session services.",
+  "inputs_path": "internal/canvas/testdata/canvas-pure-inputs.json",
+  "input_sha256": "d475555ed4b26f558e7a55aa536b06f0cbf14ad9329be4d2dd72e9e4263676f7",
+  "input_cases": 61,
+  "source_output_path": "internal/canvas/testdata/canvas-pure-source.json",
+  "source_output_sha256": "fd4894c40cdad6ecf84a23e529486c9edff0efaa5ac74681f138851186ae5cbe",
+  "initial_harness_error": "Original result_for note wrapper passed &str for String; coordinator build RED reported at canvas_pure.rs402, corrected .to_owned only; no domain/source mismatch claimed for that wrapper error."
+}

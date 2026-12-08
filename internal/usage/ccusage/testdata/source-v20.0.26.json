@@ -1,0 +1,10 @@
+{"daily":[{"agent":"all","cacheCreationTokens":25245942,
+        "cacheReadTokens":581555584,"inputTokens":9758414,"metadata":{"agents":["claude","codex","hermes"]},
+        "modelBreakdowns":[{"cacheCreationTokens":25245942,"cacheReadTokens":451398656,"cost":260.93,
+        "inputTokens":4628,"modelName":"claude-opus-5-5","outputTokens":1870352},
+        {"cacheCreationTokens":0,"cacheReadTokens":130156928,"cost":22.86,"inputTokens":9753786,
+        "modelName":"gpt-6.1-sol","outputTokens":589168}],"modelsUsed":["claude-opus-5-5","gpt-6.1-sol"],
+        "outputTokens":2459520,"period":"2026-10-02","totalCost":283.79,"totalTokens":619053643},
+        {"date":"2026-10-03","inputTokens":10,"outputTokens":20,"cacheReadTokens":0,
+        "cacheCreationTokens":0,"totalCost":0.5}],
+        "totals":{"inputTokens":9758424}}

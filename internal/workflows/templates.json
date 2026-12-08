@@ -1,0 +1,919 @@
+[
+  {
+    "id": "write-tests",
+    "name": "Write tests for a story",
+    "description": "Read the story & search references → write tests → multi-agent review-iterate until the score passes the threshold → open the PR automatically on pass (the review IS the approval). Provide repo_id (and base) in the run input.",
+    "instructions": "",
+    "icon": "check-square",
+    "graph": {
+      "nodes": [
+        {
+          "id": "trigger",
+          "kind": "manual_trigger",
+          "name": "Start",
+          "x": 40.0,
+          "y": 80.0,
+          "params": null
+        },
+        {
+          "id": "prepare",
+          "kind": "agent_prompt",
+          "name": "Prepare relevant info",
+          "x": 300.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "You are preparing context to WRITE TESTS.\n\nFrom the input data, read the Jira ticket (if any), the working directory, and every 'relevant_info' path, plus the message and goals. Search the codebase for references. Produce a single consolidated brief: scope, where the code lives, acceptance criteria, and the goals to satisfy. This brief is passed to the following steps."
+          }
+        },
+        {
+          "id": "implement",
+          "kind": "agent_prompt",
+          "name": "Write tests",
+          "x": 600.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Using the brief, implement comprehensive tests (happy path, meaningful validations, realistic errors). Run the suite and make them pass."
+          }
+        },
+        {
+          "id": "iterate",
+          "kind": "loop",
+          "name": "Review → fix until passing",
+          "x": 900.0,
+          "y": 80.0,
+          "params": {
+            "max_iterations": 3,
+            "until": "steps.review.passed == true",
+            "steps": [
+              {
+                "kind": "review_run",
+                "name": "review",
+                "params": {
+                  "threshold": 80,
+                  "reviewers": [
+                    {
+                      "lens": "correctness-review",
+                      "providers": [
+                        "claude",
+                        "codex"
+                      ]
+                    },
+                    {
+                      "lens": "test-review",
+                      "providers": [
+                        "claude"
+                      ]
+                    }
+                  ],
+                  "summarizer": {
+                    "provider": "claude"
+                  },
+                  "scoring": {
+                    "bug": 10,
+                    "warn": 5,
+                    "info": 1
+                  }
+                }
+              },
+              {
+                "kind": "agent_prompt",
+                "name": "fix",
+                "params": {
+                  "prompt": "You are given the latest code review in the input (its findings, score, and `passed`). If `passed` is true or there are no findings, make NO changes. Otherwise address EVERY finding and make all tests pass while satisfying the goals."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "pr",
+          "kind": "git_pr",
+          "name": "Open PR (on pass)",
+          "x": 1300.0,
+          "y": 80.0,
+          "params": {
+            "open": true
+          }
+        },
+        {
+          "id": "improve",
+          "kind": "self_improve",
+          "name": "Offer improvements",
+          "x": 1300.0,
+          "y": 300.0,
+          "params": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-prepare",
+          "source": "trigger",
+          "target": "prepare"
+        },
+        {
+          "id": "prepare-implement",
+          "source": "prepare",
+          "target": "implement"
+        },
+        {
+          "id": "implement-iterate",
+          "source": "implement",
+          "target": "iterate"
+        },
+        {
+          "id": "iterate-pr",
+          "source": "iterate",
+          "target": "pr",
+          "condition": "output.satisfied == true"
+        },
+        {
+          "id": "iterate-improve",
+          "source": "iterate",
+          "target": "improve"
+        }
+      ]
+    }
+  },
+  {
+    "id": "implement-feature",
+    "name": "Implement a feature from a story",
+    "description": "Analyze the story → search references → implement → tests → multi-agent review-iterate until passing → open the PR automatically on pass (the review IS the approval). Provide repo_id and story_id in the run input.",
+    "instructions": "",
+    "icon": "command",
+    "graph": {
+      "nodes": [
+        {
+          "id": "trigger",
+          "kind": "manual_trigger",
+          "name": "Start",
+          "x": 40.0,
+          "y": 80.0,
+          "params": null
+        },
+        {
+          "id": "analyze",
+          "kind": "product_analyze",
+          "name": "Analyze story",
+          "x": 300.0,
+          "y": 80.0,
+          "params": null
+        },
+        {
+          "id": "prepare",
+          "kind": "agent_prompt",
+          "name": "Prepare relevant info",
+          "x": 600.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "You are preparing context to IMPLEMENT a feature.\n\nFrom the input data, read the Jira ticket (if any), the working directory, and every 'relevant_info' path, plus the message and goals. Search the codebase for references. Produce a single consolidated brief: scope, where the code lives, acceptance criteria, and the goals to satisfy. This brief is passed to the following steps."
+          }
+        },
+        {
+          "id": "implement",
+          "kind": "agent_prompt",
+          "name": "Implement",
+          "x": 900.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Using the analysis + brief, implement the feature and its tests. Run the suite and make it pass."
+          }
+        },
+        {
+          "id": "iterate",
+          "kind": "loop",
+          "name": "Review → fix until passing",
+          "x": 1200.0,
+          "y": 80.0,
+          "params": {
+            "max_iterations": 4,
+            "until": "steps.review.passed == true",
+            "steps": [
+              {
+                "kind": "review_run",
+                "name": "review",
+                "params": {
+                  "threshold": 80,
+                  "reviewers": [
+                    {
+                      "lens": "correctness-review",
+                      "providers": [
+                        "claude",
+                        "codex"
+                      ]
+                    },
+                    {
+                      "lens": "security-review",
+                      "providers": [
+                        "codex"
+                      ]
+                    },
+                    {
+                      "lens": "test-review",
+                      "providers": [
+                        "claude"
+                      ]
+                    }
+                  ],
+                  "summarizer": {
+                    "provider": "claude"
+                  },
+                  "scoring": {
+                    "bug": 10,
+                    "warn": 5,
+                    "info": 1
+                  }
+                }
+              },
+              {
+                "kind": "agent_prompt",
+                "name": "fix",
+                "params": {
+                  "prompt": "You are given the latest code review in the input (its findings, score, and `passed`). If `passed` is true or there are no findings, make NO changes. Otherwise address EVERY finding and make all tests pass while satisfying the goals."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "pr",
+          "kind": "git_pr",
+          "name": "Open PR (on pass)",
+          "x": 1600.0,
+          "y": 80.0,
+          "params": {
+            "open": true
+          }
+        },
+        {
+          "id": "improve",
+          "kind": "self_improve",
+          "name": "Offer improvements",
+          "x": 1600.0,
+          "y": 300.0,
+          "params": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-analyze",
+          "source": "trigger",
+          "target": "analyze"
+        },
+        {
+          "id": "analyze-prepare",
+          "source": "analyze",
+          "target": "prepare"
+        },
+        {
+          "id": "prepare-implement",
+          "source": "prepare",
+          "target": "implement"
+        },
+        {
+          "id": "implement-iterate",
+          "source": "implement",
+          "target": "iterate"
+        },
+        {
+          "id": "iterate-pr",
+          "source": "iterate",
+          "target": "pr",
+          "condition": "output.satisfied == true"
+        },
+        {
+          "id": "iterate-improve",
+          "source": "iterate",
+          "target": "improve"
+        }
+      ]
+    }
+  },
+  {
+    "id": "po-lifecycle",
+    "name": "PO discovery → RFC/Jira",
+    "description": "Discovery → diagram → review → refine → publication preview → human approval → publish. Before running, configure story_id on Refine and Preview, and account plus Confluence space (or Jira project) on Preview. Publication only follows approval of that exact preview.",
+    "instructions": "",
+    "icon": "compass",
+    "graph": {
+      "nodes": [
+        {
+          "id": "trigger",
+          "kind": "manual_trigger",
+          "name": "Start",
+          "x": 40.0,
+          "y": 80.0,
+          "params": null
+        },
+        {
+          "id": "discovery",
+          "kind": "agent_prompt",
+          "name": "Discovery draft",
+          "x": 300.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Expand the idea/message in the input into a structured product draft: problem, target users, value, scope, out-of-scope, risks, and open questions."
+          }
+        },
+        {
+          "id": "diagram",
+          "kind": "canvas",
+          "name": "Diagram",
+          "x": 600.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Diagram the proposed solution flow described above.",
+            "mode": "mermaid"
+          }
+        },
+        {
+          "id": "review1",
+          "kind": "human_approval",
+          "name": "Review discovery + diagram",
+          "x": 900.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Review the discovery draft and the diagram."
+          }
+        },
+        {
+          "id": "refine",
+          "kind": "product_rewrite",
+          "name": "Refine + attach info",
+          "x": 1200.0,
+          "y": 80.0,
+          "params": {
+            "persist": true
+          }
+        },
+        {
+          "id": "preview",
+          "kind": "product_publish",
+          "name": "Preview — configure account/destination",
+          "x": 1500.0,
+          "y": 80.0,
+          "params": {
+            "kind": "rfc",
+            "dry_run": true
+          }
+        },
+        {
+          "id": "review2",
+          "kind": "human_approval",
+          "name": "Review publication content and destination",
+          "x": 1800.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Review the full publication title, content, account and destination. Approve to publish this snapshot."
+          }
+        },
+        {
+          "id": "publish",
+          "kind": "product_publish",
+          "name": "Publish approved snapshot",
+          "x": 2100.0,
+          "y": 80.0,
+          "params": {
+            "dry_run": false
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-discovery",
+          "source": "trigger",
+          "target": "discovery"
+        },
+        {
+          "id": "discovery-diagram",
+          "source": "discovery",
+          "target": "diagram"
+        },
+        {
+          "id": "diagram-review1",
+          "source": "diagram",
+          "target": "review1"
+        },
+        {
+          "id": "review1-refine",
+          "source": "review1",
+          "target": "refine"
+        },
+        {
+          "id": "refine-preview",
+          "source": "refine",
+          "target": "preview"
+        },
+        {
+          "id": "preview-review2",
+          "source": "preview",
+          "target": "review2"
+        },
+        {
+          "id": "review2-publish",
+          "source": "review2",
+          "target": "publish"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ui-test-authoring",
+    "name": "UI test authoring",
+    "description": "Story → app-fetched Jira context → write UI tests → review-fix loop until green → PR on pass → final report. Bind a Slack channel or run with a prompt.",
+    "instructions": "# Standing instructions — UI test authoring\n- Tests are Playwright specs; follow the repo's existing spec layout and naming.\n- Never sleep-poll; use Playwright auto-waiting and web-first assertions.\n- Selectors: prefer role/test-id selectors over CSS/text.\n- Each spec must be independently runnable and idempotent.\n- Run ONLY the specs you created or changed — never the full suite.\n- If a jira-<KEY>.md exists in the context dir, it is the requirements source of truth.\n- Write your step handoff file before finishing (path given in your prompt).",
+    "icon": "check-square",
+    "graph": {
+      "nodes": [
+        {
+          "id": "trigger",
+          "kind": "manual_trigger",
+          "name": "Start",
+          "x": 40.0,
+          "y": 80.0,
+          "params": null
+        },
+        {
+          "id": "prep",
+          "kind": "prepare_context",
+          "name": "Prepare relevant data",
+          "x": 300.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Analyze the story and the codebase. If a jira-<KEY>.md file exists in the context directory it is the source of truth for requirements — read it fully (description AND comments). Produce a test plan: what to cover, where the tests live, exact conventions to follow per instructions.md."
+          }
+        },
+        {
+          "id": "implement",
+          "kind": "agent_prompt",
+          "name": "Write UI tests",
+          "x": 600.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Write the UI tests per the test plan, following instructions.md by the letter. Run only the specs you created/changed and make them pass."
+          }
+        },
+        {
+          "id": "iterate",
+          "kind": "loop",
+          "name": "Review → fix until passing",
+          "x": 900.0,
+          "y": 80.0,
+          "params": {
+            "max_iterations": 3,
+            "until": "steps.review.passed == true",
+            "steps": [
+              {
+                "kind": "review_run",
+                "name": "review",
+                "params": {
+                  "threshold": 80,
+                  "reviewers": [
+                    {
+                      "lens": "correctness-review",
+                      "providers": [
+                        "claude"
+                      ]
+                    },
+                    {
+                      "lens": "test-review",
+                      "providers": [
+                        "claude"
+                      ]
+                    }
+                  ],
+                  "summarizer": {
+                    "provider": "claude"
+                  },
+                  "scoring": {
+                    "bug": 10,
+                    "warn": 5,
+                    "info": 1
+                  }
+                }
+              },
+              {
+                "kind": "agent_prompt",
+                "name": "fix",
+                "params": {
+                  "prompt": "You are given the latest code review in the input (its findings, score, and `passed`). If `passed` is true or there are no findings, make NO changes. Otherwise address EVERY finding and make all tests pass while satisfying the goals."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "pr",
+          "kind": "git_pr",
+          "name": "Open PR (on pass)",
+          "x": 1300.0,
+          "y": 80.0,
+          "params": {
+            "open": true
+          }
+        },
+        {
+          "id": "report",
+          "kind": "agent_prompt",
+          "name": "Final report",
+          "x": 1600.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Write the final run report: what was requested, what was implemented (files/specs), the final suite result, and PR links from the input if present. If the review loop did not pass, state exactly what is still failing. This report is the run's final output."
+          }
+        },
+        {
+          "id": "improve",
+          "kind": "self_improve",
+          "name": "Offer improvements",
+          "x": 1300.0,
+          "y": 300.0,
+          "params": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-prep",
+          "source": "trigger",
+          "target": "prep"
+        },
+        {
+          "id": "prep-implement",
+          "source": "prep",
+          "target": "implement"
+        },
+        {
+          "id": "implement-iterate",
+          "source": "implement",
+          "target": "iterate"
+        },
+        {
+          "id": "iterate-pr",
+          "source": "iterate",
+          "target": "pr",
+          "condition": "output.satisfied == true"
+        },
+        {
+          "id": "pr-report",
+          "source": "pr",
+          "target": "report"
+        },
+        {
+          "id": "iterate-report",
+          "source": "iterate",
+          "target": "report"
+        },
+        {
+          "id": "iterate-improve",
+          "source": "iterate",
+          "target": "improve"
+        }
+      ]
+    }
+  },
+  {
+    "id": "api-acceptance-test-authoring",
+    "name": "API acceptance test authoring",
+    "description": "Story → app-fetched Jira context → write API acceptance tests → review-fix loop until green → PR on pass → final report. Bind a Slack channel or run with a prompt.",
+    "instructions": "# Standing instructions — API acceptance test authoring\n- Follow the acceptance-test framework's two layers strictly: Gateway APIs for player-behavior flows, ServiceLocator for internal service features.\n- Keep API-call code and validation/assertion code in their designated layers.\n- Reuse existing player-creation / balance helpers; never duplicate setup utilities.\n- Tests must be independently runnable and leave no dirty state.\n- Run ONLY the tests you created or changed — never the full suite.\n- If a jira-<KEY>.md exists in the context dir, it is the requirements source of truth.\n- Write your step handoff file before finishing (path given in your prompt).",
+    "icon": "send",
+    "graph": {
+      "nodes": [
+        {
+          "id": "trigger",
+          "kind": "manual_trigger",
+          "name": "Start",
+          "x": 40.0,
+          "y": 80.0,
+          "params": null
+        },
+        {
+          "id": "prep",
+          "kind": "prepare_context",
+          "name": "Prepare relevant data",
+          "x": 300.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Analyze the story and the codebase. If a jira-<KEY>.md file exists in the context directory it is the source of truth for requirements — read it fully (description AND comments). Produce a test plan: what to cover, where the tests live, exact conventions to follow per instructions.md."
+          }
+        },
+        {
+          "id": "implement",
+          "kind": "agent_prompt",
+          "name": "Write API acceptance tests",
+          "x": 600.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Write the API acceptance tests per the test plan, following instructions.md by the letter. Run only the specs you created/changed and make them pass."
+          }
+        },
+        {
+          "id": "iterate",
+          "kind": "loop",
+          "name": "Review → fix until passing",
+          "x": 900.0,
+          "y": 80.0,
+          "params": {
+            "max_iterations": 3,
+            "until": "steps.review.passed == true",
+            "steps": [
+              {
+                "kind": "review_run",
+                "name": "review",
+                "params": {
+                  "threshold": 80,
+                  "reviewers": [
+                    {
+                      "lens": "correctness-review",
+                      "providers": [
+                        "claude"
+                      ]
+                    },
+                    {
+                      "lens": "test-review",
+                      "providers": [
+                        "claude"
+                      ]
+                    }
+                  ],
+                  "summarizer": {
+                    "provider": "claude"
+                  },
+                  "scoring": {
+                    "bug": 10,
+                    "warn": 5,
+                    "info": 1
+                  }
+                }
+              },
+              {
+                "kind": "agent_prompt",
+                "name": "fix",
+                "params": {
+                  "prompt": "You are given the latest code review in the input (its findings, score, and `passed`). If `passed` is true or there are no findings, make NO changes. Otherwise address EVERY finding and make all tests pass while satisfying the goals."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "pr",
+          "kind": "git_pr",
+          "name": "Open PR (on pass)",
+          "x": 1300.0,
+          "y": 80.0,
+          "params": {
+            "open": true
+          }
+        },
+        {
+          "id": "report",
+          "kind": "agent_prompt",
+          "name": "Final report",
+          "x": 1600.0,
+          "y": 80.0,
+          "params": {
+            "prompt": "Write the final run report: what was requested, what was implemented (files/specs), the final suite result, and PR links from the input if present. If the review loop did not pass, state exactly what is still failing. This report is the run's final output."
+          }
+        },
+        {
+          "id": "improve",
+          "kind": "self_improve",
+          "name": "Offer improvements",
+          "x": 1300.0,
+          "y": 300.0,
+          "params": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-prep",
+          "source": "trigger",
+          "target": "prep"
+        },
+        {
+          "id": "prep-implement",
+          "source": "prep",
+          "target": "implement"
+        },
+        {
+          "id": "implement-iterate",
+          "source": "implement",
+          "target": "iterate"
+        },
+        {
+          "id": "iterate-pr",
+          "source": "iterate",
+          "target": "pr",
+          "condition": "output.satisfied == true"
+        },
+        {
+          "id": "pr-report",
+          "source": "pr",
+          "target": "report"
+        },
+        {
+          "id": "iterate-report",
+          "source": "iterate",
+          "target": "report"
+        },
+        {
+          "id": "iterate-improve",
+          "source": "iterate",
+          "target": "improve"
+        }
+      ]
+    }
+  },
+  {
+    "id": "game-slots",
+    "name": "Slots game",
+    "description": "5×3 slot machine: agent designs the paytable & RTP, then the engine assembles and verifies it.",
+    "instructions": "",
+    "icon": "grid",
+    "graph": {
+      "nodes": [
+        {
+          "id": "trigger",
+          "kind": "manual_trigger",
+          "name": "Start",
+          "x": 40.0,
+          "y": 70.0,
+          "params": null
+        },
+        {
+          "id": "design",
+          "kind": "agent_prompt",
+          "name": "Design game",
+          "x": 320.0,
+          "y": 70.0,
+          "params": {
+            "prompt": "Design a 5x3 slot game for the given theme: reel symbols, paytable, win lines, RTP ~96%, volatility, and a bonus feature. Return a structured spec."
+          }
+        },
+        {
+          "id": "game",
+          "kind": "game_engine",
+          "name": "Build game",
+          "x": 600.0,
+          "y": 70.0,
+          "params": {
+            "game": "slots"
+          }
+        },
+        {
+          "id": "verify",
+          "kind": "verifier",
+          "name": "Verify",
+          "x": 880.0,
+          "y": 70.0,
+          "params": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-design",
+          "source": "trigger",
+          "target": "design"
+        },
+        {
+          "id": "design-game",
+          "source": "design",
+          "target": "game"
+        },
+        {
+          "id": "game-verify",
+          "source": "game",
+          "target": "verify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "game-crash",
+    "name": "Crash game (Aviator style)",
+    "description": "Aviator-style crash game: agent designs the multiplier curve & provably-fair RNG, then build & verify.",
+    "instructions": "",
+    "icon": "zap",
+    "graph": {
+      "nodes": [
+        {
+          "id": "trigger",
+          "kind": "manual_trigger",
+          "name": "Start",
+          "x": 40.0,
+          "y": 70.0,
+          "params": null
+        },
+        {
+          "id": "design",
+          "kind": "agent_prompt",
+          "name": "Design game",
+          "x": 320.0,
+          "y": 70.0,
+          "params": {
+            "prompt": "Design an aviator-style crash game: the multiplier growth curve, a provably-fair RNG seed/commit scheme, auto-cashout rules, house edge ~3%, and max multiplier. Return a structured spec."
+          }
+        },
+        {
+          "id": "game",
+          "kind": "game_engine",
+          "name": "Build game",
+          "x": 600.0,
+          "y": 70.0,
+          "params": {
+            "game": "crash"
+          }
+        },
+        {
+          "id": "verify",
+          "kind": "verifier",
+          "name": "Verify",
+          "x": 880.0,
+          "y": 70.0,
+          "params": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-design",
+          "source": "trigger",
+          "target": "design"
+        },
+        {
+          "id": "design-game",
+          "source": "design",
+          "target": "game"
+        },
+        {
+          "id": "game-verify",
+          "source": "game",
+          "target": "verify"
+        }
+      ]
+    }
+  },
+  {
+    "id": "game-scratch",
+    "name": "Scratch card",
+    "description": "Scratch-card game: agent designs prize tiers & win probabilities, then build & verify.",
+    "instructions": "",
+    "icon": "ticket",
+    "graph": {
+      "nodes": [
+        {
+          "id": "trigger",
+          "kind": "manual_trigger",
+          "name": "Start",
+          "x": 40.0,
+          "y": 70.0,
+          "params": null
+        },
+        {
+          "id": "design",
+          "kind": "agent_prompt",
+          "name": "Design game",
+          "x": 320.0,
+          "y": 70.0,
+          "params": {
+            "prompt": "Design a scratch-card game: prize tiers and their win probabilities, panel layout, reveal mechanic, and RTP ~95%. Return a structured spec."
+          }
+        },
+        {
+          "id": "game",
+          "kind": "game_engine",
+          "name": "Build game",
+          "x": 600.0,
+          "y": 70.0,
+          "params": {
+            "game": "scratch"
+          }
+        },
+        {
+          "id": "verify",
+          "kind": "verifier",
+          "name": "Verify",
+          "x": 880.0,
+          "y": 70.0,
+          "params": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "trigger-design",
+          "source": "trigger",
+          "target": "design"
+        },
+        {
+          "id": "design-game",
+          "source": "design",
+          "target": "game"
+        },
+        {
+          "id": "game-verify",
+          "source": "game",
+          "target": "verify"
+        }
+      ]
+    }
+  }
+]

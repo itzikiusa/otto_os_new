@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "certified_complete": false,
+  "new_source_certifications": 0,
+  "phase": "mounted_private_integration_green_author_mappings_pending_independent_review",
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_file": "crates/otto-server/src/routes/grpc.rs",
+  "source_sha256": "6349771d6642abaa7133afcc42f1cf89eb1c36e81f0e63196fce413475b54e31",
+  "cases": [
+    {
+      "name": "message_variables_preserve_json_escaping_and_nested_types",
+      "source": {
+        "path": "crates/otto-server/src/routes/grpc.rs",
+        "line": 223,
+        "end_line": 236,
+        "sha256": "96dbc42450d3df2e420ae4987ee18571ddf86b96554e2a02bb9b101b279cf4a0",
+        "text": "fn message_variables_preserve_json_escaping_and_nested_types() {\n        let vars = json!({\"tenant\":\"a\\\"b\\n\\\\&\"}).as_object().unwrap().clone();\n        let body = substitute_message(\n            r#\"{\"tenant\":\"{{tenant}}\",\"nested\":[\"{{tenant}}\",true,3]}\"#,\n            &vars,\n        )\n        .unwrap();\n        assert_eq!(\n            serde_json::from_str::<serde_json::Value>(&body).unwrap(),\n            json!({\"tenant\":\"a\\\"b\\n\\\\&\",\"nested\":[\"a\\\"b\\n\\\\&\",true,3]})\n        );\n        assert!(substitute_message(\"{broken\", &vars).is_err());\n        assert_eq!(substitute_message(\"\", &vars).unwrap(), \"{}\");\n    }"
+      },
+      "source_file_sha256": "6349771d6642abaa7133afcc42f1cf89eb1c36e81f0e63196fce413475b54e31",
+      "assertions": [
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 230,
+            "end_line": 233,
+            "sha256": "af75e804e78a015b7e1d805d71f7b845e7a1a0e4164a5f7146d3c070d2aca97c",
+            "text": "assert_eq!(\n            serde_json::from_str::<serde_json::Value>(&body).unwrap(),\n            json!({\"tenant\":\"a\\\"b\\n\\\\&\",\"nested\":[\"a\\\"b\\n\\\\&\",true,3]})\n        )"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 23,
+              "predicate": "if v[\"tenant\"] != vars[\"tenant\"] || v[\"nested\"].([]any)[0] != vars[\"tenant\"] || v[\"nested\"].([]any)[1] != true || v[\"nested\"].([]any)[2] != float64(3) {",
+              "context": "\tif v[\"tenant\"] != vars[\"tenant\"] || v[\"nested\"].([]any)[0] != vars[\"tenant\"] || v[\"nested\"].([]any)[1] != true || v[\"nested\"].([]any)[2] != float64(3) {\n\t\tt.Fatal(body)\n\t}",
+              "sha256": "5a425df0b862bf357356529136a40a5f41f2445e6b1414f288c60841e7395009"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::message_variables_preserve_json_escaping_and_nested_types#assert-001"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 234,
+            "end_line": 234,
+            "sha256": "a19b29b5c8996efeec6082f059ee657d63deb7204b2f708b4de4231c9d404169",
+            "text": "assert!(substitute_message(\"{broken\", &vars).is_err())"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 26,
+              "predicate": "if _, e = SubstituteGRPCMessage(\"{broken\", vars); e == nil || !strings.Contains(e.Error(), \"Invalid gRPC message JSON:\") {",
+              "context": "\tif _, e = SubstituteGRPCMessage(\"{broken\", vars); e == nil || !strings.Contains(e.Error(), \"Invalid gRPC message JSON:\") {\n\t\tt.Fatal(e)\n\t}",
+              "sha256": "b998462a6e4ef76c7fd65c3051138a8a55c86dcbe89b4ffcdf8cb77d51e86e90"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::message_variables_preserve_json_escaping_and_nested_types#assert-002"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 235,
+            "end_line": 235,
+            "sha256": "b3f99f56b5f7b0000c0bb22c84bbe688a461e1e1eb55b814acc1e5859a1ca78e",
+            "text": "assert_eq!(substitute_message(\"\", &vars).unwrap(), \"{}\")"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 29,
+              "predicate": "if body, e = SubstituteGRPCMessage(\"\", vars); e != nil || body != \"{}\" {",
+              "context": "\tif body, e = SubstituteGRPCMessage(\"\", vars); e != nil || body != \"{}\" {\n\t\tt.Fatal(body, e)\n\t}",
+              "sha256": "4169f455748af66d9ee6bab7bc16e657c6283e90af0511f49bf21fa76fd22777"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::message_variables_preserve_json_escaping_and_nested_types#assert-003"
+        }
+      ],
+      "boundary": "parent HTTP/auth/environment",
+      "assertion_counts": {
+        "unmapped": 3
+      }
+    },
+    {
+      "name": "wrapper_accepts_legacy_requests_and_workspace_resolution_options",
+      "source": {
+        "path": "crates/otto-server/src/routes/grpc.rs",
+        "line": 239,
+        "end_line": 248,
+        "sha256": "469fca5477e52934181fb310fc72188792aa1fc8bdeab1209f74983844257f86",
+        "text": "fn wrapper_accepts_legacy_requests_and_workspace_resolution_options() {\n        let old: WorkspaceGrpcInvoke =\n            serde_json::from_value(json!({\"url\":\"https://example.test\",\"method\":\"/Test/Read\"}))\n                .unwrap();\n        assert!(old.options.environment_id.is_none());\n        let new: WorkspaceGrpcReflect = serde_json::from_value(json!({\"url\":\"{{host}}\",\"headers\":[{\"key\":\"authorization\",\"value\":\"{{token}}\"}],\"environment_id\":\"env\",\"vars\":{\"host\":\"https://example.test\"},\"confirm_new_host\":true})).unwrap();\n        assert_eq!(new.options.environment_id.as_deref(), Some(\"env\"));\n        assert!(new.options.confirm_new_host);\n        assert_eq!(new.request.headers[0].value, \"{{token}}\");\n    }"
+      },
+      "source_file_sha256": "6349771d6642abaa7133afcc42f1cf89eb1c36e81f0e63196fce413475b54e31",
+      "assertions": [
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 243,
+            "end_line": 243,
+            "sha256": "313dc55cf21926dec2c0e26604a67f18dfff7378c75b31835f5ab6bdf144bf6a",
+            "text": "assert!(old.options.environment_id.is_none())"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclienthttp/grpc_schema_test.go",
+              "line": 85,
+              "predicate": "if environment != nil {",
+              "context": "\tif environment != nil {\n\t\tt.Fatal(\"legacy environment_id default differs\")\n\t}",
+              "sha256": "6760882dc57427699d57ef0728d6d3f9d05b42a18b49316927ca9e97fe20eb77"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::wrapper_accepts_legacy_requests_and_workspace_resolution_options#assert-001"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 245,
+            "end_line": 245,
+            "sha256": "6fe5288fce50b4ebb6c6a1e468a49d689dcb42564809b9de9e0c9fccfa5c445f",
+            "text": "assert_eq!(new.options.environment_id.as_deref(), Some(\"env\"))"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclienthttp/grpc_schema_test.go",
+              "line": 89,
+              "predicate": "if e := json.Unmarshal(next[\"environment_id\"], &environment); e != nil || environment == nil || *environment != \"env\" {",
+              "context": "\tif e := json.Unmarshal(next[\"environment_id\"], &environment); e != nil || environment == nil || *environment != \"env\" {\n\t\tt.Fatal(environment, e)\n\t}",
+              "sha256": "92f009d7516b040fb616ddcc2371054f4f8d65276e551d3e37a7dbb1d947bd64"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::wrapper_accepts_legacy_requests_and_workspace_resolution_options#assert-002"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 246,
+            "end_line": 246,
+            "sha256": "78dc77d7c7031c6ea2f0c8564c6f5a760610c4adec578614cd2d5100b8622da8",
+            "text": "assert!(new.options.confirm_new_host)"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclienthttp/grpc_schema_test.go",
+              "line": 93,
+              "predicate": "if e := json.Unmarshal(next[\"confirm_new_host\"], &confirmed); e != nil || !confirmed {",
+              "context": "\tif e := json.Unmarshal(next[\"confirm_new_host\"], &confirmed); e != nil || !confirmed {\n\t\tt.Fatal(confirmed, e)\n\t}",
+              "sha256": "020c4c38a39fee22f35739eb63c9c683d0a54f378482d3814697e36cdfa2db01"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::wrapper_accepts_legacy_requests_and_workspace_resolution_options#assert-003"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 247,
+            "end_line": 247,
+            "sha256": "f9a68b8389135d63699a35c023ecc221ecf1c24ca9d87960eed73a5a43dc6ddf",
+            "text": "assert_eq!(new.request.headers[0].value, \"{{token}}\")"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclienthttp/grpc_schema_test.go",
+              "line": 97,
+              "predicate": "if e := json.Unmarshal(next[\"headers\"], &metadata); e != nil || len(metadata) != 1 || metadata[0].Value != \"{{token}}\" {",
+              "context": "\tif e := json.Unmarshal(next[\"headers\"], &metadata); e != nil || len(metadata) != 1 || metadata[0].Value != \"{{token}}\" {\n\t\tt.Fatal(metadata, e)\n\t}",
+              "sha256": "7973454b1b82149b41d0372d277b3375cc70a6a90ecf75fa081997efc97fea51"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::wrapper_accepts_legacy_requests_and_workspace_resolution_options#assert-004"
+        }
+      ],
+      "boundary": "parent HTTP/auth/environment",
+      "assertion_counts": {
+        "unmapped": 4
+      }
+    },
+    {
+      "name": "grpc_resolves_workspace_environment_and_enforces_secret_host_binding",
+      "source": {
+        "path": "crates/otto-server/src/routes/grpc.rs",
+        "line": 250,
+        "end_line": 316,
+        "sha256": "0265ed173e63f9be15f1ccb215fad128481766495e3ceaa0e1543d29b8c27db8",
+        "text": "async fn grpc_resolves_workspace_environment_and_enforces_secret_host_binding() {\n        use crate::routes::browser::tests::{mem_pool, root_user, seed_workspace, test_ctx};\n        let pool = mem_pool().await;\n        let tmp = tempfile::TempDir::new().unwrap();\n        let wid: Id = \"grpc-env-test\".into();\n        seed_workspace(&pool, &wid).await;\n        let ctx = test_ctx(&pool, tmp.path().to_path_buf()).await;\n        let Json(env) = super::super::api_client::create_environment(Path(wid.clone()), State(ctx.clone()), CurrentUser(root_user()),\n            Json(serde_json::from_value(json!({\"name\":\"dev\",\"variables\":{\"host\":\"http://127.0.0.1:50051\",\"tenant\":\"plain\"},\"secret_keys\":[\"token\"],\"secret_values\":{\"token\":\"stored-token\"}})).unwrap())).await.unwrap();\n        let options: GrpcOptions =\n            serde_json::from_value(json!({\"environment_id\":env.id,\"vars\":{\"tenant\":\"override\"}}))\n                .unwrap();\n        let mut url = \"{{host}}\".to_string();\n        let mut headers: Vec<grpc::KV> =\n            serde_json::from_value(json!([{\"key\":\"x-tenant\",\"value\":\"{{tenant}}\"}])).unwrap();\n        let mut body = r#\"{\"tenant\":\"{{tenant}}\"}\"#.to_string();\n        resolve_request(\n            &ctx,\n            &wid,\n            &mut url,\n            &mut headers,\n            Some(&mut body),\n            &options,\n            false,\n        )\n        .await\n        .unwrap();\n        assert_eq!(url, \"http://127.0.0.1:50051\");\n        assert_eq!(headers[0].value, \"override\");\n        assert_eq!(\n            serde_json::from_str::<serde_json::Value>(&body).unwrap(),\n            json!({\"tenant\":\"override\"})\n        );\n        let mut headers: Vec<grpc::KV> =\n            serde_json::from_value(json!([{\"key\":\"authorization\",\"value\":\"Bearer {{token}}\"}]))\n                .unwrap();\n        let error = resolve_request(&ctx, &wid, &mut url, &mut headers, None, &options, false)\n            .await\n            .unwrap_err();\n        assert!(error.0.to_string().contains(\"needs_confirm=new_host\"));\n        let confirmed = GrpcOptions {\n            confirm_new_host: true,\n            ..options\n        };\n        assert!(\n            resolve_request(&ctx, &wid, &mut url, &mut headers, None, &confirmed, true)\n                .await\n                .is_err()\n        );\n        resolve_request(&ctx, &wid, &mut url, &mut headers, None, &confirmed, false)\n            .await\n            .unwrap();\n        assert_eq!(headers[0].value, \"Bearer stored-token\");\n        let foreign: Id = \"grpc-other-workspace\".into();\n        seed_workspace(&pool, &foreign).await;\n        assert!(resolve_request(\n            &ctx,\n            &foreign,\n            &mut url,\n            &mut headers,\n            None,\n            &confirmed,\n            false\n        )\n        .await\n        .is_err());\n    }"
+      },
+      "source_file_sha256": "6349771d6642abaa7133afcc42f1cf89eb1c36e81f0e63196fce413475b54e31",
+      "assertions": [
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 277,
+            "end_line": 277,
+            "sha256": "0d34c0a31f7a47ba710c9fb40c9dea3cd0b2dccbb98e1ee57076f9b07f259597",
+            "text": "assert_eq!(url, \"http://127.0.0.1:50051\")"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 49,
+              "predicate": "if resolved.URL != \"http://127.0.0.1:50051\" || resolved.Headers[0].Value != \"override\" || resolved.Body == nil || *resolved.Body != `{\"tenant\":\"override\"}` {",
+              "context": "\tif resolved.URL != \"http://127.0.0.1:50051\" || resolved.Headers[0].Value != \"override\" || resolved.Body == nil || *resolved.Body != `{\"tenant\":\"override\"}` {\n\t\tt.Fatal(resolved)\n\t}",
+              "sha256": "2e53d1c80da16d7991a2b12e6253623ec3b0df0d533c65b0fcd3fe57967c5b90"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::grpc_resolves_workspace_environment_and_enforces_secret_host_binding#assert-001"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 278,
+            "end_line": 278,
+            "sha256": "e2e36d6b137a2b49b5d2eaecab2e3938cb92f8e69e091b72d1d58810f5135a38",
+            "text": "assert_eq!(headers[0].value, \"override\")"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 49,
+              "predicate": "if resolved.URL != \"http://127.0.0.1:50051\" || resolved.Headers[0].Value != \"override\" || resolved.Body == nil || *resolved.Body != `{\"tenant\":\"override\"}` {",
+              "context": "\tif resolved.URL != \"http://127.0.0.1:50051\" || resolved.Headers[0].Value != \"override\" || resolved.Body == nil || *resolved.Body != `{\"tenant\":\"override\"}` {\n\t\tt.Fatal(resolved)\n\t}",
+              "sha256": "2e53d1c80da16d7991a2b12e6253623ec3b0df0d533c65b0fcd3fe57967c5b90"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::grpc_resolves_workspace_environment_and_enforces_secret_host_binding#assert-002"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 279,
+            "end_line": 282,
+            "sha256": "fd1e9b1a03b824d30784ac5573ca4e305a76ec6bd31e4f9f26ebcc1e02fbaf96",
+            "text": "assert_eq!(\n            serde_json::from_str::<serde_json::Value>(&body).unwrap(),\n            json!({\"tenant\":\"override\"})\n        )"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 49,
+              "predicate": "if resolved.URL != \"http://127.0.0.1:50051\" || resolved.Headers[0].Value != \"override\" || resolved.Body == nil || *resolved.Body != `{\"tenant\":\"override\"}` {",
+              "context": "\tif resolved.URL != \"http://127.0.0.1:50051\" || resolved.Headers[0].Value != \"override\" || resolved.Body == nil || *resolved.Body != `{\"tenant\":\"override\"}` {\n\t\tt.Fatal(resolved)\n\t}",
+              "sha256": "2e53d1c80da16d7991a2b12e6253623ec3b0df0d533c65b0fcd3fe57967c5b90"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::grpc_resolves_workspace_environment_and_enforces_secret_host_binding#assert-003"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 289,
+            "end_line": 289,
+            "sha256": "7499d91e44b7d1445bafe4605d2e3df5c53dacd8cd519128fd7b647759699ccc",
+            "text": "assert!(error.0.to_string().contains(\"needs_confirm=new_host\"))"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 53,
+              "predicate": "if _, e = executor.ResolveGRPC(ctx, \"w1\", Actor{}, resolved.URL, headers, nil, opts); e == nil || !strings.Contains(e.Error(), \"needs_confirm=new_host\") {",
+              "context": "\tif _, e = executor.ResolveGRPC(ctx, \"w1\", Actor{}, resolved.URL, headers, nil, opts); e == nil || !strings.Contains(e.Error(), \"needs_confirm=new_host\") {\n\t\tt.Fatal(e)\n\t}",
+              "sha256": "464f87ea5bd60d8cadc21440679a7d389e19304ad32f3493349d08eaf95e4b78"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::grpc_resolves_workspace_environment_and_enforces_secret_host_binding#assert-004"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 294,
+            "end_line": 298,
+            "sha256": "887db6b385029338f62e3ac964a08ae18eda4d7861570bb529556274f4f3607d",
+            "text": "assert!(\n            resolve_request(&ctx, &wid, &mut url, &mut headers, None, &confirmed, true)\n                .await\n                .is_err()\n        )"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 57,
+              "predicate": "if _, e = executor.ResolveGRPC(ctx, \"w1\", Actor{Agent: true}, resolved.URL, headers, nil, opts); e == nil {",
+              "context": "\tif _, e = executor.ResolveGRPC(ctx, \"w1\", Actor{Agent: true}, resolved.URL, headers, nil, opts); e == nil {\n\t\tt.Fatal(\"agent self-confirmed\")\n\t}",
+              "sha256": "67a3095dbd125bae2a1ac7470894aa1c7b064b031f1425402fc116622cf1f473"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::grpc_resolves_workspace_environment_and_enforces_secret_host_binding#assert-005"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 302,
+            "end_line": 302,
+            "sha256": "0a80e5801626bbf31ece3cabea9980297cba7bc4838f11a54a85646612e7759c",
+            "text": "assert_eq!(headers[0].value, \"Bearer stored-token\")"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 61,
+              "predicate": "if e != nil || resolved.Headers[0].Value != \"Bearer stored-token\" {",
+              "context": "\tif e != nil || resolved.Headers[0].Value != \"Bearer stored-token\" {\n\t\tt.Fatal(resolved, e)\n\t}",
+              "sha256": "38ff5a1c114ec1ffe98dc953c1dc990d87be5068a90a30e00c0b85ed372f38b6"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::grpc_resolves_workspace_environment_and_enforces_secret_host_binding#assert-006"
+        },
+        {
+          "source": {
+            "path": "crates/otto-server/src/routes/grpc.rs",
+            "line": 305,
+            "end_line": 315,
+            "sha256": "951bd8b99668beecd9b1c76019b78d6328c1347aa7f35b97b87bef1d81fcc08a",
+            "text": "assert!(resolve_request(\n            &ctx,\n            &foreign,\n            &mut url,\n            &mut headers,\n            None,\n            &confirmed,\n            false\n        )\n        .await\n        .is_err())"
+          },
+          "status": "author_mapped_observed_scoped_tests_pending_independent_review",
+          "destination_assertions": [
+            {
+              "path": "internal/apiclient/grpc_resolution_test.go",
+              "line": 64,
+              "predicate": "if _, e = executor.ResolveGRPC(ctx, \"w2\", Actor{}, resolved.URL, headers, nil, opts); e == nil {",
+              "context": "\tif _, e = executor.ResolveGRPC(ctx, \"w2\", Actor{}, resolved.URL, headers, nil, opts); e == nil {\n\t\tt.Fatal(\"foreign workspace environment accepted\")\n\t}",
+              "sha256": "aea65852214d72bba42fbd0483d584882edb74aaa830eae33a52dee1976aa42c"
+            }
+          ],
+          "id": "crates/otto-server/src/routes/grpc.rs::grpc_resolves_workspace_environment_and_enforces_secret_host_binding#assert-007"
+        }
+      ],
+      "boundary": "parent HTTP/auth/environment",
+      "assertion_counts": {
+        "unmapped": 7
+      }
+    }
+  ],
+  "counts": {
+    "source_cases": 3,
+    "source_assertion_sites": 14,
+    "author_mapped_observed": 14,
+    "independently_certified": 0,
+    "actual_source_host_oracle_rows": 179
+  },
+  "production_snapshot": {
+    "internal/apiclient/grpc_resolution.go": "8c33503526974f053ce2f77530cf478aae175d9807801b488553c167cbeff650",
+    "internal/apiclienthttp/grpc.go": "6aadda2e11062da2564a52bcda8b7dc15cb2b679d85a09a3e6e3371434f488c1",
+    "internal/daemon/apiclient_grpc.go": "f91e8ccf58f425d6f71ca98ec2e8b974504216df5e4bfdc486c0ebb71af94eb7"
+  },
+  "test_snapshot": {
+    "internal/apiclient/grpc_resolution_test.go": "22c31cb4cab7d0d4e4ff3becaad80fe326aae991cc0d4954d8c835079d1ff44a",
+    "internal/apiclient/grpc_resolution_oracle_test.go": "a6c8bce40174844b77fb4504349c6a93a5236f53e5f4e9d10708b0ffb5e39f48",
+    "internal/apiclienthttp/grpc_test.go": "848b4a62fa9dac3fd4f8f9480bdeff0e131909188d3dd1cbb2718a1bc3605cdb",
+    "internal/apiclienthttp/grpc_schema_test.go": "eca4c355ca1b665b05ebb6a60b6da46e8d75746effac5ae51662365ec163b949",
+    "internal/apiclienthttp/grpc_wire_test.go": "a758cee4c2b37cc95ead81c458df80ca0769bdc7083751a184863f07ff648856",
+    "internal/daemon/apiclient_grpc_test.go": "786af2a08b412d001c788cddd9f9505a9e73dc8138f86d3e297db6b77c1aa030",
+    "internal/daemon/apiclient_grpc_mount_test.go": "d92bc74feed3d94a648a2c3004efcee1dda2f050fa0f0ba67bb79d16b7c6f996",
+    "internal/daemon/apiclient_grpc_response_review_test.go": "24ad694f8a059fb7eeca7ffdbf3fee94fe446043dddc584a978acc383a4a7872",
+    "internal/daemon/proof_independent_review_test.go": "1cc5cc77ec16a534a714b356d5ba991dcd5a15252745185b0449bebf0b852d95"
+  },
+  "oracle_snapshot": {
+    "internal/apiclient/grpc/testdata/json-oracle-source.jsonl": "5e84a4f5d603c82c1594ae783628960f177310cfb857c446e05275e481a9f6db",
+    "internal/apiclient/grpc/jsoncodec/testdata/adversarial-source.jsonl": "cd07ab050689ee8894fe74a0959a580ec11a03fed036247f24a98ff2bd7432ad",
+    "internal/apiclient/grpc/jsoncodec/testdata/buffered-source.jsonl": "c764684c801903c24f50b22c3fbb8cd804146eff371d29e238a468ce8a5c449d",
+    "internal/apiclient/grpc/jsoncodec/testdata/numeric-source.jsonl": "d3643a0d31cc41cb596c1a9a4de96cabed922630cb30f734530623a2e6136428"
+  },
+  "evidence": [
+    {
+      "log": "/tmp/otto-grpc-host-resolution-red.log",
+      "sha256": "1d49b06613f3f52cdaf9eb4ff5af231087efbce6a63890782807784ddee4aeca"
+    },
+    {
+      "log": "/tmp/otto-grpc-http-red.log",
+      "sha256": "e6251738ddc9457ad9ed25dc723aadc9e7a39c1fc300d7d986ed927af1e4cb05"
+    },
+    {
+      "log": "/tmp/otto-grpc-daemon-helper-red.log",
+      "sha256": "3711d21f1112d057dccf955f8aac977c2455b8a372e970cf96be2b67212b837c"
+    },
+    {
+      "log": "/tmp/otto-grpc-host-final-private-race.log",
+      "sha256": "428b4a886a8cdf20f9cfa4ad5ac2e40da4b46b99df6ba2e5496a8c016a36de0d"
+    },
+    {
+      "log": "/tmp/otto-grpc-host-179-source-oracles.log",
+      "sha256": "7f161822b56429bfa8ea0b7069dc92cf69a168475d7cbe12acf1be1bd2532300"
+    },
+    {
+      "log": "/tmp/otto-grpc-host-179-source-oracles-fixed.log",
+      "sha256": "5caf90c6337b2f806446235a6692bfd23e2dab3620a1deff77b9100bf5bc57ad"
+    },
+    {
+      "log": "reports/local/grpc-actual-app-mounted-discovered.log",
+      "sha256": "90a31f3b8903958df968b3503d8194acd223e68740fb682b27a48d781a8f2cff"
+    },
+    {
+      "log": "/tmp/otto-grpc-host-response-review-red.log",
+      "sha256": "9a91affaeca5cda250a20ce8f90f45ab6622caf441714c957579ed5d186ebc25"
+    },
+    {
+      "log": "/tmp/otto-proof-memory-grpc-independent-postfix.log",
+      "sha256": "a8c4608a2118147d93225ca4ca37cddfda645b814e810add1359baf85e335dab"
+    }
+  ],
+  "root_mount_fixture": {
+    "path": "internal/daemon/apiclient_grpc_mount_test.go",
+    "sha256": "d92bc74feed3d94a648a2c3004efcee1dda2f050fa0f0ba67bb79d16b7c6f996",
+    "status": "root_observed_actual_named_mounted_cases_green",
+    "report": "reports/local/grpc-actual-app-mounted-discovered.log",
+    "report_sha256": "90a31f3b8903958df968b3503d8194acd223e68740fb682b27a48d781a8f2cff",
+    "package_seconds": 2.259
+  },
+  "limitations": [
+    "Independent source/security/Serde/lifecycle review pending",
+    "No daemon app files or OAuth/common REST files modified",
+    "Existing source engine assertion ledger remains frozen; this additive host mapping is not certification"
+  ],
+  "shutdown_response_review": {
+    "status": "actual_red_then_narrow_write_deadline_fix_and_scoped_green",
+    "test": "internal/daemon/apiclient_grpc_response_review_test.go",
+    "production_change": "original response writer SetWriteDeadline during owned cancellation; no endpoint/HEAD/content changes"
+  }
+}

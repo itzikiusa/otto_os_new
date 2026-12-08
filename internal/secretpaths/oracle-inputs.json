@@ -1,0 +1,96 @@
+{
+  "setup": {
+    "directories": [
+      "home/.ssh",
+      "home/Library/Keychains",
+      "state",
+      "logs",
+      "real/deep"
+    ],
+    "symlinks": {
+      "link": "real/deep",
+      "state-alias": "state"
+    }
+  },
+  "execution": "Expand $ROOT to an owned temporary path; execute one case per fresh process.",
+  "cases": [
+    {
+      "name": "absolute-policy",
+      "cwd": "$ROOT",
+      "env": {
+        "home": "$ROOT/home",
+        "data_dir": "$ROOT/state",
+        "log_dir": "$ROOT/logs"
+      },
+      "paths": [
+        "/",
+        "/private",
+        "/System/Volumes/Data",
+        "/System/Volumes/Data/private/etc/hosts",
+        "$ROOT/home",
+        "$ROOT/home/Library",
+        "$ROOT/home/.ssh/config",
+        "$ROOT/home/Documents/notes",
+        "$ROOT/home/Documents/.hidden/notes",
+        "$ROOT/home/.otto/vault",
+        "$ROOT/home/.otto/vault/notes",
+        "$ROOT/home/.otto/context",
+        "$ROOT/state/otto.db",
+        "$ROOT/logs/ottod.log",
+        "/x/id_rsa",
+        "/x/server.PEM/",
+        "/x/server.PEM/.",
+        "/x/id_rsa/..",
+        "/x/a/../id_rsa",
+        "/x/.zsh_history",
+        "/x/notes.md",
+        "$ROOT/home/.claude.json",
+        "relative/dir",
+        "$ROOT/missing/../../etc",
+        "$ROOT/new/a",
+        "$ROOT/link/../new/a",
+        "$ROOT/state-alias/otto.db"
+      ],
+      "identities": [
+        {
+          "metadata_path": "$ROOT/state",
+          "candidate_path": "/elsewhere/alias"
+        }
+      ]
+    },
+    {
+      "name": "relative-home",
+      "cwd": "$ROOT",
+      "env": {
+        "home": "home",
+        "data_dir": "state",
+        "log_dir": "logs"
+      },
+      "paths": [
+        "$ROOT/home/.claude.json",
+        "$ROOT/home/Documents/.hidden/notes",
+        "$ROOT/state/otto.db",
+        "$ROOT/home",
+        "home",
+        "home/.ssh/config"
+      ],
+      "identities": []
+    },
+    {
+      "name": "dot-home",
+      "cwd": "$ROOT/home",
+      "env": {
+        "home": ".",
+        "data_dir": "$ROOT/state",
+        "log_dir": "$ROOT/logs"
+      },
+      "paths": [
+        "$ROOT/home/.claude.json",
+        "$ROOT/home/.otto/vault/notes",
+        ".",
+        "./.ssh/config"
+      ],
+      "identities": []
+    }
+  ]
+}

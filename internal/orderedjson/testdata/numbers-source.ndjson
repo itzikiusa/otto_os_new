@@ -1,0 +1,5 @@
+{"id":"ordered-number-0","schema":"ValueReq","result":{"category":"ok","value":{"value":8.016964310355092e-172}}}
+{"id":"ordered-number-1","schema":"ValueReq","result":{"category":"ok","value":{"value":1.0}}}
+{"id":"ordered-number-2","schema":"ValueReq","result":{"category":"ok","value":{"value":-0.0}}}
+{"id":"ordered-number-3","schema":"ValueReq","result":{"category":"ok","value":{"value":18446744073709551615}}}
+{"id":"ordered-number-4","schema":"ValueReq","result":{"category":"ok","value":{"value":1.8446744073709552e+19}}}

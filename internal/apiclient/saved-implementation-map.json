@@ -1,0 +1,573 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "saved HTTP and automation implementation checkpoint, not full API parity",
+  "original_discovery_retained": "internal/apiclient/saved-source-inventory.json",
+  "implementations": [
+    {
+      "path": "internal/apiclient/saved.go",
+      "sha256": "1c2f19189c6778f561e6c25fda32725a1ef20689e656b2c569a1f372824d50c3"
+    },
+    {
+      "path": "internal/apiclient/saved_prepare.go",
+      "sha256": "5bb45111d7aefaa4ce13f50a666c53bd4f55bf3551ac393a9002c3b8eca22fca",
+      "prior_checkpoint_sha256": [
+        "b4e6e0230cf56b6b3c42812c405ec654f091efc8136bd33aec2bc9ca51ca0eed"
+      ]
+    },
+    {
+      "path": "internal/apiclient/saved_finish.go",
+      "sha256": "ecd00e89ab4545c795b19a9f2016fc1279a4b020eded746fd63dc640608f6bcc"
+    },
+    {
+      "path": "internal/apiclient/saved_history.go",
+      "sha256": "1cdbe8540904d974f17599e8a7d1950daeba96f037b35ef175649a43f4ff4c97"
+    },
+    {
+      "path": "internal/apiclient/saved_jwt.go",
+      "sha256": "0d2a2605c49f3daee9dd5c189dc57dd7ffc6d3368610a614cb3bd2b8aeb93d54"
+    },
+    {
+      "path": "internal/apiclient/script_values.go",
+      "sha256": "80b6c6efacb460c668a2928a97e1945a884873c09d099a88e517f4df99f5fc4a",
+      "prior_checkpoint_sha256": [
+        "d3c908df475631e8bc08da748686d08f9590a6e8068b174977ea643840391d16"
+      ]
+    },
+    {
+      "path": "internal/apiclient/steps.go",
+      "sha256": "9712551152f9e895550b606d06abcf9b15cdea6b2609324ed48ccee5f2b31b42",
+      "prior_checkpoint_sha256": [
+        "d7e0cfe4c659ab6d38ecd0d2817b156b710377e00d3f842c314046c92273cced"
+      ]
+    },
+    {
+      "path": "internal/apiclient/step_binding.go",
+      "sha256": "9dfd9e24bf314f43d658a57752630b5e91b9d19e4c5aeeebc5427a42ec01f9ba"
+    },
+    {
+      "path": "internal/apiclient/step_values.go",
+      "sha256": "9cc12374e7f6d18c331c9ac1dd7bcfdf23e819b50fd736a2ca09272791e18f48"
+    },
+    {
+      "path": "internal/apiclient/automation_engine.go",
+      "sha256": "be83d6732107d85d3ac6831cbdf220cbcfe5c05742c81cd2571a5b8520920dab"
+    },
+    {
+      "path": "internal/apiclient/automation_start.go",
+      "sha256": "39ca4238e7c47e170db114053f3959b4dfc2133a3618035a019e31568de8390e"
+    },
+    {
+      "path": "internal/apiclient/automation_execute.go",
+      "sha256": "2bca7ae30c8df9405a4967012acf64e46d04cc6bc1c9d667e160dcd7b575ff9d"
+    },
+    {
+      "path": "internal/apiclient/automation_history.go",
+      "sha256": "ac2dc7635ca3e42b7dbc8e44b72bee01ae5c13b0a2e13e4004b372cf52112dc9"
+    },
+    {
+      "path": "internal/apiclient/history_pruner.go",
+      "sha256": "f1c7b954ce17d74c234a03f89a34cb7e79972bb84287d1b584cfd0f7936ccb4c"
+    },
+    {
+      "path": "internal/apiclient/http.go",
+      "sha256": "b3f000cfc86312be31d055ad09ecc86c3092f3622e770747b78ff1a92296f6e9",
+      "prior_checkpoint_sha256": [
+        "3e8a92b98c28c9b1d36aa62294ce34bae7b89a1c26cf98b9cca628725a3fd29d"
+      ]
+    },
+    {
+      "path": "internal/apiclient/lifecycle.go",
+      "sha256": "fafe84fc11baa409f32a1f595181d255bbd06adf672c6d9723488eee721dbce9",
+      "prior_checkpoint_sha256": [
+        "f01767ac7ac3e22d3d8f9cc952054a9b1b837ecde14883eb32ae3f46297091f8"
+      ]
+    },
+    {
+      "path": "internal/apiclienthttp/http.go",
+      "sha256": "47148ff656800400eb2a5152d4d015718ab535f5bebc92a835e1427e3ff9b744"
+    },
+    {
+      "path": "internal/apiclienthttp/execution.go",
+      "sha256": "5ec710b3a4cfd1d4fc9144805b1be49532bcdada32905a244dbdf8d699e9bbdd"
+    },
+    {
+      "path": "internal/apiclient/http_clients.go",
+      "sha256": "c31e017e043195196e297ca765e8c0222ad07b45d9ed2dcdcda289b9ab53c67e"
+    },
+    {
+      "path": "internal/apiclient/tunnel_config.go",
+      "sha256": "2e57e32d7eb062398ebcf0eddaf367bce0a2eac5d933491adfa23e1d25acce3c"
+    },
+    {
+      "path": "internal/apiclient/tunnel_authority.go",
+      "sha256": "2ab489e1bb404f90518194943b224cde0615dbad78a68c802e89e56784b4ee6c"
+    },
+    {
+      "path": "internal/apiclient/tunnels.go",
+      "sha256": "e918ea9ee6ed2c732ae5db244711673c2d1ddfd1885e7acfe9695194517efa01"
+    },
+    {
+      "path": "internal/apiclient/tunnel_route.go",
+      "sha256": "e1efdf98ea2bf24654797fa9332d7589d6b5f402fdc559d3e4a7530ce8b76b3a"
+    },
+    {
+      "path": "internal/connectionaccess/service.go",
+      "sha256": "9bc59803e796f50ca3847734d370610bdeed234c810313285b9e8e44b097c63d"
+    },
+    {
+      "path": "internal/connectionshttp/policy.go",
+      "sha256": "15386ea2a91970c99fff1b3f1d98e230d57ee42a0f7aa38f19af8e073969b5d8"
+    },
+    {
+      "path": "internal/daemon/apiclient.go",
+      "sha256": "489d86bece8aa7cc5c594d809d7c20f49a64bafc740ac8a44c0ec1691b60a9d7",
+      "prior_checkpoint_sha256": [
+        "87e0f47625f117917c20d879f69f512437ec4a1fbe13ffa8501d5b5bc0f2e7f1"
+      ]
+    },
+    {
+      "path": "internal/daemon/apiclient_execution.go",
+      "sha256": "7aad46e0d7af86a81db507f47f2a872c8ad242cf410b68eea75428adb6f2e0bf",
+      "prior_checkpoint_sha256": [
+        "5efd322c61d281e7f7edde30276bd5ec0b1e5dd60510c275be72feddd2bd2113"
+      ]
+    },
+    {
+      "path": "internal/daemon/apiclient_script_directory.go",
+      "sha256": "74b914291ab75935607e5f5f410822a9d06504fd8c2a4066eac1fedae800ceec"
+    },
+    {
+      "path": "internal/apiclient/ordered_values.go",
+      "sha256": "522da74ec7a9e56b421ce25dc220acc907e7dac6e9db2e12f552520753caab6e"
+    },
+    {
+      "path": "internal/apiclient/models.go",
+      "sha256": "57fd231da2cdf4c31031641efec671f411a67c392eae19b5c639e7914d4c13d3"
+    },
+    {
+      "path": "internal/apiclient/wire_requests.go",
+      "sha256": "9f1c1cced326bf0c5b5cf305770bbb8a7bc70c4f4cee0c5697ca0e9f5de502d6"
+    },
+    {
+      "path": "internal/apiclient/repository.go",
+      "sha256": "40b508b1e53799c098112edb3205131827c2af34bcfb666721671b48ff579628"
+    },
+    {
+      "path": "internal/apiclient/oauth_credentials.go",
+      "sha256": "e7bf42d90393584d6f38b7c706993e85944a1307cb30eec26cc26d688562d4a1"
+    }
+  ],
+  "source_case_mappings": [
+    {
+      "source": "crates/otto-apiclient/src/engine/tests.rs",
+      "source_sha256": "b402daed03b45abe11d3b4a5c28d1eb351e203e521419520eadb80604516d67c",
+      "case": "apply_extras_settings_maps_onto_exec",
+      "go_file": "internal/apiclient/saved_prepare_test.go",
+      "go_test": "TestSavedSourceExtrasSettings",
+      "original_predicates_retained_author_count": 4,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/tests.rs",
+      "source_sha256": "b402daed03b45abe11d3b4a5c28d1eb351e203e521419520eadb80604516d67c",
+      "case": "extraction_misses_are_reported_and_headers_status_extract",
+      "go_file": "internal/apiclient/step_values_test.go",
+      "go_test": "TestStepsSourceExtractionMissesHeadersStatus",
+      "original_predicates_retained_author_count": 5,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/tests.rs",
+      "source_sha256": "b402daed03b45abe11d3b4a5c28d1eb351e203e521419520eadb80604516d67c",
+      "case": "unresolved_placeholders_are_found_where_the_step_would_send_them",
+      "go_file": "internal/apiclient/step_values_test.go",
+      "go_test": "TestStepsSourceUnresolvedSendSurfaces",
+      "original_predicates_retained_author_count": 2,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/tests.rs",
+      "source_sha256": "b402daed03b45abe11d3b4a5c28d1eb351e203e521419520eadb80604516d67c",
+      "case": "encoded_form_variables_keep_secret_binding_and_missing_variable_checks",
+      "go_file": "internal/apiclient/step_values_test.go",
+      "go_test": "TestStepsSourceEncodedFormMissingAndUnicodeIdentifiers",
+      "original_predicates_retained_author_count": 2,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/tests.rs",
+      "source_sha256": "b402daed03b45abe11d3b4a5c28d1eb351e203e521419520eadb80604516d67c",
+      "case": "shape_agent_caps_body_and_drops_base64",
+      "go_file": "internal/apiclient/saved_finish_test.go",
+      "go_test": "TestSavedSourceShapeAgentCapsBodyAndDropsBase64",
+      "original_predicates_retained_author_count": 4,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    },
+    {
+      "source": "crates/otto-apiclient/src/secrets/tests.rs",
+      "source_sha256": "e922bad0873729044e2755305d062c8815fc274841074309dc45a350904aeb0a",
+      "case": "jwt_claims_decodes_exp_never_returns_token",
+      "go_file": "internal/apiclient/saved_finish_test.go",
+      "go_test": "TestSavedSourceJWTClaimsNeverReturnsToken",
+      "original_predicates_retained_author_count": 5,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    },
+    {
+      "source": "crates/otto-apiclient/src/secrets/tests.rs",
+      "source_sha256": "e922bad0873729044e2755305d062c8815fc274841074309dc45a350904aeb0a",
+      "case": "jwt_claims_scans_plain_text",
+      "go_file": "internal/apiclient/saved_finish_test.go",
+      "go_test": "TestSavedSourceJWTPlainText",
+      "original_predicates_retained_author_count": 2,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    },
+    {
+      "source": "crates/otto-apiclient/src/secrets/tests.rs",
+      "source_sha256": "e922bad0873729044e2755305d062c8815fc274841074309dc45a350904aeb0a",
+      "case": "mask_jwts_replaces_tokens_and_keeps_other_text",
+      "go_file": "internal/apiclient/saved_finish_test.go",
+      "go_test": "TestSavedSourceJWTMaskTokensKeepsText",
+      "original_predicates_retained_author_count": 1,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    },
+    {
+      "source": "crates/otto-server/src/routes/api_automation_runs.rs",
+      "source_sha256": "5ac96bd7c7d3860ca745352fe01437bee72b73eb5742282e155f94baefb51729",
+      "case": "bounds_dataset_work_and_rejects_empty_automation",
+      "go_file": "internal/apiclient/automation_engine_test.go",
+      "go_test": "TestAutomationSourceBoundsDatasetWorkAndRejectsEmpty",
+      "original_predicates_retained_author_count": 3,
+      "status": "author_mapped; private evidence above, independent per-assertion review pending"
+    }
+  ],
+  "reports": [
+    {
+      "path": "reports/local/apiclient-saved-steps-automation-private.jsonl",
+      "sha256": "05be22fc05e78648580f01730bcbe2490b76e3503789e86d8e85ebb610d2803c",
+      "independent_review": false,
+      "test_pass": 27,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:02:28.062211+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 4.313
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-saved-steps-automation-private-final.jsonl",
+      "sha256": "d9a995fc52c51516ebb0d063ef63f2ff75ba9a34a3a0f9b80bd01abc93021bb1",
+      "independent_review": false,
+      "test_pass": 30,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:18:51.251192+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 4.335
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclienthttp-saved-automation-private.jsonl",
+      "sha256": "329718f7776fab03779a15428bf6902979dccee9476b21cae2e7eea1582c6632",
+      "independent_review": false,
+      "test_pass": 38,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:14:07.094214+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclienthttp",
+          "Elapsed": 6.216
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-saved-steps-actual-confined-script.log",
+      "sha256": "5a47fee8e745ee6c158add50e9ec2fc57bf3f6c8ed97ae1662c911e2592a569a",
+      "independent_review": false,
+      "executor": "coordinator",
+      "test_pass": 4,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_seconds": 2.497,
+      "scope": "four selected real NewConfined + private HTTP saved/step integration cases; no53/61recertification"
+    },
+    {
+      "path": "reports/local/connectionaccess-extraction-private.jsonl",
+      "sha256": "75a59ff0a87edcade46a6aec53ead08da290a86ab9b0faf798d678ba22738612",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_pass": 36,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:29:54.85808+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/connectionaccess",
+          "Elapsed": 2.078
+        },
+        {
+          "Time": "2026-10-24T05:30:01.070489+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/connectionshttp",
+          "Elapsed": 7.878
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-tunnel-config-authority-green.jsonl",
+      "sha256": "b85fdf23ecbd989383e37aa5fb5e6644911f32bcc3b7385e3884466b222170a0",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_pass": 21,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:37:42.882679+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 1.741
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-tunnels-private-green.jsonl",
+      "sha256": "e3b8e0480d7cb4ece5ed48d168686f6cc378afc7c2ff64b7dcfe119d548dceb0",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_pass": 22,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:39:13.785633+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 1.932
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-http-proxy-source-corrected.jsonl",
+      "sha256": "327f16e4a3f21885f23157fb0fb03cc6bf3fe6e1c699ede9e1cb27b0e21add57",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_pass": 33,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:42:38.89312+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 3.935
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-tunnel-routing-private.jsonl",
+      "sha256": "1684c65095bfe4f4bcae2a2260cba2a0bee6b8b1d1c668863c87a9f8047fc792",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_pass": 50,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:43:54.269112+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 4.93
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-tunnel-cached-authority.jsonl",
+      "sha256": "0fed70c8d82e952bcfb097e50c5cc7a47f82a9d4fcf341be6124bc61916bd542",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_pass": 1,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:51:28.712497+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 1.554
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-host-execution-corrected.jsonl",
+      "sha256": "c2895ca4680bce0d69a7d0b7145177c6f7e26fb1781f27817edc519bf728f93d",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_pass": 4,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:37:37.297659+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/daemon",
+          "Elapsed": 2.8890000000000002
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-ssh-fixture-code-only.jsonl",
+      "sha256": "fb18bb61706d9b13e071b49c28d67b8c1cb8278a37c903e4510ef97a091291d0",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_pass": 1,
+      "test_fail": 0,
+      "test_skip": 0,
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:46:10.017643+03:00",
+          "Action": "pass",
+          "Package": "otto/support/api-ssh-fixture",
+          "Elapsed": 1.238
+        },
+        {
+          "Time": "2026-10-24T05:46:12.628694+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 1.355
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-host-owned-scratch-corrected.jsonl",
+      "sha256": "87f9a61243959f25f51e3f0cbc404f60400325c7b0ad65a302fced0ca8b7355e",
+      "executor": "author-private-construction-no-VM-or-native",
+      "independent_review": false,
+      "test_pass": 6,
+      "test_fail": 0,
+      "test_skip": 0,
+      "scope": "configured owner under trailing-slash TMPDIR, private nonsymlink profile scratch, invalid helper refusal and saved/automation/Close controls",
+      "package_results": [
+        {
+          "Time": "2026-10-24T05:58:09.282101+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/daemon",
+          "Elapsed": 3.618
+        }
+      ]
+    },
+    {
+      "path": "reports/local/apiclient-ordered-cohort-private.jsonl",
+      "sha256": "5e92fa633a955ec172ab780e71aed21e8ef4c06ae1de8fedc1948ce5c28dda22",
+      "independent_review": false,
+      "executor": "author-private-no-VM-or-native",
+      "test_fail": 0,
+      "test_skip": 0,
+      "scope": "repository/OAuth/saved/steps/automation/HTTP selected race; API13.278s HTTP5.754s",
+      "test_pass": 114
+    },
+    {
+      "path": "reports/local/apiclient-ordered-independent-corrected.log",
+      "sha256": "6ddc16620ca603a218ff8e737319907d90024a1d788d8e75543473a74d3f6abe",
+      "independent_review": true,
+      "executor": "independent-reviewer-private-no-VM-or-native",
+      "test_fail": 0,
+      "test_skip": 0,
+      "scope": "unchanged row identity/malformed columns/OAuth and HTTP secret/f64 controls; API3.321s HTTP1.602s"
+    },
+    {
+      "path": "reports/local/api-client-actual-confined-http-sql-script-object-order-configured.log",
+      "sha256": "939c8e85b9a43daf130935d94c4b4401d9954b97be30fa9dac816a084061e262",
+      "independent_review": false,
+      "executor": "coordinator-actual-confined-worker",
+      "test_fail": 0,
+      "test_skip": 0,
+      "scope": "real HTTP->SQLite->saved pre/post raw header/upsert/nested order, actual sent header; package1.648s",
+      "test_pass": 1
+    },
+    {
+      "path": "reports/local/api-ssh-actual-private-owned-process-cache.log",
+      "sha256": "1b0baac2c6e838ddf5dcecf3cde7eb8f513e7455d8b4b6f53a46b14e7d3976d0",
+      "independent_review": false,
+      "executor": "coordinator-actual-private-owned-process",
+      "test_fail": 0,
+      "test_skip": 0,
+      "scope": "OSStarter/source argv/readiness/SOCKS/HTTP/cache expiry retained active lease/source eviction negative control; no remote SSH claim"
+    }
+  ],
+  "actual_vm_binary": {
+    "path": ".cache/rust/sql-ast/debug/otto-sql-ast",
+    "sha256": "f9377a09df5f521170f4ca95d73ec0261599466eeb2ade830385b1f1f4fc5397",
+    "bytes": 70212080,
+    "no_rebuild": true
+  },
+  "remaining": [
+    "root CLI compatibility helper entry",
+    "independent review and all original source assertions beyond author-mapped subsets",
+    "remaining API routes/engines require source-to-current inventory; selected saved/steps transport/script/SSH gates do not establish full API parity",
+    "whole-app build/distribution/idle and workload resource acceptance"
+  ],
+  "ui_changed": false,
+  "source_reference_changed": false,
+  "current_hashes_scope": "Current author checkpoint snapshots; prior changed snapshots retained. Passing reports remain historical scoped evidence, not blanket proof of all latest files.",
+  "known_reproduced_failures": [
+    {
+      "path": "reports/local/apiclient-request-ordered-value-red.log",
+      "sha256": "f132c83a4bf844d866790bccb45fbe9d324577cd58b65e810a37e647a91bd6f2",
+      "fixture": "internal/apiclienthttp/ordered_request_test.go",
+      "normal_graph": true,
+      "scope": "actual HTTP create->SQLite Headers/Query/Auth nested Value insertion order; three source predicates fail",
+      "production_fix": "corrected; original source predicates retained, private and coordinator actual confined gates recorded above"
+    },
+    {
+      "path": "reports/local/root-current-product-projects-full-scoped.log",
+      "scope": "coordinator reproduced raw Darwin TMPDIR default rejected by configured script owner; owned-profile scratch correction focused-green, root independent replay pending"
+    },
+    {
+      "path": "reports/local/api-client-actual-confined-http-sql-script-object-order.log",
+      "scope": "initial actual gate stopped before VM with503 because fixture omitted real AutomationEngine; setup-only fix uses same real Executor/engine as daemon; unchanged configured rerun passed"
+    }
+  ],
+  "ordered_values_review": {
+    "path": "docs/reviews/apiclient-ordered-values-review.md",
+    "sha256": "ae8708b294f7a48b768917f90d9e25a540f756f4def571ae35dd299a49d5f020",
+    "evidence": "reports/local/apiclient-ordered-independent-final.json",
+    "scope": "three concrete source defects closed by unchanged independent controls; not whole API certification"
+  },
+  "ordered_values_tests": [
+    {
+      "path": "internal/apiclient/ordered_values_test.go",
+      "sha256": "b6d5c9cd07b28c74186a50ec6c303c3a7493e85ca9e61032002b6123f83c38c9"
+    },
+    {
+      "path": "internal/apiclienthttp/ordered_request_test.go",
+      "sha256": "572ed6ddf7be9ca52c172ed7d66a6789a460a6d8db2be3f5c5dface2b33701ca"
+    },
+    {
+      "path": "internal/apiclienthttp/ordered_script_actual_test.go",
+      "sha256": "dfef39619f4e96d01134cf732fdfb0eb653f7e9ab1e27f4b36e549f79ce193bc"
+    },
+    {
+      "path": "internal/apiclient/ordered_independent_review_test.go",
+      "sha256": "a441148b437525016dee13af7cb2cd9bcb94511e29dadb591306af19a452f71b"
+    },
+    {
+      "path": "internal/apiclient/ordered_independent_oauth_test.go",
+      "sha256": "b5f20727226f0ed10f55cc738126d73f5e3a34e3c78da56089976c3f58a592cd"
+    },
+    {
+      "path": "internal/apiclienthttp/ordered_independent_review_test.go",
+      "sha256": "f9cda2151153c351e53ebc9050f93cd6997e9607e34e88cc18243f00c9e1b274"
+    }
+  ]
+}

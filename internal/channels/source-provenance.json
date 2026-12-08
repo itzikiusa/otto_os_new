@@ -1,0 +1,381 @@
+{
+  "reference": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "kind": "author source navigation; no Rust execution or independent certification",
+  "source": [
+    {
+      "path": "crates/otto-channels/src/adapter.rs",
+      "sha256": "e3b28d487482953dc058bcf41ec0bebbeb9e2ca7029eb1f94239491cf9639708",
+      "source_tests": []
+    },
+    {
+      "path": "crates/otto-channels/src/gfm.rs",
+      "sha256": "d1f12222bd2becf1ffb7621579497ec7b590c662765718e2ef8c8e868e1bc354",
+      "source_tests": [
+        {
+          "name": "slack_converts_a_typical_agent_answer",
+          "line": 425,
+          "byte_offset": 14091
+        },
+        {
+          "name": "telegram_html_escapes_and_balances",
+          "line": 450,
+          "byte_offset": 14780
+        },
+        {
+          "name": "emphasis_edge_cases_stay_literal",
+          "line": 473,
+          "byte_offset": 15867
+        },
+        {
+          "name": "links_with_parentheses_and_bare_labels",
+          "line": 494,
+          "byte_offset": 16774
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/email.rs",
+      "sha256": "693dd61fd45366d9b2641e82e213200a4798b41c2db8306c7ddd5cb3bcf4a3a8",
+      "source_tests": [
+        {
+          "name": "builds_a_plaintext_message",
+          "line": 174,
+          "byte_offset": 7397
+        },
+        {
+          "name": "builds_multipart_with_attachment",
+          "line": 188,
+          "byte_offset": 7975
+        },
+        {
+          "name": "rejects_a_malformed_sender_address",
+          "line": 208,
+          "byte_offset": 8771
+        },
+        {
+          "name": "rejects_a_malformed_recipient_address",
+          "line": 215,
+          "byte_offset": 9028
+        },
+        {
+          "name": "transport_builds_for_valid_host",
+          "line": 225,
+          "byte_offset": 9502
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/http.rs",
+      "sha256": "49f52c7ca8b844d854314a052a0d1b5d8dc040714e4126e42e72433eacb39c4b",
+      "source_tests": [
+        {
+          "name": "only_the_owner_configures_a_bridge",
+          "line": 513,
+          "byte_offset": 18691
+        },
+        {
+          "name": "a_listener_token_can_only_be_enabled_once",
+          "line": 548,
+          "byte_offset": 19775
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/webhook.rs",
+      "sha256": "576b7f462de1b39c3f19d598882ea4f8eb3814d0b2856104273812c4658a6211",
+      "source_tests": [
+        {
+          "name": "channel_is_webhook",
+          "line": 162,
+          "byte_offset": 5704
+        },
+        {
+          "name": "blank_callback_url_is_treated_as_none",
+          "line": 167,
+          "byte_offset": 5828
+        },
+        {
+          "name": "no_callback_url_sends_are_noops",
+          "line": 174,
+          "byte_offset": 6081
+        },
+        {
+          "name": "ssrf_guard_blocks_loopback_callback",
+          "line": 184,
+          "byte_offset": 6497
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/slack.rs",
+      "sha256": "264ad4cc198b1207f5e1de4c979794c51a4d418d18bc971a7766306f0b5790af",
+      "source_tests": [
+        {
+          "name": "inbound_text_is_decoded_from_slack_wire_format",
+          "line": 1377,
+          "byte_offset": 57604
+        },
+        {
+          "name": "rejected_work_is_acknowledged_only_after_a_delivered_notice",
+          "line": 1415,
+          "byte_offset": 59233
+        },
+        {
+          "name": "sweep_removes_only_stale_slack_attachments",
+          "line": 1459,
+          "byte_offset": 60696
+        },
+        {
+          "name": "dedup_window_evicts_oldest_not_everything",
+          "line": 1489,
+          "byte_offset": 61884
+        },
+        {
+          "name": "an_unfurl_is_not_a_user_edit_and_dedups_onto_the_original",
+          "line": 1503,
+          "byte_offset": 62462
+        },
+        {
+          "name": "retry_after_is_parsed_without_shortening_the_cooldown",
+          "line": 1575,
+          "byte_offset": 65659
+        },
+        {
+          "name": "rejected_app_tokens_are_reported_as_failing_with_a_fix",
+          "line": 1585,
+          "byte_offset": 66093
+        },
+        {
+          "name": "membership_subtypes_are_skipped",
+          "line": 1600,
+          "byte_offset": 66881
+        },
+        {
+          "name": "content_subtypes_are_forwarded",
+          "line": 1607,
+          "byte_offset": 67111
+        },
+        {
+          "name": "drop_reason_skips_non_user_events_before_admission",
+          "line": 1625,
+          "byte_offset": 67809
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/telegram.rs",
+      "sha256": "a4b77899270341eb1bf6b9b1ea74455e9873d4b17961b731dd29d57cc356d187",
+      "source_tests": [
+        {
+          "name": "permanent_notice_failure_does_not_block_the_next_chat",
+          "line": 855,
+          "byte_offset": 31698
+        },
+        {
+          "name": "failed_admission_retains_suffix_and_retry_does_not_duplicate_prefix",
+          "line": 884,
+          "byte_offset": 32784
+        },
+        {
+          "name": "http_clients_build",
+          "line": 914,
+          "byte_offset": 33792
+        },
+        {
+          "name": "long_poll_request_timeout_exceeds_poll_interval",
+          "line": 922,
+          "byte_offset": 34032
+        },
+        {
+          "name": "markdown_parse_error_400_falls_back_to_plain_text",
+          "line": 942,
+          "byte_offset": 34840
+        },
+        {
+          "name": "structured_retry_after_is_authoritative",
+          "line": 986,
+          "byte_offset": 36801
+        },
+        {
+          "name": "blocked_bare_file_notice_settles_actual_update_handler",
+          "line": 1012,
+          "byte_offset": 37656
+        },
+        {
+          "name": "a_strangers_text_starts_no_session_and_is_listed_rejected",
+          "line": 1066,
+          "byte_offset": 40227
+        },
+        {
+          "name": "non_2xx_error_keeps_description_and_status",
+          "line": 1133,
+          "byte_offset": 43115
+        },
+        {
+          "name": "poll_cancelled_mid_request_does_not_dispatch",
+          "line": 1177,
+          "byte_offset": 44891
+        },
+        {
+          "name": "captions_are_read_and_bare_files_are_flagged",
+          "line": 1226,
+          "byte_offset": 46975
+        },
+        {
+          "name": "replies_are_sent_even_without_the_replied_message",
+          "line": 1242,
+          "byte_offset": 47805
+        },
+        {
+          "name": "a_held_open_poll_ends_on_cancel",
+          "line": 1269,
+          "byte_offset": 49013
+        },
+        {
+          "name": "offsets_persist_across_generations_and_only_advance",
+          "line": 1297,
+          "byte_offset": 50062
+        },
+        {
+          "name": "new_generation_waits_for_previous_poller",
+          "line": 1307,
+          "byte_offset": 50422
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/improve_notify.rs",
+      "sha256": "e01a9f780ed9acb93d36ed0a6f14810f10d0984eeb1225a8d498a7373f23862b",
+      "source_tests": [
+        {
+          "name": "applied_skill_edit_formats_one_line",
+          "line": 399,
+          "byte_offset": 14601
+        },
+        {
+          "name": "applied_memory_edit_is_described_as_memory",
+          "line": 412,
+          "byte_offset": 15072
+        },
+        {
+          "name": "pending_edit_asks_for_approval",
+          "line": 418,
+          "byte_offset": 15292
+        },
+        {
+          "name": "finished_run_summarizes_counts",
+          "line": 433,
+          "byte_offset": 15780
+        },
+        {
+          "name": "finished_run_with_no_changes_is_silent",
+          "line": 446,
+          "byte_offset": 16174
+        },
+        {
+          "name": "non_improvement_events_are_ignored",
+          "line": 458,
+          "byte_offset": 16499
+        },
+        {
+          "name": "review_done_routes_to_review_key",
+          "line": 473,
+          "byte_offset": 16907
+        },
+        {
+          "name": "review_queued_is_silent",
+          "line": 487,
+          "byte_offset": 17347
+        },
+        {
+          "name": "swarm_done_routes_to_swarm_key",
+          "line": 498,
+          "byte_offset": 17629
+        },
+        {
+          "name": "swarm_active_is_silent",
+          "line": 511,
+          "byte_offset": 18033
+        },
+        {
+          "name": "insight_ready_has_no_workspace",
+          "line": 521,
+          "byte_offset": 18282
+        },
+        {
+          "name": "budget_exceeded_routes_correctly",
+          "line": 536,
+          "byte_offset": 18727
+        },
+        {
+          "name": "budget_recovered_is_silent",
+          "line": 552,
+          "byte_offset": 19238
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-state/src/integrations.rs",
+      "sha256": "44523153f26a122526ae5c7709918fb99f20617a4d61b3211d98430c2ebed4ff",
+      "source_tests": []
+    },
+    {
+      "path": "crates/otto-state/src/email_senders.rs",
+      "sha256": "9ce1773b2315409296d77bec682f82cbcf07c68b241ed97e764ccea6f1830b76",
+      "source_tests": [
+        {
+          "name": "get_missing_is_none",
+          "line": 148,
+          "byte_offset": 5118
+        },
+        {
+          "name": "upsert_then_get_roundtrips_without_password",
+          "line": 156,
+          "byte_offset": 5383
+        },
+        {
+          "name": "set_verified_records_timestamp",
+          "line": 174,
+          "byte_offset": 6092
+        },
+        {
+          "name": "upsert_replaces_and_resets_verification",
+          "line": 191,
+          "byte_offset": 6649
+        },
+        {
+          "name": "cascades_on_user_delete",
+          "line": 212,
+          "byte_offset": 7506
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-automation/src/report_delivery.rs",
+      "sha256": "b5af438027c060719d62ac36271359761b0302998f63c687d057c9548cf6784f",
+      "source_tests": [
+        {
+          "name": "recovery_report_prompt_publishes_atomically_as_last_action",
+          "line": 317,
+          "byte_offset": 11599
+        },
+        {
+          "name": "report_hash_is_stable_and_whitespace_insensitive",
+          "line": 328,
+          "byte_offset": 12120
+        },
+        {
+          "name": "report_hash_matches_legacy_values",
+          "line": 341,
+          "byte_offset": 12702
+        }
+      ]
+    }
+  ],
+  "preserved_license_sha256": {
+    "email-encoding-0.4.2-LICENSE-MIT": "c5d18f2569938b6d61594f799702b7a29b5c33fba64dc5669875a50d5523aee6",
+    "email_address-0.2.9-LICENSE": "39712155836e5c10ef1b07037b606e4ad2d633e72205d162fdd7e2290aa54f15",
+    "email-encoding-0.4.2-LICENSE-APACHE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "lettre-0.11.23-LICENSE": "9a51230200e4e3eacdf1dc5d09a90ca17c798fd15b4c70919135a3eebb0389b0"
+  }
+}

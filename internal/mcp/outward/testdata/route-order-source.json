@@ -1,0 +1,41 @@
+[
+  {
+    "id": "ordered-filter",
+    "tool": "search_issues",
+    "args": {
+      "account_id": "fixture",
+      "filter": {
+        "z_first": 1,
+        "a_second": 2
+      }
+    },
+    "result": {
+      "ok": true,
+      "method": "GET",
+      "path": "/api/v1/issue/search?account_id=fixture&filter=%7B%22z_first%22%3A1%2C%22a_second%22%3A2%7D",
+      "has_body": false,
+      "body": null
+    }
+  },
+  {
+    "id": "ordered-nested-filter",
+    "tool": "search_issues",
+    "args": {
+      "account_id": "fixture",
+      "filter": {
+        "z_first": {
+          "z_nested": true,
+          "a_nested": false
+        },
+        "a_last": []
+      }
+    },
+    "result": {
+      "ok": true,
+      "method": "GET",
+      "path": "/api/v1/issue/search?account_id=fixture&filter=%7B%22z_first%22%3A%7B%22z_nested%22%3Atrue%2C%22a_nested%22%3Afalse%7D%2C%22a_last%22%3A%5B%5D%7D",
+      "has_body": false,
+      "body": null
+    }
+  }
+]

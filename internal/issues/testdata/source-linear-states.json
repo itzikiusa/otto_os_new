@@ -1,0 +1,41 @@
+{
+  "state": {
+    "id": "s2"
+  },
+  "team": {
+    "states": {
+      "nodes": [
+        {
+          "id": "s4",
+          "name": "Done",
+          "type": "completed",
+          "position": 0
+        },
+        {
+          "id": "s2",
+          "name": "In Progress",
+          "type": "started",
+          "position": 0
+        },
+        {
+          "id": "s1",
+          "name": "Todo",
+          "type": "unstarted",
+          "position": 1
+        },
+        {
+          "id": "s0",
+          "name": "Backlog",
+          "type": "backlog",
+          "position": 0
+        },
+        {
+          "id": "s3",
+          "name": "In Review",
+          "type": "started",
+          "position": 2
+        }
+      ]
+    }
+  }
+}

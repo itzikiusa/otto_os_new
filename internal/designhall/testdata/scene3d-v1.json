@@ -1,0 +1,120 @@
+{
+  "type": "otto-scene3d",
+  "version": 1,
+  "background": "#0f172a",
+  "grid": true,
+  "camera": {
+    "position": [
+      6,
+      5,
+      8
+    ],
+    "target": [
+      0,
+      1,
+      0
+    ],
+    "fov": 50
+  },
+  "lights": [
+    {
+      "id": "sun",
+      "type": "directional",
+      "position": [
+        5,
+        10,
+        5
+      ],
+      "intensity": 1.2,
+      "color": "#ffffff",
+      "shadow": true
+    },
+    {
+      "id": "amb",
+      "type": "ambient",
+      "intensity": 0.4
+    }
+  ],
+  "objects": [
+    {
+      "id": "floor",
+      "name": "Floor",
+      "type": "plane",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": [
+        20,
+        20,
+        1
+      ],
+      "material": {
+        "color": "#334155",
+        "roughness": 0.9
+      }
+    },
+    {
+      "id": "crate",
+      "name": "Crate",
+      "type": "box",
+      "position": [
+        0,
+        0.5,
+        0
+      ],
+      "rotation": [
+        0,
+        30,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "material": {
+        "color": "#f59e0b",
+        "metalness": 0.1,
+        "roughness": 0.6
+      }
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "type": "gltf",
+      "attachment_id": "01HXYZ",
+      "position": [
+        2,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "props",
+      "name": "Props",
+      "children": [
+        "crate",
+        "hero"
+      ]
+    }
+  ]
+}

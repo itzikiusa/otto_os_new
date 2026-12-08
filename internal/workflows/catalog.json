@@ -1,0 +1,432 @@
+[
+  {
+    "kind": "manual_trigger",
+    "label": "Manual Trigger",
+    "category": "Triggers",
+    "description": "Starts the workflow and emits its input payload.",
+    "inputs": 0,
+    "outputs": 1,
+    "color": "#6b7bff",
+    "icon": "play"
+  },
+  {
+    "kind": "agent_prompt",
+    "label": "Agent",
+    "category": "AI",
+    "description": "Run an agent turn with a prompt (params: provider, skill/skills to inject, cwd); outputs its reply.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#d97cff",
+    "icon": "command",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "reply": "string",
+        "working_directory": "string"
+      }
+    }
+  },
+  {
+    "kind": "prepare_context",
+    "label": "Prepare relevant data",
+    "category": "AI",
+    "description": "App-side context gathering: fetches a referenced Jira ticket (params: key/account_id/require) into jira-<KEY>.md, then optionally runs an analysis agent (params: prompt/provider).",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#d97cff",
+    "icon": "download",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "jira": "object"
+      }
+    }
+  },
+  {
+    "kind": "http_request",
+    "label": "HTTP Request",
+    "category": "Network",
+    "description": "Call an HTTP endpoint and capture the response.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#46c0a0",
+    "icon": "globe",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "status": "number",
+        "body": "any"
+      }
+    }
+  },
+  {
+    "kind": "transform",
+    "label": "Set / Transform",
+    "category": "Data",
+    "description": "Merge static JSON into the data flowing through.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#9aa0aa",
+    "icon": "edit"
+  },
+  {
+    "kind": "delay",
+    "label": "Delay",
+    "category": "Flow",
+    "description": "Wait a number of milliseconds, then continue.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#9aa0aa",
+    "icon": "clock"
+  },
+  {
+    "kind": "log",
+    "label": "Log",
+    "category": "Flow",
+    "description": "Record the incoming data in the run log; pass it through.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#9aa0aa",
+    "icon": "note"
+  },
+  {
+    "kind": "game_engine",
+    "label": "Game Engine",
+    "category": "Game",
+    "description": "Assemble a slot game from approved assets (RNG, paytable, reels).",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#57b9ff",
+    "icon": "box"
+  },
+  {
+    "kind": "verifier",
+    "label": "Verifier",
+    "category": "Game",
+    "description": "Verify the built game (RNG fairness, RTP, asset integrity).",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#57d98b",
+    "icon": "check"
+  },
+  {
+    "kind": "db_query",
+    "label": "DB Query",
+    "category": "Data",
+    "description": "Run a read-only SQL query against a saved DB-Explorer connection.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#5aafdf",
+    "icon": "database",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "columns": "array",
+        "rows": "array",
+        "rows_returned": "number"
+      }
+    }
+  },
+  {
+    "kind": "broker_peek",
+    "label": "Broker Peek",
+    "category": "Data",
+    "description": "Consume up to N recent messages from a Kafka topic.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#f0a040",
+    "icon": "list",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "topic": "string",
+        "messages": "array",
+        "count": "number"
+      }
+    }
+  },
+  {
+    "kind": "channel_notify",
+    "label": "Channel Notify",
+    "category": "Integrations",
+    "description": "Send a message to a configured Slack/Telegram integration.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#46c56a",
+    "icon": "message-square"
+  },
+  {
+    "kind": "budget_gate",
+    "label": "Budget Gate",
+    "category": "Flow",
+    "description": "Check spend caps: continue if under budget, stop (error) if blocked.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#e04c4c",
+    "icon": "shield",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "exceeded": "boolean",
+        "blocked": "boolean"
+      }
+    }
+  },
+  {
+    "kind": "human_approval",
+    "label": "Human Approval",
+    "category": "Flow",
+    "description": "Pause the run until an operator calls the resume endpoint.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#f0c040",
+    "icon": "user-check",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "approved": "boolean",
+        "approved_by": "string"
+      }
+    }
+  },
+  {
+    "kind": "condition",
+    "label": "Condition",
+    "category": "Flow",
+    "description": "Evaluate an expression on the input; outputs { result, value }. Pair with edge conditions to branch.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#f0c040",
+    "icon": "git-branch",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "result": "boolean",
+        "value": "any"
+      }
+    }
+  },
+  {
+    "kind": "loop",
+    "label": "Repeat (Until)",
+    "category": "Flow",
+    "description": "Re-run inner steps until an expression holds or max iterations (e.g. fix → review until score ≥ 80).",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#f0c040",
+    "icon": "repeat",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "iterations": "number",
+        "satisfied": "boolean",
+        "last": "any"
+      }
+    }
+  },
+  {
+    "kind": "swarm_task",
+    "label": "Swarm Task",
+    "category": "AI",
+    "description": "Enqueue a task in a running Agent Swarm project.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#a070ff",
+    "icon": "users",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "task_id": "string",
+        "title": "string"
+      }
+    }
+  },
+  {
+    "kind": "product_analyze",
+    "label": "Product Analyze",
+    "category": "Product",
+    "description": "Analyze a product story (grill lens) over its real context; outputs the analysis.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#ff8c42",
+    "icon": "file-text",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "story_id": "string",
+        "analysis": "string"
+      }
+    }
+  },
+  {
+    "kind": "product_rewrite",
+    "label": "Product Rewrite",
+    "category": "Product",
+    "description": "Rewrite a product story (jira-story-writer); optionally save a new version.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#ff8c42",
+    "icon": "edit",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "story_id": "string",
+        "body_md": "string"
+      }
+    }
+  },
+  {
+    "kind": "product_plan",
+    "label": "Product Plan",
+    "category": "Product",
+    "description": "Break a story into an implementation plan (story-task-breakdown); optional version.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#ff8c42",
+    "icon": "map",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "story_id": "string",
+        "plan_md": "string"
+      }
+    }
+  },
+  {
+    "kind": "product_publish",
+    "label": "Product Publish",
+    "category": "Product",
+    "description": "Publish a story as a Confluence RFC or a Jira issue (dry-run by default).",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#ff8c42",
+    "icon": "upload",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "story_id": "string",
+        "kind": "string",
+        "dry_run": "boolean"
+      }
+    }
+  },
+  {
+    "kind": "canvas",
+    "label": "Canvas Diagram",
+    "category": "Product",
+    "description": "Generate/update a Canvas scene (mermaid/excalidraw) from a prompt via an agent.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#57b9ff",
+    "icon": "image",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "scene_id": "string",
+        "summary": "string"
+      }
+    }
+  },
+  {
+    "kind": "review_run",
+    "label": "Review Run",
+    "category": "AI",
+    "description": "Multi-agent code review (params: providers[], lenses[]/skills[], threshold, require_pass) — fans out like PR review, summarizer scores; outputs findings + a 0–100 score + passed.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#c080ff",
+    "icon": "search",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "review_id": "string",
+        "status": "string",
+        "repo_id": "string",
+        "base": "string",
+        "worktree": "string",
+        "blocking": "number",
+        "advisory": "number",
+        "checks_requested": "array",
+        "score": "number",
+        "threshold": "number",
+        "passed": "boolean"
+      }
+    },
+    "params_schema": {
+      "type": "object",
+      "properties": {
+        "allow_summary_fallback": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow a deterministic summary when reviewer coverage is complete"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "fan_out",
+            "orchestrator"
+          ],
+          "description": "Execution mode; absent = follow the run override / stored config / fan_out"
+        }
+      }
+    }
+  },
+  {
+    "kind": "git_pr",
+    "label": "Git PR",
+    "category": "Network",
+    "description": "Draft a PR; with open=true (gate the incoming edge on the review passing) opens it on the remote.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#46c0a0",
+    "icon": "git-pull-request",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "prs": "array",
+        "opened": "boolean",
+        "opened_count": "number",
+        "title": "string",
+        "description": "string"
+      }
+    }
+  },
+  {
+    "kind": "api_run",
+    "label": "API Run",
+    "category": "Network",
+    "description": "Execute an API-client request with env-var substitution.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#46c0a0",
+    "icon": "send",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "status": "number",
+        "body": "any",
+        "truncated": "boolean",
+        "too_large": "boolean"
+      }
+    }
+  },
+  {
+    "kind": "self_improve",
+    "label": "Self-Improve (offer)",
+    "category": "AI",
+    "description": "Reflect on recent sessions and OFFER skill/memory improvements (never auto-applied — queued for approval). Posts the offered list to the chat thread.",
+    "inputs": 1,
+    "outputs": 1,
+    "color": "#d97cff",
+    "icon": "zap",
+    "output_schema": {
+      "type": "object",
+      "fields": {
+        "run_id": "string",
+        "summary": "string",
+        "offered": "number",
+        "edits": "array"
+      }
+    }
+  }
+]

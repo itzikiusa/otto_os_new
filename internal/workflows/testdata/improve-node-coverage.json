@@ -1,0 +1,23 @@
+{
+  "source": "crates/otto-server/src/workflow_engine/nodes/self_improve.rs",
+  "source_sha256": "bd08144ff7055b26d3f4ecfed5652c67c2bc462a82bacdf217b7dfbac070e9d0",
+  "implementation": "internal/workflows/nodes_improve.go",
+  "red": "overlay compile undefined WorkflowImproveProviders/workflowImproveReply/ServiceOptions.Improve",
+  "private_race": {
+    "seconds": 2.425,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -run '^TestWorkflowImprove' -count=1",
+    "scope": "source array precedence; exact six offer fields and UTF-8 byte logs; real private SQLite+Engine+RealProducer no-evidence skipped run; closed admission; foreign/uninitialized Store/Events authority"
+  },
+  "pending": [
+    "actual provider cancellation and workflow Close join",
+    "daemon same engine borrowing/mount",
+    "common source progress delivery",
+    "full source/UI assertion certification"
+  ],
+  "actual_provider_gate": {
+    "seconds": 3.322,
+    "report": "reports/local/workflow-improve-actual-provider-approval.log",
+    "scope": "real private provider process, source headless helper, actual session/activity evidence and Engine/RealProducer/DAO; forced Propose under auto config, actual pending edit, original skill unchanged, exact actual argv/prompt/cwd",
+    "overlay_fixture_sha256": "7675435bdfd2cb916fb980a7e55b1358401c9636aaa76bd3fb7c8a34e8d4a957"
+  }
+}

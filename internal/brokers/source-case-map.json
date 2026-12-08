@@ -1,0 +1,1332 @@
+{
+  "scope": "Approved DTO/repositories/protocol/metrics,263-source-control Go Avro adapter, concrete Kafka packet/proxy runtime, schema registry/metrics HTTP, service generation/CRUD/cache/read/write/replay/alerts and29-route authenticated HTTP leaf. Only individually reconciled cases mapped; source82/339 preserved. No real-broker/SSH, daemon/UI, arbitrary-schema or performance certification.",
+  "source_named_cases": 82,
+  "source_assertion_candidates": 339,
+  "mapped_source_cases": 80,
+  "mapped_source_case_assertion_candidates": 299,
+  "cases": [
+    {
+      "name": "decode_json_object",
+      "line": 369,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::decode_json_object",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:371:1",
+        "crates/otto-brokers/src/decode.rs:372:2"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceDecodeJSONObject",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "decode_plain_text",
+      "line": 376,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::decode_plain_text",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:378:3",
+        "crates/otto-brokers/src/decode.rs:379:4"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceDecodePlainText",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "decode_binary_falls_back_to_hex",
+      "line": 383,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::decode_binary_falls_back_to_hex",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:386:5",
+        "crates/otto-brokers/src/decode.rs:387:6"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceDecodeBinaryFallsBackHex",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "decode_null_tombstone",
+      "line": 391,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::decode_null_tombstone",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:393:7"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceDecodeNullTombstone",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "protobuf_wire_roundtrip",
+      "line": 397,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::protobuf_wire_roundtrip",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:402:8",
+        "crates/otto-brokers/src/decode.rs:403:9"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceProtobufWireRoundtrip",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "protobuf_nested_and_repeated",
+      "line": 407,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::protobuf_nested_and_repeated",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:412:10",
+        "crates/otto-brokers/src/decode.rs:413:11"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceProtobufNestedAndRepeated",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "confluent_frame_parse",
+      "line": 417,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::confluent_frame_parse",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:421:12",
+        "crates/otto-brokers/src/decode.rs:422:13",
+        "crates/otto-brokers/src/decode.rs:423:14"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceConfluentFrameParse",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "avro_record_decodes",
+      "line": 427,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::avro_record_decodes",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:444:15",
+        "crates/otto-brokers/src/decode.rs:445:16"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceAvroOriginalRecordAssertions",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "preview_caps_big_payloads_only",
+      "line": 449,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/decode.rs::preview_caps_big_payloads_only",
+      "assertion_ids": [
+        "crates/otto-brokers/src/decode.rs:453:17",
+        "crates/otto-brokers/src/decode.rs:454:18",
+        "crates/otto-brokers/src/decode.rs:455:19",
+        "crates/otto-brokers/src/decode.rs:460:20",
+        "crates/otto-brokers/src/decode.rs:461:21",
+        "crates/otto-brokers/src/decode.rs:462:22"
+      ],
+      "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourcePreviewCapsBigPayloadsOnly",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "lag_alerts_list_is_200_when_wired_like_the_daemon",
+      "line": 688,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/http.rs::lag_alerts_list_is_200_when_wired_like_the_daemon",
+      "assertion_ids": [
+        "crates/otto-brokers/src/http.rs:729:1"
+      ],
+      "source_sha256": "b701dc6d99b4a997deffd97f8e8af9a602655559e96ec0548c7eb3ff991d6b23",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceLagAlertsListIs200WhenWiredLikeDaemon",
+      "go_package": "internal/brokershttp"
+    },
+    {
+      "name": "guarded_clusters_refuse_every_mutation_without_confirm",
+      "line": 848,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/http.rs::guarded_clusters_refuse_every_mutation_without_confirm",
+      "assertion_ids": [
+        "crates/otto-brokers/src/http.rs:863:2",
+        "crates/otto-brokers/src/http.rs:864:3",
+        "crates/otto-brokers/src/http.rs:869:4"
+      ],
+      "source_sha256": "b701dc6d99b4a997deffd97f8e8af9a602655559e96ec0548c7eb3ff991d6b23",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceGuardedClustersRefuseEveryMutationWithoutConfirm",
+      "go_package": "internal/brokershttp"
+    },
+    {
+      "name": "a_dev_cluster_and_a_guarded_dry_run_pass_the_guard",
+      "line": 874,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/http.rs::a_dev_cluster_and_a_guarded_dry_run_pass_the_guard",
+      "assertion_ids": [
+        "crates/otto-brokers/src/http.rs:887:5",
+        "crates/otto-brokers/src/http.rs:901:6"
+      ],
+      "source_sha256": "b701dc6d99b4a997deffd97f8e8af9a602655559e96ec0548c7eb3ff991d6b23",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceDevAndGuardedDryRunPassGuard",
+      "go_package": "internal/brokershttp"
+    },
+    {
+      "name": "global_cluster_mutations_need_the_database_edit_grant",
+      "line": 908,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/http.rs::global_cluster_mutations_need_the_database_edit_grant",
+      "assertion_ids": [
+        "crates/otto-brokers/src/http.rs:927:7",
+        "crates/otto-brokers/src/http.rs:928:8",
+        "crates/otto-brokers/src/http.rs:937:9",
+        "crates/otto-brokers/src/http.rs:938:10"
+      ],
+      "source_sha256": "b701dc6d99b4a997deffd97f8e8af9a602655559e96ec0548c7eb3ff991d6b23",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceGlobalClusterMutationsNeedDatabaseEditGrant",
+      "go_package": "internal/brokershttp"
+    },
+    {
+      "name": "kafka_errors_read_as_sentences_not_debug",
+      "line": 1820,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::kafka_errors_read_as_sentences_not_debug",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:1824:1",
+        "crates/otto-brokers/src/kafka.rs:1825:2",
+        "crates/otto-brokers/src/kafka.rs:1827:3",
+        "crates/otto-brokers/src/kafka.rs:1832:4"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaErrorHeadlinesAndCodeDescriptions",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "missing_watermark_is_an_error_not_zero_lag",
+      "line": 1907,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::missing_watermark_is_an_error_not_zero_lag",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:1909:5",
+        "crates/otto-brokers/src/kafka.rs:1912:6",
+        "crates/otto-brokers/src/kafka.rs:1913:7",
+        "crates/otto-brokers/src/kafka.rs:1914:8",
+        "crates/otto-brokers/src/kafka.rs:1915:9",
+        "crates/otto-brokers/src/kafka.rs:1919:10"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaMissingWatermarkIsErrorNotZeroLag",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "watermark_deadline_stops_scheduling_fallback_partitions",
+      "line": 1923,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::watermark_deadline_stops_scheduling_fallback_partitions",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:1948:11",
+        "crates/otto-brokers/src/kafka.rs:1949:12",
+        "crates/otto-brokers/src/kafka.rs:1954:13",
+        "crates/otto-brokers/src/kafka.rs:1955:14"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaWatermarkDeadlineStopsSchedulingFallbackPartitions",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "batch_watermarks_resolves_everything_in_two_passes",
+      "line": 1963,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::batch_watermarks_resolves_everything_in_two_passes",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:1973:15",
+        "crates/otto-brokers/src/kafka.rs:1974:16",
+        "crates/otto-brokers/src/kafka.rs:1975:17",
+        "crates/otto-brokers/src/kafka.rs:1977:18",
+        "crates/otto-brokers/src/kafka.rs:1978:19"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaBatchWatermarksResolvesEverythingInTwoPasses",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "batch_watermarks_falls_back_only_for_unresolved_partitions",
+      "line": 1982,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::batch_watermarks_falls_back_only_for_unresolved_partitions",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:1996:20",
+        "crates/otto-brokers/src/kafka.rs:1997:21",
+        "crates/otto-brokers/src/kafka.rs:2002:22",
+        "crates/otto-brokers/src/kafka.rs:2003:23",
+        "crates/otto-brokers/src/kafka.rs:2009:24"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaBatchWatermarksFallsBackOnlyUnresolvedPartitions",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "batch_watermarks_whole_batch_failure_uses_the_fanout",
+      "line": 2013,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::batch_watermarks_whole_batch_failure_uses_the_fanout",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2023:25",
+        "crates/otto-brokers/src/kafka.rs:2024:26",
+        "crates/otto-brokers/src/kafka.rs:2025:27",
+        "crates/otto-brokers/src/kafka.rs:2031:28",
+        "crates/otto-brokers/src/kafka.rs:2032:29",
+        "crates/otto-brokers/src/kafka.rs:2035:30",
+        "crates/otto-brokers/src/kafka.rs:2036:31"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaBatchWatermarksWholeFailureUsesFanout",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "admin_and_producer_are_created_on_first_use",
+      "line": 2054,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::admin_and_producer_are_created_on_first_use",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2056:32",
+        "crates/otto-brokers/src/kafka.rs:2058:33",
+        "crates/otto-brokers/src/kafka.rs:2062:34",
+        "crates/otto-brokers/src/kafka.rs:2064:35"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaAdminAndProducerAppearOnlyOnFirstUse",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "warm_partition_cache_skips_all_topics_metadata",
+      "line": 2100,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::warm_partition_cache_skips_all_topics_metadata",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2116:36",
+        "crates/otto-brokers/src/kafka.rs:2118:37",
+        "crates/otto-brokers/src/kafka.rs:2123:38"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaWarmPartitionCacheSkipsAllTopicsMetadata",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "partition_cache_fetches_only_misses",
+      "line": 2127,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::partition_cache_fetches_only_misses",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2138:39",
+        "crates/otto-brokers/src/kafka.rs:2139:40",
+        "crates/otto-brokers/src/kafka.rs:2141:41",
+        "crates/otto-brokers/src/kafka.rs:2142:42",
+        "crates/otto-brokers/src/kafka.rs:2146:43"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaPartitionCacheFetchesOnlyMisses",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "partition_cache_cold_page_uses_one_all_topics_pass_and_expires",
+      "line": 2150,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::partition_cache_cold_page_uses_one_all_topics_pass_and_expires",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2157:44",
+        "crates/otto-brokers/src/kafka.rs:2161:45",
+        "crates/otto-brokers/src/kafka.rs:2162:46",
+        "crates/otto-brokers/src/kafka.rs:2170:47",
+        "crates/otto-brokers/src/kafka.rs:2171:48"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaColdPartitionPageUsesOneAllTopicsPassAndExpires",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "partition_lookup_failure_stops_after_first_error",
+      "line": 2175,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::partition_lookup_failure_stops_after_first_error",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2182:49",
+        "crates/otto-brokers/src/kafka.rs:2183:50",
+        "crates/otto-brokers/src/kafka.rs:2187:51"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaPartitionLookupFailureStopsAfterFirstError",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "pooled_peek_consumer_config_is_accepted",
+      "line": 2191,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::pooled_peek_consumer_config_is_accepted",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2194:52"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaPooledPeekConsumerConfigAccepted",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "group_describe_reuses_one_consumer_per_group",
+      "line": 2198,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::group_describe_reuses_one_consumer_per_group",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2203:53",
+        "crates/otto-brokers/src/kafka.rs:2207:54",
+        "crates/otto-brokers/src/kafka.rs:2208:55",
+        "crates/otto-brokers/src/kafka.rs:2214:56",
+        "crates/otto-brokers/src/kafka.rs:2215:57"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaGroupDescribeReusesOneConsumerPerGroup",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "latest_split_water_fills",
+      "line": 2222,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::latest_split_water_fills",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2225:58",
+        "crates/otto-brokers/src/kafka.rs:2228:59",
+        "crates/otto-brokers/src/kafka.rs:2229:60",
+        "crates/otto-brokers/src/kafka.rs:2232:61",
+        "crates/otto-brokers/src/kafka.rs:2241:62"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaLatestSplitAndInternalTopics",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "internal_topic_detection",
+      "line": 2245,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::internal_topic_detection",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2246:63",
+        "crates/otto-brokers/src/kafka.rs:2247:64",
+        "crates/otto-brokers/src/kafka.rs:2248:65"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaLatestSplitAndInternalTopics",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "parse_assignment_blob",
+      "line": 2252,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::parse_assignment_blob",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2263:66",
+        "crates/otto-brokers/src/kafka.rs:2264:67",
+        "crates/otto-brokers/src/kafka.rs:2265:68"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaAssignmentParsing",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "parse_assignment_malformed_is_empty",
+      "line": 2269,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::parse_assignment_malformed_is_empty",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2270:69"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaAssignmentParsing",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "mock_consume_byte_budget_never_returns_an_oversized_record",
+      "line": 2404,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::mock_consume_byte_budget_never_returns_an_oversized_record",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2415:72",
+        "crates/otto-brokers/src/kafka.rs:2419:73"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaMockConsumeByteBudgetNeverReturnsOversizedRecord",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "mock_consume_deadline_reports_unfinished_selection",
+      "line": 2423,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::mock_consume_deadline_reports_unfinished_selection",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2432:74",
+        "crates/otto-brokers/src/kafka.rs:2433:75"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaMockConsumeDeadlineReportsUnfinishedSelection",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "mock_cluster_counts_and_tail_tick_request_budget",
+      "line": 2445,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/kafka.rs::mock_cluster_counts_and_tail_tick_request_budget",
+      "assertion_ids": [
+        "crates/otto-brokers/src/kafka.rs:2455:76",
+        "crates/otto-brokers/src/kafka.rs:2462:77",
+        "crates/otto-brokers/src/kafka.rs:2463:78",
+        "crates/otto-brokers/src/kafka.rs:2469:79",
+        "crates/otto-brokers/src/kafka.rs:2473:80",
+        "crates/otto-brokers/src/kafka.rs:2481:81",
+        "crates/otto-brokers/src/kafka.rs:2496:82",
+        "crates/otto-brokers/src/kafka.rs:2498:83",
+        "crates/otto-brokers/src/kafka.rs:2502:84",
+        "crates/otto-brokers/src/kafka.rs:2504:85"
+      ],
+      "source_sha256": "b938d11d7c6d78f0f514399c1e43ea83effb750d2a9d62fcbd99f2820a692d3b",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceKafkaMockClusterCountsAndTailTickRequestBudget",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "scrape_client_is_reused_per_tls_and_proxy",
+      "line": 445,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/metrics.rs::scrape_client_is_reused_per_tls_and_proxy",
+      "assertion_ids": [
+        "crates/otto-brokers/src/metrics.rs:449:1",
+        "crates/otto-brokers/src/metrics.rs:452:2",
+        "crates/otto-brokers/src/metrics.rs:455:3",
+        "crates/otto-brokers/src/metrics.rs:456:4"
+      ],
+      "source_sha256": "9931eda6ca79982d65541c496daf139392103bdd75913be72a370f65067fb52c",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceScrapeClientIsReusedPerTLSAndProxy",
+      "go_package": "internal/brokers",
+      "evidence": "Retained original assertions and private actual HTTP/SDK/SQLite controls; unfiltered scoped race2026-10-24 brokers7.295s/proxy1.354s/brokersrepo3.242s. No real broker or SSH process."
+    },
+    {
+      "name": "parse_basic_exposition",
+      "line": 460,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/metrics.rs::parse_basic_exposition",
+      "assertion_ids": [
+        "crates/otto-brokers/src/metrics.rs:468:5",
+        "crates/otto-brokers/src/metrics.rs:474:6"
+      ],
+      "source_sha256": "9931eda6ca79982d65541c496daf139392103bdd75913be72a370f65067fb52c",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceParseBasicExposition",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "build_metrics_and_cpu_rate",
+      "line": 478,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/metrics.rs::build_metrics_and_cpu_rate",
+      "assertion_ids": [
+        "crates/otto-brokers/src/metrics.rs:485:7",
+        "crates/otto-brokers/src/metrics.rs:486:8",
+        "crates/otto-brokers/src/metrics.rs:487:9",
+        "crates/otto-brokers/src/metrics.rs:488:10",
+        "crates/otto-brokers/src/metrics.rs:489:11",
+        "crates/otto-brokers/src/metrics.rs:497:12"
+      ],
+      "source_sha256": "9931eda6ca79982d65541c496daf139392103bdd75913be72a370f65067fb52c",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceBuildMetricsAndCPURate",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "adaptive_ttl_and_cached_build",
+      "line": 501,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/metrics.rs::adaptive_ttl_and_cached_build",
+      "assertion_ids": [
+        "crates/otto-brokers/src/metrics.rs:503:13",
+        "crates/otto-brokers/src/metrics.rs:504:14",
+        "crates/otto-brokers/src/metrics.rs:506:15",
+        "crates/otto-brokers/src/metrics.rs:507:16",
+        "crates/otto-brokers/src/metrics.rs:511:17",
+        "crates/otto-brokers/src/metrics.rs:512:18",
+        "crates/otto-brokers/src/metrics.rs:514:19"
+      ],
+      "source_sha256": "9931eda6ca79982d65541c496daf139392103bdd75913be72a370f65067fb52c",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceAdaptiveTTLAndCachedBuild",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "throughput_rate",
+      "line": 518,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/metrics.rs::throughput_rate",
+      "assertion_ids": [
+        "crates/otto-brokers/src/metrics.rs:524:20",
+        "crates/otto-brokers/src/metrics.rs:525:21"
+      ],
+      "source_sha256": "9931eda6ca79982d65541c496daf139392103bdd75913be72a370f65067fb52c",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceThroughputRate",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "parses_request_header",
+      "line": 347,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/protocol.rs::parses_request_header",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/protocol.rs:355:1",
+        "crates/otto-brokers/src/proxy/protocol.rs:356:2",
+        "crates/otto-brokers/src/proxy/protocol.rs:357:3",
+        "crates/otto-brokers/src/proxy/protocol.rs:358:4"
+      ],
+      "source_sha256": "9e766c42e3582bc822903302e4634e6e1036f3153693bba1bb132fb91e9e72bb",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceParsesRequestHeader",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "flexible_classification",
+      "line": 362,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/protocol.rs::flexible_classification",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/protocol.rs:363:5",
+        "crates/otto-brokers/src/proxy/protocol.rs:364:6",
+        "crates/otto-brokers/src/proxy/protocol.rs:365:7",
+        "crates/otto-brokers/src/proxy/protocol.rs:366:8",
+        "crates/otto-brokers/src/proxy/protocol.rs:367:9"
+      ],
+      "source_sha256": "9e766c42e3582bc822903302e4634e6e1036f3153693bba1bb132fb91e9e72bb",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceFlexibleClassification",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "metadata_endpoints_and_rewrite",
+      "line": 392,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/protocol.rs::metadata_endpoints_and_rewrite",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/protocol.rs:395:10",
+        "crates/otto-brokers/src/proxy/protocol.rs:405:11",
+        "crates/otto-brokers/src/proxy/protocol.rs:418:12",
+        "crates/otto-brokers/src/proxy/protocol.rs:425:13",
+        "crates/otto-brokers/src/proxy/protocol.rs:427:14"
+      ],
+      "source_sha256": "9e766c42e3582bc822903302e4634e6e1036f3153693bba1bb132fb91e9e72bb",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceMetadataEndpointsAndRewrite",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "find_coordinator_v1_rewrite",
+      "line": 431,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/protocol.rs::find_coordinator_v1_rewrite",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/protocol.rs:442:15",
+        "crates/otto-brokers/src/proxy/protocol.rs:447:16"
+      ],
+      "source_sha256": "9e766c42e3582bc822903302e4634e6e1036f3153693bba1bb132fb91e9e72bb",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceFindCoordinatorV1Rewrite",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "find_coordinator_error_passthrough",
+      "line": 454,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/protocol.rs::find_coordinator_error_passthrough",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/protocol.rs:464:17",
+        "crates/otto-brokers/src/proxy/protocol.rs:466:18"
+      ],
+      "source_sha256": "9e766c42e3582bc822903302e4634e6e1036f3153693bba1bb132fb91e9e72bb",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceFindCoordinatorErrorPassthrough",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "clamp_api_versions_flexible",
+      "line": 470,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/protocol.rs::clamp_api_versions_flexible",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/protocol.rs:504:19"
+      ],
+      "source_sha256": "9e766c42e3582bc822903302e4634e6e1036f3153693bba1bb132fb91e9e72bb",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceClampAPIVersionsFlexible",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "clamp_api_versions_classic",
+      "line": 511,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/protocol.rs::clamp_api_versions_classic",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/protocol.rs:523:20"
+      ],
+      "source_sha256": "9e766c42e3582bc822903302e4634e6e1036f3153693bba1bb132fb91e9e72bb",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceClampAPIVersionsClassic",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "parse_bootstrap_variants",
+      "line": 601,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/runtime.rs::parse_bootstrap_variants",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/runtime.rs:602:1",
+        "crates/otto-brokers/src/proxy/runtime.rs:610:2"
+      ],
+      "source_sha256": "32925cfdce4ab930bb5b67f38980fb62dc66d1b663e1ab2802ed54448028f9ea",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceProxyBootstrapParsing",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "pump_rewrites_metadata_end_to_end",
+      "line": 620,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/runtime.rs::pump_rewrites_metadata_end_to_end",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/runtime.rs:646:3",
+        "crates/otto-brokers/src/proxy/runtime.rs:664:4",
+        "crates/otto-brokers/src/proxy/runtime.rs:665:5",
+        "crates/otto-brokers/src/proxy/runtime.rs:666:6"
+      ],
+      "source_sha256": "32925cfdce4ab930bb5b67f38980fb62dc66d1b663e1ab2802ed54448028f9ea",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceProxyOriginalMetadataPumpAssertions",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "pump_streams_untracked_frames",
+      "line": 674,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/runtime.rs::pump_streams_untracked_frames",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/runtime.rs:704:7",
+        "crates/otto-brokers/src/proxy/runtime.rs:713:8",
+        "crates/otto-brokers/src/proxy/runtime.rs:723:9",
+        "crates/otto-brokers/src/proxy/runtime.rs:737:10"
+      ],
+      "source_sha256": "32925cfdce4ab930bb5b67f38980fb62dc66d1b663e1ab2802ed54448028f9ea",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceProxyOriginalStreamThenTrackedResponseAssertions",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "dial_permit_is_released_once_upstream_is_established",
+      "line": 744,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/runtime.rs::dial_permit_is_released_once_upstream_is_established",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/runtime.rs:798:11",
+        "crates/otto-brokers/src/proxy/runtime.rs:809:12",
+        "crates/otto-brokers/src/proxy/runtime.rs:815:13"
+      ],
+      "source_sha256": "32925cfdce4ab930bb5b67f38980fb62dc66d1b663e1ab2802ed54448028f9ea",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceProxyOriginalDialPermitReleasedWhileConnectionStaysUp",
+      "go_package": "internal/brokers/proxy"
+    },
+    {
+      "name": "handle_conn_times_out_on_hung_upstream",
+      "line": 824,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/proxy/runtime.rs::handle_conn_times_out_on_hung_upstream",
+      "assertion_ids": [
+        "crates/otto-brokers/src/proxy/runtime.rs:863:14",
+        "crates/otto-brokers/src/proxy/runtime.rs:864:15"
+      ],
+      "source_sha256": "32925cfdce4ab930bb5b67f38980fb62dc66d1b663e1ab2802ed54448028f9ea",
+      "status": "pending"
+    },
+    {
+      "name": "nth_publish_failure_persists_acknowledged_prefix_and_stops",
+      "line": 208,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/replay.rs::nth_publish_failure_persists_acknowledged_prefix_and_stops",
+      "assertion_ids": [
+        "crates/otto-brokers/src/replay.rs:241:1",
+        "crates/otto-brokers/src/replay.rs:258:2",
+        "crates/otto-brokers/src/replay.rs:259:3",
+        "crates/otto-brokers/src/replay.rs:264:4",
+        "crates/otto-brokers/src/replay.rs:265:5",
+        "crates/otto-brokers/src/replay.rs:270:6",
+        "crates/otto-brokers/src/replay.rs:272:7",
+        "crates/otto-brokers/src/replay.rs:273:8",
+        "crates/otto-brokers/src/replay.rs:275:9",
+        "crates/otto-brokers/src/replay.rs:276:10"
+      ],
+      "source_sha256": "2f976e3b9d4b818d7c711c1ed616c2d9975ebd40f1cccdc591345346d1e9d316",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayNthFailurePersistsAcknowledgedPrefixAndStops",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "a_dropped_replay_is_marked_interrupted_with_its_acknowledgements",
+      "line": 284,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/replay.rs::a_dropped_replay_is_marked_interrupted_with_its_acknowledgements",
+      "assertion_ids": [
+        "crates/otto-brokers/src/replay.rs:348:11",
+        "crates/otto-brokers/src/replay.rs:349:12",
+        "crates/otto-brokers/src/replay.rs:351:13"
+      ],
+      "source_sha256": "2f976e3b9d4b818d7c711c1ed616c2d9975ebd40f1cccdc591345346d1e9d316",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayDroppedPublishStoresAllAcknowledgmentsAsInterrupted",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "distinct_failed_schema_ids_do_not_grow_without_limit",
+      "line": 519,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/schema_registry.rs::distinct_failed_schema_ids_do_not_grow_without_limit",
+      "assertion_ids": [
+        "crates/otto-brokers/src/schema_registry.rs:524:1",
+        "crates/otto-brokers/src/schema_registry.rs:529:2",
+        "crates/otto-brokers/src/schema_registry.rs:539:3"
+      ],
+      "source_sha256": "a49dd6f1001ed7b20c2bac0dff0b198668548d2635d5cc698c4e1bf4837ada2f",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceRegistryDistinctFailuresStayBounded",
+      "go_package": "internal/brokers",
+      "evidence": "Private HTTP or migrated SQLite/concrete SDK source assertions; unfiltered scoped race 2026-10-24 PASS brokers5.173s, proxy1.367s, brokersrepo3.086s. No real broker/SSH."
+    },
+    {
+      "name": "version_history_lists_ids_without_fetching_schema_bodies",
+      "line": 543,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/schema_registry.rs::version_history_lists_ids_without_fetching_schema_bodies",
+      "assertion_ids": [
+        "crates/otto-brokers/src/schema_registry.rs:546:4",
+        "crates/otto-brokers/src/schema_registry.rs:547:5",
+        "crates/otto-brokers/src/schema_registry.rs:548:6",
+        "crates/otto-brokers/src/schema_registry.rs:549:7"
+      ],
+      "source_sha256": "a49dd6f1001ed7b20c2bac0dff0b198668548d2635d5cc698c4e1bf4837ada2f",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceRegistryVersionHistoryDoesNotFetchBodies",
+      "go_package": "internal/brokers",
+      "evidence": "Private HTTP or migrated SQLite/concrete SDK source assertions; unfiltered scoped race 2026-10-24 PASS brokers5.173s, proxy1.367s, brokersrepo3.086s. No real broker/SSH."
+    },
+    {
+      "name": "failed_schema_ids_are_negatively_cached",
+      "line": 555,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/schema_registry.rs::failed_schema_ids_are_negatively_cached",
+      "assertion_ids": [
+        "crates/otto-brokers/src/schema_registry.rs:558:8",
+        "crates/otto-brokers/src/schema_registry.rs:559:9",
+        "crates/otto-brokers/src/schema_registry.rs:562:10",
+        "crates/otto-brokers/src/schema_registry.rs:564:11",
+        "crates/otto-brokers/src/schema_registry.rs:574:12",
+        "crates/otto-brokers/src/schema_registry.rs:575:13",
+        "crates/otto-brokers/src/schema_registry.rs:580:14",
+        "crates/otto-brokers/src/schema_registry.rs:581:15",
+        "crates/otto-brokers/src/schema_registry.rs:583:16",
+        "crates/otto-brokers/src/schema_registry.rs:584:17"
+      ],
+      "source_sha256": "a49dd6f1001ed7b20c2bac0dff0b198668548d2635d5cc698c4e1bf4837ada2f",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceRegistryNegativeAndPositiveCaches",
+      "go_package": "internal/brokers",
+      "evidence": "Private HTTP or migrated SQLite/concrete SDK source assertions; unfiltered scoped race 2026-10-24 PASS brokers5.173s, proxy1.367s, brokersrepo3.086s. No real broker/SSH."
+    },
+    {
+      "name": "schema_ids_resolve_concurrently",
+      "line": 593,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/schema_registry.rs::schema_ids_resolve_concurrently",
+      "assertion_ids": [
+        "crates/otto-brokers/src/schema_registry.rs:618:18",
+        "crates/otto-brokers/src/schema_registry.rs:619:19",
+        "crates/otto-brokers/src/schema_registry.rs:624:20"
+      ],
+      "source_sha256": "a49dd6f1001ed7b20c2bac0dff0b198668548d2635d5cc698c4e1bf4837ada2f",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceRegistrySchemaIDsResolveConcurrently",
+      "go_package": "internal/brokers",
+      "evidence": "Private HTTP or migrated SQLite/concrete SDK source assertions; unfiltered scoped race 2026-10-24 PASS brokers5.173s, proxy1.367s, brokersrepo3.086s. No real broker/SSH."
+    },
+    {
+      "name": "consume_wait_and_limit_are_clamped",
+      "line": 1697,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::consume_wait_and_limit_are_clamped",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:1702:1",
+        "crates/otto-brokers/src/service.rs:1703:2",
+        "crates/otto-brokers/src/service.rs:1708:3",
+        "crates/otto-brokers/src/service.rs:1709:4",
+        "crates/otto-brokers/src/service.rs:1711:5"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceServiceConsumeWaitAndLimitAreClamped",
+      "go_package": "internal/brokers",
+      "evidence": "Retained original assertions and private actual HTTP/SDK/SQLite controls; unfiltered scoped race2026-10-24 brokers7.295s/proxy1.354s/brokersrepo3.242s. No real broker or SSH process."
+    },
+    {
+      "name": "profile_mutation_waits_for_open_and_invalidates_its_published_client",
+      "line": 1737,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::profile_mutation_waits_for_open_and_invalidates_its_published_client",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:1759:6",
+        "crates/otto-brokers/src/service.rs:1765:7",
+        "crates/otto-brokers/src/service.rs:1794:8",
+        "crates/otto-brokers/src/service.rs:1795:9",
+        "crates/otto-brokers/src/service.rs:1799:10",
+        "crates/otto-brokers/src/service.rs:1816:11",
+        "crates/otto-brokers/src/service.rs:1822:12",
+        "crates/otto-brokers/src/service.rs:1825:13"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceServiceProfileMutationWaitsForOpenAndEvictsPublishedGeneration",
+      "go_package": "internal/brokers",
+      "evidence": "Private HTTP or migrated SQLite/concrete SDK source assertions; unfiltered scoped race 2026-10-24 PASS brokers5.173s, proxy1.367s, brokersrepo3.086s. No real broker/SSH."
+    },
+    {
+      "name": "metrics_sweep_is_single_flight",
+      "line": 1831,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::metrics_sweep_is_single_flight",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:1854:14",
+        "crates/otto-brokers/src/service.rs:1855:15"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceServiceMetricsSweepIsSingleFlight",
+      "go_package": "internal/brokers",
+      "evidence": "Retained original assertions and private actual HTTP/SDK/SQLite controls; unfiltered scoped race2026-10-24 brokers7.295s/proxy1.354s/brokersrepo3.242s. No real broker or SSH process."
+    },
+    {
+      "name": "open_lock_is_shared_per_cluster",
+      "line": 1862,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::open_lock_is_shared_per_cluster",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:1867:16",
+        "crates/otto-brokers/src/service.rs:1868:17",
+        "crates/otto-brokers/src/service.rs:1870:18",
+        "crates/otto-brokers/src/service.rs:1871:19"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceServiceOpenLockIsSharedPerCluster",
+      "go_package": "internal/brokers",
+      "evidence": "Private HTTP or migrated SQLite/concrete SDK source assertions; unfiltered scoped race 2026-10-24 PASS brokers5.173s, proxy1.367s, brokersrepo3.086s. No real broker/SSH."
+    },
+    {
+      "name": "replay_range_excludes_compacted_gaps_and_other_partitions",
+      "line": 1884,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::replay_range_excludes_compacted_gaps_and_other_partitions",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:1905:20"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplaySelectionDropsCompactedGapsAndWrongPartitions",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "invalid_replay_selectors_fail_before_looking_up_a_cluster",
+      "line": 1928,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::invalid_replay_selectors_fail_before_looking_up_a_cluster",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:1974:21"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayInvalidSelectorsFailBeforeClusterLookup",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "replay_preserves_nullable_headers_without_changing_text_transform",
+      "line": 2146,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::replay_preserves_nullable_headers_without_changing_text_transform",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:2158:27"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayWirePreservesNullableHeadersWithTextTransform",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "replay_preserves_binary_key_payload_and_header_bytes",
+      "line": 2171,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::replay_preserves_binary_key_payload_and_header_bytes",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:2176:28",
+        "crates/otto-brokers/src/service.rs:2177:29",
+        "crates/otto-brokers/src/service.rs:2178:30"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayWirePreservesBinaryKeyPayloadAndHeaders",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "replay_preserves_tombstone_distinct_from_present_empty",
+      "line": 2188,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::replay_preserves_tombstone_distinct_from_present_empty",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:2191:31"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayWireTombstoneDiffersFromPresentEmpty",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "replay_text_transform_changes_only_selected_key_and_header",
+      "line": 2199,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::replay_text_transform_changes_only_selected_key_and_header",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:2213:32",
+        "crates/otto-brokers/src/service.rs:2214:33",
+        "crates/otto-brokers/src/service.rs:2215:34"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayWireTextTransformChangesOnlyChosenBytes",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "replay_unicode_preview_never_panics_at_a_multibyte_boundary",
+      "line": 2225,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::replay_unicode_preview_never_panics_at_a_multibyte_boundary",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:2239:35",
+        "crates/otto-brokers/src/service.rs:2240:36",
+        "crates/otto-brokers/src/service.rs:2242:37",
+        "crates/otto-brokers/src/service.rs:2244:38"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayWireUnicodePreviewPreservesOriginalKey",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "public_produce_empty_text_is_tombstone_but_empty_base64_is_present_empty",
+      "line": 2250,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::public_produce_empty_text_is_tombstone_but_empty_base64_is_present_empty",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:2289:39",
+        "crates/otto-brokers/src/service.rs:2290:40",
+        "crates/otto-brokers/src/service.rs:2294:41"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourcePublicProduceWireEmptyTextIsTombstoneAndBase64EmptyPresent",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "reset_is_refused_for_groups_with_live_members",
+      "line": 2309,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::reset_is_refused_for_groups_with_live_members",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:2310:42",
+        "crates/otto-brokers/src/service.rs:2311:43",
+        "crates/otto-brokers/src/service.rs:2312:44",
+        "crates/otto-brokers/src/service.rs:2316:45",
+        "crates/otto-brokers/src/service.rs:2317:46"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceServiceResetBlockedReason",
+      "go_package": "internal/brokers",
+      "evidence": "Retained original assertions and private actual HTTP/SDK/SQLite controls; unfiltered scoped race2026-10-24 brokers7.295s/proxy1.354s/brokersrepo3.242s. No real broker or SSH process."
+    },
+    {
+      "name": "reset_failure_names_the_partitions_it_did_not_apply",
+      "line": 2324,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/service.rs::reset_failure_names_the_partitions_it_did_not_apply",
+      "assertion_ids": [
+        "crates/otto-brokers/src/service.rs:2334:47",
+        "crates/otto-brokers/src/service.rs:2335:48"
+      ],
+      "source_sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceServiceResetFailureNamesPartialOutcome",
+      "go_package": "internal/brokers",
+      "evidence": "Retained original assertions and private actual HTTP/SDK/SQLite controls; unfiltered scoped race2026-10-24 brokers7.295s/proxy1.354s/brokersrepo3.242s. No real broker or SSH process."
+    },
+    {
+      "name": "explicit_reset_offset_uses_the_documented_object_shape",
+      "line": 839,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/types.rs::explicit_reset_offset_uses_the_documented_object_shape",
+      "assertion_ids": [
+        "crates/otto-brokers/src/types.rs:844:1"
+      ],
+      "source_sha256": "098ec07b8c300eecc531a0a5d94d5d5701a4f8fbf19744e63f31a972e3f7c1c9",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceExplicitResetOffsetDocumentedObject",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "security_protocol_roundtrip",
+      "line": 852,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/types.rs::security_protocol_roundtrip",
+      "assertion_ids": [
+        "crates/otto-brokers/src/types.rs:859:2",
+        "crates/otto-brokers/src/types.rs:861:3",
+        "crates/otto-brokers/src/types.rs:862:4",
+        "crates/otto-brokers/src/types.rs:863:5"
+      ],
+      "source_sha256": "098ec07b8c300eecc531a0a5d94d5d5701a4f8fbf19744e63f31a972e3f7c1c9",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceSecurityProtocolRoundtrip",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "sasl_mechanism_roundtrip",
+      "line": 867,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/types.rs::sasl_mechanism_roundtrip",
+      "assertion_ids": [
+        "crates/otto-brokers/src/types.rs:873:6",
+        "crates/otto-brokers/src/types.rs:875:7"
+      ],
+      "source_sha256": "098ec07b8c300eecc531a0a5d94d5d5701a4f8fbf19744e63f31a972e3f7c1c9",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceSASLMechanismRoundtrip",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "sasl_mechanism_serde_matches_db_strings",
+      "line": 879,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/types.rs::sasl_mechanism_serde_matches_db_strings",
+      "assertion_ids": [
+        "crates/otto-brokers/src/types.rs:888:8",
+        "crates/otto-brokers/src/types.rs:890:9",
+        "crates/otto-brokers/src/types.rs:894:10"
+      ],
+      "source_sha256": "098ec07b8c300eecc531a0a5d94d5d5701a4f8fbf19744e63f31a972e3f7c1c9",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceSASLMechanismSerdeMatchesDBStrings",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "upsert_ssh_three_state",
+      "line": 898,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/types.rs::upsert_ssh_three_state",
+      "assertion_ids": [
+        "crates/otto-brokers/src/types.rs:902:11",
+        "crates/otto-brokers/src/types.rs:906:12",
+        "crates/otto-brokers/src/types.rs:913:13",
+        "crates/otto-brokers/src/types.rs:914:14",
+        "crates/otto-brokers/src/types.rs:915:15"
+      ],
+      "source_sha256": "098ec07b8c300eecc531a0a5d94d5d5701a4f8fbf19744e63f31a972e3f7c1c9",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceUpsertSSHThreeState",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "consume_req_defaults",
+      "line": 919,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/types.rs::consume_req_defaults",
+      "assertion_ids": [
+        "crates/otto-brokers/src/types.rs:921:16",
+        "crates/otto-brokers/src/types.rs:922:17",
+        "crates/otto-brokers/src/types.rs:923:18",
+        "crates/otto-brokers/src/types.rs:924:19"
+      ],
+      "source_sha256": "098ec07b8c300eecc531a0a5d94d5d5701a4f8fbf19744e63f31a972e3f7c1c9",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceConsumeReqDefaults",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "start_position_tagged",
+      "line": 928,
+      "ignored": false,
+      "id": "crates/otto-brokers/src/types.rs::start_position_tagged",
+      "assertion_ids": [
+        "crates/otto-brokers/src/types.rs:930:20",
+        "crates/otto-brokers/src/types.rs:932:21"
+      ],
+      "source_sha256": "098ec07b8c300eecc531a0a5d94d5d5701a4f8fbf19744e63f31a972e3f7c1c9",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceStartPositionTagged",
+      "go_package": "internal/brokers"
+    },
+    {
+      "name": "full_surface_against_redpanda",
+      "line": 158,
+      "ignored": true,
+      "id": "crates/otto-brokers/tests/kafka_e2e.rs::full_surface_against_redpanda",
+      "assertion_ids": [
+        "crates/otto-brokers/tests/kafka_e2e.rs:186:1",
+        "crates/otto-brokers/tests/kafka_e2e.rs:197:2",
+        "crates/otto-brokers/tests/kafka_e2e.rs:198:3",
+        "crates/otto-brokers/tests/kafka_e2e.rs:199:4",
+        "crates/otto-brokers/tests/kafka_e2e.rs:209:5",
+        "crates/otto-brokers/tests/kafka_e2e.rs:210:6",
+        "crates/otto-brokers/tests/kafka_e2e.rs:223:7",
+        "crates/otto-brokers/tests/kafka_e2e.rs:234:8",
+        "crates/otto-brokers/tests/kafka_e2e.rs:245:9",
+        "crates/otto-brokers/tests/kafka_e2e.rs:247:10",
+        "crates/otto-brokers/tests/kafka_e2e.rs:252:11",
+        "crates/otto-brokers/tests/kafka_e2e.rs:256:12",
+        "crates/otto-brokers/tests/kafka_e2e.rs:266:13",
+        "crates/otto-brokers/tests/kafka_e2e.rs:267:14",
+        "crates/otto-brokers/tests/kafka_e2e.rs:268:15",
+        "crates/otto-brokers/tests/kafka_e2e.rs:278:16",
+        "crates/otto-brokers/tests/kafka_e2e.rs:279:17",
+        "crates/otto-brokers/tests/kafka_e2e.rs:284:18",
+        "crates/otto-brokers/tests/kafka_e2e.rs:285:19",
+        "crates/otto-brokers/tests/kafka_e2e.rs:298:20",
+        "crates/otto-brokers/tests/kafka_e2e.rs:299:21",
+        "crates/otto-brokers/tests/kafka_e2e.rs:303:22",
+        "crates/otto-brokers/tests/kafka_e2e.rs:308:23",
+        "crates/otto-brokers/tests/kafka_e2e.rs:311:24",
+        "crates/otto-brokers/tests/kafka_e2e.rs:327:25",
+        "crates/otto-brokers/tests/kafka_e2e.rs:328:26",
+        "crates/otto-brokers/tests/kafka_e2e.rs:346:27",
+        "crates/otto-brokers/tests/kafka_e2e.rs:351:28",
+        "crates/otto-brokers/tests/kafka_e2e.rs:365:29",
+        "crates/otto-brokers/tests/kafka_e2e.rs:375:30",
+        "crates/otto-brokers/tests/kafka_e2e.rs:377:31"
+      ],
+      "source_sha256": "e599bf70f7cecf8fe8e90efc7a62bc8c3618db1ad68713b00b74f6d56258532a",
+      "status": "pending"
+    },
+    {
+      "name": "crud_round_trip",
+      "line": 301,
+      "ignored": false,
+      "id": "crates/otto-state/src/broker_clusters.rs::crud_round_trip",
+      "assertion_ids": [
+        "crates/otto-state/src/broker_clusters.rs:307:1",
+        "crates/otto-state/src/broker_clusters.rs:308:2",
+        "crates/otto-state/src/broker_clusters.rs:311:3",
+        "crates/otto-state/src/broker_clusters.rs:340:4",
+        "crates/otto-state/src/broker_clusters.rs:341:5",
+        "crates/otto-state/src/broker_clusters.rs:342:6",
+        "crates/otto-state/src/broker_clusters.rs:343:7",
+        "crates/otto-state/src/broker_clusters.rs:344:8",
+        "crates/otto-state/src/broker_clusters.rs:345:9",
+        "crates/otto-state/src/broker_clusters.rs:346:10",
+        "crates/otto-state/src/broker_clusters.rs:373:11",
+        "crates/otto-state/src/broker_clusters.rs:374:12",
+        "crates/otto-state/src/broker_clusters.rs:375:13",
+        "crates/otto-state/src/broker_clusters.rs:376:14",
+        "crates/otto-state/src/broker_clusters.rs:379:15"
+      ],
+      "source_sha256": "1460442e6b8f4d66e0c9022d85aa0e99e56b7eff0c8329c1e4d2108e4cb65f86",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceClusterCRUDRoundTrip",
+      "go_package": "internal/brokersrepo"
+    },
+    {
+      "name": "lag_alert_crud",
+      "line": 317,
+      "ignored": false,
+      "id": "crates/otto-state/src/broker_ops.rs::lag_alert_crud",
+      "assertion_ids": [
+        "crates/otto-state/src/broker_ops.rs:332:1",
+        "crates/otto-state/src/broker_ops.rs:333:2",
+        "crates/otto-state/src/broker_ops.rs:334:3",
+        "crates/otto-state/src/broker_ops.rs:338:4",
+        "crates/otto-state/src/broker_ops.rs:339:5",
+        "crates/otto-state/src/broker_ops.rs:343:6",
+        "crates/otto-state/src/broker_ops.rs:346:7"
+      ],
+      "source_sha256": "8fd07fab49f2e5995324c883369aac4420206883d872319dcfce6d7a9f1492b8",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceLagAlertCRUD",
+      "go_package": "internal/brokersrepo"
+    },
+    {
+      "name": "replay_evidence_roundtrip",
+      "line": 353,
+      "ignored": false,
+      "id": "crates/otto-state/src/broker_ops.rs::replay_evidence_roundtrip",
+      "assertion_ids": [
+        "crates/otto-state/src/broker_ops.rs:363:8",
+        "crates/otto-state/src/broker_ops.rs:364:9",
+        "crates/otto-state/src/broker_ops.rs:367:10",
+        "crates/otto-state/src/broker_ops.rs:368:11",
+        "crates/otto-state/src/broker_ops.rs:369:12"
+      ],
+      "source_sha256": "8fd07fab49f2e5995324c883369aac4420206883d872319dcfce6d7a9f1492b8",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayEvidenceRoundtrip",
+      "go_package": "internal/brokersrepo"
+    },
+    {
+      "name": "replay_lifecycle_and_interrupted_sweep",
+      "line": 375,
+      "ignored": false,
+      "id": "crates/otto-state/src/broker_ops.rs::replay_lifecycle_and_interrupted_sweep",
+      "assertion_ids": [
+        "crates/otto-state/src/broker_ops.rs:382:13",
+        "crates/otto-state/src/broker_ops.rs:400:14",
+        "crates/otto-state/src/broker_ops.rs:402:15",
+        "crates/otto-state/src/broker_ops.rs:404:16",
+        "crates/otto-state/src/broker_ops.rs:405:17",
+        "crates/otto-state/src/broker_ops.rs:406:18"
+      ],
+      "source_sha256": "8fd07fab49f2e5995324c883369aac4420206883d872319dcfce6d7a9f1492b8",
+      "status": "mapped_scoped_green",
+      "go_test": "TestSourceReplayLifecycleAndInterruptedSweep",
+      "go_package": "internal/brokersrepo"
+    }
+  ]
+}

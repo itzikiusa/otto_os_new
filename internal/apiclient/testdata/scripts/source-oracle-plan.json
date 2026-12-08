@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "status": "code-only source-exact oracle proposal; not built or executed",
+  "source_root": "/Users/otto-dev/claude_ade",
+  "source_git_head_observed": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "identity_basis": "working-file SHA256 is authoritative; Git HEAD alone does not prove unchanged source",
+  "source_files": [
+    {
+      "path": "crates/otto-apiclient/src/scripts.rs",
+      "sha256": "182febc8ca50d2fd5da420120b7a66ade56df1d4d38fb1ee282a597941fcc753"
+    },
+    {
+      "path": "crates/otto-apiclient/Cargo.toml",
+      "sha256": "2aed3eed8895975ecd91ddd69313e7092671a326b57f62311cc455025f54ed69"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "d40d1139abcf40449754f622085fc9f09db61f94945f40204900f5f44d550aad"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "73e4af8535ef137444ab97a81650b624cbc3b217042049594d6b8b77b3e1924c"
+    },
+    {
+      "path": "crates/otto-design/Cargo.toml",
+      "sha256": "7de3b1c28a88afec71624a019da791629dc2907a382f3c529ae92dcd528a5093"
+    },
+    {
+      "path": "crates/otto-state/Cargo.toml",
+      "sha256": "ed5d926c8d8efac20d7ac4629b7bd9c93382d66b0895acbb67b2a305d1259693"
+    },
+    {
+      "path": "crates/otto-canvas/Cargo.toml",
+      "sha256": "5f4cb23104aa709437a4b43dec0cd4175d598e8364c733b14cbaa24b16159139"
+    },
+    {
+      "path": "crates/otto-server/Cargo.toml",
+      "sha256": "ff4c72da6a24b09602bce334d693cf28042498abb7771869b8b8b8ff7b66aeb7"
+    },
+    {
+      "path": "crates/ottod/src/main.rs",
+      "sha256": "6272aa962cea314d9bd296efb8fb06c067c07a4d838363d816d13f141934fe3f"
+    }
+  ],
+  "entrypoint": {
+    "path": "internal/apiclient/testdata/scripts/source_oracle.rs",
+    "sha256": "cc97c285ce5f1c9799a113827ecc6bd8f242a2b9cb20c27b878c8c44d9b1dd65",
+    "dispatch": "apiclient-script only; original source_scripts::child_main; no normal daemon branch"
+  },
+  "corpus": {
+    "path": "internal/apiclient/testdata/scripts/corpus.json",
+    "sha256": "6d88bd18dab65f8922c6e5fb0261e1daa65a91c709618af875a144249b51cd31",
+    "count": 53,
+    "pre": 48,
+    "post": 5,
+    "all_source_oracle_pending": true
+  },
+  "process_obligations": {
+    "path": "internal/apiclient/testdata/scripts/child-cases.json",
+    "sha256": "0deeeb06e5d052c56c8017d448f479fdda2a93b6c471e878142ea14abb3b5b93",
+    "count": 9,
+    "semantic_corpus_not_process_certification": true
+  },
+  "source_direct_versions": {
+    "boa_engine": "0.22.0",
+    "serde": "1.0.229",
+    "serde_json": "1.0.151",
+    "tokio": "1.53.1",
+    "libc": "0.2.190"
+  },
+  "required_source_features": {
+    "boa_engine": {
+      "default": true,
+      "expected_defaults": [
+        "float16",
+        "xsum",
+        "temporal"
+      ],
+      "intl": false,
+      "system-time-zone": false,
+      "annex-b": false
+    },
+    "serde": [
+      "derive"
+    ],
+    "serde_json": [
+      "default",
+      "preserve_order",
+      "raw_value"
+    ],
+    "tokio": [
+      "full"
+    ]
+  },
+  "feature_evidence": [
+    "otto-apiclient declares Boa defaults only; no other source manifest declares boa_engine",
+    "otto-server links otto-design whose serde_json enables preserve_order; state/canvas enable raw_value",
+    "Cargo.lock is not a feature graph; coordinator must save actual resolved feature metadata before source identity is certified"
+  ],
+  "coordinator_build_requirements": [
+    "own standalone manifest/lock; exact original module only, no source daemon crates",
+    "reuse approved existing shared Cargo target serially; no new target tree",
+    "seed/check source-pinned full dependency closure, checksums and source production feature union; no unconstrained transitives",
+    "save rustc/toolchain/target/profile/features/manifest/lock/binary/entry/source hashes and actual command logs",
+    "no execution by this worker; root pilot then full53 under private HOME/CWD/TMPDIR and existing denial profile",
+    "no install/profile/provider/network input; no unsandboxed fallback"
+  ],
+  "source_protocol": {
+    "job": [
+      "kind",
+      "code",
+      "ctx"
+    ],
+    "result": [
+      "logs",
+      "error",
+      "tests",
+      "vars",
+      "request"
+    ],
+    "stdin": "one JSON job through EOF",
+    "stdout": "one source ScriptOutcome JSON then process exit",
+    "unrecognized_kind": "original run treats every non-pre kind as post; no stricter oracle rewrite"
+  },
+  "production_candidate": "Boa0.22.0 disposable script mode of existing distributed leaf, current stable dependency graph separately verified against source oracle; not approved/implemented by this file"
+}

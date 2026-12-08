@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="dataSourceStorageLocal" created-in="DataGrip">
+    <data-source name="MySQL Local" uuid="uuid-mysql">
+      <database-info product="MySQL"/>
+      <user-name>shopadmin</user-name>
+      <ssl-config><mode>require</mode></ssl-config>
+    </data-source>
+    <data-source name="Mongo" uuid="uuid-mongo">
+      <user-name>mongouser</user-name>
+    </data-source>
+  </component>
+</project>

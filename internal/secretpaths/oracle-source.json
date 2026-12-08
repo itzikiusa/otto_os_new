@@ -1,0 +1,415 @@
+[
+  {
+    "name": "absolute-policy",
+    "source_sha256": "7466286b020d05d2d4ed7ce5ca487e2d12c4b8f7576ecf94c6eeaaa05690c8e0",
+    "home_dir": "$ROOT/home",
+    "otto_data_dirs": [
+      "$ROOT/state",
+      "$ROOT/home/Library/Application Support/Otto"
+    ],
+    "results": [
+      {
+        "path": "/",
+        "strip_firmlink": "/",
+        "canonicalize_prospective": "/",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": "/etc",
+        "subtree_root_denial": "the filesystem root cannot be a shared root"
+      },
+      {
+        "path": "/private",
+        "strip_firmlink": "/private",
+        "canonicalize_prospective": "/private",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": "/private/etc",
+        "subtree_root_denial": "/private contains /private/etc, which holds credentials or Otto's own state"
+      },
+      {
+        "path": "/System/Volumes/Data",
+        "strip_firmlink": "/",
+        "canonicalize_prospective": "/System/Volumes/Data",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": "/etc",
+        "subtree_root_denial": "the filesystem root cannot be a shared root"
+      },
+      {
+        "path": "/System/Volumes/Data/private/etc/hosts",
+        "strip_firmlink": "/private/etc/hosts",
+        "canonicalize_prospective": "/System/Volumes/Data/private/etc/hosts",
+        "is_denied_file": false,
+        "is_denied_dir": true,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "/System/Volumes/Data/private/etc/hosts holds credentials or Otto's own state"
+      },
+      {
+        "path": "$ROOT/home",
+        "strip_firmlink": "$ROOT/home",
+        "canonicalize_prospective": "$ROOT/home",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": "$ROOT/home/.aws",
+        "subtree_root_denial": "the home directory cannot be a shared root"
+      },
+      {
+        "path": "$ROOT/home/Library",
+        "strip_firmlink": "$ROOT/home/Library",
+        "canonicalize_prospective": "$ROOT/home/Library",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": "$ROOT/home/Library/Application Support/Arc",
+        "subtree_root_denial": "$ROOT/home/Library contains $ROOT/home/Library/Application Support/Arc, which holds credentials or Otto's own state"
+      },
+      {
+        "path": "$ROOT/home/.ssh/config",
+        "strip_firmlink": "$ROOT/home/.ssh/config",
+        "canonicalize_prospective": "$ROOT/home/.ssh/config",
+        "is_denied_file": false,
+        "is_denied_dir": true,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/home/.ssh/config holds credentials or Otto's own state"
+      },
+      {
+        "path": "$ROOT/home/Documents/notes",
+        "strip_firmlink": "$ROOT/home/Documents/notes",
+        "canonicalize_prospective": "$ROOT/home/Documents/notes",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "$ROOT/home/Documents/.hidden/notes",
+        "strip_firmlink": "$ROOT/home/Documents/.hidden/notes",
+        "canonicalize_prospective": "$ROOT/home/Documents/.hidden/notes",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/home/Documents/.hidden/notes is inside a hidden directory of the home folder (tool and agent homes hold tokens)"
+      },
+      {
+        "path": "$ROOT/home/.otto/vault",
+        "strip_firmlink": "$ROOT/home/.otto/vault",
+        "canonicalize_prospective": "$ROOT/home/.otto/vault",
+        "is_denied_file": false,
+        "is_denied_dir": true,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/home/.otto/vault holds credentials or Otto's own state"
+      },
+      {
+        "path": "$ROOT/home/.otto/vault/notes",
+        "strip_firmlink": "$ROOT/home/.otto/vault/notes",
+        "canonicalize_prospective": "$ROOT/home/.otto/vault/notes",
+        "is_denied_file": false,
+        "is_denied_dir": true,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "$ROOT/home/.otto/context",
+        "strip_firmlink": "$ROOT/home/.otto/context",
+        "canonicalize_prospective": "$ROOT/home/.otto/context",
+        "is_denied_file": false,
+        "is_denied_dir": true,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/home/.otto/context holds credentials or Otto's own state"
+      },
+      {
+        "path": "$ROOT/state/otto.db",
+        "strip_firmlink": "$ROOT/state/otto.db",
+        "canonicalize_prospective": "$ROOT/state/otto.db",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/state/otto.db holds credentials or Otto's own state"
+      },
+      {
+        "path": "$ROOT/logs/ottod.log",
+        "strip_firmlink": "$ROOT/logs/ottod.log",
+        "canonicalize_prospective": "$ROOT/logs/ottod.log",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/logs/ottod.log holds credentials or Otto's own state"
+      },
+      {
+        "path": "/x/id_rsa",
+        "strip_firmlink": "/x/id_rsa",
+        "canonicalize_prospective": "/x/id_rsa",
+        "is_denied_file": true,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "/x/server.PEM/",
+        "strip_firmlink": "/x/server.PEM/",
+        "canonicalize_prospective": "/x/server.PEM",
+        "is_denied_file": true,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "/x/server.PEM/.",
+        "strip_firmlink": "/x/server.PEM/.",
+        "canonicalize_prospective": "/x/server.PEM",
+        "is_denied_file": true,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "/x/id_rsa/..",
+        "strip_firmlink": "/x/id_rsa/..",
+        "canonicalize_prospective": null,
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "/x/a/../id_rsa",
+        "strip_firmlink": "/x/a/../id_rsa",
+        "canonicalize_prospective": null,
+        "is_denied_file": true,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "/x/.zsh_history",
+        "strip_firmlink": "/x/.zsh_history",
+        "canonicalize_prospective": "/x/.zsh_history",
+        "is_denied_file": true,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "/x/notes.md",
+        "strip_firmlink": "/x/notes.md",
+        "canonicalize_prospective": "/x/notes.md",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "$ROOT/home/.claude.json",
+        "strip_firmlink": "$ROOT/home/.claude.json",
+        "canonicalize_prospective": "$ROOT/home/.claude.json",
+        "is_denied_file": true,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/home/.claude.json is inside a hidden directory of the home folder (tool and agent homes hold tokens)"
+      },
+      {
+        "path": "relative/dir",
+        "strip_firmlink": "relative/dir",
+        "canonicalize_prospective": null,
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "$ROOT/missing/../../etc",
+        "strip_firmlink": "$ROOT/missing/../../etc",
+        "canonicalize_prospective": null,
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "$ROOT/new/a",
+        "strip_firmlink": "$ROOT/new/a",
+        "canonicalize_prospective": "$ROOT/new/a",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "$ROOT/link/../new/a",
+        "strip_firmlink": "$ROOT/link/../new/a",
+        "canonicalize_prospective": "$ROOT/real/new/a",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": "$ROOT/state-alias/otto.db",
+        "strip_firmlink": "$ROOT/state-alias/otto.db",
+        "canonicalize_prospective": "$ROOT/state/otto.db",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/state-alias/otto.db holds credentials or Otto's own state"
+      }
+    ],
+    "identities": [
+      {
+        "metadata_path": "$ROOT/state",
+        "candidate_path": "/elsewhere/alias",
+        "has_metadata_identity": true,
+        "is_protected_dir": true
+      }
+    ]
+  },
+  {
+    "name": "relative-home",
+    "source_sha256": "7466286b020d05d2d4ed7ce5ca487e2d12c4b8f7576ecf94c6eeaaa05690c8e0",
+    "home_dir": "$ROOT/home",
+    "otto_data_dirs": [
+      "$ROOT/state",
+      "home/Library/Application Support/Otto"
+    ],
+    "results": [
+      {
+        "path": "$ROOT/home/.claude.json",
+        "strip_firmlink": "$ROOT/home/.claude.json",
+        "canonicalize_prospective": "$ROOT/home/.claude.json",
+        "is_denied_file": true,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/home/.claude.json is inside a hidden directory of the home folder (tool and agent homes hold tokens)"
+      },
+      {
+        "path": "$ROOT/home/Documents/.hidden/notes",
+        "strip_firmlink": "$ROOT/home/Documents/.hidden/notes",
+        "canonicalize_prospective": "$ROOT/home/Documents/.hidden/notes",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/home/Documents/.hidden/notes is inside a hidden directory of the home folder (tool and agent homes hold tokens)"
+      },
+      {
+        "path": "$ROOT/state/otto.db",
+        "strip_firmlink": "$ROOT/state/otto.db",
+        "canonicalize_prospective": "$ROOT/state/otto.db",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/state/otto.db holds credentials or Otto's own state"
+      },
+      {
+        "path": "$ROOT/home",
+        "strip_firmlink": "$ROOT/home",
+        "canonicalize_prospective": "$ROOT/home",
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": "$ROOT/home/.aws",
+        "subtree_root_denial": "the home directory cannot be a shared root"
+      },
+      {
+        "path": "home",
+        "strip_firmlink": "home",
+        "canonicalize_prospective": null,
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": "home/Library/Application Support/Otto",
+        "subtree_root_denial": "the home directory cannot be a shared root"
+      },
+      {
+        "path": "home/.ssh/config",
+        "strip_firmlink": "home/.ssh/config",
+        "canonicalize_prospective": null,
+        "is_denied_file": false,
+        "is_denied_dir": true,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "home/.ssh/config holds credentials or Otto's own state"
+      }
+    ],
+    "identities": []
+  },
+  {
+    "name": "dot-home",
+    "source_sha256": "7466286b020d05d2d4ed7ce5ca487e2d12c4b8f7576ecf94c6eeaaa05690c8e0",
+    "home_dir": "$ROOT/home",
+    "otto_data_dirs": [
+      "$ROOT/state",
+      "./Library/Application Support/Otto"
+    ],
+    "results": [
+      {
+        "path": "$ROOT/home/.claude.json",
+        "strip_firmlink": "$ROOT/home/.claude.json",
+        "canonicalize_prospective": "$ROOT/home/.claude.json",
+        "is_denied_file": true,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "$ROOT/home/.claude.json is inside a hidden directory of the home folder (tool and agent homes hold tokens)"
+      },
+      {
+        "path": "$ROOT/home/.otto/vault/notes",
+        "strip_firmlink": "$ROOT/home/.otto/vault/notes",
+        "canonicalize_prospective": "$ROOT/home/.otto/vault/notes",
+        "is_denied_file": false,
+        "is_denied_dir": true,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": null
+      },
+      {
+        "path": ".",
+        "strip_firmlink": ".",
+        "canonicalize_prospective": null,
+        "is_denied_file": false,
+        "is_denied_dir": false,
+        "in_protected_dir": false,
+        "contains_protected_dir": "./Library/Application Support/Otto",
+        "subtree_root_denial": "the home directory cannot be a shared root"
+      },
+      {
+        "path": "./.ssh/config",
+        "strip_firmlink": "./.ssh/config",
+        "canonicalize_prospective": null,
+        "is_denied_file": false,
+        "is_denied_dir": true,
+        "in_protected_dir": true,
+        "contains_protected_dir": null,
+        "subtree_root_denial": "./.ssh/config holds credentials or Otto's own state"
+      }
+    ],
+    "identities": []
+  }
+]

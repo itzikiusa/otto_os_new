@@ -1,0 +1,12 @@
+{
+  "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-vault/src/engine.rs",
+  "source_sha256": "865690277b3f5b3245f4d04d6c2f7b69782f8c5852d1507c302bda8267268aa4",
+  "types_sha256": "73349acfd396767e4f650c34f0f5f6978cf17b05a216055a264f087c98508c7f",
+  "extraction": "Verbatim assemble_graph + NodeTable, check_rel, take_kept through finish_graph; minimal Error/Result shim only",
+  "harness": "internal/serdejson/testdata/oracle/src/bin/vault_graph.rs",
+  "input_sha256": "46ba0821fd1fd89b31fb2473281ad7b6d45b01ac5e5b27f51e8f9d1043e1abed",
+  "output_sha256": "e86e84c575cd164899db183719ce4044d8961f1863b59fd76159c5e4aeb34208",
+  "harness_sha256": "06e252c383b4910b07b24d58b1df09b72c39d285100916653025d7baa4a21443",
+  "execution": "offline existing target, pure synthetic graph values, no app/profile/network",
+  "extraction_review": "author supplied exact slices; root checked full source/types/input hashes; independent extraction review not certified"
+}

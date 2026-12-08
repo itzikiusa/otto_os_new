@@ -1,0 +1,213 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_unit_inventory": [
+    {
+      "source": "otto-server/src/routes/personal_agents.rs",
+      "named_cases": [
+        "provider_and_delivery_validators",
+        "owner_only_changes_ignore_unchanged_and_open_fields",
+        "presets_are_disabled_editable_rows",
+        "agent_credentials_are_bound_to_their_own_room_session",
+        "room_post_cap_is_16k",
+        "room_names_are_trimmed_required_and_capped",
+        "chat_lock_serialises_per_agent"
+      ],
+      "assertion_macro_sites": 35
+    },
+    {
+      "source": "otto-server/src/routes/personal_agents/autonomy.rs",
+      "named_cases": [
+        "owner_only_changes_cover_goal_and_rule_texts_not_toggles",
+        "merge_keeps_server_fields_and_derives_enforcement",
+        "merge_enforces_caps_and_keeps_omitted_sections"
+      ],
+      "assertion_macro_sites": 16
+    }
+  ],
+  "certified_complete": false,
+  "case_maps": [
+    {
+      "source_case": "provider_and_delivery_validators",
+      "go_case": "TestSourceProviderAndDeliveryValidators",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "owner_only_changes_ignore_unchanged_and_open_fields",
+      "go_case": "TestSourceOwnerOnlyChangesIgnoreUnchangedAndOpenFields",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "presets_are_disabled_editable_rows",
+      "go_case": "TestSourcePresetsAreDisabledEditableRows",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "agent_credentials_are_bound_to_their_own_room_session",
+      "go_case": "TestSourceAgentCredentialsAreBoundToTheirOwnRoomSession",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "room_post_cap_is_16k",
+      "go_case": "TestSourceRoomPostCapIs16k",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "room_names_are_trimmed_required_and_capped",
+      "go_case": "TestSourceRoomNamesAreTrimmedRequiredAndCapped",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "chat_lock_serialises_per_agent",
+      "go_case": "TestSourceChatLockSerialisesPerAgent",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "owner_only_changes_cover_goal_and_rule_texts_not_toggles",
+      "go_case": "TestSourceOwnerAutonomyChangesCoverTextsNotToggles",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "merge_keeps_server_fields_and_derives_enforcement",
+      "go_case": "TestSourceMergeKeepsServerFieldsAndDerivesEnforcement",
+      "status": "authored-correspondence-not-independent-certification"
+    },
+    {
+      "source_case": "merge_enforces_caps_and_keeps_omitted_sections",
+      "go_case": "TestSourceMergeEnforcesCapsAndKeepsOmittedSections",
+      "status": "authored-correspondence-not-independent-certification"
+    }
+  ],
+  "pure_checkpoint": {
+    "red": "/tmp/otto-personalagents-http-source-red.log",
+    "green": "/tmp/otto-personalagents-http-source-green.log",
+    "race_package_seconds": 1.308,
+    "cases": 10
+  },
+  "route_inventory": {
+    "explicit_bindings": 34,
+    "templates": 22,
+    "get_bindings": 13,
+    "bindings_including_implicit_head": 47,
+    "inventory": "routes.json",
+    "application_mounted": false
+  },
+  "http_cases": [
+    {
+      "go_case": "TestHTTPActualRowsRolesExtractionAndSourceOwnerAdoption",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPViewerSeedPresetsOnceAndActualMarker",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPSourceRouteCatalogMethodsAndAllAuthFloors",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPSourceHEADFeatureExceptionsAndCredentialFloors",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPRealSchedulesCadenceIdempotencyOwnershipAndRearm",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPActualDocumentsReportContainmentAndStrictUTF8",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPActualRoomsBoundAgentIdentityMessagesAndEvents",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPAutonomySourceMergePrimaryOwnerAndDeepIgnoredAny",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPActivityActualRingApprovalsEpochAndClippedRun",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPResetSourceEditorPermissionOwnedFileRemovalAndPreservedDirectories",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPActualEngineQueuedRunCancellationAndChatReuseWithoutExecution",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPSourceAgentCreateDefaultsRawValuesAndDeleteCascade",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPActualChatReusesCallerNewestWithoutTakingForeignPin",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPAutonomyWriteInvalidatesActualSharedToolPolicy",
+      "status": "authored-private-concrete-runtime-control"
+    },
+    {
+      "go_case": "TestHTTPConstructorBorrowedIdentityAndStaticPriority",
+      "status": "authored-private-concrete-runtime-control"
+    }
+  ],
+  "latest_private_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/personalagentshttp -count=1 -timeout=55s",
+    "exit_code": 0,
+    "package_seconds": 4.582,
+    "log": "/tmp/otto-personalagents-http-final-candidate.log",
+    "source_helper_cases": 10,
+    "http_cases": 15,
+    "external_processes": false
+  },
+  "source_sha256": {
+    "crates/otto-server/src/routes/personal_agents.rs": "d3fc1a36bee6473fc040a6a0fabdf7ca1b29f1a40a950ddc1f3ac4425b890dd7",
+    "crates/otto-server/src/routes/personal_agents/autonomy.rs": "18a1d0a85f8cbdc94e72837d3cb284c1e9d31c3cb746ad682c02f483b0469aff",
+    "crates/otto-server/src/policy.rs": "0612425ba11d50ec4d521d07a09a7c50d24364abd97cbb1d6f94b3697c394efc"
+  },
+  "embedded_presets_sha256": "6a40897fefea888e5a42a97a6aedd7f169a1c4bdf73c8019d321bfa96f3b2611",
+  "limitations": [
+    "Source case/property correspondences are authored mappings, not independent certification.",
+    "No daemon mount, supervisor startup, actual new provider/chat submission, or external delivery was performed.",
+    "Exact local query/ordinary OS error prose lacks an actual Rust diagnostic oracle.",
+    "Host owns admission cancellation, original-body close callback join and draining before borrowed runtime/state teardown."
+  ],
+  "independent_review_followup": {
+    "reviewer": "state_inventory",
+    "confirmed_findings": [
+      {
+        "issue": "serde_json Value numeric equality for nonowner delivery comparison",
+        "fix": "Materialize source number variants before recursive comparison; floats compare by value while integers remain distinct."
+      },
+      {
+        "issue": "Rust u64 form parser accepts leading plus",
+        "fix": "Remove one decoded leading plus before ParseUint, retain original spelling for diagnostics."
+      },
+      {
+        "issue": "Memory edit line used u64 diagnostic instead of source usize",
+        "fix": "Use shared serdejson.Usize schema kind; source line is usize on the supported 64-bit host."
+      }
+    ],
+    "original_red_log": "/tmp/otto-personalagents-independent-red.log",
+    "author_full_postfix_race": {
+      "log": "/tmp/otto-personalagents-http-review-codec-fixed.log",
+      "exit_code": 0,
+      "package_seconds": 5.698
+    },
+    "independent_replay": {
+      "log": "/tmp/otto-personalagents-independent-final.log",
+      "package_seconds": 6.659,
+      "exit_code": 0,
+      "unchanged_review_files": 2,
+      "status": "three findings closed at tested boundaries",
+      "report": "docs/reviews/personal-agents-http-independent-review.md"
+    },
+    "additional_usize_diagnostic_investigation": {
+      "red_log": "/tmp/otto-personalagents-independent-codec-red.log",
+      "reviewer_package_seconds": 1.445,
+      "fix_replay": "passed unchanged independent full package replay"
+    }
+  }
+}

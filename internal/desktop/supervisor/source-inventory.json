@@ -1,0 +1,16 @@
+{
+  "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/apps/desktop/src-tauri/src/supervisor.rs",
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "sha256": "0b05b5d4df1223b631bfed4b9f8c10598a8f192855a7800ae1334b83fdfe4584",
+  "bytes": 27482,
+  "lexical_test_attributes": 5,
+  "lexical_assertion_macros": 21,
+  "test_names": [
+    "plist_secrets_mode_matches_the_store_on_disk",
+    "a_wedged_daemon_points_the_user_at_restart",
+    "identical_binary_and_unhealthy_daemon_waits_instead_of_reinstalling",
+    "identical_reinstall_never_touches_the_rollback_copy",
+    "previous_daemon_survives_the_swap"
+  ],
+  "meaning": "source census only, not independent successor assertion reconciliation or execution"
+}

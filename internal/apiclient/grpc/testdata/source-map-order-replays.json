@@ -1,0 +1,474 @@
+[
+  {
+    "run": 0,
+    "rows": [
+      {
+        "id": "map",
+        "mode": "raw",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "value_json": "{\"values\":{\"a\":\"1\",\"b\":\"2\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1,
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2
+        ],
+        "end_error_not_used_for_acceptance": null
+      },
+      {
+        "id": "map",
+        "mode": "host-no-vars",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "value_json": "{\"values\":{\"a\":\"1\",\"b\":\"2\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1,
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2
+        ],
+        "end_error_not_used_for_acceptance": null
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "rows": [
+      {
+        "id": "map",
+        "mode": "raw",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      },
+      {
+        "id": "map",
+        "mode": "host-no-vars",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "rows": [
+      {
+        "id": "map",
+        "mode": "raw",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      },
+      {
+        "id": "map",
+        "mode": "host-no-vars",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "rows": [
+      {
+        "id": "map",
+        "mode": "raw",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      },
+      {
+        "id": "map",
+        "mode": "host-no-vars",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "value_json": "{\"values\":{\"a\":\"1\",\"b\":\"2\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1,
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2
+        ],
+        "end_error_not_used_for_acceptance": null
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "rows": [
+      {
+        "id": "map",
+        "mode": "raw",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      },
+      {
+        "id": "map",
+        "mode": "host-no-vars",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "value_json": "{\"values\":{\"a\":\"1\",\"b\":\"2\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1,
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2
+        ],
+        "end_error_not_used_for_acceptance": null
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "rows": [
+      {
+        "id": "map",
+        "mode": "raw",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "value_json": "{\"values\":{\"a\":\"1\",\"b\":\"2\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1,
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2
+        ],
+        "end_error_not_used_for_acceptance": null
+      },
+      {
+        "id": "map",
+        "mode": "host-no-vars",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      }
+    ]
+  },
+  {
+    "run": 6,
+    "rows": [
+      {
+        "id": "map",
+        "mode": "raw",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      },
+      {
+        "id": "map",
+        "mode": "host-no-vars",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"a\": \"1\",\n    \"b\": \"2\"\n  }\n}",
+        "value_json": "{\"values\":{\"a\":\"1\",\"b\":\"2\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1,
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2
+        ],
+        "end_error_not_used_for_acceptance": null
+      }
+    ]
+  },
+  {
+    "run": 7,
+    "rows": [
+      {
+        "id": "map",
+        "mode": "raw",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      },
+      {
+        "id": "map",
+        "mode": "host-no-vars",
+        "accepted": true,
+        "effective_body": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "value_json": "{\"values\":{\"b\":\"2\",\"a\":\"1\"}}",
+        "roundtrip_pretty": "{\n  \"values\": {\n    \"b\": \"2\",\n    \"a\": \"1\"\n  }\n}",
+        "skeleton": "{\n  \"text\": \"\",\n  \"n\": 0,\n  \"wide\": 0,\n  \"unsignedWide\": 0,\n  \"doubleValue\": 0,\n  \"floatValue\": 0,\n  \"flag\": false,\n  \"data\": \"\",\n  \"choice\": 0,\n  \"list\": [],\n  \"values\": {},\n  \"present\": 0,\n  \"a\": \"\",\n  \"b\": 0,\n  \"child\": {\n    \"text\": \"\",\n    \"n\": 0,\n    \"wide\": 0,\n    \"unsignedWide\": 0,\n    \"doubleValue\": 0,\n    \"floatValue\": 0,\n    \"flag\": false,\n    \"data\": \"\",\n    \"choice\": 0,\n    \"list\": [],\n    \"values\": {},\n    \"present\": 0,\n    \"a\": \"\",\n    \"b\": 0,\n    \"child\": {\n      \"text\": \"\",\n      \"n\": 0,\n      \"wide\": 0,\n      \"unsignedWide\": 0,\n      \"doubleValue\": 0,\n      \"floatValue\": 0,\n      \"flag\": false,\n      \"data\": \"\",\n      \"choice\": 0,\n      \"list\": [],\n      \"values\": {},\n      \"present\": 0,\n      \"a\": \"\",\n      \"b\": 0,\n      \"child\": {\n        \"text\": \"\",\n        \"n\": 0,\n        \"wide\": 0,\n        \"unsignedWide\": 0,\n        \"doubleValue\": 0,\n        \"floatValue\": 0,\n        \"flag\": false,\n        \"data\": \"\",\n        \"choice\": 0,\n        \"list\": [],\n        \"values\": {},\n        \"present\": 0,\n        \"a\": \"\",\n        \"b\": 0,\n        \"child\": {},\n        \"any\": {},\n        \"at\": {},\n        \"duration\": {},\n        \"object\": {}\n      },\n      \"any\": {\n        \"typeUrl\": \"\",\n        \"value\": \"\"\n      },\n      \"at\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"duration\": {\n        \"seconds\": 0,\n        \"nanos\": 0\n      },\n      \"object\": {\n        \"fields\": {}\n      }\n    },\n    \"any\": {\n      \"typeUrl\": \"\",\n      \"value\": \"\"\n    },\n    \"at\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"duration\": {\n      \"seconds\": 0,\n      \"nanos\": 0\n    },\n    \"object\": {\n      \"fields\": {}\n    }\n  },\n  \"any\": {\n    \"typeUrl\": \"\",\n    \"value\": \"\"\n  },\n  \"at\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"duration\": {\n    \"seconds\": 0,\n    \"nanos\": 0\n  },\n  \"object\": {\n    \"fields\": {}\n  }\n}",
+        "wire_bytes": [
+          90,
+          5,
+          10,
+          1,
+          98,
+          16,
+          2,
+          90,
+          5,
+          10,
+          1,
+          97,
+          16,
+          1
+        ],
+        "end_error_not_used_for_acceptance": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{"id":"required-unset","mode":"wire","accepted":true,"pretty":"{}","value_json":"{}"}
+{"id":"required-present","mode":"wire","accepted":true,"pretty":"{\n  \"text\": \"a\"\n}","value_json":"{\"text\":\"a\"}"}
+{"id":"known-extension","mode":"wire","accepted":true,"pretty":"{\n  \"text\": \"a\",\n  \"[oracle.extra]\": \"ext\"\n}","value_json":"{\"text\":\"a\",\"[oracle.extra]\":\"ext\"}"}
+{"id":"declared-group","mode":"wire","accepted":true,"pretty":"{\n  \"text\": \"a\",\n  \"legacy\": {\n    \"groupText\": \"g\"\n  }\n}","value_json":"{\"text\":\"a\",\"legacy\":{\"groupText\":\"g\"}}"}
+{"id":"declared-empty-group","mode":"wire","accepted":true,"pretty":"{\n  \"legacy\": {}\n}","value_json":"{\"legacy\":{}}"}
+{"id":"declared-group-wrong-wire","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: invalid wire type: LengthDelimited (expected StartGroup)"}
+{"id":"declared-group-wrong-end","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: unexpected end group tag"}
+{"id":"unknown-group","mode":"wire","accepted":true,"pretty":"{}","value_json":"{}"}

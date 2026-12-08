@@ -1,0 +1,1929 @@
+{
+  "source_case_count": 31,
+  "source_assertion_macro_line_count": 92,
+  "verified_case_count": 31,
+  "executed_assertion_macro_lines": 91,
+  "missing_go_assertion_refs": [],
+  "missing_execution_refs": [
+    {
+      "anchor": "lib.rs:671",
+      "reason": "Unsupported-Seatbelt alternative inactive on actual supported macOS host."
+    }
+  ],
+  "missing_feature_integration_refs": [
+    "Coordinator daemon route composition, workspace Editor/auth/trust/session scoping and real plugin ClaudeRunner integration.",
+    "Original source live isolated-E2E boot routing and full browser/device suites; the five cases here use a private actual PTY fixture only.",
+    "Source e2e_stub::write_vault_artifacts/publish_vault_artifact runtime adapter remains unported in this scope and is not covered by the31 source tests.",
+    "Unsupported-Seatbelt branch still requires actual unsupported-host/Linux verification; commercial CLI/profile compatibility was outside scope."
+  ],
+  "verification": {
+    "command": "OTTO_ORCHESTRATOR_ASSERTION_PROOF=/Users/otto-dev/claude_ade_new/internal/orchestrator/testdata/source-assertion-proof.json GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/orchestrator ./internal/transcript -count=1",
+    "exit_code": 0,
+    "packages": [
+      {
+        "Package": "otto/internal/transcript",
+        "Elapsed": 3.128,
+        "Time": "2026-10-23T19:46:18.305826+03:00"
+      },
+      {
+        "Package": "otto/internal/orchestrator",
+        "Elapsed": 16.831,
+        "Time": "2026-10-23T19:46:31.801916+03:00"
+      }
+    ],
+    "events_path": "internal/orchestrator/testdata/final-race-events.jsonl",
+    "events_sha256": "cfeb5fd2c5997418d3531e3bcd8a3861073958cb22e3ae249cdad5d64993ab4b",
+    "assertion_proof_path": "internal/orchestrator/testdata/source-assertion-proof.json",
+    "assertion_proof_sha256": "e00f678fcb65c8c8d761475e9e42b004f4c2a1238924bd70d6d2c1beab424102"
+  },
+  "cases": [
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "sanitize_paste_drops_an_embedded_paste_end_and_controls",
+      "source_case_line": 691,
+      "go_tests": [
+        "TestSourceCasesTranscript/sanitize_paste_drops_an_embedded_paste_end_and_controls"
+      ],
+      "assertions": [
+        {
+          "source_line": 694,
+          "anchor": "claude_pty.rs:694",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 14,
+              "test": "TestSourceCasesTranscript/sanitize_paste_drops_an_embedded_paste_end_and_controls"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 695,
+          "anchor": "claude_pty.rs:695",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 15,
+              "test": "TestSourceCasesTranscript/sanitize_paste_drops_an_embedded_paste_end_and_controls"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 696,
+          "anchor": "claude_pty.rs:696",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 16,
+              "test": "TestSourceCasesTranscript/sanitize_paste_drops_an_embedded_paste_end_and_controls"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 697,
+          "anchor": "claude_pty.rs:697",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 17,
+              "test": "TestSourceCasesTranscript/sanitize_paste_drops_an_embedded_paste_end_and_controls"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 698,
+          "anchor": "claude_pty.rs:698",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 18,
+              "test": "TestSourceCasesTranscript/sanitize_paste_drops_an_embedded_paste_end_and_controls"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "prompt_write_does_not_park_the_runtime",
+      "source_case_line": 707,
+      "go_tests": [
+        "TestRealRunnerLargePromptDoesNotParkOtherWork"
+      ],
+      "assertions": [
+        {
+          "source_line": 737,
+          "anchor": "claude_pty.rs:737",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/runner_test.go",
+              "line": 373,
+              "test": "TestRealRunnerLargePromptDoesNotParkOtherWork"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "encodes_every_non_alphanumeric_as_dash",
+      "source_case_line": 745,
+      "go_tests": [
+        "TestSourceCaseSessionPathEncoder"
+      ],
+      "assertions": [
+        {
+          "source_line": 748,
+          "anchor": "claude_pty.rs:748",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 22,
+              "test": "TestSourceCaseSessionPathEncoder"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 749,
+          "anchor": "claude_pty.rs:749",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 23,
+              "test": "TestSourceCaseSessionPathEncoder"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "reply_tail_matches_the_whole_file_scan_at_every_split",
+      "source_case_line": 758,
+      "go_tests": [
+        "TestSourceReplyEveryFileSplit"
+      ],
+      "assertions": [
+        {
+          "source_line": 797,
+          "anchor": "claude_pty.rs:797",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 126,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 1223,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 802,
+          "anchor": "claude_pty.rs:802",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 132,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 1223,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 807,
+          "anchor": "claude_pty.rs:807",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 134,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 1223,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 813,
+          "anchor": "claude_pty.rs:813",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 137,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 5,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 814,
+          "anchor": "claude_pty.rs:814",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 139,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 5,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 815,
+          "anchor": "claude_pty.rs:815",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 142,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 5,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 819,
+          "anchor": "claude_pty.rs:819",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 153,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 5,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 820,
+          "anchor": "claude_pty.rs:820",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 155,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 5,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 823,
+          "anchor": "claude_pty.rs:823",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/reply_tail_test.go",
+              "line": 160,
+              "test": "TestSourceReplyEveryFileSplit"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "end_turn_text_is_returned",
+      "source_case_line": 829,
+      "go_tests": [
+        "TestSourceCasesTranscript/end_turn_text_is_returned"
+      ],
+      "assertions": [
+        {
+          "source_line": 838,
+          "anchor": "claude_pty.rs:838",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 22,
+              "test": "TestSourceCasesTranscript/end_turn_text_is_returned"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "mid_turn_entries_do_not_complete_the_turn",
+      "source_case_line": 845,
+      "go_tests": [
+        "TestSourceCasesTranscript/mid_turn_entries_do_not_complete_the_turn"
+      ],
+      "assertions": [
+        {
+          "source_line": 852,
+          "anchor": "claude_pty.rs:852",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 26,
+              "test": "TestSourceCasesTranscript/mid_turn_entries_do_not_complete_the_turn"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 855,
+          "anchor": "claude_pty.rs:855",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 27,
+              "test": "TestSourceCasesTranscript/mid_turn_entries_do_not_complete_the_turn"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "last_end_turn_wins_and_partial_lines_are_skipped",
+      "source_case_line": 859,
+      "go_tests": [
+        "TestSourceCasesTranscript/last_end_turn_wins_and_partial_lines_are_skipped"
+      ],
+      "assertions": [
+        {
+          "source_line": 868,
+          "anchor": "claude_pty.rs:868",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 32,
+              "test": "TestSourceCasesTranscript/last_end_turn_wins_and_partial_lines_are_skipped"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "completed_turn_count_baselines_resumed_transcripts",
+      "source_case_line": 872,
+      "go_tests": [
+        "TestSourceCasesTranscript/completed_turn_count_baselines_resumed_transcripts"
+      ],
+      "assertions": [
+        {
+          "source_line": 875,
+          "anchor": "claude_pty.rs:875",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 37,
+              "test": "TestSourceCasesTranscript/completed_turn_count_baselines_resumed_transcripts"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 876,
+          "anchor": "claude_pty.rs:876",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 38,
+              "test": "TestSourceCasesTranscript/completed_turn_count_baselines_resumed_transcripts"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 877,
+          "anchor": "claude_pty.rs:877",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 39,
+              "test": "TestSourceCasesTranscript/completed_turn_count_baselines_resumed_transcripts"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "sidechain_lines_never_count",
+      "source_case_line": 881,
+      "go_tests": [
+        "TestSourceCasesTranscript/sidechain_lines_never_count"
+      ],
+      "assertions": [
+        {
+          "source_line": 887,
+          "anchor": "claude_pty.rs:887",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 45,
+              "test": "TestSourceCasesTranscript/sidechain_lines_never_count"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 888,
+          "anchor": "claude_pty.rs:888",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 46,
+              "test": "TestSourceCasesTranscript/sidechain_lines_never_count"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "last_user_text_returns_typed_prompt_and_skips_tool_results",
+      "source_case_line": 892,
+      "go_tests": [
+        "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+      ],
+      "assertions": [
+        {
+          "source_line": 895,
+          "anchor": "claude_pty.rs:895",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 53,
+              "test": "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 898,
+          "anchor": "claude_pty.rs:898",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 54,
+              "test": "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 902,
+          "anchor": "claude_pty.rs:902",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 55,
+              "test": "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 908,
+          "anchor": "claude_pty.rs:908",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 56,
+              "test": "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 914,
+          "anchor": "claude_pty.rs:914",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 60,
+              "test": "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 915,
+          "anchor": "claude_pty.rs:915",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 61,
+              "test": "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 921,
+          "anchor": "claude_pty.rs:921",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 62,
+              "test": "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "source_sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "source_case": "transcript_api_error_is_detected",
+      "source_case_line": 928,
+      "go_tests": [
+        "TestSourceCasesTranscript/transcript_api_error_is_detected"
+      ],
+      "assertions": [
+        {
+          "source_line": 932,
+          "anchor": "claude_pty.rs:932",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 66,
+              "test": "TestSourceCasesTranscript/transcript_api_error_is_detected"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 938,
+          "anchor": "claude_pty.rs:938",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 67,
+              "test": "TestSourceCasesTranscript/transcript_api_error_is_detected"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "source_sha256": "18cdcf572d5b8b6832d273a0e178ff871f93d667c56300df664d019ad3a2b296",
+      "source_case": "routes_by_sentinel",
+      "source_case_line": 311,
+      "go_tests": [
+        "TestSourceCaseRoutesBySentinel"
+      ],
+      "assertions": [
+        {
+          "source_line": 312,
+          "anchor": "e2e_stub.rs:312",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 28,
+              "test": "TestSourceCaseRoutesBySentinel"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 314,
+          "anchor": "e2e_stub.rs:314",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 29,
+              "test": "TestSourceCaseRoutesBySentinel"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 317,
+          "anchor": "e2e_stub.rs:317",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 31,
+              "test": "TestSourceCaseRoutesBySentinel"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 319,
+          "anchor": "e2e_stub.rs:319",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 32,
+              "test": "TestSourceCaseRoutesBySentinel"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 322,
+          "anchor": "e2e_stub.rs:322",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 34,
+              "test": "TestSourceCaseRoutesBySentinel"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 325,
+          "anchor": "e2e_stub.rs:325",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 36,
+              "test": "TestSourceCaseRoutesBySentinel"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 326,
+          "anchor": "e2e_stub.rs:326",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 37,
+              "test": "TestSourceCaseRoutesBySentinel"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY",
+      "scope_note": "Exact original source reply corpus through genuine private PTY; live production canned routing/browser E2E is not implied."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "source_sha256": "18cdcf572d5b8b6832d273a0e178ff871f93d667c56300df664d019ad3a2b296",
+      "source_case": "design_assist_reply_follows_the_named_file",
+      "source_case_line": 330,
+      "go_tests": [
+        "TestSourceCaseDesignAssistNamedFile"
+      ],
+      "assertions": [
+        {
+          "source_line": 332,
+          "anchor": "e2e_stub.rs:332",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 41,
+              "test": "TestSourceCaseDesignAssistNamedFile"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 334,
+          "anchor": "e2e_stub.rs:334",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 43,
+              "test": "TestSourceCaseDesignAssistNamedFile"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 336,
+          "anchor": "e2e_stub.rs:336",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 45,
+              "test": "TestSourceCaseDesignAssistNamedFile"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 338,
+          "anchor": "e2e_stub.rs:338",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 47,
+              "test": "TestSourceCaseDesignAssistNamedFile"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY",
+      "scope_note": "Exact original source reply corpus through genuine private PTY; live production canned routing/browser E2E is not implied."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "source_sha256": "18cdcf572d5b8b6832d273a0e178ff871f93d667c56300df664d019ad3a2b296",
+      "source_case": "spawn_plan_picks_named_custom_provider_from_enum",
+      "source_case_line": 342,
+      "go_tests": [
+        "TestSourceCaseSpawnPlanCustomProvider"
+      ],
+      "assertions": [
+        {
+          "source_line": 347,
+          "anchor": "e2e_stub.rs:347",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 52,
+              "test": "TestSourceCaseSpawnPlanCustomProvider"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 348,
+          "anchor": "e2e_stub.rs:348",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 53,
+              "test": "TestSourceCaseSpawnPlanCustomProvider"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 351,
+          "anchor": "e2e_stub.rs:351",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 55,
+              "test": "TestSourceCaseSpawnPlanCustomProvider"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY",
+      "scope_note": "Exact original source reply corpus through genuine private PTY; live production canned routing/browser E2E is not implied."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "source_sha256": "18cdcf572d5b8b6832d273a0e178ff871f93d667c56300df664d019ad3a2b296",
+      "source_case": "canvas_reply_is_format_aware",
+      "source_case_line": 355,
+      "go_tests": [
+        "TestSourceCaseCanvasFormatAware"
+      ],
+      "assertions": [
+        {
+          "source_line": 358,
+          "anchor": "e2e_stub.rs:358",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 59,
+              "test": "TestSourceCaseCanvasFormatAware"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 359,
+          "anchor": "e2e_stub.rs:359",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 60,
+              "test": "TestSourceCaseCanvasFormatAware"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 360,
+          "anchor": "e2e_stub.rs:360",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 61,
+              "test": "TestSourceCaseCanvasFormatAware"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY",
+      "scope_note": "Exact original source reply corpus through genuine private PTY; live production canned routing/browser E2E is not implied."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "source_sha256": "18cdcf572d5b8b6832d273a0e178ff871f93d667c56300df664d019ad3a2b296",
+      "source_case": "canvas_reply_d2_mode",
+      "source_case_line": 364,
+      "go_tests": [
+        "TestSourceCaseCanvasD2"
+      ],
+      "assertions": [
+        {
+          "source_line": 366,
+          "anchor": "e2e_stub.rs:366",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 65,
+              "test": "TestSourceCaseCanvasD2"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 367,
+          "anchor": "e2e_stub.rs:367",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_e2e_test.go",
+              "line": 66,
+              "test": "TestSourceCaseCanvasD2"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY",
+      "scope_note": "Exact original source reply corpus through genuine private PTY; live production canned routing/browser E2E is not implied."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "plan_prompt_enum_includes_custom_providers",
+      "source_case_line": 507,
+      "go_tests": [
+        "TestSourceCasesPlanner/plan_prompt_enum_includes_custom_providers"
+      ],
+      "assertions": [
+        {
+          "source_line": 510,
+          "anchor": "lib.rs:510",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 73,
+              "test": "TestSourceCasesPlanner/plan_prompt_enum_includes_custom_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 515,
+          "anchor": "lib.rs:515",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 74,
+              "test": "TestSourceCasesPlanner/plan_prompt_enum_includes_custom_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "plan_prompt_enum_falls_back_when_empty",
+      "source_case_line": 520,
+      "go_tests": [
+        "TestSourceCasesPlanner/plan_prompt_enum_falls_back_when_empty"
+      ],
+      "assertions": [
+        {
+          "source_line": 522,
+          "anchor": "lib.rs:522",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 77,
+              "test": "TestSourceCasesPlanner/plan_prompt_enum_falls_back_when_empty"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "allowed_providers_uses_registry_then_fallback",
+      "source_case_line": 527,
+      "go_tests": [
+        "TestSourceCasesPlanner/allowed_providers_uses_registry_then_fallback"
+      ],
+      "assertions": [
+        {
+          "source_line": 528,
+          "anchor": "lib.rs:528",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 80,
+              "test": "TestSourceCasesPlanner/allowed_providers_uses_registry_then_fallback"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 532,
+          "anchor": "lib.rs:532",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 81,
+              "test": "TestSourceCasesPlanner/allowed_providers_uses_registry_then_fallback"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "prompt_follows_an_end_of_options_marker",
+      "source_case_line": 546,
+      "go_tests": [
+        "TestSourceCasesCLIExec/prompt_follows_an_end_of_options_marker"
+      ],
+      "assertions": [
+        {
+          "source_line": 557,
+          "anchor": "lib.rs:557",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 89,
+              "test": "TestSourceCasesCLIExec/prompt_follows_an_end_of_options_marker"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "flag_prompt_is_inlined_after_the_options",
+      "source_case_line": 563,
+      "go_tests": [
+        "TestSourceCasesCLIExec/flag_prompt_is_inlined_after_the_options"
+      ],
+      "assertions": [
+        {
+          "source_line": 575,
+          "anchor": "lib.rs:575",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 97,
+              "test": "TestSourceCasesCLIExec/flag_prompt_is_inlined_after_the_options"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "untrusted_turn_has_no_tools_and_no_mcp",
+      "source_case_line": 645,
+      "go_tests": [
+        "TestSourceCasesUntrusted/untrusted_turn_has_no_tools_and_no_mcp"
+      ],
+      "assertions": [
+        {
+          "source_line": 648,
+          "anchor": "lib.rs:648",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 33,
+              "test": "TestSourceCasesUntrusted/untrusted_turn_has_no_tools_and_no_mcp"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 651,
+          "anchor": "lib.rs:651",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 35,
+              "test": "TestSourceCasesUntrusted/untrusted_turn_has_no_tools_and_no_mcp"
+            }
+          ],
+          "successful_evaluations": 5,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 652,
+          "anchor": "lib.rs:652",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 36,
+              "test": "TestSourceCasesUntrusted/untrusted_turn_has_no_tools_and_no_mcp"
+            }
+          ],
+          "successful_evaluations": 5,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 654,
+          "anchor": "lib.rs:654",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 38,
+              "test": "TestSourceCasesUntrusted/untrusted_turn_has_no_tools_and_no_mcp"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 656,
+          "anchor": "lib.rs:656",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 39,
+              "test": "TestSourceCasesUntrusted/untrusted_turn_has_no_tools_and_no_mcp"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "untrusted_spawn_is_seatbelt_wrapped_where_supported",
+      "source_case_line": 660,
+      "go_tests": [
+        "TestSourceCasesUntrusted/untrusted_spawn_is_seatbelt_wrapped_where_supported"
+      ],
+      "assertions": [
+        {
+          "source_line": 668,
+          "anchor": "lib.rs:668",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 44,
+              "test": "TestSourceCasesUntrusted/untrusted_spawn_is_seatbelt_wrapped_where_supported"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 669,
+          "anchor": "lib.rs:669",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 45,
+              "test": "TestSourceCasesUntrusted/untrusted_spawn_is_seatbelt_wrapped_where_supported"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 671,
+          "anchor": "lib.rs:671",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 47,
+              "test": "TestSourceCasesUntrusted/untrusted_spawn_is_seatbelt_wrapped_where_supported"
+            }
+          ],
+          "successful_evaluations": 0,
+          "execution_status": "platform-conditional-not-executed",
+          "condition_note": "Original source conditional; supported macOS branch verified by lib.rs:668/669."
+        },
+        {
+          "source_line": 674,
+          "anchor": "lib.rs:674",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 50,
+              "test": "TestSourceCasesUntrusted/untrusted_spawn_is_seatbelt_wrapped_where_supported"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "scratch_dir_is_removed_on_drop",
+      "source_case_line": 678,
+      "go_tests": [
+        "TestSourceCasesUntrusted/scratch_dir_is_removed_on_drop"
+      ],
+      "assertions": [
+        {
+          "source_line": 681,
+          "anchor": "lib.rs:681",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 58,
+              "test": "TestSourceCasesUntrusted/scratch_dir_is_removed_on_drop"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 683,
+          "anchor": "lib.rs:683",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 61,
+              "test": "TestSourceCasesUntrusted/scratch_dir_is_removed_on_drop"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "source_sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "source_case": "fence_wraps_text_with_an_unguessable_tag",
+      "source_case_line": 687,
+      "go_tests": [
+        "TestSourceCasesUntrusted/fence_wraps_text_with_an_unguessable_tag"
+      ],
+      "assertions": [
+        {
+          "source_line": 689,
+          "anchor": "lib.rs:689",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 68,
+              "test": "TestSourceCasesUntrusted/fence_wraps_text_with_an_unguessable_tag"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 692,
+          "anchor": "lib.rs:692",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 73,
+              "test": "TestSourceCasesUntrusted/fence_wraps_text_with_an_unguessable_tag"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 695,
+          "anchor": "lib.rs:695",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_native_cases_test.go",
+              "line": 79,
+              "test": "TestSourceCasesUntrusted/fence_wraps_text_with_an_unguessable_tag"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "source_sha256": "cad3c75f935a3867c86b53b82871cb7ab455ba74e1392120a32b5465332961e7",
+      "source_case": "valid_array_parses_and_validates",
+      "source_case_line": 232,
+      "go_tests": [
+        "TestSourceCasesParse/valid_array_parses_and_validates"
+      ],
+      "assertions": [
+        {
+          "source_line": 240,
+          "anchor": "parse.rs:240",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 92,
+              "test": "TestSourceCasesParse/valid_array_parses_and_validates"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "source_sha256": "cad3c75f935a3867c86b53b82871cb7ab455ba74e1392120a32b5465332961e7",
+      "source_case": "array_embedded_in_prose_is_found",
+      "source_case_line": 245,
+      "go_tests": [
+        "TestSourceCasesParse/array_embedded_in_prose_is_found"
+      ],
+      "assertions": [
+        {
+          "source_line": 248,
+          "anchor": "parse.rs:248",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 103,
+              "test": "TestSourceCasesParse/array_embedded_in_prose_is_found"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 249,
+          "anchor": "parse.rs:249",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 104,
+              "test": "TestSourceCasesParse/array_embedded_in_prose_is_found"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "source_sha256": "cad3c75f935a3867c86b53b82871cb7ab455ba74e1392120a32b5465332961e7",
+      "source_case": "stray_arrays_before_the_plan_are_skipped",
+      "source_case_line": 262,
+      "go_tests": [
+        "TestSourceCasesParse/stray_arrays_before_the_plan_are_skipped"
+      ],
+      "assertions": [
+        {
+          "source_line": 266,
+          "anchor": "parse.rs:266",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 114,
+              "test": "TestSourceCasesParse/stray_arrays_before_the_plan_are_skipped"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 270,
+          "anchor": "parse.rs:270",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 119,
+              "test": "TestSourceCasesParse/stray_arrays_before_the_plan_are_skipped"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 279,
+          "anchor": "parse.rs:279",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 121,
+              "test": "TestSourceCasesParse/stray_arrays_before_the_plan_are_skipped"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 280,
+          "anchor": "parse.rs:280",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 123,
+              "test": "TestSourceCasesParse/stray_arrays_before_the_plan_are_skipped"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 281,
+          "anchor": "parse.rs:281",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 125,
+              "test": "TestSourceCasesParse/stray_arrays_before_the_plan_are_skipped"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "source_sha256": "cad3c75f935a3867c86b53b82871cb7ab455ba74e1392120a32b5465332961e7",
+      "source_case": "malformed_json_is_an_error",
+      "source_case_line": 285,
+      "go_tests": [
+        "TestSourceCasesParse/malformed_json_is_an_error"
+      ],
+      "assertions": [
+        {
+          "source_line": 288,
+          "anchor": "parse.rs:288",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 130,
+              "test": "TestSourceCasesParse/malformed_json_is_an_error"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "source_sha256": "cad3c75f935a3867c86b53b82871cb7ab455ba74e1392120a32b5465332961e7",
+      "source_case": "unknown_action_is_an_error",
+      "source_case_line": 292,
+      "go_tests": [
+        "TestSourceCasesParse/unknown_action_is_an_error"
+      ],
+      "assertions": [
+        {
+          "source_line": 295,
+          "anchor": "parse.rs:295",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 135,
+              "test": "TestSourceCasesParse/unknown_action_is_an_error"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "source_sha256": "cad3c75f935a3867c86b53b82871cb7ab455ba74e1392120a32b5465332961e7",
+      "source_case": "validation_rejects_bad_refs_counts_and_providers",
+      "source_case_line": 299,
+      "go_tests": [
+        "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+      ],
+      "assertions": [
+        {
+          "source_line": 307,
+          "anchor": "parse.rs:307",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 138,
+              "test": "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 312,
+          "anchor": "parse.rs:312",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 139,
+              "test": "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 318,
+          "anchor": "parse.rs:318",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 140,
+              "test": "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 321,
+          "anchor": "parse.rs:321",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 141,
+              "test": "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 326,
+          "anchor": "parse.rs:326",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 146,
+              "test": "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 334,
+          "anchor": "parse.rs:334",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 147,
+              "test": "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        },
+        {
+          "source_line": 335,
+          "anchor": "parse.rs:335",
+          "go_assertions": [
+            {
+              "path": "internal/orchestrator/source_cases_test.go",
+              "line": 148,
+              "test": "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+            }
+          ],
+          "successful_evaluations": 1,
+          "execution_status": "verified",
+          "condition_note": ""
+        }
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures",
+      "scope_note": "Original predicates/data preserved; private cwd/state replaces global fixture paths where necessary."
+    }
+  ],
+  "owned_go_code": [
+    {
+      "path": "internal/orchestrator/command.go",
+      "sha256": "dff15a7025fe8aecef8762f2a7aacad21a1e0cb8bf2a43fd1a2671d8f413bcac"
+    },
+    {
+      "path": "internal/orchestrator/command_test.go",
+      "sha256": "fb4667dc71ca508f2415e822218f5eaa35580b8cc2b347d450dc8421203ec437"
+    },
+    {
+      "path": "internal/orchestrator/exec.go",
+      "sha256": "24cbb7e4686eb99e97b01a19c2620fc9b8c02c15b1a45cc2884b2b97ec8191e7"
+    },
+    {
+      "path": "internal/orchestrator/exec_test.go",
+      "sha256": "b314b3297d44006f428d25ace4f99289349b4d8187d5b4bf47a67a096259ca71"
+    },
+    {
+      "path": "internal/orchestrator/execute.go",
+      "sha256": "a72ccdb300aaac20ac7e0c287b7f8d4cb73d0cad2177eb9dc739cc861c6703d7"
+    },
+    {
+      "path": "internal/orchestrator/execute_test.go",
+      "sha256": "44dc1f3ac933c5ab8f70721f7797737352a1e149af5b8ceba9a4ad763b36cb70"
+    },
+    {
+      "path": "internal/orchestrator/parse.go",
+      "sha256": "616f18670fa13ee51ce9f210f1c871b8a6fc98410d378a111cfef3d4ccc41ab3"
+    },
+    {
+      "path": "internal/orchestrator/parse_test.go",
+      "sha256": "9b74ef8486533cccab3bec1a41a0b3608a9f11f4da5ccd7440308acaf50565ee"
+    },
+    {
+      "path": "internal/orchestrator/plan.go",
+      "sha256": "1e6a4f857f7f4c19ba0682fb5d128ec70358e9d8b208b8174b8dbbd0a99ad69b"
+    },
+    {
+      "path": "internal/orchestrator/planner.go",
+      "sha256": "cfb3e02074537178af8cbb805ecee3a78b278308d977e4b013dc837350607baa"
+    },
+    {
+      "path": "internal/orchestrator/planner_runtime_test.go",
+      "sha256": "4dca9726721c5d7fe95171f1d3fe3e0264df8136893c39237748326ca1270fc7"
+    },
+    {
+      "path": "internal/orchestrator/planner_test.go",
+      "sha256": "03952002517e240efe77936fc025284d3666fd9d2637f120f9dd22052e19ca9d"
+    },
+    {
+      "path": "internal/orchestrator/raw.go",
+      "sha256": "fe26ecc8f7c6c3eb160c12287a78e3026da073aa7e7844257ac820ac77892f10"
+    },
+    {
+      "path": "internal/orchestrator/raw_test.go",
+      "sha256": "7c84884420dc702d2f138158e9974a68da29d3058a79c6cf2770b4c7dabc920b"
+    },
+    {
+      "path": "internal/orchestrator/reply_tail.go",
+      "sha256": "dfb272c7dfb14c0c03dfa8a5fa41116fde1b8943f85c82b127b0a75877cc33bd"
+    },
+    {
+      "path": "internal/orchestrator/reply_tail_test.go",
+      "sha256": "98b61e6c3fa74e1c43187dc6b133c109dd39c4744933dbcbb22c425c315f20e0"
+    },
+    {
+      "path": "internal/orchestrator/requests.go",
+      "sha256": "b7f30aeb33248f150db4220cb56a4be521a2fa4c1c84fa2d2cc383c173143902"
+    },
+    {
+      "path": "internal/orchestrator/runner.go",
+      "sha256": "668015ae137799d7edfae0db5901bdd1dfb5949559666761163b75b23605a224"
+    },
+    {
+      "path": "internal/orchestrator/runner_test.go",
+      "sha256": "a63ed5f71c81c2d436979d57a7a8e6a1a501477a9a89d13a6ada36c0333bb830"
+    },
+    {
+      "path": "internal/orchestrator/service.go",
+      "sha256": "7bcb55038d93b7ede2c8593fe6d04053523a9c837780b1b1626806399f573d56"
+    },
+    {
+      "path": "internal/orchestrator/source_assert_test.go",
+      "sha256": "929e8746f4155c452c9e27c3cb0cafdb218ce5d0ea4ffc38a2ae62f15a5cc499"
+    },
+    {
+      "path": "internal/orchestrator/source_cases_test.go",
+      "sha256": "49f0f53d5abb742861d32803a01018d432272601ae261abf25fb5a54d279c0f2"
+    },
+    {
+      "path": "internal/orchestrator/source_e2e_fixture_test.go",
+      "sha256": "b005b079efcdf9a92b6c2125ee4abc83b476efe125c5d2352851d89ec038a379"
+    },
+    {
+      "path": "internal/orchestrator/source_e2e_test.go",
+      "sha256": "e461b34ccdf3c106e6fbb3af9dbd300a01c62653e266180cfc0154ebd872969c"
+    },
+    {
+      "path": "internal/orchestrator/source_native_cases_test.go",
+      "sha256": "7df19fbe2d48adb1019498e5f95cccef8ae0de80308d92d87c64d6b64b8696ec"
+    },
+    {
+      "path": "internal/orchestrator/transcript.go",
+      "sha256": "24fd13ed3c62c51ed0eab3fa8e6302bc8c67ad331a684b54964005c4cdecde64"
+    },
+    {
+      "path": "internal/orchestrator/transcript_test.go",
+      "sha256": "0128616978f6bd179b90c58c48a049e71639144001999e92042e92fb6cac6be5"
+    },
+    {
+      "path": "internal/orchestrator/untrusted.go",
+      "sha256": "99c30b30a56e9837ee1b160c6494a17879f1a7d4efa293a10702c48f8ddbadb6"
+    },
+    {
+      "path": "internal/orchestrator/untrusted_test.go",
+      "sha256": "98e34cad65d6c53afb2312a3c9f4c8990c4a4a99249cbba750f34acd62f78ff6"
+    },
+    {
+      "path": "internal/orchestrator/wire_oracle_test.go",
+      "sha256": "8ba1fc477a18a8094a9fbb77512cc180357e1b90a06b7f480fde3f0cbbd90c0f"
+    }
+  ],
+  "missing_feature_integration_references": [
+    {
+      "source": "crates/otto-server/src/modules.rs:292",
+      "requirement": "Mount orchestrate with workspace Editor authorization, real Claude trust, user/workspace-scoped live context and actual provider default resolution.",
+      "destination_ref": null,
+      "owner": "coordinator",
+      "status": "not part of this package gate"
+    },
+    {
+      "source": "crates/otto-server/src/modules.rs:349",
+      "requirement": "Mount execute with fresh authorized context revalidation and concrete session/connection/input effects.",
+      "destination_ref": null,
+      "owner": "coordinator",
+      "status": "not part of this package gate"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs:135",
+      "requirement": "Original isolated-E2E daemon boot/provider composition and browser suites. Five source fixture cases are verified through private PTY only.",
+      "destination_ref": null,
+      "owner": "coordinator",
+      "status": "no live canned fallback introduced"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs:45",
+      "requirement": "write_vault_artifacts and publish_vault_artifact (line90) temporary result adapter; not covered by the31 original source tests.",
+      "destination_ref": null,
+      "owner": "future scoped integration",
+      "status": "not ported by this task"
+    },
+    {
+      "source": "ui/e2e/product-mockups.spec.ts;ui/e2e/desktop-design-cocreate.spec.ts;ui/e2e/desktop-custom-providers.spec.ts",
+      "requirement": "Representative browser consumers of the captured responses; full browser/device assertions were not run here.",
+      "destination_ref": null,
+      "owner": "coordinator/UI owner",
+      "status": "not part of package gate"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs:671",
+      "requirement": "Execute unsupported-Seatbelt alternative on a real unsupported host/Linux lane.",
+      "destination_ref": "internal/orchestrator/source_native_cases_test.go",
+      "owner": "platform acceptance",
+      "status": "Go assertion exists, inactive on supported macOS"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "source": "internal/automation/scheduled_shell.go",
+  "from_sha256": "c815e868f0437c8eac9d09a55105b854a0d06c9454b10e42d26dc31af9b0179c",
+  "extracted_region_sha256": "9592b8b69a5465268753a9f05f18f49f98f389799820f5e752489885da7beaf4",
+  "target": "internal/commandrun/run_unix.go",
+  "notes": "Single mechanism extraction; scheduled source wrapper retained. Verification adds always-group cleanup before sole Wait. Root actual fixtures pending."
+}

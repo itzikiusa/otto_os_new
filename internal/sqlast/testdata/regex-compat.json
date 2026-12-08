@@ -1,0 +1,107 @@
+[
+  {
+    "name": "unicode-word",
+    "pattern": "^\\w+$",
+    "haystack": "日本語",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "unicode-digit",
+    "pattern": "^\\d+$",
+    "haystack": "١٢",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "unicode-space",
+    "pattern": "^\\s$",
+    "haystack": " ",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "verbose",
+    "pattern": "(?x)^ a \\s+ b $",
+    "haystack": "a b",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "intersection",
+    "pattern": "^[a-z&&[^aeiou]]+$",
+    "haystack": "bcdf",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "intersection-negative",
+    "pattern": "^[a-z&&[^aeiou]]+$",
+    "haystack": "a",
+    "accept": true,
+    "match": false
+  },
+  {
+    "name": "difference",
+    "pattern": "^[a-z--aeiou]+$",
+    "haystack": "bcdf",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "symmetric-difference",
+    "pattern": "^[a-g~~b-h]$",
+    "haystack": "a",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "unicode-property",
+    "pattern": "^\\p{Greek}+$",
+    "haystack": "Ελλάδα",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "unicode-boundary",
+    "pattern": "\\b日本\\b",
+    "haystack": "日本",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "lazy-capture",
+    "pattern": "(?P<word>ab+?)",
+    "haystack": "abbb",
+    "accept": true,
+    "match": true
+  },
+  {
+    "name": "reject-lookahead",
+    "pattern": "a(?=b)",
+    "haystack": "ab",
+    "accept": false,
+    "match": false
+  },
+  {
+    "name": "reject-lookbehind",
+    "pattern": "(?<=a)b",
+    "haystack": "ab",
+    "accept": false,
+    "match": false
+  },
+  {
+    "name": "reject-backref",
+    "pattern": "(a)\\1",
+    "haystack": "aa",
+    "accept": false,
+    "match": false
+  },
+  {
+    "name": "reject-unclosed",
+    "pattern": "[",
+    "haystack": "a",
+    "accept": false,
+    "match": false
+  }
+]

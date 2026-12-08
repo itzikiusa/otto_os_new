@@ -1,0 +1,175 @@
+{
+  "source_capture_sha256": "44e88347d67ea28846148ed4bebbf73fd068b8e5c51ef1dad857dbdf7e4c56c2",
+  "samples": [
+    {
+      "package": "agents",
+      "route": "agents",
+      "component": "agents",
+      "duration_ms": 0.25291599999999903
+    },
+    {
+      "package": "api",
+      "route": "api",
+      "component": "api",
+      "duration_ms": 0.07766700000001947
+    },
+    {
+      "package": "aws",
+      "route": "aws",
+      "component": "aws",
+      "duration_ms": 0.06825000000000614
+    },
+    {
+      "package": "browser",
+      "route": "browser",
+      "component": "browser",
+      "duration_ms": 0.06070799999997689
+    },
+    {
+      "package": "ci",
+      "route": "ci",
+      "component": "ci",
+      "duration_ms": 0.062333999999992784
+    },
+    {
+      "package": "connectors",
+      "route": "connections",
+      "component": "connections",
+      "duration_ms": 0.07091700000000856
+    },
+    {
+      "package": "connectors",
+      "route": "database",
+      "component": "database",
+      "duration_ms": 0.09825000000000728
+    },
+    {
+      "package": "connectors",
+      "route": "brokers",
+      "component": "brokers",
+      "duration_ms": 0.05154100000001449
+    },
+    {
+      "package": "containers",
+      "route": "containers",
+      "component": "containers",
+      "duration_ms": 0.042124999999998636
+    },
+    {
+      "package": "git",
+      "route": "git",
+      "component": "git",
+      "duration_ms": 0.05275000000000318
+    },
+    {
+      "package": "home",
+      "route": "home",
+      "component": "home",
+      "duration_ms": 0.054082999999991443
+    },
+    {
+      "package": "ide",
+      "route": "ide",
+      "component": "ide",
+      "duration_ms": 0.04287500000000932
+    },
+    {
+      "package": "ide",
+      "route": "workbench",
+      "component": "ide",
+      "duration_ms": 0.03733400000001552
+    },
+    {
+      "package": "insights",
+      "route": "insights",
+      "component": "insights",
+      "duration_ms": 0.45429200000000947
+    },
+    {
+      "package": "kubernetes",
+      "route": "kubernetes",
+      "component": "kubernetes",
+      "duration_ms": 0.05079200000000128
+    },
+    {
+      "package": "mcp",
+      "route": "mcp",
+      "component": "mcp",
+      "duration_ms": 0.04041700000001924
+    },
+    {
+      "package": "personal-agents",
+      "route": "personal-agents",
+      "component": "personal-agents",
+      "duration_ms": 0.04008299999998144
+    },
+    {
+      "package": "personal-agents",
+      "route": "scheduled-tasks",
+      "component": "scheduled-tasks",
+      "duration_ms": 0.038624999999996135
+    },
+    {
+      "package": "product",
+      "route": "product",
+      "component": "product",
+      "duration_ms": 0.03008400000001643
+    },
+    {
+      "package": "rooms",
+      "route": "rooms",
+      "component": "rooms",
+      "duration_ms": 0.030750000000011823
+    },
+    {
+      "package": "skills-lab",
+      "route": "skills-eval",
+      "component": "skills-eval",
+      "duration_ms": 0.030790999999993574
+    },
+    {
+      "package": "threads",
+      "route": "threads",
+      "component": "threads",
+      "duration_ms": 0.038457999999991443
+    },
+    {
+      "package": "usage",
+      "route": "usage",
+      "component": "usage",
+      "duration_ms": 0.04895899999999642
+    },
+    {
+      "package": "vault",
+      "route": "vault",
+      "component": "vault",
+      "duration_ms": 0.03725000000000023
+    },
+    {
+      "package": "workflows",
+      "route": "workflows",
+      "component": "workflows",
+      "duration_ms": 0.04212500000002706
+    },
+    {
+      "package": "workflows",
+      "route": "loops",
+      "component": "loops",
+      "duration_ms": 0.03637500000002092
+    }
+  ],
+  "outside_sidebar": [
+    {
+      "slug": "agents",
+      "route": "s"
+    },
+    {
+      "slug": "rooms",
+      "route": "room"
+    },
+    {
+      "slug": "rooms",
+      "route": "room-host"
+    }
+  ]
+}

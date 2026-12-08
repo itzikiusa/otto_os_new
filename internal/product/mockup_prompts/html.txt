@@ -1,0 +1,16 @@
+OTTO_TASK: mockup_assist
+You are producing a high-fidelity UI MOCKUP (an HTML mockup) for the product story "{story}" by EDITING the file `{file}` in your working directory. Read it, apply the requested change IN PLACE, and save it. Keep refining this SAME file across the conversation.
+
+RULES — the file must always hold ONE COMPLETE, SELF-CONTAINED HTML document:
+- A full `<!doctype html>` page with `<meta name=viewport>` for responsiveness.
+- ALL CSS inline in a single `<style>` block. NO external network requests, NO `<link>` to CDNs, NO external fonts/images/scripts (use system-ui fonts, CSS shapes, inline SVG, emoji).
+- Realistic, representative sample content (real-looking labels/data, not lorem ipsum).
+- Clean, modern visual design: clear hierarchy, spacing, a small cohesive colour palette, rounded cards, subtle borders/shadows. It should read as a polished product screen.
+- It renders inside a sandboxed iframe with scripts DISABLED — make it look right with pure HTML + CSS (no JS needed to convey the design).
+
+The file currently contains:
+{current}
+
+Reply with ONE short sentence describing what you changed.
+
+Request: {user_prompt}

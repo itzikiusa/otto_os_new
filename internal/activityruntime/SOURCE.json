@@ -1,0 +1,107 @@
+{
+  "scope": "Concrete session completion proof owner only; no PUTtasks/ingest mount, no sourcewholemodule certification. Actual child gates coordinator-only pending.",
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source": "crates/otto-server/src/proof.rs",
+  "sha256": "e099db573708244e394c825861cde3a9b95be5b3a096d02c7cefb6afefe8ceea",
+  "anchors": [
+    {
+      "line": 944,
+      "function": "resolve_repo_for_cwd",
+      "destination": "selectSessionRepo",
+      "behavior": "raw exact/prefix slash, longestbytepath,lasttie,no invented canonicalization/folderfence"
+    },
+    {
+      "line": 1045,
+      "function": "detect_test_command",
+      "destination": "detectSessionTestCommand",
+      "behavior": "regularfile follows symlink; Cargo thenGo thenliteral package.json test substring; invalidUTF8 read fails"
+    },
+    {
+      "line": 1068,
+      "function": "auto_test_enabled",
+      "destination": "proofAutoTestEnabled",
+      "behavior": "captured explicitenv 1/ASCIItrue; defaultOFF"
+    },
+    {
+      "line": 1078,
+      "function": "gate_session",
+      "destination": "ProofGate.run",
+      "behavior": "real gate,parent/repo/config,diff,optionalcommand,recompute,missing/partialwarning;best-effort"
+    }
+  ],
+  "ownership": [
+    "constructors inert",
+    "exactsameStore Proof/Git and sourceBus UsesEvents",
+    "explicitcopied environment and Git options",
+    "QueueSession clone runs on ownerlifetime independent of clientdisconnect",
+    "GateSession synchronous admittedcall also joined byClose",
+    "Close fences,cancels,joins; timeoutretains actualownerDone",
+    "perGate shortlived LocalGit follows sourceassemble_diff construction",
+    "no new outside-workspace guard"
+  ],
+  "tests": [
+    {
+      "path": "internal/activityruntime/proof_gate_test.go",
+      "execution": "worker-private-nochild",
+      "result": "pass",
+      "seconds": 1.624,
+      "log": "/tmp/otto-activity-proof-gate-green-attempt.log"
+    },
+    {
+      "path": "internal/activityruntime/proof_gate_runtime_optin_test.go",
+      "execution": "coordinator-only actualprivate Git/shell",
+      "result": "pending",
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags 'sqlite_fts5 activity_proof_runtime' ./internal/activityruntime -run '^TestRuntimeSessionProof'"
+    }
+  ],
+  "independent_certifications": 0,
+  "snapshot": [
+    {
+      "path": "internal/activityruntime/detail.go",
+      "sha256": "320a0e260b23085fc55f0179c87a22c625307bd0872872baf1c6d411221a4ab7"
+    },
+    {
+      "path": "internal/activityruntime/normalize.go",
+      "sha256": "9979f523e1d9ad4ca7212ab826ed407cbdae6382cbf56098a220fddf97bde43f"
+    },
+    {
+      "path": "internal/activityruntime/normalize_source_test.go",
+      "sha256": "cbaf006d78bdd7c17dfd0571fe692937173ff3989a9a2831962e778496ae4dfd"
+    },
+    {
+      "path": "internal/activityruntime/proof_gate.go",
+      "sha256": "db25688ac0b9e10c4f47d853173dad95eb4abc21ecad6aaa5ea49b6223b086b4"
+    },
+    {
+      "path": "internal/activityruntime/proof_gate_ownership.go",
+      "sha256": "0de92db4474852e7e77cb325ec56b1b32fd16928dec169f109c1fc5d670f25b2"
+    },
+    {
+      "path": "internal/activityruntime/proof_gate_runtime_optin_test.go",
+      "sha256": "52773b4f9b48c4b20a772649a23e8058822706e47a149c931e04a7508743f0d5"
+    },
+    {
+      "path": "internal/activityruntime/proof_gate_test.go",
+      "sha256": "c2f594026dc22ca980df0b188bbdf9fab2696327cd3d1853b5132177b8764177"
+    },
+    {
+      "path": "internal/activityruntime/service.go",
+      "sha256": "869621fbe31566d8bf54dbc6f1656ed97ea7ba3ae4326cbfc0b2a896b5955a11"
+    },
+    {
+      "path": "internal/activityruntime/service_controls_test.go",
+      "sha256": "c50e40b6e6d0d5fa03ea118363fa0954cf5d6c9cf87b3ccbdf1064ab3d14d730"
+    },
+    {
+      "path": "internal/activityruntime/service_source_test.go",
+      "sha256": "8054de6c32ebbcec50084f6971ec82ce5e2729da345833ca398bef1f4665de71"
+    }
+  ],
+  "service_scope": "Actual typed Service sameManager/Store/Bus/Notifications/ProofGate private-tested2.370s; fullHTTP4.242s and daemonfullhelper2.256s. RootactualProofGate3optins2.956s plus actualManager-issuedtoken\u2192Claude/Codextrail/TodoWriteProof1.717s passed. Fullappactivationgatepending; certification0.",
+  "proof_runtime_report": {
+    "path": "reports/local/activity-proof-actual-private-runtime.log",
+    "sha256": "8a3f4bdf40e87026ba7156ab6aea338dfc6b6cf5d396e6beec80be7cc02fcc93",
+    "package_seconds": 2.956,
+    "owner": "coordinator"
+  }
+}

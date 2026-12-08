@@ -1,0 +1,1107 @@
+{
+  "basis": "frozen-source-script-module; decoding fixture only, no candidate VM execution",
+  "source_sha256": "182febc8ca50d2fd5da420120b7a66ade56df1d4d38fb1ee282a597941fcc753",
+  "source_report_sha256": "e7274e3eb56a4964cc4b6e5d3a5d65b4a798170eaf4c22ea7d65ce6dfb8e285f",
+  "build_provenance_sha256": "e337d4efdbab3a3a113bbf145ac714232aaae58533218a9bf36e8458b08532ec",
+  "source_binary": {
+    "path": "/Users/otto-dev/claude_ade_new/.cache/rust/sql-ast/debug/otto-script-source-oracle",
+    "bytes": 28670176,
+    "sha256": "517ddc4a15330c712e41b2a317fd26c6cb7bd7d62ff6f08a442cc90b6002941c",
+    "mtime_ns": 1792775842822019523,
+    "helper_literal_present": true,
+    "version_identity": "frozen-source module; source-locked feature closure"
+  },
+  "cases": [
+    {
+      "id": "source-pre-mutation",
+      "outcome": {
+        "logs": [
+          "ready otto"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {
+          "who": "otto"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users?page=2",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            },
+            {
+              "key": "X-Trace",
+              "value": "on",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "source-post-tests",
+      "outcome": {
+        "logs": [],
+        "error": null,
+        "tests": [
+          {
+            "name": "status ok",
+            "passed": true,
+            "error": null
+          },
+          {
+            "name": "n large",
+            "passed": false,
+            "error": "expected 3 to be above 10"
+          }
+        ],
+        "vars": {
+          "auth": "abc"
+        },
+        "request": null
+      }
+    },
+    {
+      "id": "source-syntax-error",
+      "outcome": {
+        "logs": [],
+        "error": "SyntaxError: expected token ';', got 'is' in expression statement at line 62, col 6 (native)",
+        "tests": [],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "source-runaway-loop",
+      "outcome": {
+        "logs": [],
+        "error": "RuntimeLimitError: reached the maximum number of iteration loops on this execution\n    at __user (unknown at :61:38)\n    at <main> (unknown at :66:13)",
+        "tests": [],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "source-empty",
+      "outcome": {
+        "logs": [],
+        "error": null,
+        "tests": [],
+        "vars": {
+          "a": "1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "aliases",
+      "outcome": {
+        "logs": [
+          "7 7"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {
+          "n": "7"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "vars-unset",
+      "outcome": {
+        "logs": [
+          "false"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {
+          "a": "old"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "vars-to-object-copy",
+      "outcome": {
+        "logs": [
+          "old"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {
+          "a": "old",
+          "old": "drop"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "undefined-log",
+      "outcome": {
+        "logs": [
+          "",
+          "undefined",
+          "ERROR: undefined",
+          "WARN: undefined"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "nan-infinity",
+      "outcome": {
+        "logs": [
+          "null null null 0"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {
+          "n": "null"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "object-array-json",
+      "outcome": {
+        "logs": [
+          "{\"x\":\"<&>\"} [null,null,null]"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "strict-equality",
+      "outcome": {
+        "logs": [
+          "false false false"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "object-order",
+      "outcome": {
+        "logs": [
+          "{\"2\":3,\"10\":2,\"b\":1,\"a\":4}"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "unicode-utf16",
+      "outcome": {
+        "logs": [
+          "2 1 d83d"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "json-lone-surrogate",
+      "outcome": {
+        "logs": [],
+        "error": "SyntaxError: unexpected end of hex escape at line 1 column 8",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "json-negative-zero",
+      "outcome": {
+        "logs": [
+          "0 true"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "json-number-rounding",
+      "outcome": {
+        "logs": [
+          "9007199254740992"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "template-destructure-spread",
+      "outcome": {
+        "logs": [
+          "1:2,3:2"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "optional-nullish",
+      "outcome": {
+        "logs": [
+          "fallback 0"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "bigint-arithmetic",
+      "outcome": {
+        "logs": [
+          "9007199254740995 bigint"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "js-regex-word-is-ascii",
+      "outcome": {
+        "logs": [
+          "false"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "js-regex-lookahead-backref",
+      "outcome": {
+        "logs": [
+          "true true"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "js-regex-unicode-property",
+      "outcome": {
+        "logs": [
+          "true"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "no-host-apis",
+      "outcome": {
+        "logs": [
+          "undefined undefined undefined undefined"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "no-pm-send-request",
+      "outcome": {
+        "logs": [
+          "undefined"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "header-case-first-match",
+      "outcome": {
+        "logs": [
+          "first",
+          ""
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "header-extra-fields",
+      "outcome": {
+        "logs": [
+          "new"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "new",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "request-setters",
+      "outcome": {
+        "logs": [
+          "POST https://fixture.test/next new"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "POST",
+          "url": "https://fixture.test/next",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": "new"
+        }
+      }
+    },
+    {
+      "id": "undefined-variable-omits-returned-key",
+      "outcome": {
+        "logs": [
+          "true"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "undefined-in-object-variable",
+      "outcome": {
+        "logs": [],
+        "error": null,
+        "tests": [],
+        "vars": {
+          "x": "{\"b\":null}"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "throw-error",
+      "outcome": {
+        "logs": [],
+        "error": "Error: marker",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "throw-type-error",
+      "outcome": {
+        "logs": [],
+        "error": "TypeError: marker",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "throw-number",
+      "outcome": {
+        "logs": [],
+        "error": "42",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "throw-string",
+      "outcome": {
+        "logs": [],
+        "error": "marker",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "throw-object",
+      "outcome": {
+        "logs": [],
+        "error": "Custom: marker",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "bigint-json-error",
+      "outcome": {
+        "logs": [],
+        "error": "TypeError: cannot serialize bigint to JSON",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "bigint-variable-error",
+      "outcome": {
+        "logs": [],
+        "error": "TypeError: cannot serialize bigint to JSON",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "cyclic-json-error",
+      "outcome": {
+        "logs": [],
+        "error": "TypeError: cyclic object value",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "throw-null-error",
+      "outcome": {
+        "logs": [],
+        "error": "null",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "throw-undefined-error",
+      "outcome": {
+        "logs": [],
+        "error": "undefined",
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "request-type-corruption",
+      "outcome": {
+        "logs": [],
+        "error": "script outcome parse failed: invalid type: integer `7`, expected a string at line 1 column 62",
+        "tests": [],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "vars-type-corruption",
+      "outcome": {
+        "logs": [],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "unicode-returned-string-surrogate",
+      "outcome": {
+        "logs": [],
+        "error": "script outcome parse failed: unexpected end of hex escape at line 1 column 42",
+        "tests": [],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "post-invalid-json",
+      "outcome": {
+        "logs": [],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "post-catch-non-error",
+      "outcome": {
+        "logs": [],
+        "error": null,
+        "tests": [
+          {
+            "name": "raw",
+            "passed": false,
+            "error": "42"
+          }
+        ],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "recursion-limit",
+      "outcome": {
+        "logs": [],
+        "error": "RuntimeLimitError: reached the maximum number of recursive calls on this execution\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)\n    at f (unknown at :62:22)",
+        "tests": [],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "promise-job-behavior",
+      "outcome": {
+        "logs": [
+          "sync"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "async-return-not-awaited",
+      "outcome": {
+        "logs": [],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "temporal-availability",
+      "outcome": {
+        "logs": [
+          "object"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "intl-availability",
+      "outcome": {
+        "logs": [
+          "undefined"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      }
+    },
+    {
+      "id": "syntax-parser-position",
+      "outcome": {
+        "logs": [],
+        "error": "SyntaxError: expected token 'identifier', got '=' in identifier parsing at line 62, col 7 (native)",
+        "tests": [],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "post-response-fields",
+      "outcome": {
+        "logs": [
+          "200 OK 12 application/json {\"token\":\"abc\",\"n\":3}"
+        ],
+        "error": null,
+        "tests": [],
+        "vars": {},
+        "request": null
+      }
+    },
+    {
+      "id": "post-expect-methods",
+      "outcome": {
+        "logs": [],
+        "error": null,
+        "tests": [
+          {
+            "name": "methods",
+            "passed": true,
+            "error": null
+          }
+        ],
+        "vars": {},
+        "request": null
+      }
+    }
+  ]
+}

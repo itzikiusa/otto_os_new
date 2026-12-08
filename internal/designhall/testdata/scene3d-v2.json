@@ -1,0 +1,125 @@
+{
+  "type": "otto-scene3d",
+  "version": 2,
+  "background": "#f4f3fa",
+  "brand": "otto://design/brand01@approved",
+  "environment": {
+    "preset": "studio-soft",
+    "intensity": 1.1,
+    "background": true,
+    "rotation": 30
+  },
+  "camera": {
+    "position": [
+      3,
+      2,
+      4
+    ],
+    "target": [
+      0,
+      1,
+      0
+    ],
+    "fov": 35
+  },
+  "cameras": [
+    {
+      "id": "hero",
+      "name": "Hero angle",
+      "position": [
+        2.4,
+        1.6,
+        3
+      ],
+      "target": [
+        0,
+        1,
+        0
+      ],
+      "fov": 30
+    }
+  ],
+  "turntable": {
+    "enabled": false,
+    "speed": 18
+  },
+  "lights": [
+    {
+      "id": "key",
+      "type": "directional",
+      "position": [
+        3,
+        5,
+        2
+      ],
+      "intensity": 1.4
+    }
+  ],
+  "objects": [
+    {
+      "id": "card",
+      "name": "Card",
+      "type": "box",
+      "radius": 0.04,
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        1.6,
+        1,
+        0.03
+      ],
+      "material": {
+        "preset": "glossy-plastic",
+        "color": "token:color.violet",
+        "roughness": 0.35,
+        "clearcoat": 1,
+        "clearcoat_roughness": 0.1
+      }
+    },
+    {
+      "id": "glass",
+      "type": "sphere",
+      "material": {
+        "preset": "frosted-glass",
+        "transmission": 0.9,
+        "ior": 1.45,
+        "thickness": 0.4,
+        "sheen": 0.2,
+        "emissive": "#000000",
+        "emissive_intensity": 2
+      }
+    },
+    {
+      "id": "gift",
+      "type": "gltf",
+      "src": "otto://design/giftbox@v3"
+    }
+  ],
+  "states": [
+    {
+      "id": "idle",
+      "name": "Idle"
+    },
+    {
+      "id": "flipped",
+      "name": "Flipped",
+      "duration_ms": 500,
+      "easing": "ease-in-out",
+      "overrides": {
+        "card": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "color": "token:color.amber",
+          "opacity": 0.9
+        }
+      }
+    }
+  ],
+  "default_state": "idle"
+}

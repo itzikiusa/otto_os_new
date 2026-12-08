@@ -1,0 +1,7 @@
+{
+  "source_functions": 20,
+  "ast_json_depth": 144,
+  "result_kind": "result",
+  "debug_characters": 7074,
+  "direct_upstream_debug_equality": "Rust unit formatting_preserves_source_ast_beyond_json_value_depth passed"
+}

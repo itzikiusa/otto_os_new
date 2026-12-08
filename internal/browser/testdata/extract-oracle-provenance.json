@@ -1,0 +1,44 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "extract": {
+    "path": "crates/otto-browser/src/extract.rs",
+    "sha256": "860bc8a870e8573e9bfd3a590d11711b8b46417d009434a2c257caaa54a9b204",
+    "copy": "source_extract.rs",
+    "transform": "none; exact full source bytes"
+  },
+  "selectors": {
+    "path": "crates/otto-browser/src/lib.rs",
+    "file_sha256": "aec4fe53f9eec57e35c9dde86e5511f6a1966a33e55358cca3c2e13e893671ab",
+    "copy": "source_select.rs",
+    "harness_shim": "Only EngineError::Nav and MatchedNode DTO plus imports; copied function bodies/constants unchanged",
+    "slices": [
+      {
+        "byte_start": 9885,
+        "byte_end_exclusive": 10249,
+        "sha256": "54b879f31581068b090d9bf85efd5a6b9e511651bcfd9c2330d0ea754218ca97"
+      },
+      {
+        "byte_start": 22748,
+        "byte_end_exclusive": 23825,
+        "sha256": "cfc7e9f2830da2bb7918f8940c895a640a049e6baedc2f0af32c4752bc48cb66"
+      },
+      {
+        "byte_start": 24307,
+        "byte_end_exclusive": 28025,
+        "sha256": "c4900b60b0fb23621506c4203177d0c5ab631860a0ff5acecbed22c1413d2167"
+      }
+    ]
+  },
+  "required_exact_manifest_dependencies": {
+    "ego-tree": "0.11.0",
+    "html5ever": "0.39.0",
+    "scraper": "0.27.0"
+  },
+  "execution": "not executed; coordinator must add dependencies/bin to existing shared fixture manifest and run existing target",
+  "fixture_sha256": {
+    "extract-input.jsonl": "1f1c988334792699b3a8258bddd2e82c683792874bc2470aa4ed76128ab3dc8d",
+    "source_select.rs": "ee86e721497512a9ebe1d3a99c1da873fd349c07d7189f000287f20a950e4bd6",
+    "extract_oracle.rs": "fcf100f62bd5881ebe6af830aba04ae3b43a0fd4655cf7e6464ce990da206c85",
+    "source_extract.rs": "860bc8a870e8573e9bfd3a590d11711b8b46417d009434a2c257caaa54a9b204"
+  }
+}

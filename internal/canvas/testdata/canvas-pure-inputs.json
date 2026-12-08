@@ -1,0 +1,360 @@
+[
+  {
+    "op": "create_req",
+    "name": "create-missing",
+    "raw": "{}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-null-title",
+    "raw": "{\"title\":null}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-numeric-title",
+    "raw": "{\"title\":1}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-duplicate-title",
+    "raw": "{\"title\":\"A\",\"title\":\"B\"}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-duplicate-doc-null",
+    "raw": "{\"title\":\"T\",\"doc\":null,\"doc\":{}}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-null-doc",
+    "raw": "{\"title\":\"T\",\"doc\":null}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-missing-doc",
+    "raw": "{\"title\":\"T\"}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-positional-defaults",
+    "raw": "[\"T\"]"
+  },
+  {
+    "op": "create_req",
+    "name": "create-positional-all",
+    "raw": "[\"T\", { \"x\":1e0 },null,\"codex\",\"A/B\"]"
+  },
+  {
+    "op": "create_req",
+    "name": "create-raw-spelling",
+    "raw": "{\"title\":\"T\",\"doc\": { \"z\":1.00,\"u\":18446744073709551615,\"z\":-0 }}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-raw-overflow-surrogate",
+    "raw": "{\"title\":\"T\",\"doc\":{\"n\":1e999,\"s\":\"\\ud800\"}}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-unknown-duplicates",
+    "raw": "{\"title\":\"T\",\"future\":1,\"future\":2}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-provider-type",
+    "raw": "{\"title\":\"T\",\"provider\":1}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-doc-boolean",
+    "raw": "{\"title\":\"T\",\"doc\":true}"
+  },
+  {
+    "op": "create_req",
+    "name": "create-bad-json",
+    "raw": "{\"title\":\"T\",\"doc\":[1,]}"
+  },
+  {
+    "op": "update_req",
+    "name": "update-omitted",
+    "raw": "{}"
+  },
+  {
+    "op": "update_req",
+    "name": "update-nulls",
+    "raw": "{\"title\":null,\"doc\":null}"
+  },
+  {
+    "op": "update_req",
+    "name": "update-number",
+    "raw": "{\"doc\":18446744073709551616}"
+  },
+  {
+    "op": "update_req",
+    "name": "update-array",
+    "raw": "[\"T\", {\"v\":-0},null,null,null,null]"
+  },
+  {
+    "op": "update_req",
+    "name": "update-duplicate-title-null",
+    "raw": "{\"title\":null,\"title\":\"B\"}"
+  },
+  {
+    "op": "update_req",
+    "name": "update-string-doc",
+    "raw": "{\"doc\":\"  raw  \"}"
+  },
+  {
+    "op": "update_req",
+    "name": "update-empty-string-meta",
+    "raw": "{\"provider\":\"\",\"section\":\"\",\"story_id\":\"\"}"
+  },
+  {
+    "op": "empty_doc",
+    "name": "empty-22",
+    "title": "T"
+  },
+  {
+    "op": "empty_doc",
+    "name": "empty-23",
+    "title": "<>& "
+  },
+  {
+    "op": "empty_doc",
+    "name": "empty-24",
+    "title": "\"\nScene"
+  },
+  {
+    "op": "split",
+    "name": "source-board",
+    "source": "{\"type\":\"excalidraw\",\"version\":2,\"appState\":{\"viewBackgroundColor\":\"#fafafa\"},\"files\":{\"f1\":{\"id\":\"f1\",\"dataURL\":\"data:image/png;base64,AAAA\"}},\"elements\":[{\"type\":\"rectangle\",\"id\":\"r1\",\"x\":10,\"y\":20,\"width\":100,\"height\":50,\"seed\":7,\"versionNonce\":9,\"boundElements\":[{\"id\":\"t1\",\"type\":\"text\"}],\"backgroundColor\":\"#eef2ff\",\"strokeColor\":\"#6366f1\"},{\"type\":\"text\",\"id\":\"t1\",\"containerId\":\"r1\",\"text\":\"API\",\"originalText\":\"API\",\"fontSize\":16,\"seed\":1},{\"type\":\"ellipse\",\"id\":\"r2\",\"x\":300,\"y\":20,\"width\":80,\"height\":80,\"seed\":2},{\"type\":\"arrow\",\"id\":\"a1\",\"startBinding\":{\"elementId\":\"r1\"},\"endBinding\":{\"elementId\":\"r2\"},\"points\":[[0,0],[100,0]],\"seed\":3},{\"type\":\"image\",\"id\":\"img\",\"fileId\":\"f1\",\"x\":0,\"y\":200,\"seed\":4},{\"type\":\"arrow\",\"id\":\"a2\",\"startBinding\":{\"elementId\":\"r1\"},\"endBinding\":{\"elementId\":\"img\"},\"seed\":5},{\"type\":\"freedraw\",\"id\":\"fd\",\"points\":[[0,0],[1,1]],\"seed\":6},{\"type\":\"line\",\"id\":\"ln\",\"points\":[[0,0],[5,5]],\"seed\":8},{\"type\":\"arrow\",\"id\":\"free\",\"points\":[[0,0],[9,9]],\"seed\":10},{\"type\":\"rectangle\",\"id\":\"gone\",\"isDeleted\":true,\"seed\":11}]}",
+    "agent": "{\"type\":\"excalidraw\",\"elements\":[{\"id\":\"img\",\"type\":\"rectangle\"},{\"id\":\"new\",\"type\":\"rectangle\"}]}"
+  },
+  {
+    "op": "split",
+    "name": "split-not-json",
+    "source": "not json",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-null",
+    "source": "null",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-array",
+    "source": "[]",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-missing-elements",
+    "source": "{\"z\":1,\"a\":2}",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-wrong-elements",
+    "source": "{\"elements\":{},\"z\":1}",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-fixed-point",
+    "source": "{\"elements\":[{\"type\":\"text\",\"id\":\"t\",\"containerId\":\"a\"},{\"type\":\"arrow\",\"id\":\"a\",\"endBinding\":{\"elementId\":\"img\"}},{\"type\":\"image\",\"id\":\"img\"}]}",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-endpoint-null-precedence",
+    "source": "{\"elements\":[{\"type\":\"arrow\",\"start\":{\"id\":null},\"startBinding\":{\"elementId\":\"r\"}},{\"type\":\"rectangle\",\"id\":\"r\"}]}",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-numbers-and-order",
+    "source": "{\"z\":{\"a\":18446744073709551615,\"b\":-0,\"c\":1e0},\"elements\":[{\"type\":\"rectangle\",\"id\":\"r\",\"x\":1e0,\"y\":-0}],\"a\":1}",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-deleted-flag-types",
+    "source": "{\"elements\":[{\"type\":\"image\",\"id\":\"gone\",\"isDeleted\":true},{\"type\":\"image\",\"id\":\"stay\",\"isDeleted\":\"true\"}]}",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-label-null-and-original",
+    "source": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"r\"},{\"type\":\"text\",\"containerId\":\"r\",\"originalText\":null,\"text\":\"fallback\"},{\"type\":\"text\",\"originalText\":null,\"text\":\"fallback\"}]}",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "split",
+    "name": "split-files-agent-wins",
+    "source": "{\"elements\":[{\"type\":\"image\",\"id\":\"im\"}],\"files\":{\"same\":\"old\",\"other\":\"keep\"},\"appState\":{\"old\":true}}",
+    "agent": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+  },
+  {
+    "op": "helpers",
+    "name": "helpers-null",
+    "doc": null,
+    "format": "mermaid",
+    "source": "flowchart TD"
+  },
+  {
+    "op": "helpers",
+    "name": "helpers-unknown",
+    "doc": {
+      "format": "weird"
+    },
+    "format": "d2",
+    "source": "a -> b"
+  },
+  {
+    "op": "helpers",
+    "name": "helpers-member-order",
+    "doc": {
+      "z": 1,
+      "source": "old",
+      "format": "d2",
+      "a": 2
+    },
+    "format": "d2",
+    "source": "new"
+  },
+  {
+    "op": "helpers",
+    "name": "helpers-existing-nulls",
+    "doc": {
+      "type": null,
+      "version": null,
+      "source": " \t"
+    },
+    "format": "excalidraw",
+    "source": "{}"
+  },
+  {
+    "op": "result",
+    "name": "result-41",
+    "format": "mermaid",
+    "source": "flowchart TD",
+    "note": "done"
+  },
+  {
+    "op": "result",
+    "name": "result-42",
+    "format": "d2",
+    "source": "a -> b",
+    "note": "done"
+  },
+  {
+    "op": "result",
+    "name": "result-43",
+    "format": "excalidraw",
+    "source": "null",
+    "note": "done"
+  },
+  {
+    "op": "result",
+    "name": "result-44",
+    "format": "excalidraw",
+    "source": "not-json",
+    "note": "done"
+  },
+  {
+    "op": "result",
+    "name": "result-45",
+    "format": "excalidraw",
+    "source": "{\"z\":-0,\"f\":1e0,\"u\":18446744073709551615,\"big\":18446744073709551616}",
+    "note": "done"
+  },
+  {
+    "op": "parse",
+    "name": "parse-mermaid",
+    "raw": "Here you go.\n\n```mermaid\nsequenceDiagram\n  A->>B: hi\n```"
+  },
+  {
+    "op": "parse",
+    "name": "parse-d2-first",
+    "raw": "```mermaid\na-->b\n```\n```d2\na -> b\n```"
+  },
+  {
+    "op": "parse",
+    "name": "parse-elements",
+    "raw": "Drawn.\n```json\n{\"elements\":[{\"type\":\"rectangle\",\"id\":\"a\"}]}\n```"
+  },
+  {
+    "op": "parse",
+    "name": "parse-decoy",
+    "raw": "Config {} and {\"name\":\"svc\"} then {\"elements\":[{\"id\":\"a\",\"n\":-0}]}"
+  },
+  {
+    "op": "parse",
+    "name": "parse-nodes",
+    "raw": "{\"nodes\":[]} then {\"nodes\":[{\"z\":1,\"a\":2}],\"edges\":[]}"
+  },
+  {
+    "op": "parse",
+    "name": "parse-unstructured",
+    "raw": "I couldn't draw that."
+  },
+  {
+    "op": "parse",
+    "name": "parse-bad-surrogate-then-valid",
+    "raw": "{\"elements\":[\"\\ud800\"]} then {\"elements\":[{\"id\":\"valid\"}]}"
+  },
+  {
+    "op": "prompt",
+    "name": "prompt-mermaid",
+    "format": "mermaid",
+    "file": "canvas.mermaid",
+    "request": "draw {file} and {{literal}} <>&",
+    "source": "Current {user_prompt}\n"
+  },
+  {
+    "op": "prompt",
+    "name": "prompt-d2",
+    "format": "d2",
+    "file": "canvas.d2",
+    "request": "draw {file} and {{literal}} <>&",
+    "source": "Current {user_prompt}\n"
+  },
+  {
+    "op": "prompt",
+    "name": "prompt-excalidraw",
+    "format": "excalidraw",
+    "file": "canvas.json",
+    "request": "draw {file} and {{literal}} <>&",
+    "source": "Current {user_prompt}\n"
+  },
+  {
+    "op": "prompt",
+    "name": "prompt-large",
+    "format": "excalidraw",
+    "file": "canvas.json",
+    "request": "go",
+    "source": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "op": "files",
+    "name": "files-plain",
+    "source": "{ \"format\":\"mermaid\", \"source\":\"flowchart TD\" }"
+  },
+  {
+    "op": "files",
+    "name": "files-inline",
+    "source": "{\"type\":\"otto-canvas\",\"format\":\"excalidraw\",\"source\":\"{\\\"elements\\\":[{\\\"type\\\":\\\"image\\\",\\\"id\\\":\\\"im\\\"}],\\\"files\\\":{\\\"f\\\":{\\\"id\\\":\\\"f\\\",\\\"mimeType\\\":\\\"image/png\\\",\\\"dataURL\\\":\\\"data:image/png;base64,AAAA\\\"}}}\"}"
+  },
+  {
+    "op": "files",
+    "name": "files-invalid",
+    "source": "{\"format\":\"excalidraw\",\"source\":\"bad JSON\",\"dataURL\":\"data:x\"}"
+  },
+  {
+    "op": "files",
+    "name": "files-marker-scan",
+    "source": "{\"source\":\"otto-canvas-file:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtail\"}"
+  }
+]

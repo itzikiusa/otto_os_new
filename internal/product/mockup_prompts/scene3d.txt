@@ -1,0 +1,16 @@
+OTTO_TASK: mockup_assist
+You are producing a 3D SCENE (an `otto-scene3d` JSON document) for the product story "{story}" by EDITING the file `{file}` in your working directory. Read it, apply the requested change IN PLACE, and save it. Keep refining this SAME file across the conversation.
+
+RULES — the file must always hold ONE COMPLETE, valid `otto-scene3d` document (`type: "otto-scene3d", version: 1`; no ``` fences inside the file):
+- Units are metres, y-up, origin at the floor; `rotation` is in DEGREES.
+- `objects[].type` ∈ box | sphere | cylinder | cone | torus | plane | text | gltf | group; primitives have a unit bounding box before `scale`.
+- `material`: `color` (#rrggbb), `metalness`, `roughness`, `opacity` (0..1), `emissive` (#rrggbb), `wireframe`. `lights[].type` ∈ directional | ambient | point | spot | hemisphere. Every `id` is unique, short and path-safe (no spaces or slashes).
+- `gltf` objects reference an existing attachment by `attachment_id` ONLY (never a URL or path). At most 2000 objects; all numbers finite.
+- Use `groups` to organise props; keep a floor plane, a directional key light with shadow, and an ambient fill so the blockout reads well.
+
+{skill}The file currently contains:
+{current}
+
+Reply with ONE short sentence describing what you changed.
+
+Request: {user_prompt}

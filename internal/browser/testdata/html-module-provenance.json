@@ -1,0 +1,41 @@
+{
+  "module": "support/sql-ast/src/browser_html.rs",
+  "sha256": "d08f36790a049d7b237870cde1dfc5380cc69a0665d905b57c2732c2a24f196d",
+  "source_provenance": "extract-oracle-provenance.json",
+  "full_extract_copy": {
+    "module_start": 223,
+    "module_end": 9137,
+    "sha256": "860bc8a870e8573e9bfd3a590d11711b8b46417d009434a2c257caaa54a9b204"
+  },
+  "lib_slices": [
+    {
+      "original_start": 9885,
+      "original_end": 10249,
+      "module_start": 9349,
+      "module_end": 9713,
+      "sha256": "54b879f31581068b090d9bf85efd5a6b9e511651bcfd9c2330d0ea754218ca97"
+    },
+    {
+      "original_start": 22748,
+      "original_end": 23825,
+      "module_start": 9714,
+      "module_end": 10791,
+      "sha256": "cfc7e9f2830da2bb7918f8940c895a640a049e6baedc2f0af32c4752bc48cb66"
+    },
+    {
+      "original_start": 24307,
+      "original_end": 28025,
+      "module_start": 10792,
+      "module_end": 14510,
+      "sha256": "c4900b60b0fb23621506c4203177d0c5ab631860a0ff5acecbed22c1413d2167"
+    }
+  ],
+  "shim": "EngineError Nav enum and MatchedNode DTO; source helper text remains exact. serde operation wrappers/version identity/strict-body decoding are new pure adapter code.",
+  "execution": "root owns native build and actual105 replay; owner ran Go synthetic only",
+  "production_dependencies": {
+    "scraper": "0.29.0",
+    "ego_tree": "0.11.1",
+    "html5ever": "0.40.1"
+  },
+  "diagnostic_adapter": "New latest grammar replay + read-only vendor last_token and request-local callbacks. Copied source helper slices unchanged."
+}

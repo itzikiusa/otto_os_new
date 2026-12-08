@@ -1,0 +1,48 @@
+{
+  "module": "github.com/gorilla/websocket",
+  "version": "v1.5.3",
+  "origin_commit": "ce903f6d1d961af3a8602f2842c8b1c3fca58c4d",
+  "official_zip_sha256": "dbbd31dd0f08548c5dc43e4c2f12bbba66abff5252b224b1cd06afbb72783a76",
+  "official_go_sum": "h1:saDtZ6Pbx/0u+bgYQ3q96pZgCzfhKXGPqt7kZ72aNNg=",
+  "pristine_manifest": "reports/local/gorilla-upstream-copy-manifest.json",
+  "license": "BSD-2-Clause",
+  "license_sha256": "2be1b548b0387ca8948e1bb9434e709126904d15f622cc2d0d8e7f186e4d122d",
+  "changed_files": [
+    {
+      "path": "client_server_test.go",
+      "upstream_sha256": "b58a89d3398023b2c025f86f9a27bc4d3b149bd846fe12f96be4ad028d2cb2e8",
+      "sha256": "d9deb028a959e94aaeaf2a3a7689d4297c34687f41b15474222114bcaa17b45e",
+      "bytes": 29186,
+      "production": false
+    },
+    {
+      "path": "conn.go",
+      "upstream_sha256": "43e43e797f891846fcf6cdb92de318ccc38f5b346a24d58f7076bd4fecc6341b",
+      "sha256": "1e7c4ccac9ad9522708e71169f0808d48c146bc000256ceb33b329b5aae516ba",
+      "bytes": 33891,
+      "production": true
+    },
+    {
+      "path": "otto_fixture_compat_test.go",
+      "upstream_sha256": null,
+      "sha256": "89a02422c31d863cd616f24b069545882ac4f418e7d1e10dfd8548d962844e6d",
+      "bytes": 1398,
+      "production": false
+    },
+    {
+      "path": "otto_frame_limit_test.go",
+      "upstream_sha256": null,
+      "sha256": "97c686615b3aafb351162204d32daf9ccb3bd3b578dfe7c4ee3b5a0485172112",
+      "bytes": 2118,
+      "production": false
+    },
+    {
+      "path": "prepared_test.go",
+      "upstream_sha256": "b42a41678da00ebbc5a8e9024b73b41ea6755c413eb51c901ca548c3a9d64f57",
+      "sha256": "6b1ef9f8a62e3feba7237da40ca2b05663d18fbb600f89489a835dedcbc344c6",
+      "bytes": 2164,
+      "production": false
+    }
+  ],
+  "scope": "Only production change is independent opt-in frame bound (default0 unchanged), enabled16MiB for Slack with64MiB message. Additional changes are Go1.27 upstream test fixture compatibility only; no original assertion removed."
+}

@@ -1,0 +1,4251 @@
+{
+  "schema_version": 1,
+  "status": "plan_only_pending_review",
+  "original_inventory_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "selection_rule": "Route/UI/trigger cases by path plus workflow event/graph/approval/location/context/version named cases; convenience subset, NOT exhaustive security or assertion coverage. Immutable original inventory remains authoritative.",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/webhook/{token}",
+      "handler": "workflows::webhook_trigger",
+      "registration": "crates/otto-server/src/routes/mod.rs:129",
+      "status": "pending",
+      "auth": {
+        "feature": "public token",
+        "workspace_role": null,
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:129"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:1639",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/node-types",
+      "handler": "workflows::node_types",
+      "registration": "crates/otto-server/src/routes/mod.rs:711",
+      "status": "pending",
+      "auth": {
+        "feature": "catalog exempt; authenticated router",
+        "workspace_role": null,
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:711"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:30",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/templates",
+      "handler": "workflows::list_templates",
+      "registration": "crates/otto-server/src/routes/mod.rs:712",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": null,
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:712"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:919",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/{wid}/workflows",
+      "handler": "workflows::list_workflows",
+      "registration": "crates/otto-server/src/routes/mod.rs:713",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:713"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:35",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{wid}/workflows",
+      "handler": "workflows::create_workflow",
+      "registration": "crates/otto-server/src/routes/mod.rs:713",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:713"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:45",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{wid}/workflows/from-template",
+      "handler": "workflows::create_from_template",
+      "registration": "crates/otto-server/src/routes/mod.rs:717",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:717"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:931",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{wid}/workflows/generate",
+      "handler": "workflows::generate_workflow",
+      "registration": "crates/otto-server/src/routes/mod.rs:721",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:721"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:232",
+      "planned_slice": "generator-after-actual-runner",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}",
+      "handler": "workflows::get_workflow",
+      "registration": "crates/otto-server/src/routes/mod.rs:725",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:725"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:72",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "PATCH",
+      "path": "/workflows/{id}",
+      "handler": "workflows::update_workflow",
+      "registration": "crates/otto-server/src/routes/mod.rs:725",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": true,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:725"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:83",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "DELETE",
+      "path": "/workflows/{id}",
+      "handler": "workflows::delete_workflow",
+      "registration": "crates/otto-server/src/routes/mod.rs:725",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:725"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:210",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/run",
+      "handler": "workflows::run_workflow",
+      "registration": "crates/otto-server/src/routes/mod.rs:731",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": true,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:731"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:554",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/validate",
+      "handler": "workflows::validate_graph",
+      "registration": "crates/otto-server/src/routes/mod.rs:732",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:732"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:1458",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/triggers/preview",
+      "handler": "workflows::preview_trigger",
+      "registration": "crates/otto-server/src/routes/mod.rs:733",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:733"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:1472",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}/runs",
+      "handler": "workflows::list_runs",
+      "registration": "crates/otto-server/src/routes/mod.rs:737",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:737"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:849",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/{wid}/workflow-runs/active",
+      "handler": "workflows::list_active_runs",
+      "registration": "crates/otto-server/src/routes/mod.rs:739",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:739"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:903",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}/versions",
+      "handler": "workflows::list_versions",
+      "registration": "crates/otto-server/src/routes/mod.rs:744",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:744"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:131",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}/versions/{v}",
+      "handler": "workflows::get_version",
+      "registration": "crates/otto-server/src/routes/mod.rs:745",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:745"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:154",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/versions/{v}/restore",
+      "handler": "workflows::restore_version",
+      "registration": "crates/otto-server/src/routes/mod.rs:746",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": true,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:746"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:171",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}/triggers",
+      "handler": "workflows::list_triggers",
+      "registration": "crates/otto-server/src/routes/mod.rs:751",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:751"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:1502",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/triggers",
+      "handler": "workflows::create_trigger",
+      "registration": "crates/otto-server/src/routes/mod.rs:751",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:751"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:1526",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "PATCH",
+      "path": "/workflow-triggers/{id}",
+      "handler": "workflows::update_trigger",
+      "registration": "crates/otto-server/src/routes/mod.rs:755",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:755"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:1587",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "DELETE",
+      "path": "/workflow-triggers/{id}",
+      "handler": "workflows::delete_trigger",
+      "registration": "crates/otto-server/src/routes/mod.rs:755",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:755"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:1617",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}",
+      "handler": "workflows::get_run",
+      "registration": "crates/otto-server/src/routes/mod.rs:759",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:759"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:889",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/progress",
+      "handler": "workflow_progress::progress",
+      "registration": "crates/otto-server/src/routes/mod.rs:760",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:760"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflow_progress.rs:33",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/checkpoints",
+      "handler": "workflow_progress::checkpoints",
+      "registration": "crates/otto-server/src/routes/mod.rs:764",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:764"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflow_progress.rs:83",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/checkpoints/{node_id}",
+      "handler": "workflow_progress::checkpoint_detail",
+      "registration": "crates/otto-server/src/routes/mod.rs:768",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:768"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflow_progress.rs:114",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/nodes/{node_id}",
+      "handler": "workflow_progress::node_detail",
+      "registration": "crates/otto-server/src/routes/mod.rs:772",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:772"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflow_progress.rs:126",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/context/browse",
+      "handler": "workflow_run_files::browse",
+      "registration": "crates/otto-server/src/routes/mod.rs:779",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:779"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflow_run_files.rs:115",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/context/read",
+      "handler": "workflow_run_files::read",
+      "registration": "crates/otto-server/src/routes/mod.rs:783",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:view",
+        "workspace_role": "viewer",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:783"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflow_run_files.rs:179",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workflow-runs/{id}/cancel",
+      "handler": "workflows::cancel_run",
+      "registration": "crates/otto-server/src/routes/mod.rs:787",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:787"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:811",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workflow-runs/{id}/retry-node",
+      "handler": "workflows::retry_run_node",
+      "registration": "crates/otto-server/src/routes/mod.rs:788",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": false,
+        "conditional_human_gate": true,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:788"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:648",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    },
+    {
+      "method": "POST",
+      "path": "/workflow-runs/{id}/approve",
+      "handler": "workflows::approve_run",
+      "registration": "crates/otto-server/src/routes/mod.rs:793",
+      "status": "pending",
+      "auth": {
+        "feature": "workflows:edit",
+        "workspace_role": "editor",
+        "human_only": true,
+        "conditional_human_gate": false,
+        "source_refs": [
+          "crates/otto-server/src/policy.rs:920",
+          "crates/otto-server/src/routes/mod.rs:793"
+        ]
+      },
+      "handler_source": "crates/otto-server/src/routes/workflows.rs:1745",
+      "planned_slice": "http-store-and-five-kind-host",
+      "implementation_status": "not_started",
+      "verification_status": "not_run"
+    }
+  ],
+  "outside_router_route": {
+    "method": "POST",
+    "path": "/scheduled-tasks/{id}/convert-to-workflow",
+    "source": "crates/otto-server/src/routes/scheduled_tasks.rs:69",
+    "status": "pending_actual_scheduled_task_owner"
+  },
+  "source_files": [
+    {
+      "path": "crates/otto-core/src/event.rs",
+      "sha256": "eb157bfac3435b42d0930ea34651f593398fd6ff536fb65280140d2a1b2b6ab6",
+      "bytes": 53666,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/boot/recovery.rs",
+      "sha256": "8bd1bc90e7c40113b2354ac5244208a7e1c8dc8810075d3ecae60e45f41537f4",
+      "bytes": 9771,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/boot/tasks.rs",
+      "sha256": "ac1a494c98c469ee64febb3b89d23cf43eb3fa7adb51c8a27233c64fee3521d8",
+      "bytes": 39486,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/feature_guard.rs",
+      "sha256": "484b3f3daea03b9cfffee7155a265f7857bbf68ad6272a818fbd7fbd24b9e9bd",
+      "bytes": 44702,
+      "original_inventory_match": null
+    },
+    {
+      "path": "crates/otto-server/src/personal_agent_policy.rs",
+      "sha256": "090b66daf5792c18c5d8ee031ca6053973a0ba4a38760e9e3fa28680f71ea9a1",
+      "bytes": 36431,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/policy.rs",
+      "sha256": "0612425ba11d50ec4d521d07a09a7c50d24364abd97cbb1d6f94b3697c394efc",
+      "bytes": 145415,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/routes/mod.rs",
+      "sha256": "ac93237fad9eccd5f5930373da9762eae7e88d62868dcdc607b57a85869f354a",
+      "bytes": 40034,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/routes/scheduled_tasks.rs",
+      "sha256": "9dda35ed728f861dea7634a6fd14d7c989c70abadb4b17f76aeb6c681b20d493",
+      "bytes": 32476,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/routes/workflow_progress.rs",
+      "sha256": "2e8efd2d558a1e750318320325043e7bbf0ca9aa2b8b9cc66aa8299b436cf32b",
+      "bytes": 4906,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/routes/workflow_run_files.rs",
+      "sha256": "1f59ccf87798daefacc415e1ff2ec614b595ca0bb98908a57fb74d77714a78d2",
+      "bytes": 13198,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "sha256": "5e246ee2116c5b7a1ac10390adcb7cc4c201b11591c58f96ab10eb2a372034f1",
+      "bytes": 101069,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine.rs",
+      "sha256": "ebc6a318988dc05654651d3897c1d3a1428f5801d45831f4a5d741b2bcf2e38f",
+      "bytes": 182260,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/identity.rs",
+      "sha256": "a49c1c948e1495982bf1864e77d085c8f2486436df562b04515ce86b6837aa58",
+      "bytes": 2013,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/workflow_trigger_scheduler.rs",
+      "sha256": "b7f68958730734a8ceebcb42a27e91811e381d2c1c174c1f9cfa9cbf8b59d016",
+      "bytes": 3072,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/src/ws_events.rs",
+      "sha256": "1210ce26184c0ebd5b3e03dcd867cead06977f5373a8d11e17a61f23c33a7ef2",
+      "bytes": 57626,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "sha256": "5e5b865480e77d04a0347ca47d7b5def3e1866cd860e30a75291447dd8f88f5d",
+      "bytes": 14702,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-server/tests/workflow_run_files.rs",
+      "sha256": "7c5cd9c14aa3d34d5201ff69a4a7d2b3e172d32395f156934659d2acd7f4fa75",
+      "bytes": 10555,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-workflows/src/triggers.rs",
+      "sha256": "229736553ee25b9259cd805263ea05eede8f3da31f6b6fe93fdbe977acb631cd",
+      "bytes": 29584,
+      "original_inventory_match": true
+    },
+    {
+      "path": "crates/otto-workflows/src/triggers/schedule.rs",
+      "sha256": "6a5f475edaa96a7184ff6cbcb68d7e824abee8340e90f76db4d512f8df176526",
+      "bytes": 8294,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "sha256": "04ac5874ca76e008412146d5387324f073ed45e7bcedad81f400b9400b0d9488",
+      "bytes": 14201,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-generic.spec.ts",
+      "sha256": "4d1c906e661175951a4f9fb92bd1a63f7f6919bc92bc741a26a7322021bb0754",
+      "bytes": 5838,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-progress-auth.spec.ts",
+      "sha256": "3bb8c64c7c54435107b3a8c96f4ae95252e458941b06845df018c25913b8f757",
+      "bytes": 8949,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-recovery.spec.ts",
+      "sha256": "5b80a90c4cae7c7468e8764965175abd1b8f31557df5c4df1afa09adee38db2d",
+      "bytes": 5160,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-retry-status.spec.ts",
+      "sha256": "189b1e9ddbff6dd1338a2fdbf2151db6d46b80d4f98c2f1e0509fc2475a83123",
+      "bytes": 6199,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-review-mode.spec.ts",
+      "sha256": "48a9133877c2a2a7f5e466cb864459ab37bdff25dec406818a41ad28180b82cd",
+      "bytes": 9940,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-runview.spec.ts",
+      "sha256": "4022eaa1cf2fb461c978c4437b14bac2eeaf45327560af41853b73d9c214a517",
+      "bytes": 10274,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-subagents.spec.ts",
+      "sha256": "3c106eb3c56d1bdbe098f783f2eb730df311ade0bfeb5adfe96c955d9f49a081",
+      "bytes": 6777,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflow-summarizer.spec.ts",
+      "sha256": "c7451cec974e7f0e6fde7ea08f0cf8f08b6871e3f81d6e131aec5aa796e0d961",
+      "bytes": 3828,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflows-live.spec.ts",
+      "sha256": "ef11ca6c0908350dce808043df7a70f11ddafde32ac9423412b5387818736256",
+      "bytes": 14170,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflows-loops-closure.spec.ts",
+      "sha256": "a0cc26ca48e242becc4b00d25784fc5941f1634bd4605fb2fdbb6e36d7c191bd",
+      "bytes": 9539,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "sha256": "5e052931b0ce6562850aecdd520fb7be63ad52b72ac8cdfe3a1ac1aa9a26cde9",
+      "bytes": 26805,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/src/lib/api/workflows.ts",
+      "sha256": "c51616e272c6c32c97125d1f2c159879975a2e85cff6d079524c34033af20e2e",
+      "bytes": 4939,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/src/lib/uiCommands/workflows.ts",
+      "sha256": "372305a22624a36878a7a6389a0b551ab82d2981e0f2f443476670b8a76e474d",
+      "bytes": 7128,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/src/modules/workflows/TriggersPanel.svelte",
+      "sha256": "145ca39561f651828d216afe8e7295e0e236b15b21f3a6803f552f65a6f19667",
+      "bytes": 20448,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/src/modules/workflows/WorkflowsPage.svelte",
+      "sha256": "b7ab1d45dcab41d35365ea8dfda774c7638dc511c534ee58d12c5b027c7f1d4a",
+      "bytes": 100574,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/src/modules/workflows/runProgress.ts",
+      "sha256": "96947cc8be056584802837b7123151fffe7036120e224bf87db9789452cd46ec",
+      "bytes": 8765,
+      "original_inventory_match": true
+    },
+    {
+      "path": "ui/src/modules/workflows/runSync.svelte.ts",
+      "sha256": "3c193d0e89dc31c28b2db5ad1443219f3777dc5224d97850f525a7162d3e0bab",
+      "bytes": 20636,
+      "original_inventory_match": true
+    }
+  ],
+  "source_cases": [
+    {
+      "id": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "language": "rust",
+      "name": "workflow_run_updated_wire_shape",
+      "path": "crates/otto-core/src/event.rs",
+      "line": 1042,
+      "end_line": 1083,
+      "attribute_line": 1041,
+      "ignored": false,
+      "scope": "integration_reference",
+      "body_sha256": "04784476e5ab6a4115cff846cba3ae714d01463b671ee11e05794dc3b833a1d0",
+      "assertions": [
+        "crates/otto-core/src/event.rs:1061:assert_eq",
+        "crates/otto-core/src/event.rs:1062:assert_eq",
+        "crates/otto-core/src/event.rs:1063:assert_eq",
+        "crates/otto-core/src/event.rs:1064:assert_eq",
+        "crates/otto-core/src/event.rs:1065:assert_eq",
+        "crates/otto-core/src/event.rs:1066:assert_eq",
+        "crates/otto-core/src/event.rs:1067:assert_eq",
+        "crates/otto-core/src/event.rs:1082:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_progress.rs:checkpoint_cursor_is_bound_to_run_and_valid_offset",
+      "language": "rust",
+      "name": "checkpoint_cursor_is_bound_to_run_and_valid_offset",
+      "path": "crates/otto-server/src/routes/workflow_progress.rs",
+      "line": 142,
+      "end_line": 154,
+      "attribute_line": 141,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "2d097b37062a72aeda0540a0cff48cd428e72c6fc680319fe80248f42ca24aa7",
+      "assertions": [
+        "crates/otto-server/src/routes/workflow_progress.rs:151:assert_eq",
+        "crates/otto-server/src/routes/workflow_progress.rs:152:assert",
+        "crates/otto-server/src/routes/workflow_progress.rs:153:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:resolve_refuses_absolute_dotdot_and_escaping_symlinks",
+      "language": "rust",
+      "name": "resolve_refuses_absolute_dotdot_and_escaping_symlinks",
+      "path": "crates/otto-server/src/routes/workflow_run_files.rs",
+      "line": 291,
+      "end_line": 320,
+      "attribute_line": 290,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "f6ee0be8a20d55ded65491beefa719a726a6e68706343e34da1a5096dc4a804a",
+      "assertions": [
+        "crates/otto-server/src/routes/workflow_run_files.rs:301:assert",
+        "crates/otto-server/src/routes/workflow_run_files.rs:304:assert",
+        "crates/otto-server/src/routes/workflow_run_files.rs:307:assert",
+        "crates/otto-server/src/routes/workflow_run_files.rs:311:assert",
+        "crates/otto-server/src/routes/workflow_run_files.rs:316:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "language": "rust",
+      "name": "browse_answers_relative_paths_and_hides_escaping_links",
+      "path": "crates/otto-server/src/routes/workflow_run_files.rs",
+      "line": 323,
+      "end_line": 347,
+      "attribute_line": 322,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "4c2e21ce9a0c7eb5ea1680244bf20479331e2e70ddbf7efe359184be1b207ab9",
+      "assertions": [
+        "crates/otto-server/src/routes/workflow_run_files.rs:333:assert_eq",
+        "crates/otto-server/src/routes/workflow_run_files.rs:334:assert_eq",
+        "crates/otto-server/src/routes/workflow_run_files.rs:336:assert_eq",
+        "crates/otto-server/src/routes/workflow_run_files.rs:339:assert_eq",
+        "crates/otto-server/src/routes/workflow_run_files.rs:340:assert_eq",
+        "crates/otto-server/src/routes/workflow_run_files.rs:341:assert_eq",
+        "crates/otto-server/src/routes/workflow_run_files.rs:344:assert_eq",
+        "crates/otto-server/src/routes/workflow_run_files.rs:345:assert_eq",
+        "crates/otto-server/src/routes/workflow_run_files.rs:346:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "language": "rust",
+      "name": "review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 1914,
+      "end_line": 1971,
+      "attribute_line": 1913,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "c0c80b7aef87b5c02e8f4e133ca3626cab0f9587cc3e9a12f409b5122e4a40f6",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:1945:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1946:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1947:assert_ne",
+        "crates/otto-server/src/routes/workflows.rs:1954:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1955:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1956:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1959:assert",
+        "crates/otto-server/src/routes/workflows.rs:1966:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1967:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1968:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1969:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:review4_workflow_route_snapshot_conflict_never_partially_saves",
+      "language": "rust",
+      "name": "review4_workflow_route_snapshot_conflict_never_partially_saves",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 1974,
+      "end_line": 2002,
+      "attribute_line": 1973,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "543a57a60e8046dd57f5e6238d19095c47e2e520ba35f90b611061cee40934b3",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:1997:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:1999:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2000:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2001:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:review4_version_http_default_and_requested_pages_are_bounded",
+      "language": "rust",
+      "name": "review4_version_http_default_and_requested_pages_are_bounded",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2005,
+      "end_line": 2020,
+      "attribute_line": 2004,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "f3582f125208c5832c946f12ccfdc84ae927f298d29f47c08dd86382ee0a4d66",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2014:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2015:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:review4_version_http_summary_excludes_definition_bodies",
+      "language": "rust",
+      "name": "review4_version_http_summary_excludes_definition_bodies",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2023,
+      "end_line": 2045,
+      "attribute_line": 2022,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "f203f7ebc7bb94590dd448ed55dbf948db1bb68acf7c0b0ef8b26c273fde13c2",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2031:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2033:assert",
+        "crates/otto-server/src/routes/workflows.rs:2038:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2039:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2040:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:review4_version_http_exclusive_cursor_reaches_oldest_despite_new_version",
+      "language": "rust",
+      "name": "review4_version_http_exclusive_cursor_reaches_oldest_despite_new_version",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2048,
+      "end_line": 2110,
+      "attribute_line": 2047,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "c4ece8b3139e98929bcde8b7a96e8963dea31d27d22c6dabfc474476c8c27e1b",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2056:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2091:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2096:assert",
+        "crates/otto-server/src/routes/workflows.rs:2099:assert",
+        "crates/otto-server/src/routes/workflows.rs:2104:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2105:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "language": "rust",
+      "name": "review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2113,
+      "end_line": 2141,
+      "attribute_line": 2112,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "3e3295d1f6e0c22fe975887edc120bcbead29fb12c9722fb89046c7d1272da3c",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2117:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2118:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2119:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2132:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2133:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2134:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2135:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2136:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2138:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2139:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2140:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:workflow_trigger_validation_accepts_canonical_events_and_rejects_bad_destinations",
+      "language": "rust",
+      "name": "workflow_trigger_validation_accepts_canonical_events_and_rejects_bad_destinations",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2144,
+      "end_line": 2162,
+      "attribute_line": 2143,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "dcfed96732c6f019adc3c40f7e22fe14715c05a3e87dc957d5f28254cc6a7ce5",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2145:assert",
+        "crates/otto-server/src/routes/workflows.rs:2150:assert",
+        "crates/otto-server/src/routes/workflows.rs:2151:assert",
+        "crates/otto-server/src/routes/workflows.rs:2157:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:templates_cover_the_three_games",
+      "language": "rust",
+      "name": "templates_cover_the_three_games",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2165,
+      "end_line": 2170,
+      "attribute_line": 2164,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "43055aefa4e184bef9036b65683fca6e2a10bc1d11ffd94f748dd30929bf0afd",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2168:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:no_template_node_overlaps_another",
+      "language": "rust",
+      "name": "no_template_node_overlaps_another",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2173,
+      "end_line": 2189,
+      "attribute_line": 2172,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "25acbce7bed9e6a54372b8acb3e706f335e4a655f32af72afbb91946aedb45e7",
+      "assertions": [],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:flow_templates_open_a_pr",
+      "language": "rust",
+      "name": "flow_templates_open_a_pr",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2192,
+      "end_line": 2202,
+      "attribute_line": 2191,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "8874b167f13226204b85591bfb1d8936f0c3c0e90c732bab77ed7e9bac5b5dda",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2197:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:every_template_uses_known_kinds_with_an_agent",
+      "language": "rust",
+      "name": "every_template_uses_known_kinds_with_an_agent",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2205,
+      "end_line": 2222,
+      "attribute_line": 2204,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "3ca85965e377452fc8981675f42bf26d86dabca0865ed47a458243f3812a690f",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2207:assert",
+        "crates/otto-server/src/routes/workflows.rs:2209:assert",
+        "crates/otto-server/src/routes/workflows.rs:2216:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:all_new_kinds_are_in_catalog",
+      "language": "rust",
+      "name": "all_new_kinds_are_in_catalog",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2225,
+      "end_line": 2250,
+      "attribute_line": 2224,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "88fc3a07f670d675a0cb9be204ed194d5220aea4798c8ee83d6f3f6c6975c2e6",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2245:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:review4_product_publish_template_has_preview_then_approval_then_live",
+      "language": "rust",
+      "name": "review4_product_publish_template_has_preview_then_approval_then_live",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2253,
+      "end_line": 2298,
+      "attribute_line": 2252,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "e59c5d7d56057f2443fbd9d5901b8835d4e1224fc52f251f600cbd26c3c23c9d",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2290:assert",
+        "crates/otto-server/src/routes/workflows.rs:2294:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:flow_templates_are_valid",
+      "language": "rust",
+      "name": "flow_templates_are_valid",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2301,
+      "end_line": 2351,
+      "attribute_line": 2300,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "55781bc78a40f5325056fbd83e6fa461baeac5efaf06af758aa87d4ec1bb802d",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2304:assert",
+        "crates/otto-server/src/routes/workflows.rs:2310:assert",
+        "crates/otto-server/src/routes/workflows.rs:2313:assert",
+        "crates/otto-server/src/routes/workflows.rs:2324:assert",
+        "crates/otto-server/src/routes/workflows.rs:2327:assert",
+        "crates/otto-server/src/routes/workflows.rs:2339:assert",
+        "crates/otto-server/src/routes/workflows.rs:2344:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:test_flow_templates_shape",
+      "language": "rust",
+      "name": "test_flow_templates_shape",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2354,
+      "end_line": 2390,
+      "attribute_line": 2353,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "f665be6dc5aae2a9ce8013cef1065051d49227dfa3aa2057159f442596120c70",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2361:assert",
+        "crates/otto-server/src/routes/workflows.rs:2365:assert",
+        "crates/otto-server/src/routes/workflows.rs:2366:assert",
+        "crates/otto-server/src/routes/workflows.rs:2372:assert",
+        "crates/otto-server/src/routes/workflows.rs:2379:assert",
+        "crates/otto-server/src/routes/workflows.rs:2384:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:webhook_token_is_64_hex_chars",
+      "language": "rust",
+      "name": "webhook_token_is_64_hex_chars",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2393,
+      "end_line": 2397,
+      "attribute_line": 2392,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "d7b594a466a85f200beea8d6d94620b88e6e9e7a856a2fc8278af87ff4840e49",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2395:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2396:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:run_workflow_seeds_review_mode_into_input",
+      "language": "rust",
+      "name": "run_workflow_seeds_review_mode_into_input",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2400,
+      "end_line": 2411,
+      "attribute_line": 2399,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "137ea900145db4acbafed30310a86126a567e7cbefccc886b67a9c03ffdae1d0",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2405:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2406:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2410:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:run_workflow_null_input_becomes_object",
+      "language": "rust",
+      "name": "run_workflow_null_input_becomes_object",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2414,
+      "end_line": 2417,
+      "attribute_line": 2413,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "7ebb8bc6c4a212e42d4bff096ed4f3c15db86c05e9857d0855dbc2a0355c29b3",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2416:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:run_workflow_non_object_input_with_review_mode_is_400",
+      "language": "rust",
+      "name": "run_workflow_non_object_input_with_review_mode_is_400",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2420,
+      "end_line": 2427,
+      "attribute_line": 2419,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "2fcbdf26d30a7bc1084aae34633f3439a4bad6d9f7bbc0b791aa95be22f5669e",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2423:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:run_workflow_rejects_unknown_review_mode_400",
+      "language": "rust",
+      "name": "run_workflow_rejects_unknown_review_mode_400",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2430,
+      "end_line": 2437,
+      "attribute_line": 2429,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "61a2be4436b33244700d083c6ed42dcc972c2753cc3d4bfded5bca989b418ccc",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2433:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:run_workflow_without_review_mode_leaves_input_untouched",
+      "language": "rust",
+      "name": "run_workflow_without_review_mode_leaves_input_untouched",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2440,
+      "end_line": 2448,
+      "attribute_line": 2439,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "c1389321b1112287870e972cb344c5b2f1c828d6bf6eeb89896e1dd824690c9d",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2443:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:approval_ancestors_finds_every_gate_a_partial_run_would_skip",
+      "language": "rust",
+      "name": "approval_ancestors_finds_every_gate_a_partial_run_would_skip",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "line": 2460,
+      "end_line": 2487,
+      "attribute_line": 2459,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "8347045aaff338d06c3b9bb0a4e6139dd8864d716756ed6069c74857b3dcfdff",
+      "assertions": [
+        "crates/otto-server/src/routes/workflows.rs:2480:assert_eq",
+        "crates/otto-server/src/routes/workflows.rs:2483:assert",
+        "crates/otto-server/src/routes/workflows.rs:2484:assert",
+        "crates/otto-server/src/routes/workflows.rs:2485:assert",
+        "crates/otto-server/src/routes/workflows.rs:2486:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:cancelled_schedule_tick_preserves_unclaimed_occurrence",
+      "language": "rust",
+      "name": "cancelled_schedule_tick_preserves_unclaimed_occurrence",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 4,
+      "end_line": 21,
+      "attribute_line": 3,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "e533257ccece734596c53e614a5026295dde3b01c6aba2ea860db9e81c52eb59",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:15:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:16:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:schedule_tick_cancelled_during_database_wait_does_not_admit",
+      "language": "rust",
+      "name": "schedule_tick_cancelled_during_database_wait_does_not_admit",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 24,
+      "end_line": 60,
+      "attribute_line": 23,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "98ab43699275a0e991c191dbcdd9f12b3adea782d0190194ba43b78ce1e7a29c",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:31:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:47:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:54:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:55:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_rejects_retime",
+      "language": "rust",
+      "name": "review4_trigger_admission_rejects_retime",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 149,
+      "end_line": 151,
+      "attribute_line": 148,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "3d2d69eccdf30bd0c13934be2a25b9a9ea1d6ce29af2ea2f2d84bc0e9a96c11b",
+      "assertions": [],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_rejects_disable",
+      "language": "rust",
+      "name": "review4_trigger_admission_rejects_disable",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 154,
+      "end_line": 156,
+      "attribute_line": 153,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "07d864991d97a42cf9f305823ceae20c12c51f3b18ba4f71f6ddebbf07f65d59",
+      "assertions": [],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_rejects_retime_away_back",
+      "language": "rust",
+      "name": "review4_trigger_admission_rejects_retime_away_back",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 159,
+      "end_line": 161,
+      "attribute_line": 158,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "7848d353f060ebe8dc0a8d98ced0fc7cd2fbb8a6cc2e4a86d73008939ee54c8a",
+      "assertions": [],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_rejects_disable_enable",
+      "language": "rust",
+      "name": "review4_trigger_admission_rejects_disable_enable",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 164,
+      "end_line": 166,
+      "attribute_line": 163,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "9d4da9a2039611f0defde80cc1f77700bd5894befdd8a8df57db35608e3db657",
+      "assertions": [],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_failure_does_not_consume_occurrence",
+      "language": "rust",
+      "name": "review4_trigger_admission_failure_does_not_consume_occurrence",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 169,
+      "end_line": 194,
+      "attribute_line": 168,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "27b693d91d34daf1578ccb703687228df28273842cb44f82408caacd12631581",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:172:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:185:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:189:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_same_snapshot_concurrent_admission_queues_once",
+      "language": "rust",
+      "name": "review4_trigger_same_snapshot_concurrent_admission_queues_once",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 197,
+      "end_line": 215,
+      "attribute_line": 196,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "8cf00a0188e3fdb9f171924af5fbd1c81c627f3cb25bf7264dd3778f1a40eaf0",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:206:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:207:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_current_due_admission_preserves_pinned_definition",
+      "language": "rust",
+      "name": "review4_trigger_current_due_admission_preserves_pinned_definition",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 218,
+      "end_line": 261,
+      "attribute_line": 217,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "6b33bf15f27a26dd44650be86de071c6cc75545551eb030a2f4c56d4b5a4a837",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:221:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:237:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:242:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:247:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:253:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_overlap_is_checked_inside_admission_transaction",
+      "language": "rust",
+      "name": "review4_trigger_overlap_is_checked_inside_admission_transaction",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 264,
+      "end_line": 302,
+      "attribute_line": 263,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "e02e79f82f4ffe58f4b64a34b8b7085d27b816aa0b67fcd2174256da70cb5a87",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:282:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:288:assert_eq",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:294:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_captured_cursor_stays_stale_after_run_finishes",
+      "language": "rust",
+      "name": "review4_trigger_captured_cursor_stays_stale_after_run_finishes",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 305,
+      "end_line": 338,
+      "attribute_line": 304,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "40001a18c32343d8b97d2bafb473bf50e2824903bb95f3606654fd44df340ade",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:323:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:330:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_due_when_never_run",
+      "language": "rust",
+      "name": "interval_due_when_never_run",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 341,
+      "end_line": 344,
+      "attribute_line": 340,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "58dab945c591fc9bc5e3e266120e290a83ea13ca035b7ca44321631575bb5af9",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:343:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_not_due_within_window",
+      "language": "rust",
+      "name": "interval_not_due_within_window",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 347,
+      "end_line": 351,
+      "attribute_line": 346,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "baacd770114f79b8399ca67039e2b5b770984f93e6892ffca4b454c264e7e4b6",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:350:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_due_after_window",
+      "language": "rust",
+      "name": "interval_due_after_window",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 354,
+      "end_line": 359,
+      "attribute_line": 353,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "b1921cfc49b5dadf766a217bb267059b77862701a49d7da36b3c63905216c11a",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:358:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:unknown_cadence_is_never_due",
+      "language": "rust",
+      "name": "unknown_cadence_is_never_due",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 362,
+      "end_line": 365,
+      "attribute_line": 361,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "289626bd96a3eb74038a43776d16740447a57d14aa32944e5e8a6d5fef2ec7da",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:364:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:cron_cadence_supported_via_shared_engine",
+      "language": "rust",
+      "name": "cron_cadence_supported_via_shared_engine",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 368,
+      "end_line": 381,
+      "attribute_line": 367,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "714989c269393c5cc591bca046031a57a5f90495a4241af9aae0d7f55138ad35",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:373:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:380:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:never_run_cron_catches_up_its_first_fire_from_creation",
+      "language": "rust",
+      "name": "never_run_cron_catches_up_its_first_fire_from_creation",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 384,
+      "end_line": 395,
+      "attribute_line": 383,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "dbcef9f3722ff68622cd0cf1c0a4e8857d7e5cc02b44d31e9e1b1606b28e06ff",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:390:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:391:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:394:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:resumed_trigger_does_not_fire_its_missed_run",
+      "language": "rust",
+      "name": "resumed_trigger_does_not_fire_its_missed_run",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 398,
+      "end_line": 418,
+      "attribute_line": 397,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "c339fb12a99103f5917bab986907e223df4ea3a9631e2dfb5eaa50388829d0a2",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:404:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:406:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:407:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:415:assert",
+        "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:417:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:timezone_is_threaded_through",
+      "language": "rust",
+      "name": "timezone_is_threaded_through",
+      "path": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs",
+      "line": 421,
+      "end_line": 426,
+      "attribute_line": 420,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "0dde827a8ae0a67abefc23c71df63ed3b50da38806631ab5a46f36050857230c",
+      "assertions": [],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "language": "rust",
+      "name": "a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "path": "crates/otto-server/tests/workflow_run_files.rs",
+      "line": 192,
+      "end_line": 228,
+      "attribute_line": 191,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "dc0ae60977881fe43ca6de11d7c90fb02daaa13e994700e7812a39538927676b",
+      "assertions": [
+        "crates/otto-server/tests/workflow_run_files.rs:195:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:196:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:197:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:198:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:199:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:202:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:203:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:204:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:212:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:219:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:220:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:221:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:225:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:227:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:another_workspace_and_unknown_runs_are_refused",
+      "language": "rust",
+      "name": "another_workspace_and_unknown_runs_are_refused",
+      "path": "crates/otto-server/tests/workflow_run_files.rs",
+      "line": 231,
+      "end_line": 245,
+      "attribute_line": 230,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "202dbf9d015605eecd5d27ab8d52186ec6e89d8b984ab0cdb5bb40d536573304",
+      "assertions": [
+        "crates/otto-server/tests/workflow_run_files.rs:234:assert",
+        "crates/otto-server/tests/workflow_run_files.rs:235:assert",
+        "crates/otto-server/tests/workflow_run_files.rs:240:assert",
+        "crates/otto-server/tests/workflow_run_files.rs:244:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:escaping_paths_are_400",
+      "language": "rust",
+      "name": "escaping_paths_are_400",
+      "path": "crates/otto-server/tests/workflow_run_files.rs",
+      "line": 248,
+      "end_line": 267,
+      "attribute_line": 247,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "160d55c32a66e534da278ab906a8fe079704e424ffc2430dedfbc9a061835d2f",
+      "assertions": [
+        "crates/otto-server/tests/workflow_run_files.rs:252:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:258:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:260:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:264:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:265:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:a_credential_file_is_root_only",
+      "language": "rust",
+      "name": "a_credential_file_is_root_only",
+      "path": "crates/otto-server/tests/workflow_run_files.rs",
+      "line": 270,
+      "end_line": 278,
+      "attribute_line": 269,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "0d544e63322940d8e6bfac5ac05228f2fa90a5140d960a5be4ea821330d4d2c1",
+      "assertions": [
+        "crates/otto-server/tests/workflow_run_files.rs:273:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:274:assert",
+        "crates/otto-server/tests/workflow_run_files.rs:276:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:277:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:large_and_binary_files_keep_the_fs_read_caps",
+      "language": "rust",
+      "name": "large_and_binary_files_keep_the_fs_read_caps",
+      "path": "crates/otto-server/tests/workflow_run_files.rs",
+      "line": 281,
+      "end_line": 293,
+      "attribute_line": 280,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "8c3f6f65df7a7f33149c0b9b884a406eac362db1017f70ce74b30dd99374c902",
+      "assertions": [
+        "crates/otto-server/tests/workflow_run_files.rs:284:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:285:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:287:assert",
+        "crates/otto-server/tests/workflow_run_files.rs:290:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:291:assert_eq",
+        "crates/otto-server/tests/workflow_run_files.rs:292:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/triggers.rs:workflow_run_updated_is_not_a_fireable_event_kind",
+      "language": "rust",
+      "name": "workflow_run_updated_is_not_a_fireable_event_kind",
+      "path": "crates/otto-workflows/src/triggers.rs",
+      "line": 470,
+      "end_line": 485,
+      "attribute_line": 469,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "a9943c776dd3dd5c7f9ecd890a954c7d0612770045b316c7fc04e67b53f2b32a",
+      "assertions": [
+        "crates/otto-workflows/src/triggers.rs:484:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:126",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 126,
+      "declaration": "test.skip(testInfo.project.name !== 'desktop-browser', 'desktop-browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:141",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 141,
+      "declaration": "test('run materializes run-brief, repos.json and per-step files; context_dir surfaced', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:177",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 177,
+      "declaration": "expect(files.some((f) => /^step\\d+-trigger\\.md$/.test(f)), files.join(', ')).toBe(true);",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:178",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 178,
+      "declaration": "expect(files.some((f) => /^step\\d+-set\\.md$/.test(f)), files.join(', ')).toBe(true);",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:179",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 179,
+      "declaration": "expect(files.some((f) => /^step\\d+-set\\.output\\.json$/.test(f)), files.join(', ')).toBe(true);",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:180",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 180,
+      "declaration": "expect(files.some((f) => /^step\\d+-tail\\.md$/.test(f)), files.join(', ')).toBe(true);",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:182",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 182,
+      "declaration": "const setJson = files.find((f) => /^step\\d+-set\\.output\\.json$/.test(f))!;",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:186",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 186,
+      "declaration": "test('agent step leaves an engine-fallback handoff file with the full stub reply', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:196",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 196,
+      "declaration": "const agentMd = files.find((f) => /^step\\d+-agent\\.md$/.test(f));",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:204",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 204,
+      "declaration": "test('review_run succeeds on a master-only repo \u2014 the exit-128 regression', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:255",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 255,
+      "declaration": "test('two declared repos \u2192 review aggregates both \u2192 git_pr drafts one PR per repo', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:310",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 310,
+      "declaration": "test('loop iterations leave step{N}-{name}-iter{X} files', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:325",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 325,
+      "declaration": "expect(files.some((f) => /^step\\d+-tick-iter1\\.md$/.test(f)), files.join(', ')).toBe(true);",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:326",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 326,
+      "declaration": "expect(files.some((f) => /^step\\d+-tick-iter2\\.md$/.test(f)), files.join(', ')).toBe(true);",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-context.spec.ts:328",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-context.spec.ts",
+      "line": 328,
+      "declaration": "expect(files.some((f) => /^step\\d+-cycle\\.md$/.test(f)), files.join(', ')).toBe(true);",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-generic.spec.ts:91",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-generic.spec.ts",
+      "line": 91,
+      "declaration": "test.skip(testInfo.project.name !== 'desktop-browser', 'desktop-browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-generic.spec.ts:106",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-generic.spec.ts",
+      "line": 106,
+      "declaration": "test('generic context files + final output', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-generic.spec.ts:129",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-generic.spec.ts",
+      "line": 129,
+      "declaration": "test('prepare_context no-op without a ticket', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-generic.spec.ts:145",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-generic.spec.ts",
+      "line": 145,
+      "declaration": "test('instructions persist through update', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-progress-auth.spec.ts:10",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-progress-auth.spec.ts",
+      "line": 10,
+      "declaration": "test('workflow summaries and encoded details recheck workspace access, including unchanged polls', async ({}, info) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-progress-auth.spec.ts:11",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-progress-auth.spec.ts",
+      "line": 11,
+      "declaration": "test.skip(info.project.name !== 'desktop-browser', 'desktop browser project only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-recovery.spec.ts:4",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-recovery.spec.ts",
+      "line": 4,
+      "declaration": "test('workflow preflight identifies a broken step and cron editing preserves disabled state', async ({ page }, info) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-recovery.spec.ts:5",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-recovery.spec.ts",
+      "line": 5,
+      "declaration": "test.skip(info.project.name !== 'desktop-browser', 'desktop browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-recovery.spec.ts:43",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-recovery.spec.ts",
+      "line": 43,
+      "declaration": "test('loop run exposes durable attempts and retains its pinned version after editing', async ({}, info) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-recovery.spec.ts:44",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-recovery.spec.ts",
+      "line": 44,
+      "declaration": "test.skip(info.project.name !== 'desktop-browser', 'desktop browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-retry-status.spec.ts:10",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-retry-status.spec.ts",
+      "line": 10,
+      "declaration": "test('workflow agents show the current attempt and retry reason before the run finishes', async ({ page }, info) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-retry-status.spec.ts:11",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-retry-status.spec.ts",
+      "line": 11,
+      "declaration": "test.skip(info.project.name !== 'desktop-browser', 'desktop workflow sidebar');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-review-mode.spec.ts:109",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-review-mode.spec.ts",
+      "line": 109,
+      "declaration": "test.skip(testInfo.project.name !== 'desktop-browser', 'desktop-browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-review-mode.spec.ts:128",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-review-mode.spec.ts",
+      "line": 128,
+      "declaration": "test('inspector defaults to Default and persists mode', async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-review-mode.spec.ts:173",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-review-mode.spec.ts",
+      "line": 173,
+      "declaration": "test('run dialog override wins over the node', async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-runview.spec.ts:78",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-runview.spec.ts",
+      "line": 78,
+      "declaration": "test.skip(testInfo.project.name !== 'desktop-browser', 'desktop-browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-runview.spec.ts:98",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-runview.spec.ts",
+      "line": 98,
+      "declaration": "test('context-files sidebar shows the run dir, opens a file, and collapses (R1)', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-runview.spec.ts:130",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-runview.spec.ts",
+      "line": 130,
+      "declaration": "test('run detail: un-clipped timeline, maximize toggle, and step zoom modal (R6/R8)', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-runview.spec.ts:170",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-runview.spec.ts",
+      "line": 170,
+      "declaration": "test('cancel a running run from the run view (R7)', async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-runview.spec.ts:224",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-runview.spec.ts",
+      "line": 224,
+      "declaration": "test('a finished step carries no activity', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-subagents.spec.ts:95",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-subagents.spec.ts",
+      "line": 95,
+      "declaration": "test.skip(testInfo.project.name !== 'desktop-browser', 'desktop-browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-subagents.spec.ts:110",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-subagents.spec.ts",
+      "line": 110,
+      "declaration": "test('a running step shows its sub-agents; a finished one keeps the phase lines', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflow-summarizer.spec.ts:4",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflow-summarizer.spec.ts",
+      "line": 4,
+      "declaration": "test('completed async run discovers, expands and reloads summarizer retries and fallback', async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-live.spec.ts:80",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-live.spec.ts",
+      "line": 80,
+      "declaration": "test.skip(testInfo.project.name !== 'desktop-browser', 'desktop-browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-live.spec.ts:95",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-live.spec.ts",
+      "line": 95,
+      "declaration": "test('expanded step survives live step transitions \u2014 same DOM node, no reset', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-live.spec.ts:148",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-live.spec.ts",
+      "line": 148,
+      "declaration": "test('viewing another run is not stomped by an in-flight run started from the page', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-live.spec.ts:209",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-live.spec.ts",
+      "line": 209,
+      "declaration": "test('a run whose start response lands after its first live events still goes live', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-live.spec.ts:242",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-live.spec.ts",
+      "line": 242,
+      "declaration": "test('run rev is monotonic while running (stale-snapshot guard contract)', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-live.spec.ts:270",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-live.spec.ts",
+      "line": 270,
+      "declaration": "test('human-approval pause is announced promptly; approve resumes to success', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-live.spec.ts:307",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-live.spec.ts",
+      "line": 307,
+      "declaration": "test('error step auto-expands once; a user collapse is never fought by updates', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-loops-closure.spec.ts:9",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-loops-closure.spec.ts",
+      "line": 9,
+      "declaration": "test(`Workflows phone layout ignores persisted dockSide, keeps single primary CTA on Run\u2026, and keeps step zoom button outside summary (${scheme})`, async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows-loops-closure.spec.ts:83",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows-loops-closure.spec.ts",
+      "line": 83,
+      "declaration": "test(`Goal Loops detail stepper, progress bar status colour, criteria labels, decision primary button, draft \u22ef menu, and phone session navigation (${scheme})`, async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:92",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 92,
+      "declaration": "test.skip(testInfo.project.name !== 'desktop-browser', 'desktop-browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:151",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 151,
+      "declaration": "test('conditional branching: true branch runs, false branch is branch-skipped (not error)', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:161",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 161,
+      "declaration": "test('agent node surfaces an openable session on its step', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:168",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 168,
+      "declaration": "test('a finished run links a Proof Pack with evidence', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:177",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 177,
+      "declaration": "test('loop stops when the until-expression is satisfied', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:185",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 185,
+      "declaration": "test('workflow versioning: graph edits snapshot, restore appends a version', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:215",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 215,
+      "declaration": "test('convert a scheduled task into a workflow', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:244",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 244,
+      "declaration": "test('manual_trigger node fields seed the run input', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:269",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 269,
+      "declaration": "test('orchestrator example templates are offered', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:278",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 278,
+      "declaration": "test('code templates auto-open the PR on review pass (no human approval)', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:316",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 316,
+      "declaration": "test('per-step skills + multi-provider/lens review params round-trip', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:361",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 361,
+      "declaration": "test('review/PR repo_id derives from the working_directory (no \"missing repo_id\")', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:388",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 388,
+      "declaration": "test('the implementer publishes its working directory; review_run publishes the reference', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:428",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 428,
+      "declaration": "test('active-runs endpoint lists an in-flight run, then drops it on completion', async () => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:479",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 479,
+      "declaration": "test.skip(testInfo.project.name !== 'desktop-browser', 'desktop-browser only');",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:486",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 486,
+      "declaration": "test('renders the workflows page and lists a seeded workflow', async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:491",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 491,
+      "declaration": "test('rename a workflow from the sidebar; the new name sticks server-side', async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:512",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 512,
+      "declaration": "test('duplicate a workflow creates an independent copy with the same graph', async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:542",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 542,
+      "declaration": "test('delete asks first (Cancel keeps it), then opens a neighbour', async ({ page }) => {",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:564",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 564,
+      "declaration": "test('templates live in a dropdown (room freed); no always-open \"Game templates\"', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "ui/e2e/desktop-workflows.spec.ts:578",
+      "language": "typescript",
+      "path": "ui/e2e/desktop-workflows.spec.ts",
+      "line": 578,
+      "declaration": "test('Running list shows an in-flight run; the detail auto-updates to success', async ({",
+      "scope": "primary",
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    }
+  ],
+  "source_assertions": [
+    {
+      "id": "crates/otto-core/src/event.rs:1061:assert_eq",
+      "case": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "line": 1061,
+      "source": "assert_eq!(v[\"type\"], \"workflow_run_updated\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-core/src/event.rs:1062:assert_eq",
+      "case": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "line": 1062,
+      "source": "assert_eq!(v[\"rev\"], 7);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-core/src/event.rs:1063:assert_eq",
+      "case": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "line": 1063,
+      "source": "assert_eq!(v[\"node\"][\"node_id\"], \"step\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-core/src/event.rs:1064:assert_eq",
+      "case": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "line": 1064,
+      "source": "assert_eq!(v[\"node\"][\"status\"], \"running\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-core/src/event.rs:1065:assert_eq",
+      "case": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "line": 1065,
+      "source": "assert_eq!(v[\"node\"][\"log_count\"], 1);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-core/src/event.rs:1066:assert_eq",
+      "case": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "line": 1066,
+      "source": "assert_eq!(v[\"nodes_done\"], 2);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-core/src/event.rs:1067:assert_eq",
+      "case": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "line": 1067,
+      "source": "assert_eq!(v[\"nodes_total\"], 5);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-core/src/event.rs:1082:assert",
+      "case": "crates/otto-core/src/event.rs:workflow_run_updated_wire_shape",
+      "line": 1082,
+      "source": "assert!(v.get(\"node\").is_none());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_progress.rs:151:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_progress.rs:checkpoint_cursor_is_bound_to_run_and_valid_offset",
+      "line": 151,
+      "source": "assert_eq!(decode_cursor(Some(&cursor), \"a\").unwrap().unwrap().after, 9);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_progress.rs:152:assert",
+      "case": "crates/otto-server/src/routes/workflow_progress.rs:checkpoint_cursor_is_bound_to_run_and_valid_offset",
+      "line": 152,
+      "source": "assert!(decode_cursor(Some(&cursor), \"b\").is_err());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_progress.rs:153:assert",
+      "case": "crates/otto-server/src/routes/workflow_progress.rs:checkpoint_cursor_is_bound_to_run_and_valid_offset",
+      "line": 153,
+      "source": "assert!(decode_cursor(Some(&\"x\".repeat(5000)), \"a\").is_err());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:301:assert",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:resolve_refuses_absolute_dotdot_and_escaping_symlinks",
+      "line": 301,
+      "source": "assert!(f.ends_with(\"final-output.md\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:304:assert",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:resolve_refuses_absolute_dotdot_and_escaping_symlinks",
+      "line": 304,
+      "source": "assert!(matches!(e.0, Error::Invalid(_)), \"{bad}: {e:?}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:307:assert",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:resolve_refuses_absolute_dotdot_and_escaping_symlinks",
+      "line": 307,
+      "source": "assert!(matches!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:311:assert",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:resolve_refuses_absolute_dotdot_and_escaping_symlinks",
+      "line": 311,
+      "source": "assert!(matches!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:316:assert",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:resolve_refuses_absolute_dotdot_and_escaping_symlinks",
+      "line": 316,
+      "source": "assert!(matches!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:333:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 333,
+      "source": "assert_eq!(top.path, \"\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:334:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 334,
+      "source": "assert_eq!(top.parent, None);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:336:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 336,
+      "source": "assert_eq!(names, vec![\"nodes\", \"final-output.md\"]);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:339:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 339,
+      "source": "assert_eq!(nested.path, \"nodes/a\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:340:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 340,
+      "source": "assert_eq!(nested.parent.as_deref(), Some(\"nodes\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:341:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 341,
+      "source": "assert_eq!(nested.entries[0].path, \"nodes/a/out.txt\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:344:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 344,
+      "source": "assert_eq!(read.path, \"final-output.md\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:345:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 345,
+      "source": "assert_eq!(read.content, \"x\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflow_run_files.rs:346:assert_eq",
+      "case": "crates/otto-server/src/routes/workflow_run_files.rs:browse_answers_relative_paths_and_hides_escaping_links",
+      "line": 346,
+      "source": "assert_eq!(read.language, \"markdown\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1945:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1945,
+      "source": "assert_eq!(a.0, StatusCode::OK);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1946:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1946,
+      "source": "assert_eq!(b.0, StatusCode::OK);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1947:assert_ne",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1947,
+      "source": "assert_ne!(a.1[\"version\"], b.1[\"version\"]);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1954:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1954,
+      "source": "assert_eq!(row[\"instructions\"], snapshot.instructions);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1955:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1955,
+      "source": "assert_eq!(row[\"graph\"], json!(snapshot.graph));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1956:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1956,
+      "source": "assert_eq!(row[\"on_restart\"], snapshot.on_restart);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1959:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1959,
+      "source": "assert!(repository.definition_for_run(&queued).await.is_ok());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1966:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1966,
+      "source": "assert_eq!(pinned.version, live.version);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1967:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1967,
+      "source": "assert_eq!(pinned.instructions, live.instructions);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1968:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1968,
+      "source": "assert_eq!(json!(pinned.graph), json!(live.graph));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1969:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_routes_publish_matching_snapshots_with_run_admission",
+      "line": 1969,
+      "source": "assert_eq!(repository.list_versions(&wf.id).await.unwrap().len(), 4);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1997:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_route_snapshot_conflict_never_partially_saves",
+      "line": 1997,
+      "source": "assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:1999:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_route_snapshot_conflict_never_partially_saves",
+      "line": 1999,
+      "source": "assert_eq!(live.version, 1);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2000:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_route_snapshot_conflict_never_partially_saves",
+      "line": 2000,
+      "source": "assert_eq!(live.name, wf.name);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2001:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_workflow_route_snapshot_conflict_never_partially_saves",
+      "line": 2001,
+      "source": "assert_eq!(live.instructions, wf.instructions);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2014:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_default_and_requested_pages_are_bounded",
+      "line": 2014,
+      "source": "assert_eq!(status, StatusCode::OK);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2015:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_default_and_requested_pages_are_bounded",
+      "line": 2015,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2031:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_summary_excludes_definition_bodies",
+      "line": 2031,
+      "source": "assert_eq!(status, StatusCode::OK);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2033:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_summary_excludes_definition_bodies",
+      "line": 2033,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2038:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_summary_excludes_definition_bodies",
+      "line": 2038,
+      "source": "assert_eq!(rows.len(), 2);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2039:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_summary_excludes_definition_bodies",
+      "line": 2039,
+      "source": "assert_eq!(rows[0][\"version\"], 3);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2040:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_summary_excludes_definition_bodies",
+      "line": 2040,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2056:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_exclusive_cursor_reaches_oldest_despite_new_version",
+      "line": 2056,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2091:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_exclusive_cursor_reaches_oldest_despite_new_version",
+      "line": 2091,
+      "source": "assert_eq!(status, StatusCode::OK);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2096:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_exclusive_cursor_reaches_oldest_despite_new_version",
+      "line": 2096,
+      "source": "assert!(rows.len() <= 2);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2099:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_exclusive_cursor_reaches_oldest_despite_new_version",
+      "line": 2099,
+      "source": "assert!(v < before, \"cursor must be exclusive\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2104:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_exclusive_cursor_reaches_oldest_despite_new_version",
+      "line": 2104,
+      "source": "assert_eq!(seen, vec![5, 4, 3, 2, 1]);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2105:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_exclusive_cursor_reaches_oldest_despite_new_version",
+      "line": 2105,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2117:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2117,
+      "source": "assert_eq!(status, StatusCode::OK);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2118:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2118,
+      "source": "assert_eq!(full[\"instructions\"], wf.instructions);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2119:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2119,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2132:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2132,
+      "source": "assert_eq!(status, StatusCode::OK);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2133:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2133,
+      "source": "assert_eq!(restored[\"version\"], 122);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2134:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2134,
+      "source": "assert_eq!(restored[\"name\"], \"Current name\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2135:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2135,
+      "source": "assert_eq!(restored[\"description\"], \"Current description\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2136:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2136,
+      "source": "assert_eq!(restored[\"instructions\"], \"instruction-2\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2138:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2138,
+      "source": "assert_eq!(snapshot.name, \"Historical name\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2139:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2139,
+      "source": "assert_eq!(snapshot.description, \"Historical description\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2140:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_version_http_full_detail_and_oldest_restore_remain_reachable",
+      "line": 2140,
+      "source": "assert_eq!(repo(&ctx).list_versions(&wf.id).await.unwrap().len(), 122);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2145:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:workflow_trigger_validation_accepts_canonical_events_and_rejects_bad_destinations",
+      "line": 2145,
+      "source": "assert!(validate_trigger_spec(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2150:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:workflow_trigger_validation_accepts_canonical_events_and_rejects_bad_destinations",
+      "line": 2150,
+      "source": "assert!(validate_trigger_spec(\"event\", &json!({\"event_kind\":\"ReviewChanged\"})).is_err());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2151:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:workflow_trigger_validation_accepts_canonical_events_and_rejects_bad_destinations",
+      "line": 2151,
+      "source": "assert!(validate_trigger_spec(\"schedule\", &json!({\"cadence\":\"cron\",\"expr\":\"0 9 * * 1-5\",\"timezone\":\"Asia/Jerusalem\",\"result_channel\":\"slack\",\"result_chat\":\"C123\"})).is_ok());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2157:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:workflow_trigger_validation_accepts_canonical_events_and_rejects_bad_destinations",
+      "line": 2157,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2168:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:templates_cover_the_three_games",
+      "line": 2168,
+      "source": "assert!(ids.iter().any(|id| id == want), \"missing template {want}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2197:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:flow_templates_open_a_pr",
+      "line": 2197,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2207:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:every_template_uses_known_kinds_with_an_agent",
+      "line": 2207,
+      "source": "assert!(!t.graph.nodes.is_empty(), \"{} has no nodes\", t.id);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2209:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:every_template_uses_known_kinds_with_an_agent",
+      "line": 2209,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2216:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:every_template_uses_known_kinds_with_an_agent",
+      "line": 2216,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2245:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:all_new_kinds_are_in_catalog",
+      "line": 2245,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2290:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_product_publish_template_has_preview_then_approval_then_live",
+      "line": 2290,
+      "source": "assert!(!gate.params[\"prompt\"]",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2294:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:review4_product_publish_template_has_preview_then_approval_then_live",
+      "line": 2294,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2304:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:flow_templates_are_valid",
+      "line": 2304,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2310:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:flow_templates_are_valid",
+      "line": 2310,
+      "source": "assert!(!t.graph.nodes.is_empty(), \"{} has no nodes\", t.id);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2313:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:flow_templates_are_valid",
+      "line": 2313,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2324:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:flow_templates_are_valid",
+      "line": 2324,
+      "source": "assert!(steps.is_some(), \"{} loop has no steps\", t.id);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2327:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:flow_templates_are_valid",
+      "line": 2327,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2339:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:flow_templates_are_valid",
+      "line": 2339,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2344:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:flow_templates_are_valid",
+      "line": 2344,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2361:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:test_flow_templates_shape",
+      "line": 2361,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2365:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:test_flow_templates_shape",
+      "line": 2365,
+      "source": "assert!(t.graph.nodes.iter().any(|n| n.kind == \"prepare_context\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2366:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:test_flow_templates_shape",
+      "line": 2366,
+      "source": "assert!(t",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2372:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:test_flow_templates_shape",
+      "line": 2372,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2379:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:test_flow_templates_shape",
+      "line": 2379,
+      "source": "assert!(t",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2384:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:test_flow_templates_shape",
+      "line": 2384,
+      "source": "assert!(t",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2395:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:webhook_token_is_64_hex_chars",
+      "line": 2395,
+      "source": "assert_eq!(t.len(), 64, \"token should be 32 bytes as 64 hex chars\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2396:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:webhook_token_is_64_hex_chars",
+      "line": 2396,
+      "source": "assert!(t.chars().all(|c| c.is_ascii_hexdigit()));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2405:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:run_workflow_seeds_review_mode_into_input",
+      "line": 2405,
+      "source": "assert_eq!(out[\"review_mode\"], json!(\"orchestrator\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2406:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:run_workflow_seeds_review_mode_into_input",
+      "line": 2406,
+      "source": "assert_eq!(out[\"repo_id\"], json!(\"r1\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2410:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:run_workflow_seeds_review_mode_into_input",
+      "line": 2410,
+      "source": "assert_eq!(out[\"review_mode\"], json!(\"fan_out\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2416:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:run_workflow_null_input_becomes_object",
+      "line": 2416,
+      "source": "assert_eq!(out, json!({ \"review_mode\": \"fan_out\" }));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2423:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:run_workflow_non_object_input_with_review_mode_is_400",
+      "line": 2423,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2433:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:run_workflow_rejects_unknown_review_mode_400",
+      "line": 2433,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2443:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:run_workflow_without_review_mode_leaves_input_untouched",
+      "line": 2443,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2480:assert_eq",
+      "case": "crates/otto-server/src/routes/workflows.rs:approval_ancestors_finds_every_gate_a_partial_run_would_skip",
+      "line": 2480,
+      "source": "assert_eq!(gates, vec![\"approve\".to_string(), \"approve2\".to_string()]);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2483:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:approval_ancestors_finds_every_gate_a_partial_run_would_skip",
+      "line": 2483,
+      "source": "assert!(approval_ancestors(&graph, \"approve\").is_empty());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2484:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:approval_ancestors_finds_every_gate_a_partial_run_would_skip",
+      "line": 2484,
+      "source": "assert!(approval_ancestors(&graph, \"implement\").is_empty());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2485:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:approval_ancestors_finds_every_gate_a_partial_run_would_skip",
+      "line": 2485,
+      "source": "assert!(approval_ancestors(&graph, \"notify\").is_empty());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/src/routes/workflows.rs:2486:assert",
+      "case": "crates/otto-server/src/routes/workflows.rs:approval_ancestors_finds_every_gate_a_partial_run_would_skip",
+      "line": 2486,
+      "source": "assert!(approval_ancestors(&graph, \"missing\").is_empty());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:15:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:cancelled_schedule_tick_preserves_unclaimed_occurrence",
+      "line": 15,
+      "source": "assert_eq!(after.spec, before.spec);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:16:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:cancelled_schedule_tick_preserves_unclaimed_occurrence",
+      "line": 16,
+      "source": "assert!(WorkflowsRepo::new(ctx.pool.clone())",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:31:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:schedule_tick_cancelled_during_database_wait_does_not_admit",
+      "line": 31,
+      "source": "assert!(is_due_armed(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:47:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:schedule_tick_cancelled_during_database_wait_does_not_admit",
+      "line": 47,
+      "source": "assert!(first.is_pending());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:54:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:schedule_tick_cancelled_during_database_wait_does_not_admit",
+      "line": 54,
+      "source": "assert_eq!(repo.get(&captured.id).await.unwrap().spec, before.spec);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:55:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:schedule_tick_cancelled_during_database_wait_does_not_admit",
+      "line": 55,
+      "source": "assert!(WorkflowsRepo::new(ctx.pool.clone())",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:172:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_failure_does_not_consume_occurrence",
+      "line": 172,
+      "source": "assert!(admit_schedule_run(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:185:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_failure_does_not_consume_occurrence",
+      "line": 185,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:189:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_admission_failure_does_not_consume_occurrence",
+      "line": 189,
+      "source": "assert!(WorkflowsRepo::new(ctx.pool.clone())",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:206:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_same_snapshot_concurrent_admission_queues_once",
+      "line": 206,
+      "source": "assert_eq!(count, 1, \"one captured occurrence admits exactly one run\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:207:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_same_snapshot_concurrent_admission_queues_once",
+      "line": 207,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:221:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_current_due_admission_preserves_pinned_definition",
+      "line": 221,
+      "source": "assert!(is_due_armed(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:237:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_current_due_admission_preserves_pinned_definition",
+      "line": 237,
+      "source": "assert_eq!(run.workflow_version, Some(1));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:242:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_current_due_admission_preserves_pinned_definition",
+      "line": 242,
+      "source": "assert_eq!(definition.instructions, \"standing instruction\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:247:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_current_due_admission_preserves_pinned_definition",
+      "line": 247,
+      "source": "assert!(!is_due_armed(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:253:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_current_due_admission_preserves_pinned_definition",
+      "line": 253,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:282:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_overlap_is_checked_inside_admission_transaction",
+      "line": 282,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:288:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_overlap_is_checked_inside_admission_transaction",
+      "line": 288,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:294:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_overlap_is_checked_inside_admission_transaction",
+      "line": 294,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:323:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_captured_cursor_stays_stale_after_run_finishes",
+      "line": 323,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:330:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:review4_trigger_captured_cursor_stays_stale_after_run_finishes",
+      "line": 330,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:343:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_due_when_never_run",
+      "line": 343,
+      "source": "assert!(is_due(&s, Utc::now()));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:350:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_not_due_within_window",
+      "line": 350,
+      "source": "assert!(!is_due(&s, now));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:358:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:interval_due_after_window",
+      "line": 358,
+      "source": "assert!(is_due(&s, now));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:364:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:unknown_cadence_is_never_due",
+      "line": 364,
+      "source": "assert!(!is_due(&s, Utc::now()));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:373:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:cron_cadence_supported_via_shared_engine",
+      "line": 373,
+      "source": "assert!(is_due(&s, now), \"every-minute cron should be due\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:380:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:cron_cadence_supported_via_shared_engine",
+      "line": 380,
+      "source": "assert!(!is_due(&s2, now), \"already fired today's 09:00 cron\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:390:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:never_run_cron_catches_up_its_first_fire_from_creation",
+      "line": 390,
+      "source": "assert!(!is_due(&s, now), \"without the anchor the fire is lost\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:391:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:never_run_cron_catches_up_its_first_fire_from_creation",
+      "line": 391,
+      "source": "assert!(is_due_since(&s, Some(created), now));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:394:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:never_run_cron_catches_up_its_first_fire_from_creation",
+      "line": 394,
+      "source": "assert!(!is_due_since(&s, Some(late), now));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:404:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:resumed_trigger_does_not_fire_its_missed_run",
+      "line": 404,
+      "source": "assert!(is_due_since(&s, Some(week_ago), now), \"old behaviour fired\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:406:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:resumed_trigger_does_not_fire_its_missed_run",
+      "line": 406,
+      "source": "assert!(!is_due_armed(&s, Some(week_ago), Some(armed), now));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:407:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:resumed_trigger_does_not_fire_its_missed_run",
+      "line": 407,
+      "source": "assert!(is_due_armed(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:415:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:resumed_trigger_does_not_fire_its_missed_run",
+      "line": 415,
+      "source": "assert!(!is_due_armed(&d, Some(now), Some(now), now));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:417:assert",
+      "case": "crates/otto-server/tests/unit/workflow_trigger_scheduler.rs:resumed_trigger_does_not_fire_its_missed_run",
+      "line": 417,
+      "source": "assert!(is_due_armed(&d, Some(now), Some(now), tomorrow));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:195:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 195,
+      "source": "assert_eq!(st, 200, \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:196:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 196,
+      "source": "assert_eq!(body[\"content\"], \"# Deliverable\\n\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:197:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 197,
+      "source": "assert_eq!(body[\"path\"], \"final-output.md\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:198:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 198,
+      "source": "assert_eq!(body[\"language\"], \"markdown\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:199:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 199,
+      "source": "assert_eq!(body[\"truncated\"], false);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:202:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 202,
+      "source": "assert_eq!(st, 200, \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:203:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 203,
+      "source": "assert_eq!(body[\"path\"], \"\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:204:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 204,
+      "source": "assert_eq!(body[\"parent\"], Value::Null);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:212:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 212,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:219:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 219,
+      "source": "assert_eq!(st, 200, \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:220:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 220,
+      "source": "assert_eq!(body[\"parent\"], \"\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:221:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 221,
+      "source": "assert_eq!(body[\"entries\"][0][\"path\"], \"nodes/plan.md\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:225:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 225,
+      "source": "assert_eq!(st, 200);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:227:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_non_root_viewer_reads_and_lists_their_runs_context_files",
+      "line": 227,
+      "source": "assert_eq!(st, 404);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:234:assert",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:another_workspace_and_unknown_runs_are_refused",
+      "line": 234,
+      "source": "assert!(st == 403 || st == 404, \"{st}: {body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:235:assert",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:another_workspace_and_unknown_runs_are_refused",
+      "line": 235,
+      "source": "assert!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:240:assert",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:another_workspace_and_unknown_runs_are_refused",
+      "line": 240,
+      "source": "assert!(st == 403 || st == 404, \"{st}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:244:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:another_workspace_and_unknown_runs_are_refused",
+      "line": 244,
+      "source": "assert_eq!(st, 404);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:252:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:escaping_paths_are_400",
+      "line": 252,
+      "source": "assert_eq!(st, 400, \"{bad}: {body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:258:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:escaping_paths_are_400",
+      "line": 258,
+      "source": "assert_eq!(st, 400, \"absolute: {body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:260:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:escaping_paths_are_400",
+      "line": 260,
+      "source": "assert_eq!(st, 400, \"browse ..: {body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:264:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:escaping_paths_are_400",
+      "line": 264,
+      "source": "assert_eq!(st, 400, \"symlink escape: {body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:265:assert",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:escaping_paths_are_400",
+      "line": 265,
+      "source": "assert!(!body.to_string().contains(\"s3cret\"), \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:273:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_credential_file_is_root_only",
+      "line": 273,
+      "source": "assert_eq!(st, 403, \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:274:assert",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_credential_file_is_root_only",
+      "line": 274,
+      "source": "assert!(!body.to_string().contains(\"PRIVATE KEY\"), \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:276:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_credential_file_is_root_only",
+      "line": 276,
+      "source": "assert_eq!(st, 200, \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:277:assert",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:a_credential_file_is_root_only",
+      "line": 277,
+      "source": "assert!(body[\"content\"].as_str().unwrap().contains(\"PRIVATE KEY\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:284:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:large_and_binary_files_keep_the_fs_read_caps",
+      "line": 284,
+      "source": "assert_eq!(st, 200, \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:285:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:large_and_binary_files_keep_the_fs_read_caps",
+      "line": 285,
+      "source": "assert_eq!(body[\"truncated\"], true);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:287:assert",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:large_and_binary_files_keep_the_fs_read_caps",
+      "line": 287,
+      "source": "assert!(len > 0 && len <= 400 * 1024, \"content len {len}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:290:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:large_and_binary_files_keep_the_fs_read_caps",
+      "line": 290,
+      "source": "assert_eq!(st, 200, \"{body}\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:291:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:large_and_binary_files_keep_the_fs_read_caps",
+      "line": 291,
+      "source": "assert_eq!(body[\"content\"], \"\");",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/workflow_run_files.rs:292:assert_eq",
+      "case": "crates/otto-server/tests/workflow_run_files.rs:large_and_binary_files_keep_the_fs_read_caps",
+      "line": 292,
+      "source": "assert_eq!(body[\"truncated\"], true);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/triggers.rs:484:assert_eq",
+      "case": "crates/otto-workflows/src/triggers.rs:workflow_run_updated_is_not_a_fireable_event_kind",
+      "line": 484,
+      "source": "assert_eq!(event_to_kind(&ev), None);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    }
+  ],
+  "counts": {
+    "routes": 32,
+    "outside_router_routes": 1,
+    "selected_source_cases": 119,
+    "selected_rust_assertion_sites": 172,
+    "selected_typescript_declarations": 68
+  },
+  "coverage_warning": "All copied source cases/assertions remain pending. No HTTP test, UI case, route or node family becomes complete through this plan."
+}

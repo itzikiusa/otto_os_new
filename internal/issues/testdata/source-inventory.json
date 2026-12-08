@@ -1,0 +1,7731 @@
+{
+  "scope": "frozen source inventory; lexical assertion candidates require individual mapping, not completion proof",
+  "named_tests": 230,
+  "files": [
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "sha256": "4765a3c48146d52d0b44cf87cf999b87851f8c7d5bc6e18181c2a896dba2f47f",
+      "lines": 594,
+      "functions": [
+        {
+          "name": "text_to_adf",
+          "line": 15,
+          "visibility": "pub"
+        },
+        {
+          "name": "adf_lossy_nodes",
+          "line": 89,
+          "visibility": "pub"
+        },
+        {
+          "name": "walk",
+          "line": 106,
+          "visibility": "private"
+        },
+        {
+          "name": "adf_to_markdown",
+          "line": 128,
+          "visibility": "pub"
+        },
+        {
+          "name": "render_node",
+          "line": 137,
+          "visibility": "private"
+        },
+        {
+          "name": "render_list_item_child",
+          "line": 268,
+          "visibility": "private"
+        },
+        {
+          "name": "render_ordered_item",
+          "line": 283,
+          "visibility": "private"
+        },
+        {
+          "name": "text_to_adf_never_emits_empty_text_nodes",
+          "line": 303,
+          "visibility": "private"
+        },
+        {
+          "name": "lossy_adf_nodes_are_found_anywhere_in_the_tree",
+          "line": 317,
+          "visibility": "private"
+        },
+        {
+          "name": "test_text_to_adf_structure",
+          "line": 339,
+          "visibility": "private"
+        },
+        {
+          "name": "test_text_to_adf_two_paragraphs",
+          "line": 347,
+          "visibility": "private"
+        },
+        {
+          "name": "test_text_to_adf_bullet_lines",
+          "line": 364,
+          "visibility": "private"
+        },
+        {
+          "name": "test_text_to_adf_paragraph_plus_bullet",
+          "line": 379,
+          "visibility": "private"
+        },
+        {
+          "name": "test_text_to_adf_mixed_paragraph_and_bullets_in_one_chunk",
+          "line": 398,
+          "visibility": "private"
+        },
+        {
+          "name": "test_adf_to_markdown_heading",
+          "line": 412,
+          "visibility": "private"
+        },
+        {
+          "name": "test_adf_to_markdown_paragraph",
+          "line": 427,
+          "visibility": "private"
+        },
+        {
+          "name": "test_adf_to_markdown_link",
+          "line": 441,
+          "visibility": "private"
+        },
+        {
+          "name": "test_adf_to_markdown_bullet_list",
+          "line": 462,
+          "visibility": "private"
+        },
+        {
+          "name": "test_adf_to_markdown_strong_and_em",
+          "line": 480,
+          "visibility": "private"
+        },
+        {
+          "name": "test_adf_to_markdown_code_block",
+          "line": 499,
+          "visibility": "private"
+        },
+        {
+          "name": "test_adf_to_markdown_unknown_node_skips_gracefully",
+          "line": 516,
+          "visibility": "private"
+        },
+        {
+          "name": "test_round_trip_paragraphs_and_bullets",
+          "line": 531,
+          "visibility": "private"
+        },
+        {
+          "name": "test_complex_adf_heading_paragraph_link_bulletlist",
+          "line": 549,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "text_to_adf_never_emits_empty_text_nodes",
+          "line": 302
+        },
+        {
+          "name": "lossy_adf_nodes_are_found_anywhere_in_the_tree",
+          "line": 316
+        },
+        {
+          "name": "test_text_to_adf_structure",
+          "line": 338
+        },
+        {
+          "name": "test_text_to_adf_two_paragraphs",
+          "line": 346
+        },
+        {
+          "name": "test_text_to_adf_bullet_lines",
+          "line": 363
+        },
+        {
+          "name": "test_text_to_adf_paragraph_plus_bullet",
+          "line": 378
+        },
+        {
+          "name": "test_text_to_adf_mixed_paragraph_and_bullets_in_one_chunk",
+          "line": 397
+        },
+        {
+          "name": "test_adf_to_markdown_heading",
+          "line": 411
+        },
+        {
+          "name": "test_adf_to_markdown_paragraph",
+          "line": 426
+        },
+        {
+          "name": "test_adf_to_markdown_link",
+          "line": 440
+        },
+        {
+          "name": "test_adf_to_markdown_bullet_list",
+          "line": 461
+        },
+        {
+          "name": "test_adf_to_markdown_strong_and_em",
+          "line": 479
+        },
+        {
+          "name": "test_adf_to_markdown_code_block",
+          "line": 498
+        },
+        {
+          "name": "test_adf_to_markdown_unknown_node_skips_gracefully",
+          "line": 515
+        },
+        {
+          "name": "test_round_trip_paragraphs_and_bullets",
+          "line": 530
+        },
+        {
+          "name": "test_complex_adf_heading_paragraph_link_bulletlist",
+          "line": 548
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 313
+        },
+        {
+          "macro": "assert_eq",
+          "line": 329
+        },
+        {
+          "macro": "assert",
+          "line": 334
+        },
+        {
+          "macro": "assert",
+          "line": 335
+        },
+        {
+          "macro": "assert_eq",
+          "line": 341
+        },
+        {
+          "macro": "assert_eq",
+          "line": 342
+        },
+        {
+          "macro": "assert",
+          "line": 343
+        },
+        {
+          "macro": "assert_eq",
+          "line": 351
+        },
+        {
+          "macro": "assert_eq",
+          "line": 356
+        },
+        {
+          "macro": "assert_eq",
+          "line": 357
+        },
+        {
+          "macro": "assert_eq",
+          "line": 359
+        },
+        {
+          "macro": "assert_eq",
+          "line": 360
+        },
+        {
+          "macro": "assert_eq",
+          "line": 368
+        },
+        {
+          "macro": "assert_eq",
+          "line": 369
+        },
+        {
+          "macro": "assert_eq",
+          "line": 371
+        },
+        {
+          "macro": "assert_eq",
+          "line": 372
+        },
+        {
+          "macro": "assert_eq",
+          "line": 373
+        },
+        {
+          "macro": "assert_eq",
+          "line": 374
+        },
+        {
+          "macro": "assert_eq",
+          "line": 375
+        },
+        {
+          "macro": "assert_eq",
+          "line": 384
+        },
+        {
+          "macro": "assert_eq",
+          "line": 389
+        },
+        {
+          "macro": "assert_eq",
+          "line": 390
+        },
+        {
+          "macro": "assert_eq",
+          "line": 392
+        },
+        {
+          "macro": "assert_eq",
+          "line": 393
+        },
+        {
+          "macro": "assert_eq",
+          "line": 394
+        },
+        {
+          "macro": "assert",
+          "line": 404
+        },
+        {
+          "macro": "assert_eq",
+          "line": 405
+        },
+        {
+          "macro": "assert_eq",
+          "line": 406
+        },
+        {
+          "macro": "assert",
+          "line": 423
+        },
+        {
+          "macro": "assert",
+          "line": 437
+        },
+        {
+          "macro": "assert",
+          "line": 455
+        },
+        {
+          "macro": "assert",
+          "line": 475
+        },
+        {
+          "macro": "assert",
+          "line": 476
+        },
+        {
+          "macro": "assert",
+          "line": 494
+        },
+        {
+          "macro": "assert",
+          "line": 495
+        },
+        {
+          "macro": "assert",
+          "line": 510
+        },
+        {
+          "macro": "assert",
+          "line": 511
+        },
+        {
+          "macro": "assert",
+          "line": 512
+        },
+        {
+          "macro": "assert",
+          "line": 527
+        },
+        {
+          "macro": "assert",
+          "line": 536
+        },
+        {
+          "macro": "assert",
+          "line": 540
+        },
+        {
+          "macro": "assert",
+          "line": 544
+        },
+        {
+          "macro": "assert",
+          "line": 545
+        },
+        {
+          "macro": "assert",
+          "line": 582
+        },
+        {
+          "macro": "assert",
+          "line": 583
+        },
+        {
+          "macro": "assert",
+          "line": 587
+        },
+        {
+          "macro": "assert",
+          "line": 591
+        },
+        {
+          "macro": "assert",
+          "line": 592
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/adf_check.rs",
+      "sha256": "1bfa2acd0ed84e11699f5c7947a4cec9dbc6ba1d13f6f265de0770e3647fb47b",
+      "lines": 451,
+      "functions": [
+        {
+          "name": "validate_adf",
+          "line": 52,
+          "visibility": "pub"
+        },
+        {
+          "name": "children",
+          "line": 64,
+          "visibility": "private"
+        },
+        {
+          "name": "content",
+          "line": 82,
+          "visibility": "private"
+        },
+        {
+          "name": "attr_str",
+          "line": 94,
+          "visibility": "private"
+        },
+        {
+          "name": "check",
+          "line": 98,
+          "visibility": "private"
+        },
+        {
+          "name": "check_marks",
+          "line": 208,
+          "visibility": "private"
+        },
+        {
+          "name": "adf_outline",
+          "line": 237,
+          "visibility": "pub"
+        },
+        {
+          "name": "outline",
+          "line": 246,
+          "visibility": "private"
+        },
+        {
+          "name": "adf_plain_text",
+          "line": 289,
+          "visibility": "pub"
+        },
+        {
+          "name": "walk",
+          "line": 290,
+          "visibility": "private"
+        },
+        {
+          "name": "doc",
+          "line": 313,
+          "visibility": "private"
+        },
+        {
+          "name": "para",
+          "line": 317,
+          "visibility": "private"
+        },
+        {
+          "name": "accepts_a_well_formed_document",
+          "line": 323,
+          "visibility": "private"
+        },
+        {
+          "name": "rejects_each_structural_violation_with_its_path",
+          "line": 345,
+          "visibility": "private"
+        },
+        {
+          "name": "outline_ignores_jira_added_attrs_and_inline_detail",
+          "line": 437,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "accepts_a_well_formed_document",
+          "line": 322
+        },
+        {
+          "name": "rejects_each_structural_violation_with_its_path",
+          "line": 344
+        },
+        {
+          "name": "outline_ignores_jira_added_attrs_and_inline_detail",
+          "line": 436
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "matches",
+          "line": 163
+        },
+        {
+          "macro": "assert_eq",
+          "line": 341
+        },
+        {
+          "macro": "assert",
+          "line": 432
+        },
+        {
+          "macro": "assert_eq",
+          "line": 447
+        },
+        {
+          "macro": "assert_eq",
+          "line": 448
+        },
+        {
+          "macro": "assert_eq",
+          "line": 449
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/atlassian.rs",
+      "sha256": "d445581f3e6985e70d885f04c9a4a58a48e482c77fddbc6cb14410f7e69fb8ae",
+      "lines": 447,
+      "functions": [
+        {
+          "name": "build_client",
+          "line": 48,
+          "visibility": "private"
+        },
+        {
+          "name": "cached_client",
+          "line": 62,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "upstream_status",
+          "line": 95,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "rate_limit_wait",
+          "line": 107,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "status_error",
+          "line": 136,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "new",
+          "line": 178,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "ensure_tls",
+          "line": 202,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "http",
+          "line": 211,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "send_raw",
+          "line": 222,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "check",
+          "line": 255,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "fail",
+          "line": 267,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "send",
+          "line": 276,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "cleartext_sites_are_refused_loopback_and_https_are_not",
+          "line": 291,
+          "visibility": "private"
+        },
+        {
+          "name": "the_client_cache_is_bounded",
+          "line": 308,
+          "visibility": "private"
+        },
+        {
+          "name": "headers",
+          "line": 315,
+          "visibility": "private"
+        },
+        {
+          "name": "rate_limit_waits_come_from_retry_after",
+          "line": 327,
+          "visibility": "private"
+        },
+        {
+          "name": "statuses_are_classified",
+          "line": 348,
+          "visibility": "private"
+        },
+        {
+          "name": "a_rate_limited_read_is_retried_once_and_a_write_is_not",
+          "line": 394,
+          "visibility": "private"
+        },
+        {
+          "name": "upstream_errors_carry_a_bounded_body_snippet",
+          "line": 440,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "cleartext_sites_are_refused_loopback_and_https_are_not",
+          "line": 290
+        },
+        {
+          "name": "the_client_cache_is_bounded",
+          "line": 307
+        },
+        {
+          "name": "rate_limit_waits_come_from_retry_after",
+          "line": 326
+        },
+        {
+          "name": "statuses_are_classified",
+          "line": 347
+        },
+        {
+          "name": "a_rate_limited_read_is_retried_once_and_a_write_is_not",
+          "line": 393
+        },
+        {
+          "name": "upstream_errors_carry_a_bounded_body_snippet",
+          "line": 439
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert",
+          "line": 294
+        },
+        {
+          "macro": "assert",
+          "line": 295
+        },
+        {
+          "macro": "assert",
+          "line": 300
+        },
+        {
+          "macro": "assert",
+          "line": 313
+        },
+        {
+          "macro": "assert_eq",
+          "line": 329
+        },
+        {
+          "macro": "assert_eq",
+          "line": 333
+        },
+        {
+          "macro": "assert_eq",
+          "line": 334
+        },
+        {
+          "macro": "assert_eq",
+          "line": 338
+        },
+        {
+          "macro": "assert_eq",
+          "line": 339
+        },
+        {
+          "macro": "assert",
+          "line": 358
+        },
+        {
+          "macro": "matches",
+          "line": 359
+        },
+        {
+          "macro": "assert",
+          "line": 372
+        },
+        {
+          "macro": "assert",
+          "line": 373
+        },
+        {
+          "macro": "assert",
+          "line": 385
+        },
+        {
+          "macro": "matches",
+          "line": 386
+        },
+        {
+          "macro": "assert_eq",
+          "line": 425
+        },
+        {
+          "macro": "assert_eq",
+          "line": 426
+        },
+        {
+          "macro": "assert",
+          "line": 432
+        },
+        {
+          "macro": "assert_eq",
+          "line": 436
+        },
+        {
+          "macro": "assert",
+          "line": 443
+        },
+        {
+          "macro": "assert",
+          "line": 444
+        },
+        {
+          "macro": "assert",
+          "line": 445
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/confluence/verify.rs",
+      "sha256": "d59826a6b6e1027a9fe93f846ad62e8ba0bf9a601459a39c2f437cfacfa964f5",
+      "lines": 272,
+      "functions": [
+        {
+          "name": "read_back",
+          "line": 48,
+          "visibility": "private"
+        },
+        {
+          "name": "verify_page",
+          "line": 75,
+          "visibility": "pub"
+        },
+        {
+          "name": "verify_comment",
+          "line": 90,
+          "visibility": "pub"
+        },
+        {
+          "name": "s",
+          "line": 106,
+          "visibility": "private"
+        },
+        {
+          "name": "body_checks",
+          "line": 114,
+          "visibility": "private"
+        },
+        {
+          "name": "compare_page",
+          "line": 130,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "compare_comment",
+          "line": 172,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "exp",
+          "line": 193,
+          "visibility": "private"
+        },
+        {
+          "name": "page",
+          "line": 203,
+          "visibility": "private"
+        },
+        {
+          "name": "a_faithful_page_passes_every_check",
+          "line": 211,
+          "visibility": "private"
+        },
+        {
+          "name": "page_mismatches_name_both_sides",
+          "line": 236,
+          "visibility": "private"
+        },
+        {
+          "name": "a_comment_on_another_page_fails_the_container_check",
+          "line": 265,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "a_faithful_page_passes_every_check",
+          "line": 210
+        },
+        {
+          "name": "page_mismatches_name_both_sides",
+          "line": 235
+        },
+        {
+          "name": "a_comment_on_another_page_fails_the_container_check",
+          "line": 264
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 221
+        },
+        {
+          "macro": "assert",
+          "line": 232
+        },
+        {
+          "macro": "assert",
+          "line": 244
+        },
+        {
+          "macro": "assert_eq",
+          "line": 251
+        },
+        {
+          "macro": "assert_eq",
+          "line": 252
+        },
+        {
+          "macro": "assert_eq",
+          "line": 253
+        },
+        {
+          "macro": "assert",
+          "line": 254
+        },
+        {
+          "macro": "assert_eq",
+          "line": 261
+        },
+        {
+          "macro": "assert",
+          "line": 268
+        },
+        {
+          "macro": "assert",
+          "line": 270
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "sha256": "ca608164bb5ab0b8a2756b05d74a667ef07d293f284a931758d3b86daabcd09b",
+      "lines": 2404,
+      "functions": [
+        {
+          "name": "for_account",
+          "line": 70,
+          "visibility": "pub"
+        },
+        {
+          "name": "new",
+          "line": 79,
+          "visibility": "pub"
+        },
+        {
+          "name": "api",
+          "line": 91,
+          "visibility": "private"
+        },
+        {
+          "name": "ensure_tls",
+          "line": 98,
+          "visibility": "private"
+        },
+        {
+          "name": "next_link",
+          "line": 106,
+          "visibility": "private"
+        },
+        {
+          "name": "get_all_pages",
+          "line": 130,
+          "visibility": "private"
+        },
+        {
+          "name": "get_pages_until",
+          "line": 143,
+          "visibility": "private"
+        },
+        {
+          "name": "get_page",
+          "line": 197,
+          "visibility": "pub"
+        },
+        {
+          "name": "create_page",
+          "line": 223,
+          "visibility": "pub"
+        },
+        {
+          "name": "set_full_width",
+          "line": 277,
+          "visibility": "private"
+        },
+        {
+          "name": "update_page",
+          "line": 296,
+          "visibility": "pub"
+        },
+        {
+          "name": "add_comment",
+          "line": 351,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_spaces",
+          "line": 402,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_spaces_paged",
+          "line": 408,
+          "visibility": "pub"
+        },
+        {
+          "name": "search_pages",
+          "line": 446,
+          "visibility": "pub"
+        },
+        {
+          "name": "search_cql",
+          "line": 459,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_comments",
+          "line": 570,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_comments_since",
+          "line": 579,
+          "visibility": "pub"
+        },
+        {
+          "name": "walk_comments",
+          "line": 586,
+          "visibility": "private"
+        },
+        {
+          "name": "build_page_cql",
+          "line": 664,
+          "visibility": "pub"
+        },
+        {
+          "name": "build_page_text_cql",
+          "line": 681,
+          "visibility": "pub"
+        },
+        {
+          "name": "parse_page",
+          "line": 699,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_to_markdown_async",
+          "line": 791,
+          "visibility": "pub"
+        },
+        {
+          "name": "storage_to_markdown",
+          "line": 802,
+          "visibility": "pub"
+        },
+        {
+          "name": "panel_body_markdown",
+          "line": 823,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_to_markdown_depth",
+          "line": 832,
+          "visibility": "private"
+        },
+        {
+          "name": "decode_entities",
+          "line": 856,
+          "visibility": "private"
+        },
+        {
+          "name": "convert_table",
+          "line": 875,
+          "visibility": "private"
+        },
+        {
+          "name": "convert_ac_macro",
+          "line": 997,
+          "visibility": "private"
+        },
+        {
+          "name": "extract_body_tag",
+          "line": 1020,
+          "visibility": "private"
+        },
+        {
+          "name": "extract_param",
+          "line": 1030,
+          "visibility": "private"
+        },
+        {
+          "name": "convert_ac_image",
+          "line": 1107,
+          "visibility": "private"
+        },
+        {
+          "name": "decode_html_entities",
+          "line": 1373,
+          "visibility": "private"
+        },
+        {
+          "name": "named",
+          "line": 1374,
+          "visibility": "private"
+        },
+        {
+          "name": "unwrap_cdata",
+          "line": 1435,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_lossy_elements",
+          "line": 1466,
+          "visibility": "pub"
+        },
+        {
+          "name": "starts_with_ci",
+          "line": 1508,
+          "visibility": "private"
+        },
+        {
+          "name": "strip_tags",
+          "line": 1516,
+          "visibility": "private"
+        },
+        {
+          "name": "extract_attr",
+          "line": 1537,
+          "visibility": "private"
+        },
+        {
+          "name": "collapse_excess_newlines",
+          "line": 1556,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_basic",
+          "line": 1585,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_headings",
+          "line": 1602,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_entities",
+          "line": 1611,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_pre_code",
+          "line": 1619,
+          "visibility": "private"
+        },
+        {
+          "name": "test_markdown_to_storage_basic",
+          "line": 1629,
+          "visibility": "private"
+        },
+        {
+          "name": "test_markdown_to_storage_headings",
+          "line": 1641,
+          "visibility": "private"
+        },
+        {
+          "name": "test_markdown_to_storage_list",
+          "line": 1649,
+          "visibility": "private"
+        },
+        {
+          "name": "test_markdown_to_storage_ordered_list",
+          "line": 1664,
+          "visibility": "private"
+        },
+        {
+          "name": "test_markdown_to_storage_fenced_code",
+          "line": 1675,
+          "visibility": "private"
+        },
+        {
+          "name": "test_markdown_to_storage_link",
+          "line": 1692,
+          "visibility": "private"
+        },
+        {
+          "name": "test_markdown_to_storage_escapes_xml",
+          "line": 1701,
+          "visibility": "private"
+        },
+        {
+          "name": "test_new_strips_wiki_suffix",
+          "line": 1711,
+          "visibility": "private"
+        },
+        {
+          "name": "test_new_strips_trailing_slash",
+          "line": 1717,
+          "visibility": "private"
+        },
+        {
+          "name": "test_new_no_change_needed",
+          "line": 1723,
+          "visibility": "private"
+        },
+        {
+          "name": "test_api_url_construction",
+          "line": 1729,
+          "visibility": "private"
+        },
+        {
+          "name": "build_page_text_cql_matches_title_or_body",
+          "line": 1738,
+          "visibility": "private"
+        },
+        {
+          "name": "test_cql_all_digits_is_id_lookup",
+          "line": 1749,
+          "visibility": "private"
+        },
+        {
+          "name": "test_cql_digits_with_space_key_still_id_lookup",
+          "line": 1762,
+          "visibility": "private"
+        },
+        {
+          "name": "test_cql_name_with_space_key",
+          "line": 1772,
+          "visibility": "private"
+        },
+        {
+          "name": "test_cql_name_without_space_key",
+          "line": 1789,
+          "visibility": "private"
+        },
+        {
+          "name": "test_cql_name_empty_space_key_treated_as_none",
+          "line": 1806,
+          "visibility": "private"
+        },
+        {
+          "name": "test_cql_escapes_double_quote_in_query",
+          "line": 1819,
+          "visibility": "private"
+        },
+        {
+          "name": "test_cql_escapes_backslash_in_query",
+          "line": 1829,
+          "visibility": "private"
+        },
+        {
+          "name": "test_cql_trims_whitespace_from_query",
+          "line": 1838,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_table_basic",
+          "line": 1849,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_to_markdown_survives_multibyte_text_after_a_short_tag",
+          "line": 1871,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_to_markdown_bounds_deeply_nested_panels",
+          "line": 1887,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_to_markdown_survives_truncated_markup",
+          "line": 1910,
+          "visibility": "private"
+        },
+        {
+          "name": "entities_decode_once_and_cover_typographic_quotes",
+          "line": 1922,
+          "visibility": "private"
+        },
+        {
+          "name": "markdown_to_storage_escapes_href_quotes_and_drops_control_chars",
+          "line": 1936,
+          "visibility": "private"
+        },
+        {
+          "name": "code_macro_body_is_unwrapped_from_cdata",
+          "line": 1948,
+          "visibility": "private"
+        },
+        {
+          "name": "lossy_elements_are_reported_and_known_macros_are_not",
+          "line": 1964,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_to_markdown_keeps_row_header_cells",
+          "line": 1980,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_table_pipe_escaped",
+          "line": 1989,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_code_macro",
+          "line": 2000,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_code_macro_no_language",
+          "line": 2014,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_info_panel",
+          "line": 2025,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_warning_panel",
+          "line": 2043,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_unknown_macro_is_silent",
+          "line": 2053,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_image_with_attachment",
+          "line": 2071,
+          "visibility": "private"
+        },
+        {
+          "name": "test_storage_to_markdown_image_self_closing",
+          "line": 2081,
+          "visibility": "private"
+        },
+        {
+          "name": "markdown_to_storage_survives_multibyte_next_to_inline_spans",
+          "line": 2094,
+          "visibility": "private"
+        },
+        {
+          "name": "markdown_to_storage_renders_pipe_tables",
+          "line": 2125,
+          "visibility": "private"
+        },
+        {
+          "name": "markdown_to_storage_renders_rules_quotes_and_deep_headings",
+          "line": 2161,
+          "visibility": "private"
+        },
+        {
+          "name": "markdown_to_storage_emits_task_lists_and_alert_panels",
+          "line": 2197,
+          "visibility": "private"
+        },
+        {
+          "name": "big_storage_fixture",
+          "line": 2238,
+          "visibility": "private"
+        },
+        {
+          "name": "fnv1a",
+          "line": 2263,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_to_markdown_big_page_matches_the_pre_se18_output",
+          "line": 2277,
+          "visibility": "private"
+        },
+        {
+          "name": "fixture",
+          "line": 2285,
+          "visibility": "private"
+        },
+        {
+          "name": "comment",
+          "line": 2293,
+          "visibility": "private"
+        },
+        {
+          "name": "comment_walk_follows_next_past_a_short_page",
+          "line": 2303,
+          "visibility": "private"
+        },
+        {
+          "name": "next_link_never_leaves_the_site",
+          "line": 2338,
+          "visibility": "private"
+        },
+        {
+          "name": "list_spaces_follows_next",
+          "line": 2351,
+          "visibility": "private"
+        },
+        {
+          "name": "list_spaces_reports_truncation_at_the_cap",
+          "line": 2386,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "test_storage_to_markdown_basic",
+          "line": 1584
+        },
+        {
+          "name": "test_storage_to_markdown_headings",
+          "line": 1601
+        },
+        {
+          "name": "test_storage_to_markdown_entities",
+          "line": 1610
+        },
+        {
+          "name": "test_storage_to_markdown_pre_code",
+          "line": 1618
+        },
+        {
+          "name": "test_markdown_to_storage_basic",
+          "line": 1628
+        },
+        {
+          "name": "test_markdown_to_storage_headings",
+          "line": 1640
+        },
+        {
+          "name": "test_markdown_to_storage_list",
+          "line": 1648
+        },
+        {
+          "name": "test_markdown_to_storage_ordered_list",
+          "line": 1663
+        },
+        {
+          "name": "test_markdown_to_storage_fenced_code",
+          "line": 1674
+        },
+        {
+          "name": "test_markdown_to_storage_link",
+          "line": 1691
+        },
+        {
+          "name": "test_markdown_to_storage_escapes_xml",
+          "line": 1700
+        },
+        {
+          "name": "test_new_strips_wiki_suffix",
+          "line": 1710
+        },
+        {
+          "name": "test_new_strips_trailing_slash",
+          "line": 1716
+        },
+        {
+          "name": "test_new_no_change_needed",
+          "line": 1722
+        },
+        {
+          "name": "test_api_url_construction",
+          "line": 1728
+        },
+        {
+          "name": "build_page_text_cql_matches_title_or_body",
+          "line": 1737
+        },
+        {
+          "name": "test_cql_all_digits_is_id_lookup",
+          "line": 1748
+        },
+        {
+          "name": "test_cql_digits_with_space_key_still_id_lookup",
+          "line": 1761
+        },
+        {
+          "name": "test_cql_name_with_space_key",
+          "line": 1771
+        },
+        {
+          "name": "test_cql_name_without_space_key",
+          "line": 1788
+        },
+        {
+          "name": "test_cql_name_empty_space_key_treated_as_none",
+          "line": 1805
+        },
+        {
+          "name": "test_cql_escapes_double_quote_in_query",
+          "line": 1818
+        },
+        {
+          "name": "test_cql_escapes_backslash_in_query",
+          "line": 1828
+        },
+        {
+          "name": "test_cql_trims_whitespace_from_query",
+          "line": 1837
+        },
+        {
+          "name": "test_storage_to_markdown_table_basic",
+          "line": 1848
+        },
+        {
+          "name": "storage_to_markdown_survives_multibyte_text_after_a_short_tag",
+          "line": 1870
+        },
+        {
+          "name": "storage_to_markdown_bounds_deeply_nested_panels",
+          "line": 1886
+        },
+        {
+          "name": "storage_to_markdown_survives_truncated_markup",
+          "line": 1909
+        },
+        {
+          "name": "entities_decode_once_and_cover_typographic_quotes",
+          "line": 1921
+        },
+        {
+          "name": "markdown_to_storage_escapes_href_quotes_and_drops_control_chars",
+          "line": 1935
+        },
+        {
+          "name": "code_macro_body_is_unwrapped_from_cdata",
+          "line": 1947
+        },
+        {
+          "name": "lossy_elements_are_reported_and_known_macros_are_not",
+          "line": 1963
+        },
+        {
+          "name": "storage_to_markdown_keeps_row_header_cells",
+          "line": 1979
+        },
+        {
+          "name": "test_storage_to_markdown_table_pipe_escaped",
+          "line": 1988
+        },
+        {
+          "name": "test_storage_to_markdown_code_macro",
+          "line": 1999
+        },
+        {
+          "name": "test_storage_to_markdown_code_macro_no_language",
+          "line": 2013
+        },
+        {
+          "name": "test_storage_to_markdown_info_panel",
+          "line": 2024
+        },
+        {
+          "name": "test_storage_to_markdown_warning_panel",
+          "line": 2042
+        },
+        {
+          "name": "test_storage_to_markdown_unknown_macro_is_silent",
+          "line": 2052
+        },
+        {
+          "name": "test_storage_to_markdown_image_with_attachment",
+          "line": 2070
+        },
+        {
+          "name": "test_storage_to_markdown_image_self_closing",
+          "line": 2080
+        },
+        {
+          "name": "markdown_to_storage_survives_multibyte_next_to_inline_spans",
+          "line": 2093
+        },
+        {
+          "name": "markdown_to_storage_renders_pipe_tables",
+          "line": 2124
+        },
+        {
+          "name": "markdown_to_storage_renders_rules_quotes_and_deep_headings",
+          "line": 2160
+        },
+        {
+          "name": "markdown_to_storage_emits_task_lists_and_alert_panels",
+          "line": 2196
+        },
+        {
+          "name": "storage_to_markdown_big_page_matches_the_pre_se18_output",
+          "line": 2276
+        },
+        {
+          "name": "comment_walk_follows_next_past_a_short_page",
+          "line": 2302
+        },
+        {
+          "name": "next_link_never_leaves_the_site",
+          "line": 2337
+        },
+        {
+          "name": "list_spaces_follows_next",
+          "line": 2350
+        },
+        {
+          "name": "list_spaces_reports_truncation_at_the_cap",
+          "line": 2385
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert",
+          "line": 1591
+        },
+        {
+          "macro": "assert",
+          "line": 1593
+        },
+        {
+          "macro": "assert",
+          "line": 1595
+        },
+        {
+          "macro": "assert",
+          "line": 1596
+        },
+        {
+          "macro": "assert",
+          "line": 1598
+        },
+        {
+          "macro": "assert",
+          "line": 1605
+        },
+        {
+          "macro": "assert",
+          "line": 1606
+        },
+        {
+          "macro": "assert",
+          "line": 1607
+        },
+        {
+          "macro": "assert",
+          "line": 1614
+        },
+        {
+          "macro": "assert",
+          "line": 1615
+        },
+        {
+          "macro": "assert",
+          "line": 1622
+        },
+        {
+          "macro": "assert",
+          "line": 1623
+        },
+        {
+          "macro": "assert",
+          "line": 1633
+        },
+        {
+          "macro": "assert",
+          "line": 1634
+        },
+        {
+          "macro": "assert",
+          "line": 1635
+        },
+        {
+          "macro": "assert",
+          "line": 1636
+        },
+        {
+          "macro": "assert",
+          "line": 1637
+        },
+        {
+          "macro": "assert",
+          "line": 1643
+        },
+        {
+          "macro": "assert",
+          "line": 1644
+        },
+        {
+          "macro": "assert",
+          "line": 1645
+        },
+        {
+          "macro": "assert",
+          "line": 1651
+        },
+        {
+          "macro": "assert",
+          "line": 1652
+        },
+        {
+          "macro": "assert",
+          "line": 1653
+        },
+        {
+          "macro": "assert",
+          "line": 1657
+        },
+        {
+          "macro": "assert",
+          "line": 1666
+        },
+        {
+          "macro": "assert",
+          "line": 1667
+        },
+        {
+          "macro": "assert",
+          "line": 1668
+        },
+        {
+          "macro": "assert",
+          "line": 1677
+        },
+        {
+          "macro": "assert",
+          "line": 1681
+        },
+        {
+          "macro": "assert",
+          "line": 1685
+        },
+        {
+          "macro": "assert",
+          "line": 1694
+        },
+        {
+          "macro": "assert",
+          "line": 1703
+        },
+        {
+          "macro": "assert",
+          "line": 1704
+        },
+        {
+          "macro": "assert",
+          "line": 1705
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1713
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1719
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1725
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1731
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1739
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1743
+        },
+        {
+          "macro": "assert",
+          "line": 1751
+        },
+        {
+          "macro": "assert",
+          "line": 1755
+        },
+        {
+          "macro": "assert",
+          "line": 1764
+        },
+        {
+          "macro": "assert",
+          "line": 1765
+        },
+        {
+          "macro": "assert",
+          "line": 1774
+        },
+        {
+          "macro": "assert",
+          "line": 1778
+        },
+        {
+          "macro": "assert",
+          "line": 1782
+        },
+        {
+          "macro": "assert",
+          "line": 1791
+        },
+        {
+          "macro": "assert",
+          "line": 1795
+        },
+        {
+          "macro": "assert",
+          "line": 1799
+        },
+        {
+          "macro": "assert",
+          "line": 1808
+        },
+        {
+          "macro": "assert",
+          "line": 1812
+        },
+        {
+          "macro": "assert",
+          "line": 1822
+        },
+        {
+          "macro": "assert",
+          "line": 1831
+        },
+        {
+          "macro": "assert",
+          "line": 1840
+        },
+        {
+          "macro": "assert",
+          "line": 1859
+        },
+        {
+          "macro": "assert",
+          "line": 1860
+        },
+        {
+          "macro": "assert",
+          "line": 1862
+        },
+        {
+          "macro": "assert",
+          "line": 1864
+        },
+        {
+          "macro": "assert",
+          "line": 1865
+        },
+        {
+          "macro": "assert",
+          "line": 1866
+        },
+        {
+          "macro": "assert",
+          "line": 1867
+        },
+        {
+          "macro": "assert",
+          "line": 1882
+        },
+        {
+          "macro": "assert",
+          "line": 1903
+        },
+        {
+          "macro": "assert",
+          "line": 1913
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1923
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1924
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1928
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1930
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1932
+        },
+        {
+          "macro": "assert",
+          "line": 1938
+        },
+        {
+          "macro": "assert",
+          "line": 1943
+        },
+        {
+          "macro": "assert",
+          "line": 1944
+        },
+        {
+          "macro": "assert",
+          "line": 1954
+        },
+        {
+          "macro": "assert",
+          "line": 1958
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1960
+        },
+        {
+          "macro": "assert",
+          "line": 1967
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1973
+        },
+        {
+          "macro": "assert",
+          "line": 1985
+        },
+        {
+          "macro": "assert",
+          "line": 1994
+        },
+        {
+          "macro": "assert",
+          "line": 2008
+        },
+        {
+          "macro": "assert",
+          "line": 2009
+        },
+        {
+          "macro": "assert",
+          "line": 2010
+        },
+        {
+          "macro": "assert",
+          "line": 2020
+        },
+        {
+          "macro": "assert",
+          "line": 2021
+        },
+        {
+          "macro": "assert",
+          "line": 2031
+        },
+        {
+          "macro": "assert",
+          "line": 2035
+        },
+        {
+          "macro": "assert",
+          "line": 2036
+        },
+        {
+          "macro": "assert",
+          "line": 2048
+        },
+        {
+          "macro": "assert",
+          "line": 2049
+        },
+        {
+          "macro": "assert",
+          "line": 2059
+        },
+        {
+          "macro": "assert",
+          "line": 2060
+        },
+        {
+          "macro": "assert",
+          "line": 2062
+        },
+        {
+          "macro": "assert",
+          "line": 2074
+        },
+        {
+          "macro": "assert",
+          "line": 2086
+        },
+        {
+          "macro": "assert",
+          "line": 2106
+        },
+        {
+          "macro": "assert",
+          "line": 2111
+        },
+        {
+          "macro": "assert",
+          "line": 2113
+        },
+        {
+          "macro": "assert",
+          "line": 2115
+        },
+        {
+          "macro": "assert",
+          "line": 2128
+        },
+        {
+          "macro": "assert",
+          "line": 2129
+        },
+        {
+          "macro": "assert",
+          "line": 2133
+        },
+        {
+          "macro": "assert",
+          "line": 2137
+        },
+        {
+          "macro": "assert",
+          "line": 2141
+        },
+        {
+          "macro": "assert",
+          "line": 2142
+        },
+        {
+          "macro": "assert",
+          "line": 2143
+        },
+        {
+          "macro": "assert",
+          "line": 2147
+        },
+        {
+          "macro": "assert",
+          "line": 2154
+        },
+        {
+          "macro": "assert",
+          "line": 2163
+        },
+        {
+          "macro": "assert",
+          "line": 2164
+        },
+        {
+          "macro": "assert",
+          "line": 2168
+        },
+        {
+          "macro": "assert",
+          "line": 2169
+        },
+        {
+          "macro": "assert",
+          "line": 2170
+        },
+        {
+          "macro": "assert",
+          "line": 2171
+        },
+        {
+          "macro": "assert",
+          "line": 2176
+        },
+        {
+          "macro": "assert",
+          "line": 2177
+        },
+        {
+          "macro": "assert",
+          "line": 2178
+        },
+        {
+          "macro": "assert",
+          "line": 2182
+        },
+        {
+          "macro": "assert",
+          "line": 2183
+        },
+        {
+          "macro": "assert",
+          "line": 2184
+        },
+        {
+          "macro": "assert",
+          "line": 2188
+        },
+        {
+          "macro": "assert",
+          "line": 2199
+        },
+        {
+          "macro": "assert",
+          "line": 2200
+        },
+        {
+          "macro": "assert",
+          "line": 2204
+        },
+        {
+          "macro": "assert",
+          "line": 2208
+        },
+        {
+          "macro": "assert",
+          "line": 2209
+        },
+        {
+          "macro": "assert",
+          "line": 2210
+        },
+        {
+          "macro": "assert",
+          "line": 2213
+        },
+        {
+          "macro": "assert",
+          "line": 2214
+        },
+        {
+          "macro": "assert",
+          "line": 2218
+        },
+        {
+          "macro": "assert",
+          "line": 2222
+        },
+        {
+          "macro": "assert",
+          "line": 2229
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2281
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2334
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2341
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2345
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2346
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2347
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2375
+        },
+        {
+          "macro": "assert",
+          "line": 2380
+        },
+        {
+          "macro": "assert",
+          "line": 2401
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2402
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/http.rs",
+      "sha256": "f1e3c177b4863720b732b491426f42d61301c2c7c28fd57ebbbdfe8e6de7b50b",
+      "lines": 1129,
+      "functions": [
+        {
+          "name": "issues",
+          "line": 37,
+          "visibility": "private"
+        },
+        {
+          "name": "secrets",
+          "line": 38,
+          "visibility": "private"
+        },
+        {
+          "name": "from",
+          "line": 48,
+          "visibility": "private"
+        },
+        {
+          "name": "into_response",
+          "line": 54,
+          "visibility": "private"
+        },
+        {
+          "name": "authorize_account",
+          "line": 88,
+          "visibility": "private"
+        },
+        {
+          "name": "load_authorized_account",
+          "line": 97,
+          "visibility": "private"
+        },
+        {
+          "name": "router",
+          "line": 112,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_accounts",
+          "line": 179,
+          "visibility": "private"
+        },
+        {
+          "name": "create_account",
+          "line": 187,
+          "visibility": "private"
+        },
+        {
+          "name": "update_account",
+          "line": 237,
+          "visibility": "private"
+        },
+        {
+          "name": "credential_origin",
+          "line": 281,
+          "visibility": "private"
+        },
+        {
+          "name": "require_token_for_host_change",
+          "line": 293,
+          "visibility": "private"
+        },
+        {
+          "name": "delete_account",
+          "line": 313,
+          "visibility": "private"
+        },
+        {
+          "name": "wants_meta",
+          "line": 328,
+          "visibility": "private"
+        },
+        {
+          "name": "listing",
+          "line": 335,
+          "visibility": "private"
+        },
+        {
+          "name": "list_projects",
+          "line": 342,
+          "visibility": "private"
+        },
+        {
+          "name": "search_issues",
+          "line": 360,
+          "visibility": "private"
+        },
+        {
+          "name": "limit_param",
+          "line": 410,
+          "visibility": "private"
+        },
+        {
+          "name": "my_work",
+          "line": 419,
+          "visibility": "private"
+        },
+        {
+          "name": "get_issue",
+          "line": 436,
+          "visibility": "private"
+        },
+        {
+          "name": "list_spaces_cf",
+          "line": 450,
+          "visibility": "private"
+        },
+        {
+          "name": "search_pages_cf",
+          "line": 468,
+          "visibility": "private"
+        },
+        {
+          "name": "confluence_client_for",
+          "line": 527,
+          "visibility": "private"
+        },
+        {
+          "name": "resolve_body",
+          "line": 548,
+          "visibility": "private"
+        },
+        {
+          "name": "page_resp",
+          "line": 568,
+          "visibility": "private"
+        },
+        {
+          "name": "get_page_cf",
+          "line": 581,
+          "visibility": "private"
+        },
+        {
+          "name": "create_page_cf",
+          "line": 593,
+          "visibility": "private"
+        },
+        {
+          "name": "update_page_cf",
+          "line": 645,
+          "visibility": "private"
+        },
+        {
+          "name": "list_page_comments_cf",
+          "line": 699,
+          "visibility": "private"
+        },
+        {
+          "name": "add_page_comment_cf",
+          "line": 711,
+          "visibility": "private"
+        },
+        {
+          "name": "get_issue_full",
+          "line": 736,
+          "visibility": "private"
+        },
+        {
+          "name": "get_devstatus",
+          "line": 758,
+          "visibility": "private"
+        },
+        {
+          "name": "list_transitions",
+          "line": 780,
+          "visibility": "private"
+        },
+        {
+          "name": "do_transition",
+          "line": 798,
+          "visibility": "private"
+        },
+        {
+          "name": "list_assignable",
+          "line": 821,
+          "visibility": "private"
+        },
+        {
+          "name": "assign_issue",
+          "line": 840,
+          "visibility": "private"
+        },
+        {
+          "name": "get_attachment",
+          "line": 865,
+          "visibility": "private"
+        },
+        {
+          "name": "list_issue_types_handler",
+          "line": 897,
+          "visibility": "private"
+        },
+        {
+          "name": "create_issue",
+          "line": 917,
+          "visibility": "private"
+        },
+        {
+          "name": "add_comment",
+          "line": 941,
+          "visibility": "private"
+        },
+        {
+          "name": "list_editmeta",
+          "line": 966,
+          "visibility": "private"
+        },
+        {
+          "name": "update_fields",
+          "line": 986,
+          "visibility": "private"
+        },
+        {
+          "name": "update_description",
+          "line": 1018,
+          "visibility": "private"
+        },
+        {
+          "name": "account_owned_by",
+          "line": 1049,
+          "visibility": "private"
+        },
+        {
+          "name": "user",
+          "line": 1063,
+          "visibility": "private"
+        },
+        {
+          "name": "owner_is_authorized",
+          "line": 1076,
+          "visibility": "private"
+        },
+        {
+          "name": "non_owner_is_forbidden",
+          "line": 1082,
+          "visibility": "private"
+        },
+        {
+          "name": "root_can_access_any_account",
+          "line": 1092,
+          "visibility": "private"
+        },
+        {
+          "name": "a_listing_carries_truncation_only_when_asked",
+          "line": 1100,
+          "visibility": "private"
+        },
+        {
+          "name": "a_host_change_needs_a_fresh_token",
+          "line": 1115,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "owner_is_authorized",
+          "line": 1075
+        },
+        {
+          "name": "non_owner_is_forbidden",
+          "line": 1081
+        },
+        {
+          "name": "root_can_access_any_account",
+          "line": 1091
+        },
+        {
+          "name": "a_listing_carries_truncation_only_when_asked",
+          "line": 1099
+        },
+        {
+          "name": "a_host_change_needs_a_fresh_token",
+          "line": 1114
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "matches",
+          "line": 331
+        },
+        {
+          "macro": "assert",
+          "line": 1078
+        },
+        {
+          "macro": "assert",
+          "line": 1085
+        },
+        {
+          "macro": "matches",
+          "line": 1086
+        },
+        {
+          "macro": "assert",
+          "line": 1094
+        },
+        {
+          "macro": "assert",
+          "line": 1102
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1103
+        },
+        {
+          "macro": "assert",
+          "line": 1105
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1106
+        },
+        {
+          "macro": "assert",
+          "line": 1117
+        },
+        {
+          "macro": "assert",
+          "line": 1118
+        },
+        {
+          "macro": "assert",
+          "line": 1119
+        },
+        {
+          "macro": "assert",
+          "line": 1120
+        },
+        {
+          "macro": "assert",
+          "line": 1123
+        },
+        {
+          "macro": "assert",
+          "line": 1124
+        },
+        {
+          "macro": "assert",
+          "line": 1127
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/issue_create.rs",
+      "sha256": "91ef9c022822896df2cb03378f71c7589662b8d89728d0e29483e9c1a325fba3",
+      "lines": 293,
+      "functions": [
+        {
+          "name": "from_checks",
+          "line": 57,
+          "visibility": "pub"
+        },
+        {
+          "name": "check",
+          "line": 74,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "outline_check",
+          "line": 85,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "text_check",
+          "line": 122,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "non_empty",
+          "line": 151,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "local_problems",
+          "line": 159,
+          "visibility": "pub"
+        },
+        {
+          "name": "problems_error",
+          "line": 198,
+          "visibility": "pub"
+        },
+        {
+          "name": "linear_problems",
+          "line": 206,
+          "visibility": "pub"
+        },
+        {
+          "name": "req",
+          "line": 237,
+          "visibility": "private"
+        },
+        {
+          "name": "local_checks_cover_summary_and_labels",
+          "line": 248,
+          "visibility": "private"
+        },
+        {
+          "name": "linear_refuses_jira_only_arguments_by_name",
+          "line": 273,
+          "visibility": "private"
+        },
+        {
+          "name": "verification_is_ok_only_when_every_check_passed",
+          "line": 283,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "local_checks_cover_summary_and_labels",
+          "line": 247
+        },
+        {
+          "name": "linear_refuses_jira_only_arguments_by_name",
+          "line": 272
+        },
+        {
+          "name": "verification_is_ok_only_when_every_check_passed",
+          "line": 282
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert",
+          "line": 249
+        },
+        {
+          "macro": "assert_eq",
+          "line": 254
+        },
+        {
+          "macro": "assert",
+          "line": 255
+        },
+        {
+          "macro": "assert",
+          "line": 256
+        },
+        {
+          "macro": "assert",
+          "line": 263
+        },
+        {
+          "macro": "assert",
+          "line": 265
+        },
+        {
+          "macro": "assert_eq",
+          "line": 269
+        },
+        {
+          "macro": "assert",
+          "line": 274
+        },
+        {
+          "macro": "assert",
+          "line": 279
+        },
+        {
+          "macro": "assert",
+          "line": 289
+        },
+        {
+          "macro": "assert",
+          "line": 290
+        },
+        {
+          "macro": "assert",
+          "line": 291
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/jira/create.rs",
+      "sha256": "1fd8cf61ebefa1960c8172536939832a34a61da23ec25abd10115e0d581cb3c9",
+      "lines": 752,
+      "functions": [
+        {
+          "name": "jira_error_text",
+          "line": 67,
+          "visibility": "private"
+        },
+        {
+          "name": "get_json",
+          "line": 98,
+          "visibility": "private"
+        },
+        {
+          "name": "createmeta_pages",
+          "line": 117,
+          "visibility": "private"
+        },
+        {
+          "name": "create_meta_types",
+          "line": 175,
+          "visibility": "private"
+        },
+        {
+          "name": "create_meta_fields",
+          "line": 192,
+          "visibility": "private"
+        },
+        {
+          "name": "issue_type_of",
+          "line": 228,
+          "visibility": "private"
+        },
+        {
+          "name": "create_issue_checked",
+          "line": 252,
+          "visibility": "pub"
+        },
+        {
+          "name": "verify_created",
+          "line": 437,
+          "visibility": "private"
+        },
+        {
+          "name": "compare",
+          "line": 469,
+          "visibility": "private"
+        },
+        {
+          "name": "expected",
+          "line": 562,
+          "visibility": "private"
+        },
+        {
+          "name": "stored",
+          "line": 575,
+          "visibility": "private"
+        },
+        {
+          "name": "a_faithful_read_back_passes_every_check",
+          "line": 585,
+          "visibility": "private"
+        },
+        {
+          "name": "mismatches_are_named_with_both_sides",
+          "line": 612,
+          "visibility": "private"
+        },
+        {
+          "name": "a_missing_stored_description_fails_loudly",
+          "line": 646,
+          "visibility": "private"
+        },
+        {
+          "name": "jira_errors_are_flattened_to_one_line",
+          "line": 659,
+          "visibility": "private"
+        },
+        {
+          "name": "scripted",
+          "line": 667,
+          "visibility": "private"
+        },
+        {
+          "name": "req",
+          "line": 690,
+          "visibility": "private"
+        },
+        {
+          "name": "a_refused_token_on_createmeta_is_forbidden",
+          "line": 706,
+          "visibility": "private"
+        },
+        {
+          "name": "a_403_on_createmeta_is_forbidden_not_missing",
+          "line": 719,
+          "visibility": "private"
+        },
+        {
+          "name": "a_rate_limited_createmeta_read_is_retried",
+          "line": 735,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "a_faithful_read_back_passes_every_check",
+          "line": 584
+        },
+        {
+          "name": "mismatches_are_named_with_both_sides",
+          "line": 611
+        },
+        {
+          "name": "a_missing_stored_description_fails_loudly",
+          "line": 645
+        },
+        {
+          "name": "jira_errors_are_flattened_to_one_line",
+          "line": 658
+        },
+        {
+          "name": "a_refused_token_on_createmeta_is_forbidden",
+          "line": 705
+        },
+        {
+          "name": "a_403_on_createmeta_is_forbidden_not_missing",
+          "line": 718
+        },
+        {
+          "name": "a_rate_limited_createmeta_read_is_retried",
+          "line": 734
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 589
+        },
+        {
+          "macro": "assert",
+          "line": 603
+        },
+        {
+          "macro": "assert",
+          "line": 604
+        },
+        {
+          "macro": "assert",
+          "line": 623
+        },
+        {
+          "macro": "assert_eq",
+          "line": 626
+        },
+        {
+          "macro": "assert",
+          "line": 635
+        },
+        {
+          "macro": "assert",
+          "line": 636
+        },
+        {
+          "macro": "assert",
+          "line": 655
+        },
+        {
+          "macro": "assert_eq",
+          "line": 661
+        },
+        {
+          "macro": "assert_eq",
+          "line": 662
+        },
+        {
+          "macro": "assert",
+          "line": 710
+        },
+        {
+          "macro": "matches",
+          "line": 711
+        },
+        {
+          "macro": "assert_eq",
+          "line": 714
+        },
+        {
+          "macro": "assert",
+          "line": 728
+        },
+        {
+          "macro": "matches",
+          "line": 728
+        },
+        {
+          "macro": "assert",
+          "line": 729
+        },
+        {
+          "macro": "assert_eq",
+          "line": 745
+        },
+        {
+          "macro": "assert",
+          "line": 750
+        },
+        {
+          "macro": "matches",
+          "line": 750
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "sha256": "ba8110afe05509ecd911a63a1198702f5b0256d04495410db1e43a6e72e4ac41",
+      "lines": 3524,
+      "functions": [
+        {
+          "name": "resume",
+          "line": 47,
+          "visibility": "private"
+        },
+        {
+          "name": "cached_page",
+          "line": 54,
+          "visibility": "private"
+        },
+        {
+          "name": "record",
+          "line": 58,
+          "visibility": "private"
+        },
+        {
+          "name": "jql_walk_key",
+          "line": 81,
+          "visibility": "private"
+        },
+        {
+          "name": "jql_walks",
+          "line": 92,
+          "visibility": "private"
+        },
+        {
+          "name": "build_create_issue_body",
+          "line": 299,
+          "visibility": "pub"
+        },
+        {
+          "name": "new",
+          "line": 329,
+          "visibility": "pub"
+        },
+        {
+          "name": "project_body",
+          "line": 337,
+          "visibility": "private"
+        },
+        {
+          "name": "list_projects",
+          "line": 353,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_projects_paged",
+          "line": 360,
+          "visibility": "pub"
+        },
+        {
+          "name": "search",
+          "line": 464,
+          "visibility": "pub"
+        },
+        {
+          "name": "search_jql",
+          "line": 485,
+          "visibility": "pub"
+        },
+        {
+          "name": "search_jql_window",
+          "line": 492,
+          "visibility": "pub"
+        },
+        {
+          "name": "my_work",
+          "line": 607,
+          "visibility": "pub"
+        },
+        {
+          "name": "parse_my_work",
+          "line": 650,
+          "visibility": "private"
+        },
+        {
+          "name": "s",
+          "line": 651,
+          "visibility": "private"
+        },
+        {
+          "name": "search_jql_classic",
+          "line": 688,
+          "visibility": "private"
+        },
+        {
+          "name": "parse_issue_summaries",
+          "line": 720,
+          "visibility": "private"
+        },
+        {
+          "name": "get_issue",
+          "line": 785,
+          "visibility": "pub"
+        },
+        {
+          "name": "add_comment",
+          "line": 848,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_comments",
+          "line": 887,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_comments_since",
+          "line": 898,
+          "visibility": "pub"
+        },
+        {
+          "name": "walk_comments",
+          "line": 901,
+          "visibility": "private"
+        },
+        {
+          "name": "get_issue_full",
+          "line": 1015,
+          "visibility": "pub"
+        },
+        {
+          "name": "get_issue_id",
+          "line": 1045,
+          "visibility": "pub"
+        },
+        {
+          "name": "dev_status",
+          "line": 1075,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_transitions",
+          "line": 1136,
+          "visibility": "pub"
+        },
+        {
+          "name": "transition_issue",
+          "line": 1164,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_assignable",
+          "line": 1190,
+          "visibility": "pub"
+        },
+        {
+          "name": "assign_issue",
+          "line": 1216,
+          "visibility": "pub"
+        },
+        {
+          "name": "attachment_bytes",
+          "line": 1245,
+          "visibility": "pub"
+        },
+        {
+          "name": "update_description",
+          "line": 1277,
+          "visibility": "pub"
+        },
+        {
+          "name": "description_adf",
+          "line": 1315,
+          "visibility": "private"
+        },
+        {
+          "name": "editmeta",
+          "line": 1340,
+          "visibility": "pub"
+        },
+        {
+          "name": "update_fields",
+          "line": 1366,
+          "visibility": "pub"
+        },
+        {
+          "name": "create_issue",
+          "line": 1390,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_issue_types",
+          "line": 1435,
+          "visibility": "pub"
+        },
+        {
+          "name": "parse_user",
+          "line": 1485,
+          "visibility": "private"
+        },
+        {
+          "name": "stringify_value",
+          "line": 1517,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "parse_transitions",
+          "line": 1557,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "parse_editmeta",
+          "line": 1594,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "parse_issue_full",
+          "line": 1685,
+          "visibility": "pub"
+        },
+        {
+          "name": "extract_linked_issue",
+          "line": 2114,
+          "visibility": "private"
+        },
+        {
+          "name": "build_jql",
+          "line": 2154,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "is_issue_key",
+          "line": 2194,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "path_seg",
+          "line": 2229,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "new_search_unavailable",
+          "line": 2248,
+          "visibility": "private"
+        },
+        {
+          "name": "escape_jql",
+          "line": 2257,
+          "visibility": "private"
+        },
+        {
+          "name": "dev_str",
+          "line": 2264,
+          "visibility": "private"
+        },
+        {
+          "name": "merge_dev_detail",
+          "line": 2282,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "extract_dev_pr",
+          "line": 2442,
+          "visibility": "private"
+        },
+        {
+          "name": "dedupe_dev_status",
+          "line": 2482,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "comment_created",
+          "line": 2499,
+          "visibility": "private"
+        },
+        {
+          "name": "cmp_created",
+          "line": 2510,
+          "visibility": "pub"
+        },
+        {
+          "name": "instant",
+          "line": 2511,
+          "visibility": "private"
+        },
+        {
+          "name": "newest_first_page_since",
+          "line": 2527,
+          "visibility": "private"
+        },
+        {
+          "name": "issues",
+          "line": 2549,
+          "visibility": "private"
+        },
+        {
+          "name": "refuses_a_cleartext_site_before_sending_the_credential",
+          "line": 2563,
+          "visibility": "private"
+        },
+        {
+          "name": "issue_summaries_carry_parent_assignee_and_fix_versions",
+          "line": 2573,
+          "visibility": "private"
+        },
+        {
+          "name": "jql_walk_resumes_from_the_nearest_known_token",
+          "line": 2596,
+          "visibility": "private"
+        },
+        {
+          "name": "jql_walk_last_page_and_page_cap",
+          "line": 2616,
+          "visibility": "private"
+        },
+        {
+          "name": "jql_walk_key_separates_accounts_and_queries",
+          "line": 2644,
+          "visibility": "private"
+        },
+        {
+          "name": "test_is_issue_key",
+          "line": 2664,
+          "visibility": "private"
+        },
+        {
+          "name": "test_build_jql_no_project",
+          "line": 2674,
+          "visibility": "private"
+        },
+        {
+          "name": "test_build_jql_with_project_digits",
+          "line": 2685,
+          "visibility": "private"
+        },
+        {
+          "name": "test_build_jql_with_project_key",
+          "line": 2693,
+          "visibility": "private"
+        },
+        {
+          "name": "test_build_jql_with_project_text",
+          "line": 2700,
+          "visibility": "private"
+        },
+        {
+          "name": "jql_escaping_cannot_break_out_of_the_literal",
+          "line": 2708,
+          "visibility": "private"
+        },
+        {
+          "name": "path_segments_cannot_traverse_to_other_endpoints",
+          "line": 2725,
+          "visibility": "private"
+        },
+        {
+          "name": "only_a_missing_endpoint_falls_back_to_classic_search",
+          "line": 2734,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_editmeta_flattens_and_filters",
+          "line": 2747,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_editmeta_empty",
+          "line": 2835,
+          "visibility": "private"
+        },
+        {
+          "name": "canned_issue_json",
+          "line": 2844,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_basic_fields",
+          "line": 2938,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_description_md",
+          "line": 2953,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_assignee_reporter",
+          "line": 2965,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_custom_field_via_names",
+          "line": 2982,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_attachment",
+          "line": 2996,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_issue_link",
+          "line": 3010,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_comment",
+          "line": 3027,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_changelog",
+          "line": 3043,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_estimate_story_points",
+          "line": 3059,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_issue_full_estimate_timetracking",
+          "line": 3079,
+          "visibility": "private"
+        },
+        {
+          "name": "test_build_create_issue_body_nested_shape",
+          "line": 3101,
+          "visibility": "private"
+        },
+        {
+          "name": "test_build_create_issue_body_different_issue_type",
+          "line": 3138,
+          "visibility": "private"
+        },
+        {
+          "name": "test_parse_transitions",
+          "line": 3161,
+          "visibility": "private"
+        },
+        {
+          "name": "test_stringify_value_primitives",
+          "line": 3181,
+          "visibility": "private"
+        },
+        {
+          "name": "test_stringify_value_object_display_name",
+          "line": 3189,
+          "visibility": "private"
+        },
+        {
+          "name": "test_stringify_value_object_name_fallback",
+          "line": 3195,
+          "visibility": "private"
+        },
+        {
+          "name": "test_stringify_value_array",
+          "line": 3201,
+          "visibility": "private"
+        },
+        {
+          "name": "canned_dev_detail",
+          "line": 3212,
+          "visibility": "private"
+        },
+        {
+          "name": "test_merge_dev_detail_commit",
+          "line": 3244,
+          "visibility": "private"
+        },
+        {
+          "name": "test_merge_dev_detail_branch",
+          "line": 3258,
+          "visibility": "private"
+        },
+        {
+          "name": "test_merge_dev_detail_pull_request",
+          "line": 3270,
+          "visibility": "private"
+        },
+        {
+          "name": "test_dedupe_dev_status_collapses_duplicate_combos",
+          "line": 3283,
+          "visibility": "private"
+        },
+        {
+          "name": "test_merge_dev_detail_empty_is_noop",
+          "line": 3299,
+          "visibility": "private"
+        },
+        {
+          "name": "c",
+          "line": 3308,
+          "visibility": "private"
+        },
+        {
+          "name": "newest_first_page_stops_at_the_cursor_and_keeps_ties",
+          "line": 3313,
+          "visibility": "private"
+        },
+        {
+          "name": "comments_across_a_dst_switch_compare_by_instant",
+          "line": 3331,
+          "visibility": "private"
+        },
+        {
+          "name": "newest_first_page_without_older_comments_keeps_walking",
+          "line": 3357,
+          "visibility": "private"
+        },
+        {
+          "name": "an_ascending_page_never_ends_the_walk_early",
+          "line": 3368,
+          "visibility": "private"
+        },
+        {
+          "name": "comment_backlog_over_cap_is_an_error_not_a_partial_success",
+          "line": 3382,
+          "visibility": "private"
+        },
+        {
+          "name": "fixture",
+          "line": 3407,
+          "visibility": "private"
+        },
+        {
+          "name": "jql_walks_isolate_sites_with_identical_credentials",
+          "line": 3417,
+          "visibility": "private"
+        },
+        {
+          "name": "site",
+          "line": 3418,
+          "visibility": "private"
+        },
+        {
+          "name": "list_projects_walks_every_page",
+          "line": 3445,
+          "visibility": "private"
+        },
+        {
+          "name": "list_projects_reports_truncation_at_the_cap",
+          "line": 3473,
+          "visibility": "private"
+        },
+        {
+          "name": "load_more_past_an_expired_walk_errors_instead_of_empty",
+          "line": 3496,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "refuses_a_cleartext_site_before_sending_the_credential",
+          "line": 2562
+        },
+        {
+          "name": "issue_summaries_carry_parent_assignee_and_fix_versions",
+          "line": 2572
+        },
+        {
+          "name": "jql_walk_resumes_from_the_nearest_known_token",
+          "line": 2595
+        },
+        {
+          "name": "jql_walk_last_page_and_page_cap",
+          "line": 2615
+        },
+        {
+          "name": "jql_walk_key_separates_accounts_and_queries",
+          "line": 2643
+        },
+        {
+          "name": "test_is_issue_key",
+          "line": 2663
+        },
+        {
+          "name": "test_build_jql_no_project",
+          "line": 2673
+        },
+        {
+          "name": "test_build_jql_with_project_digits",
+          "line": 2684
+        },
+        {
+          "name": "test_build_jql_with_project_key",
+          "line": 2692
+        },
+        {
+          "name": "test_build_jql_with_project_text",
+          "line": 2699
+        },
+        {
+          "name": "jql_escaping_cannot_break_out_of_the_literal",
+          "line": 2707
+        },
+        {
+          "name": "path_segments_cannot_traverse_to_other_endpoints",
+          "line": 2724
+        },
+        {
+          "name": "only_a_missing_endpoint_falls_back_to_classic_search",
+          "line": 2733
+        },
+        {
+          "name": "test_parse_editmeta_flattens_and_filters",
+          "line": 2746
+        },
+        {
+          "name": "test_parse_editmeta_empty",
+          "line": 2834
+        },
+        {
+          "name": "test_parse_issue_full_basic_fields",
+          "line": 2937
+        },
+        {
+          "name": "test_parse_issue_full_description_md",
+          "line": 2952
+        },
+        {
+          "name": "test_parse_issue_full_assignee_reporter",
+          "line": 2964
+        },
+        {
+          "name": "test_parse_issue_full_custom_field_via_names",
+          "line": 2981
+        },
+        {
+          "name": "test_parse_issue_full_attachment",
+          "line": 2995
+        },
+        {
+          "name": "test_parse_issue_full_issue_link",
+          "line": 3009
+        },
+        {
+          "name": "test_parse_issue_full_comment",
+          "line": 3026
+        },
+        {
+          "name": "test_parse_issue_full_changelog",
+          "line": 3042
+        },
+        {
+          "name": "test_parse_issue_full_estimate_story_points",
+          "line": 3058
+        },
+        {
+          "name": "test_parse_issue_full_estimate_timetracking",
+          "line": 3078
+        },
+        {
+          "name": "test_build_create_issue_body_nested_shape",
+          "line": 3100
+        },
+        {
+          "name": "test_build_create_issue_body_different_issue_type",
+          "line": 3137
+        },
+        {
+          "name": "test_parse_transitions",
+          "line": 3160
+        },
+        {
+          "name": "test_stringify_value_primitives",
+          "line": 3180
+        },
+        {
+          "name": "test_stringify_value_object_display_name",
+          "line": 3188
+        },
+        {
+          "name": "test_stringify_value_object_name_fallback",
+          "line": 3194
+        },
+        {
+          "name": "test_stringify_value_array",
+          "line": 3200
+        },
+        {
+          "name": "test_merge_dev_detail_commit",
+          "line": 3243
+        },
+        {
+          "name": "test_merge_dev_detail_branch",
+          "line": 3257
+        },
+        {
+          "name": "test_merge_dev_detail_pull_request",
+          "line": 3269
+        },
+        {
+          "name": "test_dedupe_dev_status_collapses_duplicate_combos",
+          "line": 3282
+        },
+        {
+          "name": "test_merge_dev_detail_empty_is_noop",
+          "line": 3298
+        },
+        {
+          "name": "newest_first_page_stops_at_the_cursor_and_keeps_ties",
+          "line": 3312
+        },
+        {
+          "name": "comments_across_a_dst_switch_compare_by_instant",
+          "line": 3330
+        },
+        {
+          "name": "newest_first_page_without_older_comments_keeps_walking",
+          "line": 3356
+        },
+        {
+          "name": "an_ascending_page_never_ends_the_walk_early",
+          "line": 3367
+        },
+        {
+          "name": "comment_backlog_over_cap_is_an_error_not_a_partial_success",
+          "line": 3381
+        },
+        {
+          "name": "jql_walks_isolate_sites_with_identical_credentials",
+          "line": 3416
+        },
+        {
+          "name": "list_projects_walks_every_page",
+          "line": 3444
+        },
+        {
+          "name": "list_projects_reports_truncation_at_the_cap",
+          "line": 3472
+        },
+        {
+          "name": "load_more_past_an_expired_walk_errors_instead_of_empty",
+          "line": 3495
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "matches",
+          "line": 2232
+        },
+        {
+          "macro": "matches",
+          "line": 2249
+        },
+        {
+          "macro": "assert",
+          "line": 2566
+        },
+        {
+          "macro": "matches",
+          "line": 2566
+        },
+        {
+          "macro": "assert",
+          "line": 2567
+        },
+        {
+          "macro": "assert",
+          "line": 2569
+        },
+        {
+          "macro": "matches",
+          "line": 2569
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2584
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2585
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2586
+        },
+        {
+          "macro": "assert",
+          "line": 2587
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2588
+        },
+        {
+          "macro": "assert",
+          "line": 2590
+        },
+        {
+          "macro": "assert",
+          "line": 2592
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2598
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2606
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2607
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2608
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2611
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2612
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2619
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2620
+        },
+        {
+          "macro": "assert",
+          "line": 2628
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2638
+        },
+        {
+          "macro": "assert",
+          "line": 2639
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2640
+        },
+        {
+          "macro": "assert_ne",
+          "line": 2645
+        },
+        {
+          "macro": "assert_ne",
+          "line": 2649
+        },
+        {
+          "macro": "assert_ne",
+          "line": 2653
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2657
+        },
+        {
+          "macro": "assert",
+          "line": 2665
+        },
+        {
+          "macro": "assert",
+          "line": 2666
+        },
+        {
+          "macro": "assert",
+          "line": 2667
+        },
+        {
+          "macro": "assert",
+          "line": 2668
+        },
+        {
+          "macro": "assert",
+          "line": 2669
+        },
+        {
+          "macro": "assert",
+          "line": 2670
+        },
+        {
+          "macro": "assert",
+          "line": 2677
+        },
+        {
+          "macro": "assert",
+          "line": 2680
+        },
+        {
+          "macro": "assert",
+          "line": 2681
+        },
+        {
+          "macro": "assert",
+          "line": 2688
+        },
+        {
+          "macro": "assert",
+          "line": 2689
+        },
+        {
+          "macro": "assert",
+          "line": 2696
+        },
+        {
+          "macro": "assert",
+          "line": 2703
+        },
+        {
+          "macro": "assert",
+          "line": 2704
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2710
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2714
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2715
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2716
+        },
+        {
+          "macro": "assert",
+          "line": 2718
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2726
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2727
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2728
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2729
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2730
+        },
+        {
+          "macro": "assert",
+          "line": 2736
+        },
+        {
+          "macro": "assert",
+          "line": 2737
+        },
+        {
+          "macro": "assert",
+          "line": 2738
+        },
+        {
+          "macro": "assert",
+          "line": 2739
+        },
+        {
+          "macro": "assert",
+          "line": 2740
+        },
+        {
+          "macro": "assert",
+          "line": 2741
+        },
+        {
+          "macro": "assert",
+          "line": 2792
+        },
+        {
+          "macro": "assert",
+          "line": 2793
+        },
+        {
+          "macro": "assert",
+          "line": 2794
+        },
+        {
+          "macro": "assert",
+          "line": 2796
+        },
+        {
+          "macro": "assert",
+          "line": 2797
+        },
+        {
+          "macro": "assert",
+          "line": 2798
+        },
+        {
+          "macro": "assert",
+          "line": 2799
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2802
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2811
+        },
+        {
+          "macro": "assert",
+          "line": 2812
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2818
+        },
+        {
+          "macro": "assert",
+          "line": 2819
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2820
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2821
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2822
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2825
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2826
+        },
+        {
+          "macro": "assert",
+          "line": 2827
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2830
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2831
+        },
+        {
+          "macro": "assert",
+          "line": 2836
+        },
+        {
+          "macro": "assert",
+          "line": 2837
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2942
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2943
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2944
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2945
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2946
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2947
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2948
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2949
+        },
+        {
+          "macro": "assert",
+          "line": 2957
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2970
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2971
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2972
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2978
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2991
+        },
+        {
+          "macro": "assert_eq",
+          "line": 2992
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3000
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3002
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3003
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3004
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3005
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3006
+        },
+        {
+          "macro": "assert",
+          "line": 3014
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3020
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3021
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3022
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3023
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3031
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3033
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3034
+        },
+        {
+          "macro": "assert",
+          "line": 3035
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3047
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3049
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3050
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3051
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3052
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3053
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3075
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3095
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3113
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3121
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3129
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3134
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3142
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3149
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3170
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3171
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3172
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3173
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3174
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3175
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3182
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3183
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3184
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3185
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3191
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3197
+        },
+        {
+          "macro": "assert",
+          "line": 3204
+        },
+        {
+          "macro": "assert",
+          "line": 3205
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3248
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3250
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3251
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3252
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3253
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3254
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3262
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3264
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3265
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3266
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3274
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3276
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3277
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3278
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3279
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3289
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3290
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3293
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3294
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3295
+        },
+        {
+          "macro": "assert",
+          "line": 3302
+        },
+        {
+          "macro": "assert",
+          "line": 3303
+        },
+        {
+          "macro": "assert",
+          "line": 3304
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3323
+        },
+        {
+          "macro": "assert",
+          "line": 3324
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3343
+        },
+        {
+          "macro": "assert",
+          "line": 3344
+        },
+        {
+          "macro": "assert",
+          "line": 3347
+        },
+        {
+          "macro": "assert",
+          "line": 3352
+        },
+        {
+          "macro": "assert",
+          "line": 3353
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3363
+        },
+        {
+          "macro": "assert",
+          "line": 3364
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3376
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3377
+        },
+        {
+          "macro": "assert",
+          "line": 3378
+        },
+        {
+          "macro": "assert",
+          "line": 3403
+        },
+        {
+          "macro": "matches",
+          "line": 3403
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3438
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3439
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3440
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3441
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3467
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3468
+        },
+        {
+          "macro": "assert",
+          "line": 3491
+        },
+        {
+          "macro": "assert_eq",
+          "line": 3492
+        },
+        {
+          "macro": "assert",
+          "line": 3522
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/lib.rs",
+      "sha256": "e27ab97fab128129afcc9e6858867ff002c38471f888d55fbc67214cd60207b7",
+      "lines": 37,
+      "functions": [],
+      "tests": [],
+      "lexical_assertion_candidates": []
+    },
+    {
+      "source": "crates/otto-issues/src/linear.rs",
+      "sha256": "d69ed379f4815c05e3e8df86f443de82028954bab4644de7925c879b6da4d892",
+      "lines": 1242,
+      "functions": [
+        {
+          "name": "http_client",
+          "line": 63,
+          "visibility": "private"
+        },
+        {
+          "name": "auth_value",
+          "line": 69,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "walk_key",
+          "line": 94,
+          "visibility": "private"
+        },
+        {
+          "name": "walks",
+          "line": 103,
+          "visibility": "private"
+        },
+        {
+          "name": "new",
+          "line": 125,
+          "visibility": "pub"
+        },
+        {
+          "name": "with_endpoint",
+          "line": 130,
+          "visibility": "pub"
+        },
+        {
+          "name": "gql",
+          "line": 140,
+          "visibility": "private"
+        },
+        {
+          "name": "window",
+          "line": 172,
+          "visibility": "private"
+        },
+        {
+          "name": "list_projects_paged",
+          "line": 239,
+          "visibility": "pub"
+        },
+        {
+          "name": "search",
+          "line": 268,
+          "visibility": "pub"
+        },
+        {
+          "name": "search_filter",
+          "line": 316,
+          "visibility": "pub"
+        },
+        {
+          "name": "search_filter_value",
+          "line": 325,
+          "visibility": "private"
+        },
+        {
+          "name": "issue_brief",
+          "line": 349,
+          "visibility": "private"
+        },
+        {
+          "name": "my_work",
+          "line": 359,
+          "visibility": "pub"
+        },
+        {
+          "name": "get_issue",
+          "line": 371,
+          "visibility": "pub"
+        },
+        {
+          "name": "get_issue_full",
+          "line": 392,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_comments",
+          "line": 404,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_comments_since",
+          "line": 433,
+          "visibility": "pub"
+        },
+        {
+          "name": "add_comment",
+          "line": 440,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_transitions",
+          "line": 461,
+          "visibility": "pub"
+        },
+        {
+          "name": "transition_issue",
+          "line": 476,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_assignable",
+          "line": 481,
+          "visibility": "pub"
+        },
+        {
+          "name": "assign_issue",
+          "line": 503,
+          "visibility": "pub"
+        },
+        {
+          "name": "update_description",
+          "line": 513,
+          "visibility": "pub"
+        },
+        {
+          "name": "update_issue",
+          "line": 517,
+          "visibility": "private"
+        },
+        {
+          "name": "create_issue",
+          "line": 533,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_issue_types",
+          "line": 585,
+          "visibility": "pub"
+        },
+        {
+          "name": "team_labels",
+          "line": 599,
+          "visibility": "private"
+        },
+        {
+          "name": "dev_status",
+          "line": 623,
+          "visibility": "pub"
+        },
+        {
+          "name": "issue_uuid",
+          "line": 641,
+          "visibility": "private"
+        },
+        {
+          "name": "s",
+          "line": 659,
+          "visibility": "private"
+        },
+        {
+          "name": "graphql_error",
+          "line": 665,
+          "visibility": "private"
+        },
+        {
+          "name": "map_error",
+          "line": 671,
+          "visibility": "private"
+        },
+        {
+          "name": "present",
+          "line": 693,
+          "visibility": "private"
+        },
+        {
+          "name": "mutation_ok",
+          "line": 701,
+          "visibility": "private"
+        },
+        {
+          "name": "parse_filter",
+          "line": 711,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "user_name",
+          "line": 721,
+          "visibility": "private"
+        },
+        {
+          "name": "user_from",
+          "line": 731,
+          "visibility": "private"
+        },
+        {
+          "name": "issue_type",
+          "line": 740,
+          "visibility": "private"
+        },
+        {
+          "name": "opt",
+          "line": 748,
+          "visibility": "private"
+        },
+        {
+          "name": "summary_from",
+          "line": 752,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "my_work_from",
+          "line": 766,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "comment_from",
+          "line": 786,
+          "visibility": "private"
+        },
+        {
+          "name": "transitions_from",
+          "line": 797,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "prs_from",
+          "line": 834,
+          "visibility": "private"
+        },
+        {
+          "name": "link",
+          "line": 860,
+          "visibility": "private"
+        },
+        {
+          "name": "relation_label",
+          "line": 873,
+          "visibility": "private"
+        },
+        {
+          "name": "parse_issue_full",
+          "line": 886,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "trim_num",
+          "line": 997,
+          "visibility": "private"
+        },
+        {
+          "name": "history_from",
+          "line": 1005,
+          "visibility": "private"
+        },
+        {
+          "name": "priority_label",
+          "line": 1042,
+          "visibility": "private"
+        },
+        {
+          "name": "api_keys_go_bare_and_oauth_tokens_get_bearer",
+          "line": 1059,
+          "visibility": "private"
+        },
+        {
+          "name": "raw_filters_must_be_json_objects",
+          "line": 1066,
+          "visibility": "private"
+        },
+        {
+          "name": "graphql_errors_map_to_otto_errors",
+          "line": 1077,
+          "visibility": "private"
+        },
+        {
+          "name": "brief",
+          "line": 1092,
+          "visibility": "private"
+        },
+        {
+          "name": "summaries_and_my_work_rows_map_linear_fields",
+          "line": 1106,
+          "visibility": "private"
+        },
+        {
+          "name": "transitions_are_the_other_team_states_in_board_order",
+          "line": 1135,
+          "visibility": "private"
+        },
+        {
+          "name": "full_issue_maps_links_fields_history_and_prs",
+          "line": 1157,
+          "visibility": "private"
+        },
+        {
+          "name": "comments_fall_back_to_the_bot_actor",
+          "line": 1234,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "api_keys_go_bare_and_oauth_tokens_get_bearer",
+          "line": 1058
+        },
+        {
+          "name": "raw_filters_must_be_json_objects",
+          "line": 1065
+        },
+        {
+          "name": "graphql_errors_map_to_otto_errors",
+          "line": 1076
+        },
+        {
+          "name": "summaries_and_my_work_rows_map_linear_fields",
+          "line": 1105
+        },
+        {
+          "name": "transitions_are_the_other_team_states_in_board_order",
+          "line": 1134
+        },
+        {
+          "name": "full_issue_maps_links_fields_history_and_prs",
+          "line": 1156
+        },
+        {
+          "name": "comments_fall_back_to_the_bot_actor",
+          "line": 1233
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 1060
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1061
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1062
+        },
+        {
+          "macro": "assert",
+          "line": 1067
+        },
+        {
+          "macro": "assert",
+          "line": 1069
+        },
+        {
+          "macro": "matches",
+          "line": 1070
+        },
+        {
+          "macro": "assert",
+          "line": 1079
+        },
+        {
+          "macro": "matches",
+          "line": 1079
+        },
+        {
+          "macro": "assert",
+          "line": 1081
+        },
+        {
+          "macro": "matches",
+          "line": 1082
+        },
+        {
+          "macro": "assert",
+          "line": 1085
+        },
+        {
+          "macro": "matches",
+          "line": 1085
+        },
+        {
+          "macro": "assert",
+          "line": 1087
+        },
+        {
+          "macro": "matches",
+          "line": 1087
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1108
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1109
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1110
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1111
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1112
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1113
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1116
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1117
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1118
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1119
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1127
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1128
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1130
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1131
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1150
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1152
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1153
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1186
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1187
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1188
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1189
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1190
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1191
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1192
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1193
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1194
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1201
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1202
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1203
+        },
+        {
+          "macro": "assert",
+          "line": 1204
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1212
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1221
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1222
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1223
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1224
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1225
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1228
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1229
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1230
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1239
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1240
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/markdown.rs",
+      "sha256": "a7d781990f1e7305a7b66f71c8824e7cf5da3b312b8e7318bc98691c56e57311",
+      "lines": 788,
+      "functions": [
+        {
+          "name": "normalize",
+          "line": 45,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "indent",
+          "line": 58,
+          "visibility": "private"
+        },
+        {
+          "name": "is_blank",
+          "line": 62,
+          "visibility": "private"
+        },
+        {
+          "name": "fence_open",
+          "line": 68,
+          "visibility": "private"
+        },
+        {
+          "name": "heading",
+          "line": 85,
+          "visibility": "private"
+        },
+        {
+          "name": "is_rule",
+          "line": 109,
+          "visibility": "private"
+        },
+        {
+          "name": "list_marker",
+          "line": 124,
+          "visibility": "private"
+        },
+        {
+          "name": "split_cells",
+          "line": 160,
+          "visibility": "private"
+        },
+        {
+          "name": "is_table_delim",
+          "line": 185,
+          "visibility": "private"
+        },
+        {
+          "name": "table_start",
+          "line": 197,
+          "visibility": "private"
+        },
+        {
+          "name": "starts_block",
+          "line": 201,
+          "visibility": "private"
+        },
+        {
+          "name": "callout",
+          "line": 216,
+          "visibility": "private"
+        },
+        {
+          "name": "parse_blocks",
+          "line": 238,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "parse_list",
+          "line": 358,
+          "visibility": "private"
+        },
+        {
+          "name": "task_marker",
+          "line": 421,
+          "visibility": "private"
+        },
+        {
+          "name": "with",
+          "line": 450,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "has_link",
+          "line": 465,
+          "visibility": "private"
+        },
+        {
+          "name": "inlines",
+          "line": 471,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "code_span",
+          "line": 480,
+          "visibility": "private"
+        },
+        {
+          "name": "matching",
+          "line": 499,
+          "visibility": "private"
+        },
+        {
+          "name": "closer",
+          "line": 533,
+          "visibility": "private"
+        },
+        {
+          "name": "closer_scan",
+          "line": 554,
+          "visibility": "private"
+        },
+        {
+          "name": "link_at",
+          "line": 595,
+          "visibility": "private"
+        },
+        {
+          "name": "bare_url_len",
+          "line": 610,
+          "visibility": "private"
+        },
+        {
+          "name": "parse_inline",
+          "line": 638,
+          "visibility": "private"
+        },
+        {
+          "name": "para_spans",
+          "line": 777,
+          "visibility": "pub(crate)"
+        }
+      ],
+      "tests": [],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "matches",
+          "line": 455
+        },
+        {
+          "macro": "matches",
+          "line": 456
+        },
+        {
+          "macro": "matches",
+          "line": 467
+        },
+        {
+          "macro": "matches",
+          "line": 671
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/md_adf.rs",
+      "sha256": "2a3665a7eec17ac36cefc863528e8867cca5a08128bbf26f1746d5e4fcc07dc4",
+      "lines": 381,
+      "functions": [
+        {
+          "name": "markdown_to_adf",
+          "line": 31,
+          "visibility": "pub"
+        },
+        {
+          "name": "markdown_to_adf_unchecked",
+          "line": 43,
+          "visibility": "pub"
+        },
+        {
+          "name": "mark_json",
+          "line": 53,
+          "visibility": "private"
+        },
+        {
+          "name": "inline_nodes",
+          "line": 65,
+          "visibility": "private"
+        },
+        {
+          "name": "paragraph",
+          "line": 92,
+          "visibility": "private"
+        },
+        {
+          "name": "id",
+          "line": 115,
+          "visibility": "private"
+        },
+        {
+          "name": "blocks",
+          "line": 119,
+          "visibility": "private"
+        },
+        {
+          "name": "block",
+          "line": 125,
+          "visibility": "private"
+        },
+        {
+          "name": "table",
+          "line": 228,
+          "visibility": "private"
+        },
+        {
+          "name": "list",
+          "line": 251,
+          "visibility": "private"
+        },
+        {
+          "name": "task_list",
+          "line": 298,
+          "visibility": "private"
+        },
+        {
+          "name": "plain_lines",
+          "line": 335,
+          "visibility": "private"
+        },
+        {
+          "name": "adf_panel",
+          "line": 373,
+          "visibility": "private"
+        }
+      ],
+      "tests": [],
+      "lexical_assertion_candidates": []
+    },
+    {
+      "source": "crates/otto-issues/src/md_storage.rs",
+      "sha256": "8fad55e7e7f73473060351797518fd0e3109cc0226955b16b36139177e276ae7",
+      "lines": 254,
+      "functions": [
+        {
+          "name": "markdown_to_storage",
+          "line": 21,
+          "visibility": "pub"
+        },
+        {
+          "name": "markdown_to_storage_unchecked",
+          "line": 33,
+          "visibility": "pub"
+        },
+        {
+          "name": "esc",
+          "line": 42,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "esc_attr",
+          "line": 56,
+          "visibility": "private"
+        },
+        {
+          "name": "cdata",
+          "line": 61,
+          "visibility": "private"
+        },
+        {
+          "name": "panel_macro",
+          "line": 67,
+          "visibility": "private"
+        },
+        {
+          "name": "inline",
+          "line": 77,
+          "visibility": "private"
+        },
+        {
+          "name": "blocks",
+          "line": 120,
+          "visibility": "private"
+        },
+        {
+          "name": "block",
+          "line": 125,
+          "visibility": "private"
+        },
+        {
+          "name": "item_body",
+          "line": 197,
+          "visibility": "private"
+        },
+        {
+          "name": "list",
+          "line": 215,
+          "visibility": "private"
+        }
+      ],
+      "tests": [],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "matches",
+          "line": 90
+        },
+        {
+          "macro": "matches",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/storage_check.rs",
+      "sha256": "553264ac4dfbf7ed847aa64a5e406f8dadf0efd68590ddb1a8557caca42617a7",
+      "lines": 604,
+      "functions": [
+        {
+          "name": "attr",
+          "line": 26,
+          "visibility": "private"
+        },
+        {
+          "name": "elements",
+          "line": 32,
+          "visibility": "private"
+        },
+        {
+          "name": "is_name_start",
+          "line": 37,
+          "visibility": "private"
+        },
+        {
+          "name": "is_name_char",
+          "line": 41,
+          "visibility": "private"
+        },
+        {
+          "name": "entity",
+          "line": 48,
+          "visibility": "private"
+        },
+        {
+          "name": "decode",
+          "line": 82,
+          "visibility": "private"
+        },
+        {
+          "name": "text_node",
+          "line": 95,
+          "visibility": "private"
+        },
+        {
+          "name": "parse",
+          "line": 113,
+          "visibility": "pub(crate)"
+        },
+        {
+          "name": "tag_end",
+          "line": 210,
+          "visibility": "private"
+        },
+        {
+          "name": "parse_attrs",
+          "line": 224,
+          "visibility": "private"
+        },
+        {
+          "name": "check_well_formed",
+          "line": 268,
+          "visibility": "pub"
+        },
+        {
+          "name": "validate_storage",
+          "line": 311,
+          "visibility": "pub"
+        },
+        {
+          "name": "only_children",
+          "line": 320,
+          "visibility": "private"
+        },
+        {
+          "name": "rules",
+          "line": 333,
+          "visibility": "private"
+        },
+        {
+          "name": "text_of",
+          "line": 404,
+          "visibility": "private"
+        },
+        {
+          "name": "collect_text",
+          "line": 411,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_outline",
+          "line": 433,
+          "visibility": "pub"
+        },
+        {
+          "name": "outline",
+          "line": 443,
+          "visibility": "private"
+        },
+        {
+          "name": "storage_plain_text",
+          "line": 498,
+          "visibility": "pub"
+        },
+        {
+          "name": "well_formedness_errors_name_the_problem",
+          "line": 512,
+          "visibility": "private"
+        },
+        {
+          "name": "deep_nesting_is_refused_not_a_stack_overflow",
+          "line": 545,
+          "visibility": "private"
+        },
+        {
+          "name": "element_rules_reject_what_confluence_would_mangle",
+          "line": 565,
+          "visibility": "private"
+        },
+        {
+          "name": "outline_and_text_ignore_confluence_added_attrs",
+          "line": 590,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "well_formedness_errors_name_the_problem",
+          "line": 511
+        },
+        {
+          "name": "deep_nesting_is_refused_not_a_stack_overflow",
+          "line": 544
+        },
+        {
+          "name": "element_rules_reject_what_confluence_would_mangle",
+          "line": 564
+        },
+        {
+          "name": "outline_and_text_ignore_confluence_added_attrs",
+          "line": 589
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "matches",
+          "line": 43
+        },
+        {
+          "macro": "matches",
+          "line": 341
+        },
+        {
+          "macro": "assert",
+          "line": 531
+        },
+        {
+          "macro": "assert_eq",
+          "line": 533
+        },
+        {
+          "macro": "assert_eq",
+          "line": 538
+        },
+        {
+          "macro": "assert",
+          "line": 550
+        },
+        {
+          "macro": "assert_eq",
+          "line": 551
+        },
+        {
+          "macro": "assert_eq",
+          "line": 552
+        },
+        {
+          "macro": "assert_eq",
+          "line": 555
+        },
+        {
+          "macro": "assert",
+          "line": 561
+        },
+        {
+          "macro": "assert",
+          "line": 585
+        },
+        {
+          "macro": "assert_eq",
+          "line": 595
+        },
+        {
+          "macro": "assert_eq",
+          "line": 599
+        },
+        {
+          "macro": "assert_eq",
+          "line": 600
+        },
+        {
+          "macro": "assert_eq",
+          "line": 601
+        },
+        {
+          "macro": "assert_eq",
+          "line": 602
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/src/tracker.rs",
+      "sha256": "62bba1137a92117f640f1530c7619be1f3dbc358fe4a29c78855c61afc6333c5",
+      "lines": 401,
+      "functions": [
+        {
+          "name": "for_account",
+          "line": 42,
+          "visibility": "pub"
+        },
+        {
+          "name": "provider",
+          "line": 50,
+          "visibility": "pub"
+        },
+        {
+          "name": "as_jira",
+          "line": 59,
+          "visibility": "pub"
+        },
+        {
+          "name": "unsupported",
+          "line": 65,
+          "visibility": "private"
+        },
+        {
+          "name": "list_projects_paged",
+          "line": 74,
+          "visibility": "pub"
+        },
+        {
+          "name": "search",
+          "line": 82,
+          "visibility": "pub"
+        },
+        {
+          "name": "search_raw",
+          "line": 99,
+          "visibility": "pub"
+        },
+        {
+          "name": "my_work",
+          "line": 122,
+          "visibility": "pub"
+        },
+        {
+          "name": "get_issue",
+          "line": 129,
+          "visibility": "pub"
+        },
+        {
+          "name": "get_issue_full",
+          "line": 136,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_comments",
+          "line": 143,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_comments_since",
+          "line": 150,
+          "visibility": "pub"
+        },
+        {
+          "name": "add_comment",
+          "line": 159,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_transitions",
+          "line": 168,
+          "visibility": "pub"
+        },
+        {
+          "name": "transition_issue",
+          "line": 174,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_assignable",
+          "line": 181,
+          "visibility": "pub"
+        },
+        {
+          "name": "assign_issue",
+          "line": 190,
+          "visibility": "pub"
+        },
+        {
+          "name": "update_description",
+          "line": 198,
+          "visibility": "pub"
+        },
+        {
+          "name": "create_issue",
+          "line": 206,
+          "visibility": "pub"
+        },
+        {
+          "name": "create_issue_checked",
+          "line": 228,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_issue_types",
+          "line": 257,
+          "visibility": "pub"
+        },
+        {
+          "name": "dev_status",
+          "line": 267,
+          "visibility": "pub"
+        },
+        {
+          "name": "attachment_bytes",
+          "line": 282,
+          "visibility": "pub"
+        },
+        {
+          "name": "editmeta",
+          "line": 292,
+          "visibility": "pub"
+        },
+        {
+          "name": "update_fields",
+          "line": 298,
+          "visibility": "pub"
+        },
+        {
+          "name": "provider_name",
+          "line": 308,
+          "visibility": "pub"
+        },
+        {
+          "name": "require_confluence",
+          "line": 317,
+          "visibility": "pub"
+        },
+        {
+          "name": "account",
+          "line": 331,
+          "visibility": "private"
+        },
+        {
+          "name": "the_account_provider_picks_the_client",
+          "line": 347,
+          "visibility": "private"
+        },
+        {
+          "name": "a_raw_query_in_the_wrong_language_is_refused_before_any_call",
+          "line": 357,
+          "visibility": "private"
+        },
+        {
+          "name": "jira_only_operations_name_the_provider",
+          "line": 379,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "the_account_provider_picks_the_client",
+          "line": 346
+        },
+        {
+          "name": "a_raw_query_in_the_wrong_language_is_refused_before_any_call",
+          "line": 356
+        },
+        {
+          "name": "jira_only_operations_name_the_provider",
+          "line": 378
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 349
+        },
+        {
+          "macro": "assert",
+          "line": 350
+        },
+        {
+          "macro": "assert_eq",
+          "line": 352
+        },
+        {
+          "macro": "assert",
+          "line": 353
+        },
+        {
+          "macro": "assert",
+          "line": 363
+        },
+        {
+          "macro": "matches",
+          "line": 363
+        },
+        {
+          "macro": "assert",
+          "line": 369
+        },
+        {
+          "macro": "matches",
+          "line": 369
+        },
+        {
+          "macro": "assert",
+          "line": 375
+        },
+        {
+          "macro": "matches",
+          "line": 375
+        },
+        {
+          "macro": "assert",
+          "line": 381
+        },
+        {
+          "macro": "matches",
+          "line": 381
+        },
+        {
+          "macro": "assert",
+          "line": 385
+        },
+        {
+          "macro": "assert",
+          "line": 386
+        },
+        {
+          "macro": "assert",
+          "line": 388
+        },
+        {
+          "macro": "assert",
+          "line": 393
+        },
+        {
+          "macro": "assert",
+          "line": 396
+        },
+        {
+          "macro": "matches",
+          "line": 396
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/tests/confluence_tls.rs",
+      "sha256": "74e29bfca61ab8c212c9714709c152d9e242cf08e67b6b1c2fbda859cd10b247",
+      "lines": 69,
+      "functions": [
+        {
+          "name": "refused",
+          "line": 11,
+          "visibility": "private"
+        },
+        {
+          "name": "every_call_refuses_a_cleartext_non_loopback_site",
+          "line": 20,
+          "visibility": "private"
+        },
+        {
+          "name": "loopback_dev_servers_may_stay_on_plain_http",
+          "line": 64,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "every_call_refuses_a_cleartext_non_loopback_site",
+          "line": 19
+        },
+        {
+          "name": "loopback_dev_servers_may_stay_on_plain_http",
+          "line": 63
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert",
+          "line": 53
+        },
+        {
+          "macro": "assert",
+          "line": 55
+        },
+        {
+          "macro": "assert",
+          "line": 68
+        },
+        {
+          "macro": "matches",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "sha256": "ab75a22db27b6075e3f81d5053d46de0566587b5f1141b675666d5c816144dd7",
+      "lines": 691,
+      "functions": [
+        {
+          "name": "seen",
+          "line": 38,
+          "visibility": "private"
+        },
+        {
+          "name": "calls",
+          "line": 42,
+          "visibility": "private"
+        },
+        {
+          "name": "stub",
+          "line": 51,
+          "visibility": "private"
+        },
+        {
+          "name": "ok",
+          "line": 87,
+          "visibility": "private"
+        },
+        {
+          "name": "issue_node",
+          "line": 91,
+          "visibility": "private"
+        },
+        {
+          "name": "page",
+          "line": 104,
+          "visibility": "private"
+        },
+        {
+          "name": "keys",
+          "line": 115,
+          "visibility": "private"
+        },
+        {
+          "name": "range",
+          "line": 119,
+          "visibility": "private"
+        },
+        {
+          "name": "api_keys_travel_bare_and_oauth_tokens_as_bearer",
+          "line": 129,
+          "visibility": "private"
+        },
+        {
+          "name": "graphql_and_http_failures_surface_as_typed_errors",
+          "line": 144,
+          "visibility": "private"
+        },
+        {
+          "name": "an_unreachable_endpoint_is_an_upstream_error",
+          "line": 194,
+          "visibility": "private"
+        },
+        {
+          "name": "load_more_reuses_remembered_cursors_instead_of_rewalking",
+          "line": 212,
+          "visibility": "private"
+        },
+        {
+          "name": "a_new_search_from_zero_forgets_the_old_walk",
+          "line": 260,
+          "visibility": "private"
+        },
+        {
+          "name": "a_walk_past_its_call_cap_errors_instead_of_reading_as_the_end",
+          "line": 281,
+          "visibility": "private"
+        },
+        {
+          "name": "page_size_is_clamped_to_linears_maximum",
+          "line": 297,
+          "visibility": "private"
+        },
+        {
+          "name": "a_malformed_filter_never_reaches_linear",
+          "line": 307,
+          "visibility": "private"
+        },
+        {
+          "name": "an_identifier_is_fetched_directly_and_a_miss_falls_back_to_full_text",
+          "line": 324,
+          "visibility": "private"
+        },
+        {
+          "name": "an_empty_query_lists_my_issues_optionally_in_one_team",
+          "line": 369,
+          "visibility": "private"
+        },
+        {
+          "name": "a_lookup_failure_other_than_not_found_is_not_masked_by_full_text",
+          "line": 383,
+          "visibility": "private"
+        },
+        {
+          "name": "teams_are_listed_by_name_with_the_more_flag",
+          "line": 403,
+          "visibility": "private"
+        },
+        {
+          "name": "comments_walk_every_page_and_come_back_oldest_first",
+          "line": 425,
+          "visibility": "private"
+        },
+        {
+          "name": "the_full_issue_carries_its_comments",
+          "line": 458,
+          "visibility": "private"
+        },
+        {
+          "name": "a_comment_is_posted_against_the_issue_uuid",
+          "line": 482,
+          "visibility": "private"
+        },
+        {
+          "name": "a_mutation_linear_did_not_apply_is_an_error",
+          "line": 504,
+          "visibility": "private"
+        },
+        {
+          "name": "updates_send_the_exact_issue_update_input",
+          "line": 531,
+          "visibility": "private"
+        },
+        {
+          "name": "transitions_and_assignees_come_from_the_issues_team",
+          "line": 555,
+          "visibility": "private"
+        },
+        {
+          "name": "create_stub",
+          "line": 590,
+          "visibility": "private"
+        },
+        {
+          "name": "create_applies_a_matching_label_as_the_issue_type",
+          "line": 612,
+          "visibility": "private"
+        },
+        {
+          "name": "create_in_an_unknown_team_is_not_found",
+          "line": 646,
+          "visibility": "private"
+        },
+        {
+          "name": "issue_types_are_the_generic_type_then_usable_labels",
+          "line": 657,
+          "visibility": "private"
+        },
+        {
+          "name": "dev_status_lists_only_pull_request_attachments",
+          "line": 668,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "api_keys_travel_bare_and_oauth_tokens_as_bearer",
+          "line": 128
+        },
+        {
+          "name": "graphql_and_http_failures_surface_as_typed_errors",
+          "line": 143
+        },
+        {
+          "name": "an_unreachable_endpoint_is_an_upstream_error",
+          "line": 193
+        },
+        {
+          "name": "load_more_reuses_remembered_cursors_instead_of_rewalking",
+          "line": 211
+        },
+        {
+          "name": "a_new_search_from_zero_forgets_the_old_walk",
+          "line": 259
+        },
+        {
+          "name": "a_walk_past_its_call_cap_errors_instead_of_reading_as_the_end",
+          "line": 280
+        },
+        {
+          "name": "page_size_is_clamped_to_linears_maximum",
+          "line": 296
+        },
+        {
+          "name": "a_malformed_filter_never_reaches_linear",
+          "line": 306
+        },
+        {
+          "name": "an_identifier_is_fetched_directly_and_a_miss_falls_back_to_full_text",
+          "line": 323
+        },
+        {
+          "name": "an_empty_query_lists_my_issues_optionally_in_one_team",
+          "line": 368
+        },
+        {
+          "name": "a_lookup_failure_other_than_not_found_is_not_masked_by_full_text",
+          "line": 382
+        },
+        {
+          "name": "teams_are_listed_by_name_with_the_more_flag",
+          "line": 402
+        },
+        {
+          "name": "comments_walk_every_page_and_come_back_oldest_first",
+          "line": 424
+        },
+        {
+          "name": "the_full_issue_carries_its_comments",
+          "line": 457
+        },
+        {
+          "name": "a_comment_is_posted_against_the_issue_uuid",
+          "line": 481
+        },
+        {
+          "name": "a_mutation_linear_did_not_apply_is_an_error",
+          "line": 503
+        },
+        {
+          "name": "updates_send_the_exact_issue_update_input",
+          "line": 530
+        },
+        {
+          "name": "transitions_and_assignees_come_from_the_issues_team",
+          "line": 554
+        },
+        {
+          "name": "create_applies_a_matching_label_as_the_issue_type",
+          "line": 611
+        },
+        {
+          "name": "create_in_an_unknown_team_is_not_found",
+          "line": 645
+        },
+        {
+          "name": "issue_types_are_the_generic_type_then_usable_labels",
+          "line": 656
+        },
+        {
+          "name": "dev_status_lists_only_pull_request_attachments",
+          "line": 667
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 140
+        },
+        {
+          "macro": "assert",
+          "line": 175
+        },
+        {
+          "macro": "matches",
+          "line": 175
+        },
+        {
+          "macro": "assert",
+          "line": 179
+        },
+        {
+          "macro": "matches",
+          "line": 179
+        },
+        {
+          "macro": "assert",
+          "line": 180
+        },
+        {
+          "macro": "matches",
+          "line": 181
+        },
+        {
+          "macro": "assert",
+          "line": 184
+        },
+        {
+          "macro": "matches",
+          "line": 184
+        },
+        {
+          "macro": "assert",
+          "line": 185
+        },
+        {
+          "macro": "matches",
+          "line": 186
+        },
+        {
+          "macro": "assert",
+          "line": 188
+        },
+        {
+          "macro": "matches",
+          "line": 189
+        },
+        {
+          "macro": "assert",
+          "line": 201
+        },
+        {
+          "macro": "matches",
+          "line": 201
+        },
+        {
+          "macro": "assert",
+          "line": 214
+        },
+        {
+          "macro": "assert_eq",
+          "line": 222
+        },
+        {
+          "macro": "assert_eq",
+          "line": 227
+        },
+        {
+          "macro": "assert_eq",
+          "line": 232
+        },
+        {
+          "macro": "assert_eq",
+          "line": 233
+        },
+        {
+          "macro": "assert_eq",
+          "line": 234
+        },
+        {
+          "macro": "assert_eq",
+          "line": 235
+        },
+        {
+          "macro": "assert_eq",
+          "line": 237
+        },
+        {
+          "macro": "assert_eq",
+          "line": 241
+        },
+        {
+          "macro": "assert_eq",
+          "line": 249
+        },
+        {
+          "macro": "assert_eq",
+          "line": 252
+        },
+        {
+          "macro": "assert",
+          "line": 256
+        },
+        {
+          "macro": "assert_eq",
+          "line": 269
+        },
+        {
+          "macro": "assert_eq",
+          "line": 277
+        },
+        {
+          "macro": "assert",
+          "line": 289
+        },
+        {
+          "macro": "matches",
+          "line": 290
+        },
+        {
+          "macro": "assert_eq",
+          "line": 293
+        },
+        {
+          "macro": "assert_eq",
+          "line": 303
+        },
+        {
+          "macro": "assert",
+          "line": 311
+        },
+        {
+          "macro": "matches",
+          "line": 311
+        },
+        {
+          "macro": "assert",
+          "line": 316
+        },
+        {
+          "macro": "assert",
+          "line": 333
+        },
+        {
+          "macro": "assert_eq",
+          "line": 341
+        },
+        {
+          "macro": "assert_eq",
+          "line": 342
+        },
+        {
+          "macro": "assert",
+          "line": 343
+        },
+        {
+          "macro": "assert_eq",
+          "line": 346
+        },
+        {
+          "macro": "assert_eq",
+          "line": 353
+        },
+        {
+          "macro": "assert_eq",
+          "line": 354
+        },
+        {
+          "macro": "assert",
+          "line": 358
+        },
+        {
+          "macro": "assert_eq",
+          "line": 359
+        },
+        {
+          "macro": "assert_eq",
+          "line": 364
+        },
+        {
+          "macro": "assert_eq",
+          "line": 365
+        },
+        {
+          "macro": "assert_eq",
+          "line": 372
+        },
+        {
+          "macro": "assert_eq",
+          "line": 375
+        },
+        {
+          "macro": "assert_eq",
+          "line": 376
+        },
+        {
+          "macro": "assert",
+          "line": 385
+        },
+        {
+          "macro": "assert",
+          "line": 396
+        },
+        {
+          "macro": "matches",
+          "line": 396
+        },
+        {
+          "macro": "assert_eq",
+          "line": 416
+        },
+        {
+          "macro": "assert",
+          "line": 417
+        },
+        {
+          "macro": "assert",
+          "line": 427
+        },
+        {
+          "macro": "assert_eq",
+          "line": 446
+        },
+        {
+          "macro": "assert_eq",
+          "line": 447
+        },
+        {
+          "macro": "assert_eq",
+          "line": 454
+        },
+        {
+          "macro": "assert_eq",
+          "line": 475
+        },
+        {
+          "macro": "assert_eq",
+          "line": 476
+        },
+        {
+          "macro": "assert_eq",
+          "line": 477
+        },
+        {
+          "macro": "assert_eq",
+          "line": 478
+        },
+        {
+          "macro": "assert_eq",
+          "line": 485
+        },
+        {
+          "macro": "assert_eq",
+          "line": 486
+        },
+        {
+          "macro": "assert_eq",
+          "line": 497
+        },
+        {
+          "macro": "assert_eq",
+          "line": 498
+        },
+        {
+          "macro": "assert_eq",
+          "line": 500
+        },
+        {
+          "macro": "assert",
+          "line": 516
+        },
+        {
+          "macro": "matches",
+          "line": 516
+        },
+        {
+          "macro": "assert",
+          "line": 520
+        },
+        {
+          "macro": "matches",
+          "line": 520
+        },
+        {
+          "macro": "assert_eq",
+          "line": 541
+        },
+        {
+          "macro": "assert",
+          "line": 551
+        },
+        {
+          "macro": "assert_eq",
+          "line": 574
+        },
+        {
+          "macro": "assert_eq",
+          "line": 575
+        },
+        {
+          "macro": "assert_eq",
+          "line": 578
+        },
+        {
+          "macro": "assert",
+          "line": 606
+        },
+        {
+          "macro": "assert_eq",
+          "line": 619
+        },
+        {
+          "macro": "assert_eq",
+          "line": 621
+        },
+        {
+          "macro": "assert_eq",
+          "line": 622
+        },
+        {
+          "macro": "assert_eq",
+          "line": 623
+        },
+        {
+          "macro": "assert_eq",
+          "line": 624
+        },
+        {
+          "macro": "assert_eq",
+          "line": 634
+        },
+        {
+          "macro": "assert",
+          "line": 637
+        },
+        {
+          "macro": "assert",
+          "line": 649
+        },
+        {
+          "macro": "matches",
+          "line": 649
+        },
+        {
+          "macro": "assert",
+          "line": 653
+        },
+        {
+          "macro": "assert_eq",
+          "line": 664
+        },
+        {
+          "macro": "assert_eq",
+          "line": 689
+        },
+        {
+          "macro": "assert",
+          "line": 690
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "sha256": "0987798a0ca1f040a7a349137af4eae04b8621534b973c6efd7a2f3026f48c47",
+      "lines": 477,
+      "functions": [
+        {
+          "name": "adf",
+          "line": 7,
+          "visibility": "private"
+        },
+        {
+          "name": "body",
+          "line": 15,
+          "visibility": "private"
+        },
+        {
+          "name": "t",
+          "line": 18,
+          "visibility": "private"
+        },
+        {
+          "name": "tm",
+          "line": 22,
+          "visibility": "private"
+        },
+        {
+          "name": "p",
+          "line": 26,
+          "visibility": "private"
+        },
+        {
+          "name": "li",
+          "line": 30,
+          "visibility": "private"
+        },
+        {
+          "name": "link",
+          "line": 34,
+          "visibility": "private"
+        },
+        {
+          "name": "cell",
+          "line": 38,
+          "visibility": "private"
+        },
+        {
+          "name": "table",
+          "line": 47,
+          "visibility": "private"
+        },
+        {
+          "name": "empty_input_is_an_empty_doc",
+          "line": 62,
+          "visibility": "private"
+        },
+        {
+          "name": "headings_h1_to_h6_atx_and_setext",
+          "line": 68,
+          "visibility": "private"
+        },
+        {
+          "name": "paragraphs_and_hard_breaks",
+          "line": 88,
+          "visibility": "private"
+        },
+        {
+          "name": "inline_marks_nest_and_code_keeps_only_link",
+          "line": 102,
+          "visibility": "private"
+        },
+        {
+          "name": "literal_punctuation_stays_text",
+          "line": 135,
+          "visibility": "private"
+        },
+        {
+          "name": "links_autolinks_bare_urls_and_images",
+          "line": 145,
+          "visibility": "private"
+        },
+        {
+          "name": "bullet_ordered_and_nested_lists",
+          "line": 167,
+          "visibility": "private"
+        },
+        {
+          "name": "a_loose_list_with_blank_lines_stays_one_list",
+          "line": 195,
+          "visibility": "private"
+        },
+        {
+          "name": "task_lists_top_level_nested_and_degraded",
+          "line": 206,
+          "visibility": "private"
+        },
+        {
+          "name": "blockquotes_and_callout_panels",
+          "line": 229,
+          "visibility": "private"
+        },
+        {
+          "name": "fenced_code_with_language_and_rules",
+          "line": 266,
+          "visibility": "private"
+        },
+        {
+          "name": "a_simple_table_has_a_header_row",
+          "line": 294,
+          "visibility": "private"
+        },
+        {
+          "name": "complex_tables_marks_links_code_empty_ragged_and_escaped_pipes",
+          "line": 306,
+          "visibility": "private"
+        },
+        {
+          "name": "tables_without_outer_pipes_and_br_in_cells",
+          "line": 360,
+          "visibility": "private"
+        },
+        {
+          "name": "tables_nested_where_adf_forbids_them_degrade_to_rows",
+          "line": 374,
+          "visibility": "private"
+        },
+        {
+          "name": "emoji_and_mentions_pass_through_as_text",
+          "line": 386,
+          "visibility": "private"
+        },
+        {
+          "name": "a_realistic_issue_description_round_trips_through_the_validator",
+          "line": 394,
+          "visibility": "private"
+        },
+        {
+          "name": "pathological_inline_input_stays_fast",
+          "line": 450,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "empty_input_is_an_empty_doc",
+          "line": 61
+        },
+        {
+          "name": "headings_h1_to_h6_atx_and_setext",
+          "line": 67
+        },
+        {
+          "name": "paragraphs_and_hard_breaks",
+          "line": 87
+        },
+        {
+          "name": "inline_marks_nest_and_code_keeps_only_link",
+          "line": 101
+        },
+        {
+          "name": "literal_punctuation_stays_text",
+          "line": 134
+        },
+        {
+          "name": "links_autolinks_bare_urls_and_images",
+          "line": 144
+        },
+        {
+          "name": "bullet_ordered_and_nested_lists",
+          "line": 166
+        },
+        {
+          "name": "a_loose_list_with_blank_lines_stays_one_list",
+          "line": 194
+        },
+        {
+          "name": "task_lists_top_level_nested_and_degraded",
+          "line": 205
+        },
+        {
+          "name": "blockquotes_and_callout_panels",
+          "line": 228
+        },
+        {
+          "name": "fenced_code_with_language_and_rules",
+          "line": 265
+        },
+        {
+          "name": "a_simple_table_has_a_header_row",
+          "line": 293
+        },
+        {
+          "name": "complex_tables_marks_links_code_empty_ragged_and_escaped_pipes",
+          "line": 305
+        },
+        {
+          "name": "tables_without_outer_pipes_and_br_in_cells",
+          "line": 359
+        },
+        {
+          "name": "tables_nested_where_adf_forbids_them_degrade_to_rows",
+          "line": 373
+        },
+        {
+          "name": "emoji_and_mentions_pass_through_as_text",
+          "line": 385
+        },
+        {
+          "name": "a_realistic_issue_description_round_trips_through_the_validator",
+          "line": 393
+        },
+        {
+          "name": "pathological_inline_input_stays_fast",
+          "line": 449
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 10
+        },
+        {
+          "macro": "assert_eq",
+          "line": 63
+        },
+        {
+          "macro": "assert_eq",
+          "line": 64
+        },
+        {
+          "macro": "assert_eq",
+          "line": 71
+        },
+        {
+          "macro": "assert_eq",
+          "line": 89
+        },
+        {
+          "macro": "assert_eq",
+          "line": 103
+        },
+        {
+          "macro": "assert_eq",
+          "line": 125
+        },
+        {
+          "macro": "assert_eq",
+          "line": 136
+        },
+        {
+          "macro": "assert_eq",
+          "line": 146
+        },
+        {
+          "macro": "assert_eq",
+          "line": 157
+        },
+        {
+          "macro": "assert_eq",
+          "line": 169
+        },
+        {
+          "macro": "assert_eq",
+          "line": 196
+        },
+        {
+          "macro": "assert_eq",
+          "line": 207
+        },
+        {
+          "macro": "assert_eq",
+          "line": 219
+        },
+        {
+          "macro": "assert_eq",
+          "line": 230
+        },
+        {
+          "macro": "assert_eq",
+          "line": 246
+        },
+        {
+          "macro": "assert_eq",
+          "line": 256
+        },
+        {
+          "macro": "assert_eq",
+          "line": 267
+        },
+        {
+          "macro": "assert_eq",
+          "line": 279
+        },
+        {
+          "macro": "assert_eq",
+          "line": 284
+        },
+        {
+          "macro": "assert_eq",
+          "line": 295
+        },
+        {
+          "macro": "assert_eq",
+          "line": 316
+        },
+        {
+          "macro": "assert_eq",
+          "line": 317
+        },
+        {
+          "macro": "assert_eq",
+          "line": 352
+        },
+        {
+          "macro": "assert_eq",
+          "line": 356
+        },
+        {
+          "macro": "assert_eq",
+          "line": 361
+        },
+        {
+          "macro": "assert_eq",
+          "line": 375
+        },
+        {
+          "macro": "assert_eq",
+          "line": 387
+        },
+        {
+          "macro": "assert_eq",
+          "line": 426
+        },
+        {
+          "macro": "assert_eq",
+          "line": 440
+        },
+        {
+          "macro": "assert_eq",
+          "line": 463
+        },
+        {
+          "macro": "assert_eq",
+          "line": 467
+        },
+        {
+          "macro": "assert_eq",
+          "line": 471
+        },
+        {
+          "macro": "assert",
+          "line": 472
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "sha256": "11ece42e3a9d0c52da5b82e8c2de0d84a08ad94acf5a941597139050e8ef62df",
+      "lines": 274,
+      "functions": [
+        {
+          "name": "st",
+          "line": 6,
+          "visibility": "private"
+        },
+        {
+          "name": "code",
+          "line": 12,
+          "visibility": "private"
+        },
+        {
+          "name": "empty_input_is_an_empty_body",
+          "line": 25,
+          "visibility": "private"
+        },
+        {
+          "name": "headings_paragraphs_and_hard_breaks",
+          "line": 31,
+          "visibility": "private"
+        },
+        {
+          "name": "inline_marks_links_and_escaping",
+          "line": 39,
+          "visibility": "private"
+        },
+        {
+          "name": "nested_ordered_and_loose_lists_keep_text_inline_in_li",
+          "line": 60,
+          "visibility": "private"
+        },
+        {
+          "name": "task_lists_are_native_and_nest",
+          "line": 72,
+          "visibility": "private"
+        },
+        {
+          "name": "blockquotes_and_callout_panels",
+          "line": 90,
+          "visibility": "private"
+        },
+        {
+          "name": "code_macros_with_language_and_cdata_terminators",
+          "line": 115,
+          "visibility": "private"
+        },
+        {
+          "name": "rules",
+          "line": 140,
+          "visibility": "private"
+        },
+        {
+          "name": "a_simple_table_has_a_th_header_row",
+          "line": 145,
+          "visibility": "private"
+        },
+        {
+          "name": "complex_tables_marks_links_code_empty_ragged_escaped",
+          "line": 153,
+          "visibility": "private"
+        },
+        {
+          "name": "tables_nest_inside_lists_and_quotes_in_storage",
+          "line": 205,
+          "visibility": "private"
+        },
+        {
+          "name": "control_characters_and_emoji",
+          "line": 214,
+          "visibility": "private"
+        },
+        {
+          "name": "a_realistic_test_case_document_has_the_expected_outline",
+          "line": 222,
+          "visibility": "private"
+        },
+        {
+          "name": "pathological_input_stays_fast_and_valid",
+          "line": 264,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "empty_input_is_an_empty_body",
+          "line": 24
+        },
+        {
+          "name": "headings_paragraphs_and_hard_breaks",
+          "line": 30
+        },
+        {
+          "name": "inline_marks_links_and_escaping",
+          "line": 38
+        },
+        {
+          "name": "nested_ordered_and_loose_lists_keep_text_inline_in_li",
+          "line": 59
+        },
+        {
+          "name": "task_lists_are_native_and_nest",
+          "line": 71
+        },
+        {
+          "name": "blockquotes_and_callout_panels",
+          "line": 89
+        },
+        {
+          "name": "code_macros_with_language_and_cdata_terminators",
+          "line": 114
+        },
+        {
+          "name": "rules",
+          "line": 139
+        },
+        {
+          "name": "a_simple_table_has_a_th_header_row",
+          "line": 144
+        },
+        {
+          "name": "complex_tables_marks_links_code_empty_ragged_escaped",
+          "line": 152
+        },
+        {
+          "name": "tables_nest_inside_lists_and_quotes_in_storage",
+          "line": 204
+        },
+        {
+          "name": "control_characters_and_emoji",
+          "line": 213
+        },
+        {
+          "name": "a_realistic_test_case_document_has_the_expected_outline",
+          "line": 221
+        },
+        {
+          "name": "pathological_input_stays_fast_and_valid",
+          "line": 263
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 9
+        },
+        {
+          "macro": "assert_eq",
+          "line": 26
+        },
+        {
+          "macro": "assert_eq",
+          "line": 27
+        },
+        {
+          "macro": "assert_eq",
+          "line": 32
+        },
+        {
+          "macro": "assert_eq",
+          "line": 40
+        },
+        {
+          "macro": "assert_eq",
+          "line": 46
+        },
+        {
+          "macro": "assert_eq",
+          "line": 53
+        },
+        {
+          "macro": "assert_eq",
+          "line": 61
+        },
+        {
+          "macro": "assert_eq",
+          "line": 65
+        },
+        {
+          "macro": "assert_eq",
+          "line": 73
+        },
+        {
+          "macro": "assert_eq",
+          "line": 83
+        },
+        {
+          "macro": "assert_eq",
+          "line": 91
+        },
+        {
+          "macro": "assert_eq",
+          "line": 103
+        },
+        {
+          "macro": "assert_eq",
+          "line": 116
+        },
+        {
+          "macro": "assert_eq",
+          "line": 120
+        },
+        {
+          "macro": "assert_eq",
+          "line": 122
+        },
+        {
+          "macro": "assert_eq",
+          "line": 128
+        },
+        {
+          "macro": "assert_eq",
+          "line": 135
+        },
+        {
+          "macro": "assert_eq",
+          "line": 136
+        },
+        {
+          "macro": "assert_eq",
+          "line": 141
+        },
+        {
+          "macro": "assert_eq",
+          "line": 146
+        },
+        {
+          "macro": "assert_eq",
+          "line": 200
+        },
+        {
+          "macro": "assert_eq",
+          "line": 201
+        },
+        {
+          "macro": "assert_eq",
+          "line": 207
+        },
+        {
+          "macro": "assert_eq",
+          "line": 215
+        },
+        {
+          "macro": "assert_eq",
+          "line": 247
+        },
+        {
+          "macro": "assert",
+          "line": 273
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "sha256": "5762cc75b4eb962c57a7978cdd0e3ff797c04b1343a4b845f43121d196df5b54",
+      "lines": 1317,
+      "functions": [
+        {
+          "name": "put",
+          "line": 31,
+          "visibility": "private"
+        },
+        {
+          "name": "get",
+          "line": 35,
+          "visibility": "private"
+        },
+        {
+          "name": "delete",
+          "line": 38,
+          "visibility": "private"
+        },
+        {
+          "name": "issues",
+          "line": 51,
+          "visibility": "private"
+        },
+        {
+          "name": "secrets",
+          "line": 54,
+          "visibility": "private"
+        },
+        {
+          "name": "call",
+          "line": 76,
+          "visibility": "private"
+        },
+        {
+          "name": "secret",
+          "line": 93,
+          "visibility": "private"
+        },
+        {
+          "name": "token_ref",
+          "line": 100,
+          "visibility": "private"
+        },
+        {
+          "name": "create",
+          "line": 104,
+          "visibility": "private"
+        },
+        {
+          "name": "jira",
+          "line": 113,
+          "visibility": "private"
+        },
+        {
+          "name": "linear",
+          "line": 122,
+          "visibility": "private"
+        },
+        {
+          "name": "app",
+          "line": 132,
+          "visibility": "private"
+        },
+        {
+          "name": "account_routes",
+          "line": 186,
+          "visibility": "private"
+        },
+        {
+          "name": "nobody_but_the_owner_can_use_an_account_on_any_route",
+          "line": 259,
+          "visibility": "private"
+        },
+        {
+          "name": "an_unknown_account_is_404_not_a_leak_or_a_500",
+          "line": 278,
+          "visibility": "private"
+        },
+        {
+          "name": "the_owner_and_root_pass_the_gate",
+          "line": 287,
+          "visibility": "private"
+        },
+        {
+          "name": "listings_only_show_the_callers_own_accounts",
+          "line": 302,
+          "visibility": "private"
+        },
+        {
+          "name": "create_validates_per_provider_and_never_echoes_the_token",
+          "line": 315,
+          "visibility": "private"
+        },
+        {
+          "name": "moving_an_account_to_another_host_needs_a_fresh_token",
+          "line": 355,
+          "visibility": "private"
+        },
+        {
+          "name": "token_expiry_is_kept_cleared_or_set_by_patch",
+          "line": 415,
+          "visibility": "private"
+        },
+        {
+          "name": "delete_removes_the_row_and_its_secret",
+          "line": 452,
+          "visibility": "private"
+        },
+        {
+          "name": "a_missing_keychain_secret_is_a_clear_400",
+          "line": 467,
+          "visibility": "private"
+        },
+        {
+          "name": "a_query_in_the_other_trackers_language_is_refused_locally",
+          "line": 488,
+          "visibility": "private"
+        },
+        {
+          "name": "jira_only_features_answer_400_naming_linear_and_confluence_refuses_its_key",
+          "line": 533,
+          "visibility": "private"
+        },
+        {
+          "name": "write_bodies_are_validated_before_the_account_is_used",
+          "line": 592,
+          "visibility": "private"
+        },
+        {
+          "name": "fake_jira",
+          "line": 678,
+          "visibility": "private"
+        },
+        {
+          "name": "jira_at",
+          "line": 771,
+          "visibility": "private"
+        },
+        {
+          "name": "create_issue_validates_creates_and_verifies_against_jira",
+          "line": 786,
+          "visibility": "private"
+        },
+        {
+          "name": "create_issue_reports_every_createmeta_problem_before_creating",
+          "line": 867,
+          "visibility": "private"
+        },
+        {
+          "name": "create_issue_reports_a_verification_mismatch_without_deleting",
+          "line": 973,
+          "visibility": "private"
+        },
+        {
+          "name": "create_issue_surfaces_an_unreachable_jira_as_502",
+          "line": 1022,
+          "visibility": "private"
+        },
+        {
+          "name": "fake_confluence",
+          "line": 1056,
+          "visibility": "private"
+        },
+        {
+          "name": "check_names",
+          "line": 1124,
+          "visibility": "private"
+        },
+        {
+          "name": "confluence_page_and_comment_writes_are_verified",
+          "line": 1135,
+          "visibility": "private"
+        },
+        {
+          "name": "confluence_write_mismatches_are_reported_not_undone",
+          "line": 1219,
+          "visibility": "private"
+        },
+        {
+          "name": "malformed_body_html_is_refused_before_anything_is_sent",
+          "line": 1272,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "nobody_but_the_owner_can_use_an_account_on_any_route",
+          "line": 258
+        },
+        {
+          "name": "an_unknown_account_is_404_not_a_leak_or_a_500",
+          "line": 277
+        },
+        {
+          "name": "the_owner_and_root_pass_the_gate",
+          "line": 286
+        },
+        {
+          "name": "listings_only_show_the_callers_own_accounts",
+          "line": 301
+        },
+        {
+          "name": "create_validates_per_provider_and_never_echoes_the_token",
+          "line": 314
+        },
+        {
+          "name": "moving_an_account_to_another_host_needs_a_fresh_token",
+          "line": 354
+        },
+        {
+          "name": "token_expiry_is_kept_cleared_or_set_by_patch",
+          "line": 414
+        },
+        {
+          "name": "delete_removes_the_row_and_its_secret",
+          "line": 451
+        },
+        {
+          "name": "a_missing_keychain_secret_is_a_clear_400",
+          "line": 466
+        },
+        {
+          "name": "a_query_in_the_other_trackers_language_is_refused_locally",
+          "line": 487
+        },
+        {
+          "name": "jira_only_features_answer_400_naming_linear_and_confluence_refuses_its_key",
+          "line": 532
+        },
+        {
+          "name": "write_bodies_are_validated_before_the_account_is_used",
+          "line": 591
+        },
+        {
+          "name": "create_issue_validates_creates_and_verifies_against_jira",
+          "line": 785
+        },
+        {
+          "name": "create_issue_reports_every_createmeta_problem_before_creating",
+          "line": 866
+        },
+        {
+          "name": "create_issue_reports_a_verification_mismatch_without_deleting",
+          "line": 972
+        },
+        {
+          "name": "create_issue_surfaces_an_unreachable_jira_as_502",
+          "line": 1021
+        },
+        {
+          "name": "confluence_page_and_comment_writes_are_verified",
+          "line": 1134
+        },
+        {
+          "name": "confluence_write_mismatches_are_reported_not_undone",
+          "line": 1218
+        },
+        {
+          "name": "malformed_body_html_is_refused_before_anything_is_sent",
+          "line": 1271
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 109
+        },
+        {
+          "macro": "assert",
+          "line": 110
+        },
+        {
+          "macro": "assert_eq",
+          "line": 267
+        },
+        {
+          "macro": "assert_eq",
+          "line": 268
+        },
+        {
+          "macro": "assert_eq",
+          "line": 271
+        },
+        {
+          "macro": "assert_eq",
+          "line": 273
+        },
+        {
+          "macro": "assert_eq",
+          "line": 274
+        },
+        {
+          "macro": "assert_eq",
+          "line": 282
+        },
+        {
+          "macro": "assert_eq",
+          "line": 297
+        },
+        {
+          "macro": "assert_eq",
+          "line": 308
+        },
+        {
+          "macro": "assert_eq",
+          "line": 309
+        },
+        {
+          "macro": "assert_eq",
+          "line": 310
+        },
+        {
+          "macro": "assert_eq",
+          "line": 311
+        },
+        {
+          "macro": "assert_eq",
+          "line": 323
+        },
+        {
+          "macro": "assert",
+          "line": 325
+        },
+        {
+          "macro": "assert_eq",
+          "line": 332
+        },
+        {
+          "macro": "assert_eq",
+          "line": 333
+        },
+        {
+          "macro": "assert_eq",
+          "line": 334
+        },
+        {
+          "macro": "assert",
+          "line": 336
+        },
+        {
+          "macro": "assert_eq",
+          "line": 337
+        },
+        {
+          "macro": "assert",
+          "line": 338
+        },
+        {
+          "macro": "assert_eq",
+          "line": 351
+        },
+        {
+          "macro": "assert_eq",
+          "line": 377
+        },
+        {
+          "macro": "assert_eq",
+          "line": 378
+        },
+        {
+          "macro": "assert_eq",
+          "line": 389
+        },
+        {
+          "macro": "assert_eq",
+          "line": 390
+        },
+        {
+          "macro": "assert_eq",
+          "line": 391
+        },
+        {
+          "macro": "assert_eq",
+          "line": 392
+        },
+        {
+          "macro": "assert_eq",
+          "line": 403
+        },
+        {
+          "macro": "assert_ne",
+          "line": 405
+        },
+        {
+          "macro": "assert_eq",
+          "line": 406
+        },
+        {
+          "macro": "assert_eq",
+          "line": 407
+        },
+        {
+          "macro": "assert",
+          "line": 429
+        },
+        {
+          "macro": "assert",
+          "line": 444
+        },
+        {
+          "macro": "assert_eq",
+          "line": 460
+        },
+        {
+          "macro": "assert_eq",
+          "line": 461
+        },
+        {
+          "macro": "assert",
+          "line": 463
+        },
+        {
+          "macro": "assert_eq",
+          "line": 476
+        },
+        {
+          "macro": "assert",
+          "line": 477
+        },
+        {
+          "macro": "assert_eq",
+          "line": 502
+        },
+        {
+          "macro": "assert",
+          "line": 503
+        },
+        {
+          "macro": "assert_eq",
+          "line": 517
+        },
+        {
+          "macro": "assert",
+          "line": 518
+        },
+        {
+          "macro": "assert_eq",
+          "line": 528
+        },
+        {
+          "macro": "assert",
+          "line": 529
+        },
+        {
+          "macro": "assert_eq",
+          "line": 576
+        },
+        {
+          "macro": "assert",
+          "line": 577
+        },
+        {
+          "macro": "assert_eq",
+          "line": 587
+        },
+        {
+          "macro": "assert_eq",
+          "line": 588
+        },
+        {
+          "macro": "assert_eq",
+          "line": 654
+        },
+        {
+          "macro": "assert",
+          "line": 655
+        },
+        {
+          "macro": "assert_eq",
+          "line": 663
+        },
+        {
+          "macro": "assert_eq",
+          "line": 802
+        },
+        {
+          "macro": "assert_eq",
+          "line": 803
+        },
+        {
+          "macro": "assert_eq",
+          "line": 804
+        },
+        {
+          "macro": "assert_eq",
+          "line": 806
+        },
+        {
+          "macro": "assert_eq",
+          "line": 813
+        },
+        {
+          "macro": "assert",
+          "line": 827
+        },
+        {
+          "macro": "assert_eq",
+          "line": 844
+        },
+        {
+          "macro": "assert_eq",
+          "line": 845
+        },
+        {
+          "macro": "assert_eq",
+          "line": 846
+        },
+        {
+          "macro": "assert_eq",
+          "line": 847
+        },
+        {
+          "macro": "assert_eq",
+          "line": 848
+        },
+        {
+          "macro": "assert_eq",
+          "line": 849
+        },
+        {
+          "macro": "assert_eq",
+          "line": 856
+        },
+        {
+          "macro": "assert_eq",
+          "line": 858
+        },
+        {
+          "macro": "assert_eq",
+          "line": 859
+        },
+        {
+          "macro": "assert_eq",
+          "line": 863
+        },
+        {
+          "macro": "assert_eq",
+          "line": 882
+        },
+        {
+          "macro": "assert",
+          "line": 883
+        },
+        {
+          "macro": "assert_eq",
+          "line": 897
+        },
+        {
+          "macro": "assert",
+          "line": 898
+        },
+        {
+          "macro": "assert_eq",
+          "line": 917
+        },
+        {
+          "macro": "assert",
+          "line": 927
+        },
+        {
+          "macro": "assert",
+          "line": 929
+        },
+        {
+          "macro": "assert_eq",
+          "line": 942
+        },
+        {
+          "macro": "assert",
+          "line": 943
+        },
+        {
+          "macro": "assert_eq",
+          "line": 961
+        },
+        {
+          "macro": "assert",
+          "line": 962
+        },
+        {
+          "macro": "assert",
+          "line": 967
+        },
+        {
+          "macro": "assert",
+          "line": 969
+        },
+        {
+          "macro": "assert_eq",
+          "line": 990
+        },
+        {
+          "macro": "assert_eq",
+          "line": 991
+        },
+        {
+          "macro": "assert_eq",
+          "line": 993
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1002
+        },
+        {
+          "macro": "assert",
+          "line": 1007
+        },
+        {
+          "macro": "assert",
+          "line": 1012
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1036
+        },
+        {
+          "macro": "assert",
+          "line": 1037
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1151
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1153
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1155
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1156
+        },
+        {
+          "macro": "assert",
+          "line": 1168
+        },
+        {
+          "macro": "assert",
+          "line": 1175
+        },
+        {
+          "macro": "assert",
+          "line": 1179
+        },
+        {
+          "macro": "assert",
+          "line": 1183
+        },
+        {
+          "macro": "assert",
+          "line": 1184
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1194
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1196
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1197
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1201
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1211
+        },
+        {
+          "macro": "assert",
+          "line": 1212
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1214
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1215
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1232
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1234
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1248
+        },
+        {
+          "macro": "assert",
+          "line": 1249
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1256
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1267
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1268
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1289
+        },
+        {
+          "macro": "assert",
+          "line": 1290
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1309
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1310
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1312
+        },
+        {
+          "macro": "assert_eq",
+          "line": 1313
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/issues.rs",
+      "sha256": "38a3b5d8af96f12182c134d59b2f3ea71feebe5c077e6da3feb8b09747c9f841",
+      "lines": 272,
+      "functions": [
+        {
+          "name": "listable",
+          "line": 32,
+          "visibility": "private"
+        },
+        {
+          "name": "row_to_account",
+          "line": 41,
+          "visibility": "private"
+        },
+        {
+          "name": "new",
+          "line": 62,
+          "visibility": "pub"
+        },
+        {
+          "name": "create_account",
+          "line": 66,
+          "visibility": "pub"
+        },
+        {
+          "name": "get_account",
+          "line": 88,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_accounts",
+          "line": 97,
+          "visibility": "pub"
+        },
+        {
+          "name": "list_all_accounts",
+          "line": 109,
+          "visibility": "pub"
+        },
+        {
+          "name": "delete_account",
+          "line": 116,
+          "visibility": "pub"
+        },
+        {
+          "name": "update_account",
+          "line": 132,
+          "visibility": "pub"
+        },
+        {
+          "name": "mem_pool",
+          "line": 161,
+          "visibility": "private"
+        },
+        {
+          "name": "seed_user",
+          "line": 174,
+          "visibility": "private"
+        },
+        {
+          "name": "issue_token_expiry_round_trips",
+          "line": 194,
+          "visibility": "private"
+        },
+        {
+          "name": "linear_accounts_store_alongside_jira_ones",
+          "line": 249,
+          "visibility": "private"
+        }
+      ],
+      "tests": [
+        {
+          "name": "issue_token_expiry_round_trips",
+          "line": 193
+        },
+        {
+          "name": "linear_accounts_store_alongside_jira_ones",
+          "line": 248
+        }
+      ],
+      "lexical_assertion_candidates": [
+        {
+          "macro": "assert_eq",
+          "line": 212
+        },
+        {
+          "macro": "assert_eq",
+          "line": 226
+        },
+        {
+          "macro": "assert_eq",
+          "line": 241
+        },
+        {
+          "macro": "assert_eq",
+          "line": 244
+        },
+        {
+          "macro": "assert_eq",
+          "line": 245
+        },
+        {
+          "macro": "assert_eq",
+          "line": 266
+        },
+        {
+          "macro": "assert_eq",
+          "line": 268
+        },
+        {
+          "macro": "assert_eq",
+          "line": 269
+        },
+        {
+          "macro": "assert_eq",
+          "line": 270
+        }
+      ]
+    }
+  ]
+}

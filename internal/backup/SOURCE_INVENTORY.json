@@ -1,0 +1,105 @@
+{
+  "status": "inventory_only_no_implementation_claim",
+  "sources": [
+    {
+      "path": "crates/otto-server/src/routes/backup.rs",
+      "sha256": "52d071f39a651a56b800c0520b66b33e14477ec95dfa3fad6b94d54915df2979",
+      "lines": 542,
+      "source_cases": [
+        "secret_key_filter",
+        "scrub_removes_secret_keys_and_redacts_values"
+      ]
+    },
+    {
+      "path": "crates/otto-server/src/routes/backup_git.rs",
+      "sha256": "0cae2176dcf16af023854f1eff4650379e0c07c402995609355a767c4f49edc6",
+      "lines": 1175,
+      "source_cases": [
+        "export_is_stable_preserves_unrelated_and_round_trips",
+        "stale_preview_and_edited_managed_files_are_rejected",
+        "commit_only_snapshot_preserves_unrelated_staging",
+        "symlink_destination_and_parent_traversal_are_rejected",
+        "remote_sync_fast_forwards_and_refuses_divergence",
+        "removed_owned_files_commit_but_unlisted_files_survive",
+        "head_change_invalidates_export_and_commit",
+        "registered_vault_git_export_does_not_capture_itself",
+        "malformed_manifest_returns_an_error_instead_of_panicking",
+        "git_attributes_cannot_transform_snapshot_bytes"
+      ]
+    },
+    {
+      "path": "crates/otto-server/src/routes/backup_git/files.rs",
+      "sha256": "2a2bb8b5c37396e5cf47c67ae181e72e8eb2a19d9f8ca8fdbc8f02395293a7a6",
+      "lines": 163,
+      "source_cases": [
+        "anchored_parent_does_not_follow_a_replacement_symlink",
+        "stale_leaf_and_oversized_files_are_rejected"
+      ]
+    },
+    {
+      "path": "crates/otto-server/src/routes/connection_export.rs",
+      "sha256": "fb80469a4cc407f98b3ab05f9e61873404ab4d9d53d730fa1f6382ffe19fb2ef",
+      "lines": 177,
+      "source_cases": [
+        "selected_workspaces_include_globals_but_never_other_workspaces",
+        "password_export_is_explicit_and_unknown_options_rejected"
+      ]
+    },
+    {
+      "path": "crates/otto-server/src/state_archive.rs",
+      "sha256": "6517851275fa189f095b27a64d02aa6727849d2ad044ea0cc725f862a5d707f4",
+      "lines": 971,
+      "source_cases": [
+        "staged_files_are_renamed_into_place_without_replacing"
+      ]
+    },
+    {
+      "path": "crates/otto-server/src/state_archive/schema.rs",
+      "sha256": "03209f3df5ef48f50587b1f9f9c99f02b778dde0c2c95fac54cd823bfe3ec8a8",
+      "lines": 793,
+      "source_cases": []
+    },
+    {
+      "path": "crates/otto-server/src/state_archive/files.rs",
+      "sha256": "b94dc308bf9b0cf6f31bae7c5618a345329caa303681cb74ed0e5f67cd84ac1c",
+      "lines": 502,
+      "source_cases": []
+    },
+    {
+      "path": "crates/otto-server/src/state_archive/tests.rs",
+      "sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "lines": 575,
+      "source_cases": [
+        "cross_profile_rows_restore_with_real_constraints_and_inert_runtime",
+        "preview_binding_ignores_unrelated_rows_but_changes_on_import_conflict",
+        "invalid_foreign_keys_roll_back_every_insert_and_permissions_are_rejected",
+        "credentials_are_removed_by_structure_and_declared_secret_names",
+        "assets_are_exclusive_and_symlinks_cannot_redirect_publish_or_rollback",
+        "partial_publication_is_removed_and_manifest_rejects_unsafe_assets",
+        "design_blobs_are_archived_best_effort_and_restore_by_hash",
+        "imported_terminal_history_keeps_its_status",
+        "export_drops_secret_settings_hashes_and_tokens_portable_or_not",
+        "exported_rows_follow_the_primary_key",
+        "mcp_profiles_restore_onto_a_fresh_install_with_their_default"
+      ]
+    },
+    {
+      "path": "crates/otto-connections/src/conn_export.rs",
+      "sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "lines": 894,
+      "source_cases": [
+        "json_preserves_all_kinds_and_advanced_fields_but_default_never_leaks_credentials",
+        "explicit_json_and_csv_preserve_password_and_json_cells_losslessly",
+        "workbench_xml_is_parseable_and_password_goes_only_in_opt_in_sidecar",
+        "nosqlbooster_uri_keeps_replica_topology_and_encodes_password",
+        "dbeaver_csv_round_trips_quotes_newlines_passwords_and_driver_specific_uri",
+        "redisinsight_native_json_carries_auth_tls_and_db_without_secrets_by_default",
+        "native_skips_incompatible_kinds_and_unsupported_transport_explicitly",
+        "native_database_alias_tls_shorthand_and_ipv6_preserve_effective_config",
+        "native_uri_list_uses_documented_comments_and_csv_never_changes_formula_like_passwords",
+        "mongo_uri_precedence_and_discrete_auth_options_match_runtime",
+        "opaque_markers_never_export_and_inline_private_keys_require_opt_in"
+      ]
+    }
+  ]
+}

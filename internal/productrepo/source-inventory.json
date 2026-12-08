@@ -1,0 +1,1445 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "files": [
+    {
+      "source": "crates/otto-state/src/product.rs",
+      "sha256": "4b400f4370f3f4838fc011856408ca6cac989b82744bc9010ac6559dc086f33b",
+      "models": [
+        {
+          "name": "ProductStory",
+          "line": 21,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "workspace_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "source_kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "account_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "source_key",
+              "rust_type": "String"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "url",
+              "rust_type": "String"
+            },
+            {
+              "name": "issue_type",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "stage",
+              "rust_type": "String"
+            },
+            {
+              "name": "cwd",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "watch_enabled",
+              "rust_type": "bool"
+            },
+            {
+              "name": "watch_cadence_min",
+              "rust_type": "i64"
+            },
+            {
+              "name": "watch_cursor",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "confluence_tests_page_id",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "confluence_tests_url",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "tags",
+              "rust_type": "String"
+            },
+            {
+              "name": "parent_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "tree_kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "folder",
+              "rust_type": "String"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            },
+            {
+              "name": "updated_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "ProductStoryVersion",
+          "line": 54,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "version_no",
+              "rust_type": "i64"
+            },
+            {
+              "name": "kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "body_md",
+              "rust_type": "String"
+            },
+            {
+              "name": "raw_json",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "change_notes",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "SwarmStoryLink",
+          "line": 71,
+          "fields": [
+            {
+              "name": "project_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "swarm_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "project_name",
+              "rust_type": "String"
+            }
+          ]
+        },
+        {
+          "name": "ProductAnalysis",
+          "line": 78,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "source_version_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "status",
+              "rust_type": "String"
+            },
+            {
+              "name": "summary",
+              "rust_type": "String"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            },
+            {
+              "name": "finished_at",
+              "rust_type": "Option<DateTime<Utc>>"
+            }
+          ]
+        },
+        {
+          "name": "ProductAnalysisAgent",
+          "line": 90,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "analysis_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "name",
+              "rust_type": "String"
+            },
+            {
+              "name": "skill",
+              "rust_type": "String"
+            },
+            {
+              "name": "provider",
+              "rust_type": "String"
+            },
+            {
+              "name": "model",
+              "rust_type": "String"
+            },
+            {
+              "name": "status",
+              "rust_type": "String"
+            },
+            {
+              "name": "findings_json",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "error",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "session_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "started_at",
+              "rust_type": "Option<DateTime<Utc>>"
+            },
+            {
+              "name": "finished_at",
+              "rust_type": "Option<DateTime<Utc>>"
+            },
+            {
+              "name": "resume_count",
+              "rust_type": "i64"
+            }
+          ]
+        },
+        {
+          "name": "ProductQuestion",
+          "line": 111,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "analysis_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "text",
+              "rust_type": "String"
+            },
+            {
+              "name": "rationale",
+              "rust_type": "String"
+            },
+            {
+              "name": "category",
+              "rust_type": "String"
+            },
+            {
+              "name": "status",
+              "rust_type": "String"
+            },
+            {
+              "name": "answer",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "posted_ref",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            },
+            {
+              "name": "updated_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "ProductNote",
+          "line": 127,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "section",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "body",
+              "rust_type": "String"
+            },
+            {
+              "name": "author_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            },
+            {
+              "name": "updated_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "ProductEvent",
+          "line": 138,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "section",
+              "rust_type": "String"
+            },
+            {
+              "name": "kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "summary",
+              "rust_type": "String"
+            },
+            {
+              "name": "actor_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "meta_json",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "ProductTestcaseRun",
+          "line": 150,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "status",
+              "rust_type": "String"
+            },
+            {
+              "name": "confluence_page_id",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "confluence_url",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "ProductTestcase",
+          "line": 161,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "run_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "category",
+              "rust_type": "String"
+            },
+            {
+              "name": "priority",
+              "rust_type": "String"
+            },
+            {
+              "name": "steps_json",
+              "rust_type": "String"
+            },
+            {
+              "name": "status",
+              "rust_type": "String"
+            },
+            {
+              "name": "review_note",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "order_idx",
+              "rust_type": "i64"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            },
+            {
+              "name": "updated_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "ProductLearning",
+          "line": 177,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "workspace_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "body",
+              "rust_type": "String"
+            },
+            {
+              "name": "tags",
+              "rust_type": "String"
+            },
+            {
+              "name": "refs_json",
+              "rust_type": "String"
+            },
+            {
+              "name": "source_story_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "active",
+              "rust_type": "bool"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            },
+            {
+              "name": "updated_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "NewStory",
+          "line": 196,
+          "fields": [
+            {
+              "name": "workspace_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "source_kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "account_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "source_key",
+              "rust_type": "String"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "url",
+              "rust_type": "String"
+            },
+            {
+              "name": "issue_type",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "stage",
+              "rust_type": "String"
+            },
+            {
+              "name": "cwd",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "parent_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "tree_kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "folder",
+              "rust_type": "String"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            }
+          ]
+        },
+        {
+          "name": "StoryPatch",
+          "line": 215,
+          "fields": [
+            {
+              "name": "title",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "url",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "issue_type",
+              "rust_type": "Option<Option<String>>"
+            },
+            {
+              "name": "stage",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "cwd",
+              "rust_type": "Option<Option<String>>"
+            },
+            {
+              "name": "watch_enabled",
+              "rust_type": "Option<bool>"
+            },
+            {
+              "name": "watch_cadence_min",
+              "rust_type": "Option<i64>"
+            },
+            {
+              "name": "confluence_tests_page_id",
+              "rust_type": "Option<Option<String>>"
+            },
+            {
+              "name": "confluence_tests_url",
+              "rust_type": "Option<Option<String>>"
+            },
+            {
+              "name": "source_kind",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "account_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "source_key",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "tags",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "parent_id",
+              "rust_type": "Option<Option<Id>>"
+            },
+            {
+              "name": "tree_kind",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "folder",
+              "rust_type": "Option<String>"
+            }
+          ]
+        },
+        {
+          "name": "NewVersion",
+          "line": 235,
+          "fields": [
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "body_md",
+              "rust_type": "String"
+            },
+            {
+              "name": "raw_json",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "change_notes",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            }
+          ]
+        },
+        {
+          "name": "NewAnalysis",
+          "line": 245,
+          "fields": [
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "source_version_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "status",
+              "rust_type": "String"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            }
+          ]
+        },
+        {
+          "name": "NewAnalysisAgent",
+          "line": 252,
+          "fields": [
+            {
+              "name": "analysis_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "name",
+              "rust_type": "String"
+            },
+            {
+              "name": "skill",
+              "rust_type": "String"
+            },
+            {
+              "name": "provider",
+              "rust_type": "String"
+            },
+            {
+              "name": "model",
+              "rust_type": "String"
+            },
+            {
+              "name": "status",
+              "rust_type": "String"
+            },
+            {
+              "name": "session_id",
+              "rust_type": "Option<Id>"
+            }
+          ]
+        },
+        {
+          "name": "NewQuestion",
+          "line": 262,
+          "fields": [
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "analysis_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "text",
+              "rust_type": "String"
+            },
+            {
+              "name": "rationale",
+              "rust_type": "String"
+            },
+            {
+              "name": "category",
+              "rust_type": "String"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            }
+          ]
+        },
+        {
+          "name": "QuestionPatch",
+          "line": 271,
+          "fields": [
+            {
+              "name": "text",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "rationale",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "category",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "status",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "answer",
+              "rust_type": "Option<Option<String>>"
+            },
+            {
+              "name": "posted_ref",
+              "rust_type": "Option<Option<String>>"
+            }
+          ]
+        },
+        {
+          "name": "NewNote",
+          "line": 280,
+          "fields": [
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "section",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "body",
+              "rust_type": "String"
+            },
+            {
+              "name": "author_id",
+              "rust_type": "Id"
+            }
+          ]
+        },
+        {
+          "name": "NewEvent",
+          "line": 287,
+          "fields": [
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "section",
+              "rust_type": "String"
+            },
+            {
+              "name": "kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "summary",
+              "rust_type": "String"
+            },
+            {
+              "name": "actor_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "meta_json",
+              "rust_type": "Option<String>"
+            }
+          ]
+        },
+        {
+          "name": "NewTestcase",
+          "line": 296,
+          "fields": [
+            {
+              "name": "run_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "category",
+              "rust_type": "String"
+            },
+            {
+              "name": "priority",
+              "rust_type": "String"
+            },
+            {
+              "name": "steps_json",
+              "rust_type": "String"
+            },
+            {
+              "name": "order_idx",
+              "rust_type": "i64"
+            }
+          ]
+        },
+        {
+          "name": "TestcasePatch",
+          "line": 306,
+          "fields": [
+            {
+              "name": "title",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "category",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "priority",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "steps_json",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "status",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "review_note",
+              "rust_type": "Option<Option<String>>"
+            },
+            {
+              "name": "order_idx",
+              "rust_type": "Option<i64>"
+            }
+          ]
+        },
+        {
+          "name": "NewLearning",
+          "line": 316,
+          "fields": [
+            {
+              "name": "workspace_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "kind",
+              "rust_type": "String"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "body",
+              "rust_type": "String"
+            },
+            {
+              "name": "tags",
+              "rust_type": "String"
+            },
+            {
+              "name": "refs_json",
+              "rust_type": "String"
+            },
+            {
+              "name": "source_story_id",
+              "rust_type": "Option<Id>"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            }
+          ]
+        },
+        {
+          "name": "LearningPatch",
+          "line": 327,
+          "fields": [
+            {
+              "name": "kind",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "title",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "body",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "tags",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "refs_json",
+              "rust_type": "Option<String>"
+            },
+            {
+              "name": "active",
+              "rust_type": "Option<bool>"
+            }
+          ]
+        },
+        {
+          "name": "ProductTranscript",
+          "line": 341,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "body",
+              "rust_type": "String"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "ProductTranscriptSummary",
+          "line": 352,
+          "fields": [
+            {
+              "name": "id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "body_bytes",
+              "rust_type": "i64"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            },
+            {
+              "name": "created_at",
+              "rust_type": "DateTime<Utc>"
+            }
+          ]
+        },
+        {
+          "name": "ProductTranscriptMatch",
+          "line": 368,
+          "fields": [
+            {
+              "name": "summary",
+              "rust_type": "ProductTranscriptSummary"
+            },
+            {
+              "name": "match_count",
+              "rust_type": "usize"
+            }
+          ]
+        },
+        {
+          "name": "NewTranscript",
+          "line": 416,
+          "fields": [
+            {
+              "name": "story_id",
+              "rust_type": "Id"
+            },
+            {
+              "name": "title",
+              "rust_type": "String"
+            },
+            {
+              "name": "body",
+              "rust_type": "String"
+            },
+            {
+              "name": "created_by",
+              "rust_type": "Id"
+            }
+          ]
+        },
+        {
+          "name": "ProductRepo",
+          "line": 607,
+          "fields": []
+        }
+      ],
+      "methods": [
+        {
+          "name": "create_story",
+          "line": 621,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_story",
+          "line": 654,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_stories",
+          "line": 666,
+          "status": "unmapped"
+        },
+        {
+          "name": "update_story",
+          "line": 674,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_children",
+          "line": 744,
+          "status": "unmapped"
+        },
+        {
+          "name": "delete_story",
+          "line": 755,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_watching",
+          "line": 836,
+          "status": "unmapped"
+        },
+        {
+          "name": "add_version",
+          "line": 850,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_versions",
+          "line": 904,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_version",
+          "line": 916,
+          "status": "unmapped"
+        },
+        {
+          "name": "count_versions",
+          "line": 926,
+          "status": "unmapped"
+        },
+        {
+          "name": "synced_page_version",
+          "line": 938,
+          "status": "unmapped"
+        },
+        {
+          "name": "latest_source_version",
+          "line": 956,
+          "status": "unmapped"
+        },
+        {
+          "name": "latest_plan_version",
+          "line": 973,
+          "status": "unmapped"
+        },
+        {
+          "name": "latest_version_of_kind",
+          "line": 989,
+          "status": "unmapped"
+        },
+        {
+          "name": "swarm_link_for_story",
+          "line": 1011,
+          "status": "unmapped"
+        },
+        {
+          "name": "create_analysis",
+          "line": 1031,
+          "status": "unmapped"
+        },
+        {
+          "name": "set_analysis_status",
+          "line": 1051,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_analyses",
+          "line": 1081,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_running_analyses",
+          "line": 1095,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_analysis",
+          "line": 1103,
+          "status": "unmapped"
+        },
+        {
+          "name": "add_analysis_agent",
+          "line": 1112,
+          "status": "unmapped"
+        },
+        {
+          "name": "set_agent_session",
+          "line": 1136,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_analysis_agent",
+          "line": 1146,
+          "status": "unmapped"
+        },
+        {
+          "name": "set_agent_status",
+          "line": 1155,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_analysis_agents",
+          "line": 1189,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_unfinished_agents",
+          "line": 1202,
+          "status": "unmapped"
+        },
+        {
+          "name": "bump_resume_count",
+          "line": 1214,
+          "status": "unmapped"
+        },
+        {
+          "name": "create_question",
+          "line": 1229,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_questions",
+          "line": 1253,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_question",
+          "line": 1263,
+          "status": "unmapped"
+        },
+        {
+          "name": "update_question",
+          "line": 1272,
+          "status": "unmapped"
+        },
+        {
+          "name": "delete_question",
+          "line": 1307,
+          "status": "unmapped"
+        },
+        {
+          "name": "create_note",
+          "line": 1320,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_notes",
+          "line": 1340,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_note",
+          "line": 1350,
+          "status": "unmapped"
+        },
+        {
+          "name": "update_note",
+          "line": 1359,
+          "status": "unmapped"
+        },
+        {
+          "name": "delete_note",
+          "line": 1371,
+          "status": "unmapped"
+        },
+        {
+          "name": "add_event",
+          "line": 1384,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_events",
+          "line": 1411,
+          "status": "unmapped"
+        },
+        {
+          "name": "create_testcase_run",
+          "line": 1440,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_testcase_runs",
+          "line": 1458,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_testcase_run",
+          "line": 1469,
+          "status": "unmapped"
+        },
+        {
+          "name": "set_testcase_run",
+          "line": 1478,
+          "status": "unmapped"
+        },
+        {
+          "name": "add_testcase",
+          "line": 1510,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_testcases",
+          "line": 1535,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_testcases_for_runs",
+          "line": 1551,
+          "status": "unmapped"
+        },
+        {
+          "name": "count_testcases_for_story",
+          "line": 1580,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_testcase",
+          "line": 1589,
+          "status": "unmapped"
+        },
+        {
+          "name": "update_testcase",
+          "line": 1598,
+          "status": "unmapped"
+        },
+        {
+          "name": "approve_run_testcases",
+          "line": 1632,
+          "status": "unmapped"
+        },
+        {
+          "name": "bulk_approve_testcases",
+          "line": 1649,
+          "status": "unmapped"
+        },
+        {
+          "name": "reorder_testcases",
+          "line": 1683,
+          "status": "unmapped"
+        },
+        {
+          "name": "create_learning",
+          "line": 1717,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_learnings",
+          "line": 1746,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_learning",
+          "line": 1761,
+          "status": "unmapped"
+        },
+        {
+          "name": "update_learning",
+          "line": 1770,
+          "status": "unmapped"
+        },
+        {
+          "name": "delete_learning",
+          "line": 1799,
+          "status": "unmapped"
+        },
+        {
+          "name": "create_transcript",
+          "line": 1812,
+          "status": "unmapped"
+        },
+        {
+          "name": "list_transcripts",
+          "line": 1831,
+          "status": "unmapped"
+        },
+        {
+          "name": "transcript_summaries",
+          "line": 1844,
+          "status": "unmapped"
+        },
+        {
+          "name": "search_transcripts",
+          "line": 1883,
+          "status": "unmapped"
+        },
+        {
+          "name": "transcript_story_id",
+          "line": 1946,
+          "status": "unmapped"
+        },
+        {
+          "name": "get_transcript",
+          "line": 1954,
+          "status": "unmapped"
+        },
+        {
+          "name": "delete_transcript",
+          "line": 1963,
+          "status": "unmapped"
+        },
+        {
+          "name": "update_version_body",
+          "line": 1978,
+          "status": "unmapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/product_watch.rs",
+      "sha256": "8c51fe77dec037e43f067c8ec4494ac7f3d7bfa1dd67339f2a17bfc24324afff",
+      "models": [],
+      "methods": [
+        {
+          "name": "commit_watch_reconcile",
+          "line": 7,
+          "status": "unmapped"
+        }
+      ]
+    }
+  ],
+  "scope": "All public Product DAO models/fields and methods inventoried before implementing only actual Run resolver read subset; no Product runtime/HTTP/UI claim."
+}

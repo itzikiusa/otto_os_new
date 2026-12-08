@@ -1,0 +1,39 @@
+{
+  "scope": "Code-only development oracle; no Cargo/native execution by this agent",
+  "source": "crates/otto-brokers/src/decode.rs",
+  "source_sha256": "1c68f87a09ec9280a2497e9281d2a5ea73d33756e3e3c4f90e004b6b003a0289",
+  "mapper_sha256": "ccf7169cd0eb64c3c23baf07c1ff395a755a619c4fe7a85310f119030974a1f8",
+  "oracle_sha256": "6315a42aeae1a6e1c617bd0689ba35efcff5c99405dde292c2db42a00be81b8b",
+  "upstream": "apache-avro =0.22.0, base64 =0.22.1; shared serde_json =1.0.151 preserve_order; hex =0.4.3",
+  "source_original_test": "avro_record_decodes",
+  "source_original_assertions": 2,
+  "requests_sha256": "f370a982490e53d175a0cbdd9d5294019f0c1923eb23361fbc0caa040a68f5c8",
+  "requests": 229,
+  "root_capture": {
+    "rows": 229,
+    "sha256": "b4d7b9f78024b9cfc30d473e68d893b28d861683a5a7a603763a94fbd6e20c2b",
+    "execution_owner": "root",
+    "fixture_errors": 0,
+    "panics": 0
+  },
+  "go_coverage": {
+    "direct_projection": 107,
+    "datum": 115,
+    "schema": 6,
+    "writer_control_accounted_not_encoder": 1,
+    "original_record_assertions": 2,
+    "map_order": "Apache HashMap iteration randomized; map objects compared structurally, deterministic value trees retain exact compact and pretty text"
+  },
+  "supplemental_root_capture": {
+    "rows": 34,
+    "sha256": "816a530329037c7d53004afd1ac0addcd394c8089738767efc8b622354f20287",
+    "requests_sha256": "68958861680272025276ebcb055cd9ae9cd5e656f065df76342bd1ce30478059",
+    "receipt": "reports/local/avro-extra-capture.json",
+    "execution_owner": "root",
+    "fixture_errors": 0,
+    "panics": 0,
+    "go_differential": "all34 unchanged rows, exact errors/consumed bytes/compact/pretty",
+    "schema_controls": 12,
+    "datum_controls": 22
+  }
+}

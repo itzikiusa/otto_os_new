@@ -1,0 +1,156 @@
+{
+  "scope": "read-only inventory of retained finished artifact and root-recorded actual evidence; no VM/process/native/Cargo execution by inventory worker",
+  "helper": {
+    "path": ".cache/rust/sql-ast/debug/otto-sql-ast",
+    "bytes": 70212080,
+    "sha256": "f9377a09df5f521170f4ca95d73ec0261599466eeb2ade830385b1f1f4fc5397",
+    "selection": "fresh sandbox-exec child with fixed apiclient-script argument, never persistent SQL PID"
+  },
+  "current_files": [
+    {
+      "path": ".cache/rust/sql-ast/debug/otto-sql-ast",
+      "sha256": "f9377a09df5f521170f4ca95d73ec0261599466eeb2ade830385b1f1f4fc5397"
+    },
+    {
+      "path": "support/sql-ast/src/apiclient_script.rs",
+      "sha256": "df52efae093065e9aa14550910b184ddd14a3e635d729dd6d83f5c7069935a54"
+    },
+    {
+      "path": "support/sql-ast/src/main.rs",
+      "sha256": "2b90a14a9191cc61d559f0684d9e91e3657d48838e98343d3e76c830aefd54c3"
+    },
+    {
+      "path": "support/sql-ast/Cargo.toml",
+      "sha256": "417432b0356e9ffccb24facab6253d6901af7d725919db4bb1c57d70a89fbf5a"
+    },
+    {
+      "path": "support/sql-ast/Cargo.lock",
+      "sha256": "c8c6b4ef32c8c285d2a4db565a80972e2c090ecf4e59b553cf7fa7a1e5b62bc7"
+    },
+    {
+      "path": "internal/apiclient/scripts/runner.go",
+      "sha256": "de86849ca5c8b8b0cf501ef0d112b24bfc520f461f66da4ec66d17a365d72f60"
+    },
+    {
+      "path": "internal/apiclient/scripts/confined.go",
+      "sha256": "66d824e23f93c615443a8b067bd685198f1a189c4acfe2e11e432fbcee40fa5c"
+    },
+    {
+      "path": "internal/apiclient/scripts/process_unix.go",
+      "sha256": "d4bbe494e0889bff6082514a09b36051879130e536aa02454569abf287d359fc"
+    },
+    {
+      "path": "internal/apiclient/scripts/context.go",
+      "sha256": "59593aeb0ce30079ec522b949027e66e0358646bc6239b876794e3f2365e733d"
+    },
+    {
+      "path": "internal/apiclient/scripts/testdata/source-outcomes.json",
+      "sha256": "7ab8c0c15feaa47e398ca443532651ecaf738e85cf3d2287e370c26130953551"
+    },
+    {
+      "path": "internal/apiclient/testdata/scripts/corpus.json",
+      "sha256": "6d88bd18dab65f8922c6e5fb0261e1daa65a91c709618af875a144249b51cd31"
+    }
+  ],
+  "current_file_scope": "Current bytes, not a historical whole-build attestation; module hash matches candidate-source-provenance. main/Cargo may include later unrelated work, so initial build log is not claimed as exact current full source provenance.",
+  "root_actual_reports": [
+    {
+      "report": "reports/local/script-candidate-source-diff.jsonl",
+      "sha256": "0bfd6b77a2e006d40f1c140ea2f56a816bde5424211156871d5add3d4a43bd59",
+      "test_events": {
+        "pass": 54,
+        "fail": 0,
+        "skip": 0
+      },
+      "packages": [
+        {
+          "Package": "otto/internal/apiclient/scripts",
+          "Action": "pass",
+          "Elapsed": 2.61
+        }
+      ]
+    },
+    {
+      "report": "reports/local/script-confined-kernel-and-source-final.jsonl",
+      "sha256": "d1fc649c3f87c16df3ca8c6c6ae6fb17a31903fa52e6b95d82e5910deb8e9ce3",
+      "test_events": {
+        "pass": 61,
+        "fail": 0,
+        "skip": 0
+      },
+      "packages": [
+        {
+          "Package": "otto/internal/apiclient/scripts",
+          "Action": "pass",
+          "Elapsed": 2.894
+        }
+      ]
+    },
+    {
+      "report": "reports/local/script-single-finite-memory-watchdog.log",
+      "sha256": "432731fed90c07cf0c7e0fe74de49ccf61188ea3e0c91ea64ae8161ec570cffb",
+      "package_elapsed": [
+        "5.681s"
+      ]
+    },
+    {
+      "report": "reports/local/script-real-mixed-stops.log",
+      "sha256": "ff080972e29710917bf094c15c82d22030e3a7fa31d463c89f3939546108ef3d",
+      "package_elapsed": [
+        "11.742s"
+      ]
+    },
+    {
+      "report": "reports/local/script-real-slots.log",
+      "sha256": "b1a7d8dbbe9a2c472eb045a3fa1a6d396ef7658b77b18d4612e7a12eccbcfa91",
+      "package_elapsed": [
+        "1.444s"
+      ]
+    },
+    {
+      "report": "reports/local/script-real-output-cap-corrected.log",
+      "sha256": "c39b22f0c37d9739372c48aa82dbfdb9c4244aa3f70a86ad3428b969de80ac33",
+      "package_elapsed": [
+        "17.598s"
+      ]
+    },
+    {
+      "report": "reports/local/script-real-protocol-corruption.log",
+      "sha256": "9d60957f1bd06fcddc323d63e70857e51b40d03af7a9bb582e18f563f98550a3",
+      "package_elapsed": [
+        "1.400s"
+      ]
+    },
+    {
+      "report": "reports/local/script-owned-inspection-actual.log",
+      "sha256": "f8d1055695fa196eb6db1efdf3c6729f716a714b15284a3102d4d9a088272ae2",
+      "package_elapsed": [
+        "1.395s"
+      ]
+    },
+    {
+      "report": "reports/local/script-owned-mach-corrected-actual-gate.log",
+      "sha256": "d8983966d3f39816eca270d4e3c0143320cc4c61381e0d1fc0ddf6856196bfa8",
+      "package_elapsed": [
+        "1.204s"
+      ]
+    },
+    {
+      "report": "reports/local/script-source-oracle-full.json",
+      "sha256": "e7274e3eb56a4964cc4b6e5d3a5d65b4a798170eaf4c22ea7d65ce6dfb8e285f",
+      "package_elapsed": []
+    },
+    {
+      "report": "reports/local/script-source-oracle-build-provenance.json",
+      "sha256": "e337d4efdbab3a3a113bbf145ac714232aaae58533218a9bf36e8458b08532ec",
+      "package_elapsed": []
+    }
+  ],
+  "remaining": [
+    "supplemental actual-VM Function/constructor/module-loader capability cases separate from frozen53",
+    "direct CPU15s/backstop and best-effort RLIMIT refusal observation not yet executed; source ignored outcomes remain honest optional pending",
+    "actual mounted saved execute/automation script mutation/secret-host binding/variables/history/cancel integration",
+    "packaging absolute helper artifact identity/signing/distribution and source-compatible configuration",
+    "no full nine-process or whole-app resource certificate"
+  ]
+}

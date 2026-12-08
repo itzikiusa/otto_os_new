@@ -1,0 +1,45 @@
+{
+  "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-server/src/eval_score.rs",
+  "source_sha256": "bdb2f7e0f08c0a91102f18b6490115c72a59e9dd865bb3ce52fa939dbdad986f",
+  "source_named_tests": [
+    {
+      "source_name": "cancelled_scoring_kills_command_and_never_starts_lint",
+      "line": 477,
+      "assert_macro_sites": [
+        503,
+        505,
+        506
+      ]
+    },
+    {
+      "source_name": "validation_retry_keeps_the_latest_persisted_human_rating",
+      "line": 510,
+      "assert_macro_sites": [
+        547,
+        549,
+        550,
+        551
+      ]
+    },
+    {
+      "source_name": "errored_or_failed_retry_replaces_previously_passed_review_evidence",
+      "line": 555,
+      "assert_macro_sites": [
+        585,
+        610,
+        612,
+        616
+      ]
+    }
+  ],
+  "core_math_mapping": "../skillscore/source-provenance.json",
+  "runtime_execution": {
+    "status": "root-actual-pass",
+    "receipt": "reports/local/skill-score-actual-private-cancel-no-lint.log",
+    "package_seconds": 3.084,
+    "test_seconds": 1.45,
+    "provenance": "reports/local/skill-score-runtime-inherited-provenance.json",
+    "scope": "Actual owned private Git/shell command cancellation and no later lint; guarded test promoted by rename without edits, as author-attested. Prior service snapshot exactly reconstructed by reversing only approved repo-lookup forwarding. No independent pre-root test-file hash was captured."
+  },
+  "readme": "PARITY.md"
+}

@@ -1,0 +1,79 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_file": "crates/otto-server/tests/unit/run_pr_proof.rs",
+  "source_sha256": "6ba99f043571335ebc33609caec8755aab77e9cf0772fb94909df95a021fb8e2",
+  "source_cases": [
+    {
+      "source_case": "open_pr_rechecks_live_proof_instead_of_cached_run_status",
+      "source_line": 71,
+      "source_function_sha256": "0cc1a50b575b87984a983dd8cba5bc9f78193c20e178b7c675f0411c34a16ccd",
+      "source_static_assert_macros": 2,
+      "implementation": "internal/runwithotto/repository_test.go",
+      "test": "TestSourceRunOpenPRRechecksLiveProofInsteadOfCachedRunStatus",
+      "status": "actual_source_case_passed_pending_independent_review",
+      "verification": "reports/local/run-with-otto-actual-private-git-publication.log"
+    },
+    {
+      "source_case": "open_pr_rejects_changed_worktree_and_changed_commit_without_mutating_either",
+      "source_line": 126,
+      "source_function_sha256": "4d5e5d37cb431f8e61ae8a7a58dd24a153caedd3c6999ce27c82db0cc153619b",
+      "source_static_assert_macros": 12,
+      "implementation": "internal/runwithotto/git_runtime_optin_test.go",
+      "test": "TestSourceOpenPRRejectsChangedWorktreeAndCommitWithoutMutatingEither",
+      "status": "actual_source_case_passed_pending_independent_review",
+      "verification": "reports/local/run-with-otto-actual-private-git-publication.log"
+    },
+    {
+      "source_case": "provisioning_replay_preserves_base_before_worktree_side_effects",
+      "source_line": 246,
+      "source_function_sha256": "315c4dfdc63782d90c57249fe79b5b188b9ce65d5f07aff25c39b09453b34608",
+      "source_static_assert_macros": 9,
+      "implementation": "internal/runwithotto/git_runtime_optin_test.go",
+      "test": "TestSourceProvisioningReplayPreservesBaseBeforeWorktreeSideEffects",
+      "status": "actual_source_case_passed_pending_independent_review",
+      "verification": "reports/local/run-with-otto-actual-private-git-publication.log"
+    },
+    {
+      "source_case": "opening_old_run_pack_applies_its_repositories_configured_policy",
+      "source_line": 315,
+      "source_function_sha256": "8ff363ee0ec07fae528c138aea7d9cd619dfabf35ae70d72b109ffe0b4afc1bf",
+      "source_static_assert_macros": 4,
+      "implementation": "internal/runwithotto/repository_test.go",
+      "test": "TestSourceOpeningOldRunPackAppliesRepositoriesConfiguredPolicy",
+      "status": "actual_source_case_passed_pending_independent_review",
+      "verification": "reports/local/run-with-otto-actual-private-git-publication.log"
+    }
+  ],
+  "private_verification": {
+    "command": "./dev/go test -race -p 2 -json ./internal/runwithotto",
+    "exit_code": 0,
+    "report": "reports/local/runwithotto-private-final-race.jsonl",
+    "sha256": "de385acb891793f9a96bae0cea0021fe38f1bf8dd63201d83606ddb2bcffbbe7",
+    "pass": 6,
+    "fail": 0,
+    "skip": 0,
+    "package_elapsed": 2.242
+  },
+  "scope": "Actual private SQLite and pure behavior only; coordinator external Git fixtures compile-only, no Run engine/HTTP/agent parity claim.",
+  "coordinator_actual_verification": {
+    "report": "reports/local/run-with-otto-actual-private-git-publication.log",
+    "sha256": "5ab44e3cab1eaf6594fee8bd609adc5a60047a299b6285948de176c976479906",
+    "exit_code": 1,
+    "pass": 9,
+    "fail": 1,
+    "source_four_cases": "all passed",
+    "scope": "Both original real Git cases, source detached cancellation and six private tests passed; additional publication fixture failed FK setup before provider, corrected separately and awaiting rerun. Do not treat this report as a passing package."
+  },
+  "corrected_actual_publication": {
+    "report": "reports/local/run-with-otto-actual-private-publication-corrected.log",
+    "sha256": "5bf7545182a5c2f6fde6d84e2985557618fa314294354cc507e1490ef6e469dc",
+    "exit_code": 0,
+    "test": "TestSourceRunPublishesProvenObjectOnceThroughActualBoundProvider",
+    "pass": 1,
+    "fail": 0,
+    "skip": 0,
+    "package_elapsed": 2.06,
+    "test_elapsed": 0.61,
+    "scope": "Coordinator actual private bare Git push and owned GitLab HTTP through shipped provider; all publication assertions retained; no real remote/profile."
+  }
+}

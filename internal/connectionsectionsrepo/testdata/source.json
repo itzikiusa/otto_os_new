@@ -1,0 +1,233 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "certified_complete": false,
+  "scope": "2 direct annotated repository cases /28 assert macro sites. Exact source-to-Go predicate correspondence authored here; independent review and app activation remain separate. Additional HTTP/private SQL/lifecycle assertions are not counted as original source tests.",
+  "source_files": [
+    {
+      "path": "crates/otto-state/src/connection_sections.rs",
+      "sha256": "06cfac596c34c944c6b9f9befba578d12373ab88428f21a6a04f0d932a8e6e39"
+    },
+    {
+      "path": "crates/otto-state/tests/atomic_updates.rs",
+      "sha256": "44105f64badb73f701a358dec8c87d0ae25ed279644b913de846062b185f7db0"
+    },
+    {
+      "path": "crates/otto-core/src/api/connections.rs",
+      "sha256": "6e1f4cd4a85502b9acf651fed60a406a20a82072d21962a2b19a940b4ac32495"
+    },
+    {
+      "path": "crates/otto-core/src/domain.rs",
+      "sha256": "9893269e516c03a9e0d11fc1d8e9d577a0a56bff94802d06c72978d35864fa30"
+    },
+    {
+      "path": "crates/otto-connections/src/http.rs",
+      "sha256": "12cd9dfdb9b9340481435bf6353a8c0d0f3aa6ed60b33af8be1fbbbc7d7f632b"
+    },
+    {
+      "path": "crates/otto-connections/src/service.rs",
+      "sha256": "7704b824bdf9d760e1be47c7c4666fac788284f77974e231aebd3c9b9e1eb5df"
+    },
+    {
+      "path": "crates/otto-server/src/policy.rs",
+      "sha256": "0612425ba11d50ec4d521d07a09a7c50d24364abd97cbb1d6f94b3697c394efc"
+    }
+  ],
+  "cases": [
+    {
+      "source_case": "create_list_reorder_rename_delete",
+      "go_test": "TestSourceCreateListReorderRenameDelete",
+      "assertions": [
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:258",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:61",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:259",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:64",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:260",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:67",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:261",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:70",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:272",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:75",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:273",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:78",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:274",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:81",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:282",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:85",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:283",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:88",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:284",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:92",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:287",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:96",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:290",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:100",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:295",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:107",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:299",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:111",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:301",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:115",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:304",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:119",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:310",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:129",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:311",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:132",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:312",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:135",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/src/connection_sections.rs:313",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:138",
+          "status": "authored_mapped_private_race"
+        }
+      ]
+    },
+    {
+      "source_case": "opposing_section_moves_cannot_both_commit_and_existing_cycles_are_rejected",
+      "go_test": "TestSourceOpposingMovesAndExistingCycles",
+      "assertions": [
+        {
+          "source_ref": "crates/otto-state/tests/atomic_updates.rs:121",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:212",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/tests/atomic_updates.rs:128",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:224",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/tests/atomic_updates.rs:129",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:228",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/tests/atomic_updates.rs:130",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:231",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/tests/atomic_updates.rs:131",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:234",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/tests/atomic_updates.rs:135",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:240",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/tests/atomic_updates.rs:137",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:244",
+          "status": "authored_mapped_private_race"
+        },
+        {
+          "source_ref": "crates/otto-state/tests/atomic_updates.rs:143",
+          "go_ref": "internal/connectionsectionsrepo/repository_test.go:247",
+          "status": "authored_mapped_private_race"
+        }
+      ]
+    }
+  ],
+  "http_routes": [
+    [
+      "GET",
+      "/api/v1/workspaces/{id}/connection-sections"
+    ],
+    [
+      "POST",
+      "/api/v1/workspaces/{id}/connection-sections"
+    ],
+    [
+      "POST",
+      "/api/v1/workspaces/{id}/connection-sections/reorder"
+    ],
+    [
+      "PATCH",
+      "/api/v1/connection-sections/{id}"
+    ],
+    [
+      "DELETE",
+      "/api/v1/connection-sections/{id}"
+    ],
+    [
+      "POST",
+      "/api/v1/connection-sections/{id}/move"
+    ]
+  ],
+  "explicit_method_bindings": 6,
+  "templates": 4,
+  "automatic_heads": 1,
+  "wire_bindings": 7,
+  "go_snapshot": [
+    {
+      "path": "internal/connectionsectionsrepo/repository.go",
+      "sha256": "7aa641211d87d01547df6603711e13d5b64622f0bf5408377a0b5d889cf98407"
+    },
+    {
+      "path": "internal/connectionshttp/sections.go",
+      "sha256": "145d4933d6dcfad15bd9315de9e31baf64f8f7e031564813a4de34d3f5ae24b5"
+    },
+    {
+      "path": "internal/daemon/connection_sections.go",
+      "sha256": "2c5516a3c5febb3485d964b299b306500194063194e28dedfd04123ab5ea2224"
+    }
+  ]
+}

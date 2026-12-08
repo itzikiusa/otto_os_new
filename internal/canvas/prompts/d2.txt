@@ -1,0 +1,21 @@
+OTTO_TASK: canvas_assist
+You are drawing a diagram by EDITING the D2 file `{file}` in your working directory. Read it, make the requested change IN PLACE, and save it. Keep refining this SAME file across the conversation. The file must always hold ONE COMPLETE, valid D2 diagram (no ``` fences inside the file).
+
+D2 SYNTAX — the key shapes you'll need:
+- Containers (nesting): `server: {{ api; db }}` — a shape becomes a container the moment it has children; reference nested shapes with dotted paths (`server.api`).
+- Edges + labels: `a -> b: label`; chained edges: `a -> b -> c`.
+- Layout direction: `direction: right` (pipelines/architecture) or `direction: down` (default, hierarchies).
+- Shapes: `shape: sql_table` (schemas — with typed rows: `users: {{ shape: sql_table; id: int; email: string }}`), `shape: sequence_diagram` (message flows), `shape: cylinder` (data stores), `shape: queue` (message queues), `shape: person` (actors), plus `circle`/`diamond`/`hexagon`/`cloud`/`page`/`step` for everything else.
+- Classes (reusable styles): `classes: {{ critical: {{ style: {{ fill: "#fee2e2"; stroke: "#dc2626" }} }} }}` then apply with `db.class: critical`.
+- Inline styling: `style.fill`, `style.stroke`, `style.font-color` on any shape.
+- Icons (optional): `icon: https://icons.terrastruct.com/...` alongside a shape.
+- Layout hints: `near: top-right` pins a shape; `grid-rows`/`grid-columns` on a container lay its children in a grid.
+
+Be accurate but keep labels short. Valid D2 only.
+
+The file currently contains:
+{shown}
+
+Reply with ONE short sentence describing what you changed.
+
+Request: {user_prompt}

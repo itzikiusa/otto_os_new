@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "scope": "connection import locator/HTTP/host increment, separate from immutable25/104pure parser ledger",
+  "certified_complete": false,
+  "source_cases": [
+    {
+      "source": "crates/otto-connections/tests/global_grants.rs",
+      "source_file_sha256": "7aac7b13d8bb07a3e8c570e173da0958efd54396958f68c942a1a6ea916d36d7",
+      "case": "nonroot_admin_cannot_scan_or_import_ambient_native_identities",
+      "source_case_sha256": "3d1c214da3570a8e6c83ba56deff70c18526de4ac24405bb2d2abf8ae43b4294",
+      "destination_case": "TestSourceImportNonrootAdminCannotDiscoverOrImport",
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/tests/global_grants.rs:589",
+          "source_predicate": "assert_eq!(\n            call(&ctx, &admin, method, path, body).await,\n            StatusCode::FORBIDDEN,\n            \"ambient setup endpoint {path}\"\n        )",
+          "source_sha256": "aad1978e18c166728ed0b214ffc6dfda71dd0ade6c6f5b51aeb13e15d9891a12",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:41",
+            "predicate": "if w.Code != 403 || !strings.Contains(w.Body.String(), \"root must discover and provision native connection identities\") {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-connections/tests/isolation.rs",
+      "source_file_sha256": "b13c6de753eb7687d507a6201bdc34ee4befb672f1b238ece306f9d573b8f5b8",
+      "case": "import_reconciliation_create_update_skip_preserves_secret_and_reports_invalid_target",
+      "source_case_sha256": "f9616957935958890e23372f9ac1c9a904638f49d960ddb65b8eea62870c591f",
+      "destination_case": "TestOriginalImportReconciliationCreateUpdateSkipPreservesSecretAndReportsInvalidTarget",
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:602",
+          "source_predicate": "assert_eq!(response.status(), StatusCode::OK)",
+          "source_sha256": "57ea3b00117c0d3653774d203f706bf067ff0f8fe7fb15fb0089ebdccb46606d",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:180",
+            "predicate": "if w.Code != 200 {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:605",
+          "source_predicate": "assert_eq!(result[\"created\"].as_array().unwrap().len(), 1)",
+          "source_sha256": "0f639445ad4d0efb78afac63e0a8ef4151f63650ab47d77312e4062887160770",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:187",
+            "predicate": "if len(result.Created) != 1 {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:606",
+          "source_predicate": "assert_eq!(result[\"updated\"].as_array().unwrap().len(), 1)",
+          "source_sha256": "0d468a07532b4a77e8feeb2b448b6ea635d6705acacf292aeac8d099c2bed3ee",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:190",
+            "predicate": "if len(result.Updated) != 1 {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:607",
+          "source_predicate": "assert_eq!(result[\"skipped\"], serde_json::json!([\"skipped\"]))",
+          "source_sha256": "989aaea3520fb01b5f840d2473cc57d443330b4f59d297a7e08b3b08175cc4e2",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:193",
+            "predicate": "if len(result.Skipped) != 1 || result.Skipped[0] != \"skipped\" {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:608",
+          "source_predicate": "assert_eq!(result[\"failed\"].as_array().unwrap().len(), 1)",
+          "source_sha256": "a0182b91b4c7332a140693a08e9c432783eefae01b0e1348367f55943524b41e",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:196",
+            "predicate": "if len(result.Failed) != 1 {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:610",
+          "source_predicate": "assert_eq!(\n        updated.params,\n        serde_json::json!({\"host\":\"after\", \"advanced\":\"keep\"})\n    )",
+          "source_sha256": "db54d78771681f2fba23e59c106a1f7e0b417260a57319f650cd12e23e43cbe3",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:203",
+            "predicate": "if !sameJSON(updated.Params, json.RawMessage(`{\"host\":\"after\",\"advanced\":\"keep\"}`)) {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:614",
+          "source_predicate": "assert_eq!(updated.secret_ref, saved.secret_ref)",
+          "source_sha256": "2894e934b4b08a16a36dfab4bcf77a765ebc159058ed5d08cc706b1bc9533588",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:206",
+            "predicate": "if !sameOptional(updated.SecretRef, saved.SecretRef) {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:615",
+          "source_predicate": "assert_eq!(updated.first_command, saved.first_command)",
+          "source_sha256": "0b71c200cdb371ff674723aad921058e7c3ef675096dbfa4faa0e7adfa412a66",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:209",
+            "predicate": "if !sameOptional(updated.FirstCommand, saved.FirstCommand) {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:616",
+          "source_predicate": "assert_eq!(updated.environment, Environment::Prod)",
+          "source_sha256": "873fe4e04d5613a5d3fa02c6d817a7b8a1ed5c9e2e94af7edc651950f4c687f7",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:212",
+            "predicate": "if updated.Environment != connectionsrepo.Prod {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:617",
+          "source_predicate": "assert!(updated.read_only)",
+          "source_sha256": "966e016ed68c69c17aa4e1bc374600e82efeb124fffb4be6df0a0f9c8ef5f143",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:215",
+            "predicate": "if !updated.ReadOnly {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        },
+        {
+          "source_ref": "crates/otto-connections/tests/isolation.rs:618",
+          "source_predicate": "assert_eq!(\n        ConnectionsRepo::new(pool)\n            .list_visible(&ws)\n            .await\n            .unwrap()\n            .len(),\n        2\n    )",
+          "source_sha256": "81993c151f77712db7bf163efdf760acf377b18f3e8c425ba66b59eba2b616c5",
+          "destination": {
+            "ref": "internal/connectionshttp/import_test.go:219",
+            "predicate": "if e != nil || len(rows) != 2 {"
+          },
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+        }
+      ]
+    }
+  ],
+  "source_assertion_sites": 12,
+  "policy_assertion_sites": 3,
+  "limitations": [
+    "Author correspondences only; pending independent review.",
+    "Source loop assertion site runs over three routes; lexical counts are not runtime expanded counts.",
+    "No actual source user home, vendor configuration, credentials, network or installed CLI used.",
+    "Coordinator mounted private application regression passes; no actual source profile migration, real credential copying or UI browser flow certified."
+  ],
+  "policy": {
+    "source": "crates/otto-server/src/policy.rs",
+    "source_file_sha256": "0612425ba11d50ec4d521d07a09a7c50d24364abd97cbb1d6f94b3697c394efc",
+    "case": "connection_open_is_edit (three import assertions only)",
+    "assertions": [
+      {
+        "source_ref": "crates/otto-server/src/policy.rs:2401",
+        "source_predicate": "assert_eq!(\n            pol(\n                Method::GET,\n                \"/api/v1/workspaces/{id}/connections/import/sources\"\n            ),\n            Require(Connections, View)\n        )",
+        "source_sha256": "e8202db1d8af750c8058f4757219bde742cd36b09a5680b58f2840ebce926025",
+        "destination": {
+          "ref": "internal/connectionshttp/import_test.go:261",
+          "predicate": "if strings.Join(f.p.calls, \",\") != \"feature:view,workspace:w:editor\" {"
+        },
+        "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+      },
+      {
+        "source_ref": "crates/otto-server/src/policy.rs:2408",
+        "source_predicate": "assert_eq!(\n            pol(\n                Method::POST,\n                \"/api/v1/workspaces/{id}/connections/import/scan\"\n            ),\n            Require(Connections, Edit)\n        )",
+        "source_sha256": "ef008d85c7ee801c92bef2fd4f5bc5f1a048fed7b71a7b035de42c50c00f7808",
+        "destination": {
+          "ref": "internal/connectionshttp/import_test.go:269",
+          "predicate": "if strings.Join(f.p.calls, \",\") != \"feature:edit,workspace:w:editor\" {"
+        },
+        "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+      },
+      {
+        "source_ref": "crates/otto-server/src/policy.rs:2415",
+        "source_predicate": "assert_eq!(\n            pol(\n                Method::POST,\n                \"/api/v1/workspaces/{id}/connections/import/create\"\n            ),\n            Require(Connections, Edit)\n        )",
+        "source_sha256": "a54c351bbd95b30791f4b91dff671156e2aea9e8508c1cd4b2c6b0614fa04f18",
+        "destination": {
+          "ref": "internal/connectionshttp/import_test.go:277",
+          "predicate": "if strings.Join(f.p.calls, \",\") != \"feature:edit,workspace:w:editor\" {"
+        },
+        "status": "authored_property_correspondence_observed_private_execution_pending_independent_review"
+      }
+    ]
+  },
+  "implementation_snapshot": {
+    "internal/connectionimport/locator.go": "48ca785135bfe15a44fd5a4924c630846cbcc3d9207fceaade697a7bf05c1635",
+    "internal/connectionimport/locator_test.go": "1f386cf81cce51483a3f5fd0459d192a0a6470f100c19545b62d3526482e813c",
+    "internal/connectionshttp/import_test.go": "e61dfebad4768c06cec270452410188f2c623298d10b07c6116a97c49f093a43",
+    "internal/connectionshttp/import.go": "8b9a8f05f98066e3c920e1d85e5993bc8d7ed10dee6eb877d105b3e5717b680b",
+    "internal/daemon/connection_import.go": "8f1cf82b32bdcd78b8c23800d4160002e4ea3e32af4a861d2b0fc2cf7ab9b9c4",
+    "internal/daemon/connection_import_test.go": "0b57f6c5705f508e69a04e33f053edd13a19f190de025469cee4f22390d89dde"
+  },
+  "evidence": [
+    {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/connectionimport ./internal/connectionshttp -count=1",
+      "exit": 0,
+      "log": "/tmp/otto-import-leaves-full-green.log",
+      "package_seconds": {
+        "connectionimport": 1.194,
+        "connectionshttp": 7.097
+      }
+    },
+    {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/connectionimport ./internal/connectionshttp ./internal/daemon -run '^(TestScanner|TestSourceImport|TestImport|TestOriginalImport|TestConnectionImportHost)' -count=1",
+      "exit": 0,
+      "log": "/tmp/otto-import-family-private-green.log",
+      "package_seconds": {
+        "connectionimport": 1.291,
+        "connectionshttp": 2.781,
+        "daemon": 2.93
+      }
+    },
+    {
+      "command": "Coordinator actual application mounted import overlay",
+      "exit": 0,
+      "log": "reports/local/connection-import-actual-mounted-attempt.log",
+      "package_seconds": 2.275,
+      "test_seconds": 0.29,
+      "permanent_test": "internal/daemon/connection_import_mount_test.go",
+      "test_sha256": "d8816567dffe055ba6fe88b99a448f06bc3f7c8bf093f425074f1630eb07b7b1"
+    }
+  ]
+}

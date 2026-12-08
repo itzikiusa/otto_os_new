@@ -1,0 +1,61 @@
+# Differential fixture only; never linked into Otto or accepted as its daemon.
+[package]
+name = "otto-serde-fixture-oracle"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.151", features = ["preserve_order", "raw_value"] }
+serde_path_to_error = "=0.1.20"
+serde_yaml = "=0.9.34"
+prost = "=0.14.4"
+prost-reflect = { version = "=0.16.5", features = ["serde"] }
+prost-types = "=0.14.4"
+protox = "=0.9.1"
+tempfile = "=3.27.0"
+thiserror = "=2.0.21"
+sha2 = "=0.11.0"
+hex = "=0.4.3"
+# Keep the fixture's transitive OS glue identical to the source Cargo.lock.
+libc = "=0.2.190"
+
+chrono = { version = "=0.4.45", features = ["serde"] }
+chrono-tz = "=0.10.4"
+
+ego-tree = "=0.11.0"
+html5ever = "=0.39.0"
+apache-avro = "=0.22.0"
+base64 = "=0.22.1"
+scraper = "=0.27.0"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[[bin]]
+name = "orchestrator_e2e"
+path = "../../../orchestrator/testdata/e2e-oracle.rs"
+
+[[bin]]
+name = "workflows_pure"
+path = "../../../workflows/testdata/pure_oracle.rs"
+
+[[bin]]
+name = "cadence_pure"
+path = "../../../cadence/testdata/source_oracle.rs"
+
+[[bin]]
+name = "browser_extract"
+path = "../../../browser/testdata/extract_oracle.rs"
+
+[[bin]]
+name = "workflow_state"
+path = "../../../workflows/testdata/state_oracle.rs"
+
+[[bin]]
+name = "brokers_avro"
+path = "../../../brokers/testdata/avro-oracle.rs"

@@ -1,0 +1,873 @@
+[
+  {
+    "name": "create-missing",
+    "op": "create_req",
+    "result": {
+      "ok": false,
+      "error": "missing field `title` at line 1 column 2"
+    }
+  },
+  {
+    "name": "create-null-title",
+    "op": "create_req",
+    "result": {
+      "ok": false,
+      "error": "invalid type: null, expected a string at line 1 column 13"
+    }
+  },
+  {
+    "name": "create-numeric-title",
+    "op": "create_req",
+    "result": {
+      "ok": false,
+      "error": "invalid type: integer `1`, expected a string at line 1 column 10"
+    }
+  },
+  {
+    "name": "create-duplicate-title",
+    "op": "create_req",
+    "result": {
+      "ok": false,
+      "error": "duplicate field `title` at line 1 column 20"
+    }
+  },
+  {
+    "name": "create-duplicate-doc-null",
+    "op": "create_req",
+    "result": {
+      "ok": false,
+      "error": "duplicate field `doc` at line 1 column 29"
+    }
+  },
+  {
+    "name": "create-null-doc",
+    "op": "create_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": null,
+      "story_id": null,
+      "provider": null,
+      "section": null
+    }
+  },
+  {
+    "name": "create-missing-doc",
+    "op": "create_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": null,
+      "story_id": null,
+      "provider": null,
+      "section": null
+    }
+  },
+  {
+    "name": "create-positional-defaults",
+    "op": "create_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": null,
+      "story_id": null,
+      "provider": null,
+      "section": null
+    }
+  },
+  {
+    "name": "create-positional-all",
+    "op": "create_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": "{ \"x\":1e0 }",
+      "story_id": null,
+      "provider": "codex",
+      "section": "A/B"
+    }
+  },
+  {
+    "name": "create-raw-spelling",
+    "op": "create_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": "{ \"z\":1.00,\"u\":18446744073709551615,\"z\":-0 }",
+      "story_id": null,
+      "provider": null,
+      "section": null
+    }
+  },
+  {
+    "name": "create-raw-overflow-surrogate",
+    "op": "create_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": "{\"n\":1e999,\"s\":\"\\ud800\"}",
+      "story_id": null,
+      "provider": null,
+      "section": null
+    }
+  },
+  {
+    "name": "create-unknown-duplicates",
+    "op": "create_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": null,
+      "story_id": null,
+      "provider": null,
+      "section": null
+    }
+  },
+  {
+    "name": "create-provider-type",
+    "op": "create_req",
+    "result": {
+      "ok": false,
+      "error": "invalid type: integer `1`, expected a string at line 1 column 25"
+    }
+  },
+  {
+    "name": "create-doc-boolean",
+    "op": "create_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": "true",
+      "story_id": null,
+      "provider": null,
+      "section": null
+    }
+  },
+  {
+    "name": "create-bad-json",
+    "op": "create_req",
+    "result": {
+      "ok": false,
+      "error": "expected value at line 1 column 23"
+    }
+  },
+  {
+    "name": "update-omitted",
+    "op": "update_req",
+    "result": {
+      "ok": true,
+      "title": null,
+      "doc_text": null,
+      "thumbnail": null,
+      "provider": null,
+      "section": null,
+      "story_id": null
+    }
+  },
+  {
+    "name": "update-nulls",
+    "op": "update_req",
+    "result": {
+      "ok": true,
+      "title": null,
+      "doc_text": null,
+      "thumbnail": null,
+      "provider": null,
+      "section": null,
+      "story_id": null
+    }
+  },
+  {
+    "name": "update-number",
+    "op": "update_req",
+    "result": {
+      "ok": true,
+      "title": null,
+      "doc_text": "18446744073709551616",
+      "thumbnail": null,
+      "provider": null,
+      "section": null,
+      "story_id": null
+    }
+  },
+  {
+    "name": "update-array",
+    "op": "update_req",
+    "result": {
+      "ok": true,
+      "title": "T",
+      "doc_text": "{\"v\":-0}",
+      "thumbnail": null,
+      "provider": null,
+      "section": null,
+      "story_id": null
+    }
+  },
+  {
+    "name": "update-duplicate-title-null",
+    "op": "update_req",
+    "result": {
+      "ok": false,
+      "error": "duplicate field `title` at line 1 column 21"
+    }
+  },
+  {
+    "name": "update-string-doc",
+    "op": "update_req",
+    "result": {
+      "ok": true,
+      "title": null,
+      "doc_text": "\"  raw  \"",
+      "thumbnail": null,
+      "provider": null,
+      "section": null,
+      "story_id": null
+    }
+  },
+  {
+    "name": "update-empty-string-meta",
+    "op": "update_req",
+    "result": {
+      "ok": true,
+      "title": null,
+      "doc_text": null,
+      "thumbnail": null,
+      "provider": "",
+      "section": "",
+      "story_id": ""
+    }
+  },
+  {
+    "name": "empty-22",
+    "op": "empty_doc",
+    "result": {
+      "doc": {
+        "type": "otto-canvas",
+        "version": 1,
+        "format": "mermaid",
+        "title": "T",
+        "source": ""
+      },
+      "doc_text": "{\"type\":\"otto-canvas\",\"version\":1,\"format\":\"mermaid\",\"title\":\"T\",\"source\":\"\"}"
+    }
+  },
+  {
+    "name": "empty-23",
+    "op": "empty_doc",
+    "result": {
+      "doc": {
+        "type": "otto-canvas",
+        "version": 1,
+        "format": "mermaid",
+        "title": "<>& ",
+        "source": ""
+      },
+      "doc_text": "{\"type\":\"otto-canvas\",\"version\":1,\"format\":\"mermaid\",\"title\":\"<>& \",\"source\":\"\"}"
+    }
+  },
+  {
+    "name": "empty-24",
+    "op": "empty_doc",
+    "result": {
+      "doc": {
+        "type": "otto-canvas",
+        "version": 1,
+        "format": "mermaid",
+        "title": "\"\nScene",
+        "source": ""
+      },
+      "doc_text": "{\"type\":\"otto-canvas\",\"version\":1,\"format\":\"mermaid\",\"title\":\"\\\"\\nScene\",\"source\":\"\"}"
+    }
+  },
+  {
+    "name": "source-board",
+    "op": "split",
+    "result": {
+      "view": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": [\n    {\n      \"type\": \"rectangle\",\n      \"id\": \"r1\",\n      \"x\": 10,\n      \"y\": 20,\n      \"width\": 100,\n      \"height\": 50,\n      \"backgroundColor\": \"#eef2ff\",\n      \"strokeColor\": \"#6366f1\",\n      \"label\": {\n        \"text\": \"API\",\n        \"fontSize\": 16\n      }\n    },\n    {\n      \"type\": \"ellipse\",\n      \"id\": \"r2\",\n      \"x\": 300,\n      \"y\": 20,\n      \"width\": 80,\n      \"height\": 80\n    },\n    {\n      \"type\": \"arrow\",\n      \"id\": \"a1\",\n      \"start\": {\n        \"id\": \"r1\"\n      },\n      \"end\": {\n        \"id\": \"r2\"\n      }\n    }\n  ]\n}",
+      "kept": [
+        {
+          "type": "image",
+          "id": "img",
+          "fileId": "f1",
+          "x": 0,
+          "y": 200,
+          "seed": 4
+        },
+        {
+          "type": "arrow",
+          "id": "a2",
+          "startBinding": {
+            "elementId": "r1"
+          },
+          "endBinding": {
+            "elementId": "img"
+          },
+          "seed": 5
+        },
+        {
+          "type": "freedraw",
+          "id": "fd",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "seed": 6
+        },
+        {
+          "type": "line",
+          "id": "ln",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "seed": 8
+        },
+        {
+          "type": "arrow",
+          "id": "free",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "seed": 10
+        }
+      ],
+      "extras": {
+        "type": "excalidraw",
+        "version": 2,
+        "appState": {
+          "viewBackgroundColor": "#fafafa"
+        },
+        "files": {
+          "f1": {
+            "id": "f1",
+            "dataURL": "data:image/png;base64,AAAA"
+          }
+        }
+      },
+      "empty": false,
+      "merged": "{\"type\":\"excalidraw\",\"elements\":[{\"id\":\"new\",\"type\":\"rectangle\"},{\"type\":\"image\",\"id\":\"img\",\"fileId\":\"f1\",\"x\":0,\"y\":200,\"seed\":4},{\"type\":\"arrow\",\"id\":\"a2\",\"startBinding\":{\"elementId\":\"r1\"},\"endBinding\":{\"elementId\":\"img\"},\"seed\":5},{\"type\":\"freedraw\",\"id\":\"fd\",\"points\":[[0,0],[1,1]],\"seed\":6},{\"type\":\"line\",\"id\":\"ln\",\"points\":[[0,0],[5,5]],\"seed\":8},{\"type\":\"arrow\",\"id\":\"free\",\"points\":[[0,0],[9,9]],\"seed\":10}],\"version\":2,\"appState\":{\"viewBackgroundColor\":\"#fafafa\"},\"files\":{\"f1\":{\"id\":\"f1\",\"dataURL\":\"data:image/png;base64,AAAA\"}}}"
+    }
+  },
+  {
+    "name": "split-not-json",
+    "op": "split",
+    "result": {
+      "view": "not json",
+      "kept": [],
+      "extras": {},
+      "empty": true,
+      "merged": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+    }
+  },
+  {
+    "name": "split-null",
+    "op": "split",
+    "result": {
+      "view": "null",
+      "kept": [],
+      "extras": {},
+      "empty": true,
+      "merged": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+    }
+  },
+  {
+    "name": "split-array",
+    "op": "split",
+    "result": {
+      "view": "[]",
+      "kept": [],
+      "extras": {},
+      "empty": true,
+      "merged": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+    }
+  },
+  {
+    "name": "split-missing-elements",
+    "op": "split",
+    "result": {
+      "view": "{\"z\":1,\"a\":2}",
+      "kept": [],
+      "extras": {},
+      "empty": true,
+      "merged": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+    }
+  },
+  {
+    "name": "split-wrong-elements",
+    "op": "split",
+    "result": {
+      "view": "{\"elements\":{},\"z\":1}",
+      "kept": [],
+      "extras": {},
+      "empty": true,
+      "merged": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+    }
+  },
+  {
+    "name": "split-fixed-point",
+    "op": "split",
+    "result": {
+      "view": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": []\n}",
+      "kept": [
+        {
+          "type": "text",
+          "id": "t",
+          "containerId": "a"
+        },
+        {
+          "type": "arrow",
+          "id": "a",
+          "endBinding": {
+            "elementId": "img"
+          }
+        },
+        {
+          "type": "image",
+          "id": "img"
+        }
+      ],
+      "extras": {},
+      "empty": false,
+      "merged": "{\"appState\":null,\"files\":{\"same\":\"agent\"},\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"},{\"type\":\"text\",\"id\":\"t\",\"containerId\":\"a\"},{\"type\":\"arrow\",\"id\":\"a\",\"endBinding\":{\"elementId\":\"img\"}},{\"type\":\"image\",\"id\":\"img\"}]}"
+    }
+  },
+  {
+    "name": "split-endpoint-null-precedence",
+    "op": "split",
+    "result": {
+      "view": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": [\n    {\n      \"type\": \"rectangle\",\n      \"id\": \"r\"\n    }\n  ]\n}",
+      "kept": [
+        {
+          "type": "arrow",
+          "start": {
+            "id": null
+          },
+          "startBinding": {
+            "elementId": "r"
+          }
+        }
+      ],
+      "extras": {},
+      "empty": false,
+      "merged": "{\"appState\":null,\"files\":{\"same\":\"agent\"},\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"},{\"type\":\"arrow\",\"start\":{\"id\":null},\"startBinding\":{\"elementId\":\"r\"}}]}"
+    }
+  },
+  {
+    "name": "split-numbers-and-order",
+    "op": "split",
+    "result": {
+      "view": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": [\n    {\n      \"type\": \"rectangle\",\n      \"id\": \"r\",\n      \"x\": 1.0,\n      \"y\": -0.0\n    }\n  ]\n}",
+      "kept": [],
+      "extras": {
+        "z": {
+          "a": 18446744073709551615,
+          "b": -0.0,
+          "c": 1.0
+        },
+        "a": 1
+      },
+      "empty": false,
+      "merged": "{\"appState\":null,\"files\":{\"same\":\"agent\"},\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"z\":{\"a\":18446744073709551615,\"b\":-0.0,\"c\":1.0},\"a\":1}"
+    }
+  },
+  {
+    "name": "split-deleted-flag-types",
+    "op": "split",
+    "result": {
+      "view": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": []\n}",
+      "kept": [
+        {
+          "type": "image",
+          "id": "stay",
+          "isDeleted": "true"
+        }
+      ],
+      "extras": {},
+      "empty": false,
+      "merged": "{\"appState\":null,\"files\":{\"same\":\"agent\"},\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"},{\"type\":\"image\",\"id\":\"stay\",\"isDeleted\":\"true\"}]}"
+    }
+  },
+  {
+    "name": "split-label-null-and-original",
+    "op": "split",
+    "result": {
+      "view": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": [\n    {\n      \"type\": \"rectangle\",\n      \"id\": \"r\"\n    },\n    {\n      \"type\": \"text\",\n      \"text\": null\n    }\n  ]\n}",
+      "kept": [],
+      "extras": {},
+      "empty": true,
+      "merged": "{\"elements\":[{\"type\":\"rectangle\",\"id\":\"im\"}],\"files\":{\"same\":\"agent\"},\"appState\":null}"
+    }
+  },
+  {
+    "name": "split-files-agent-wins",
+    "op": "split",
+    "result": {
+      "view": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": []\n}",
+      "kept": [
+        {
+          "type": "image",
+          "id": "im"
+        }
+      ],
+      "extras": {
+        "appState": {
+          "old": true
+        },
+        "files": {
+          "same": "old",
+          "other": "keep"
+        }
+      },
+      "empty": false,
+      "merged": "{\"appState\":null,\"files\":{\"same\":\"agent\",\"other\":\"keep\"},\"elements\":[{\"type\":\"image\",\"id\":\"im\"}]}"
+    }
+  },
+  {
+    "name": "helpers-null",
+    "op": "helpers",
+    "result": {
+      "format": "mermaid",
+      "current": "flowchart TD\n",
+      "base": "flowchart TD\n",
+      "file": "canvas.mermaid",
+      "built": {
+        "type": "otto-canvas",
+        "version": 1,
+        "format": "mermaid",
+        "source": "flowchart TD"
+      },
+      "built_text": "{\"type\":\"otto-canvas\",\"version\":1,\"format\":\"mermaid\",\"source\":\"flowchart TD\"}",
+      "inline": "flowchart TD"
+    }
+  },
+  {
+    "name": "helpers-unknown",
+    "op": "helpers",
+    "result": {
+      "format": "mermaid",
+      "current": "direction: right\n",
+      "base": "direction: right\n",
+      "file": "canvas.d2",
+      "built": {
+        "format": "d2",
+        "type": "otto-canvas",
+        "version": 1,
+        "source": "a -> b"
+      },
+      "built_text": "{\"format\":\"d2\",\"type\":\"otto-canvas\",\"version\":1,\"source\":\"a -> b\"}",
+      "inline": "a -> b"
+    }
+  },
+  {
+    "name": "helpers-member-order",
+    "op": "helpers",
+    "result": {
+      "format": "d2",
+      "current": "old",
+      "base": "direction: right\n",
+      "file": "canvas.d2",
+      "built": {
+        "z": 1,
+        "source": "new",
+        "format": "d2",
+        "a": 2,
+        "type": "otto-canvas",
+        "version": 1
+      },
+      "built_text": "{\"z\":1,\"source\":\"new\",\"format\":\"d2\",\"a\":2,\"type\":\"otto-canvas\",\"version\":1}",
+      "inline": "new"
+    }
+  },
+  {
+    "name": "helpers-existing-nulls",
+    "op": "helpers",
+    "result": {
+      "format": "mermaid",
+      "current": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": []\n}\n",
+      "base": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"otto\",\n  \"elements\": []\n}\n",
+      "file": "canvas.json",
+      "built": {
+        "type": null,
+        "version": null,
+        "source": "{}",
+        "format": "excalidraw"
+      },
+      "built_text": "{\"type\":null,\"version\":null,\"source\":\"{}\",\"format\":\"excalidraw\"}",
+      "inline": "{}"
+    }
+  },
+  {
+    "name": "result-41",
+    "op": "result",
+    "result": {
+      "mermaid": "flowchart TD",
+      "format": "mermaid",
+      "nodes": [],
+      "edges": [],
+      "note": "done"
+    }
+  },
+  {
+    "name": "result-42",
+    "op": "result",
+    "result": {
+      "mermaid": null,
+      "d2": "a -> b",
+      "format": "d2",
+      "nodes": [],
+      "edges": [],
+      "note": "done"
+    }
+  },
+  {
+    "name": "result-43",
+    "op": "result",
+    "result": {
+      "excalidraw": null,
+      "mermaid": null,
+      "format": "excalidraw",
+      "nodes": [],
+      "edges": [],
+      "note": "done"
+    }
+  },
+  {
+    "name": "result-44",
+    "op": "result",
+    "result": {
+      "mermaid": null,
+      "format": "excalidraw",
+      "nodes": [],
+      "edges": [],
+      "note": "done"
+    }
+  },
+  {
+    "name": "result-45",
+    "op": "result",
+    "result": {
+      "excalidraw": {
+        "z": -0.0,
+        "f": 1.0,
+        "u": 18446744073709551615,
+        "big": 1.8446744073709552e+19
+      },
+      "mermaid": null,
+      "format": "excalidraw",
+      "nodes": [],
+      "edges": [],
+      "note": "done"
+    }
+  },
+  {
+    "name": "parse-mermaid",
+    "op": "parse",
+    "result": {
+      "mermaid": "sequenceDiagram\n  A->>B: hi",
+      "format": "",
+      "nodes": [],
+      "edges": [],
+      "note": "Here you go."
+    }
+  },
+  {
+    "name": "parse-d2-first",
+    "op": "parse",
+    "result": {
+      "mermaid": null,
+      "d2": "a -> b",
+      "format": "",
+      "nodes": [],
+      "edges": [],
+      "note": "Updated the canvas."
+    }
+  },
+  {
+    "name": "parse-elements",
+    "op": "parse",
+    "result": {
+      "excalidraw": {
+        "elements": [
+          {
+            "type": "rectangle",
+            "id": "a"
+          }
+        ]
+      },
+      "mermaid": null,
+      "format": "",
+      "nodes": [],
+      "edges": [],
+      "note": "Drawn."
+    }
+  },
+  {
+    "name": "parse-decoy",
+    "op": "parse",
+    "result": {
+      "excalidraw": {
+        "elements": [
+          {
+            "id": "a",
+            "n": -0.0
+          }
+        ]
+      },
+      "mermaid": null,
+      "format": "",
+      "nodes": [],
+      "edges": [],
+      "note": "Config {} and {\"name\":\"svc\"} then {\"elements\":[{\"id\":\"a\",\"n\":-0}]}"
+    }
+  },
+  {
+    "name": "parse-nodes",
+    "op": "parse",
+    "result": {
+      "mermaid": null,
+      "format": "",
+      "nodes": [
+        {
+          "z": 1,
+          "a": 2
+        }
+      ],
+      "edges": [],
+      "note": "{\"nodes\":[]} then {\"nodes\":[{\"z\":1,\"a\":2}],\"edges\":[]}"
+    }
+  },
+  {
+    "name": "parse-unstructured",
+    "op": "parse",
+    "result": {
+      "mermaid": null,
+      "format": "",
+      "nodes": [],
+      "edges": [],
+      "note": "I couldn't draw that."
+    }
+  },
+  {
+    "name": "parse-bad-surrogate-then-valid",
+    "op": "parse",
+    "result": {
+      "excalidraw": {
+        "elements": [
+          {
+            "id": "valid"
+          }
+        ]
+      },
+      "mermaid": null,
+      "format": "",
+      "nodes": [],
+      "edges": [],
+      "note": "{\"elements\":[\"\\ud800\"]} then {\"elements\":[{\"id\":\"valid\"}]}"
+    }
+  },
+  {
+    "name": "prompt-mermaid",
+    "op": "prompt",
+    "result": {
+      "prompt": "OTTO_TASK: canvas_assist\nYou are drawing a diagram by EDITING the MERMAID file `canvas.mermaid` in your working directory. Read it, make the requested change IN PLACE, and save it. Keep refining this SAME file across the conversation. The file must always hold ONE COMPLETE, valid Mermaid diagram (no ``` fences inside the file).\n\nPick the BEST diagram type for the request: `flowchart TD`/`LR` for processes & architecture, `sequenceDiagram` for call/message flows, `classDiagram` for data models / UML, `erDiagram` for schemas, `stateDiagram-v2` for state machines.\n\nSTYLE — clean + presentation-grade (flowcharts especially):\n- Short labels with a leading emoji icon, e.g. `A[\"🚀 Start\"]`.\n- Decisions are rhombus nodes `B{\"❓ Valid?\"}` with LABELLED edges `B -->|yes| C` / `B -->|no| E`; include error/retry paths.\n- Group related steps with `subgraph` lanes (Client / API / Data).\n- Colour-code flowchart nodes with classDef + class AT THE END:\n`classDef start fill:#dcfce7,stroke:#16a34a,color:#064e3b;`\n`classDef process fill:#eef2ff,stroke:#6366f1,color:#1e1b4b;`\n`classDef decision fill:#fef9c3,stroke:#ca8a04,color:#422006;`\n`classDef data fill:#ecfeff,stroke:#0891b2,color:#083344;`\n`classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d;`\nthen assign with `class A,B start;`.\n- Be accurate but keep node text short. Valid Mermaid only.\n\nThe file currently contains:\nCurrent {user_prompt}\n\n\nReply with ONE short sentence describing what you changed.\n\nRequest: draw {file} and {{literal}} <>&\n"
+    }
+  },
+  {
+    "name": "prompt-d2",
+    "op": "prompt",
+    "result": {
+      "prompt": "OTTO_TASK: canvas_assist\nYou are drawing a diagram by EDITING the D2 file `canvas.d2` in your working directory. Read it, make the requested change IN PLACE, and save it. Keep refining this SAME file across the conversation. The file must always hold ONE COMPLETE, valid D2 diagram (no ``` fences inside the file).\n\nD2 SYNTAX — the key shapes you'll need:\n- Containers (nesting): `server: { api; db }` — a shape becomes a container the moment it has children; reference nested shapes with dotted paths (`server.api`).\n- Edges + labels: `a -> b: label`; chained edges: `a -> b -> c`.\n- Layout direction: `direction: right` (pipelines/architecture) or `direction: down` (default, hierarchies).\n- Shapes: `shape: sql_table` (schemas — with typed rows: `users: { shape: sql_table; id: int; email: string }`), `shape: sequence_diagram` (message flows), `shape: cylinder` (data stores), `shape: queue` (message queues), `shape: person` (actors), plus `circle`/`diamond`/`hexagon`/`cloud`/`page`/`step` for everything else.\n- Classes (reusable styles): `classes: { critical: { style: { fill: \"#fee2e2\"; stroke: \"#dc2626\" } } }` then apply with `db.class: critical`.\n- Inline styling: `style.fill`, `style.stroke`, `style.font-color` on any shape.\n- Icons (optional): `icon: https://icons.terrastruct.com/...` alongside a shape.\n- Layout hints: `near: top-right` pins a shape; `grid-rows`/`grid-columns` on a container lay its children in a grid.\n\nBe accurate but keep labels short. Valid D2 only.\n\nThe file currently contains:\nCurrent {user_prompt}\n\n\nReply with ONE short sentence describing what you changed.\n\nRequest: draw {file} and {{literal}} <>&\n"
+    }
+  },
+  {
+    "name": "prompt-excalidraw",
+    "op": "prompt",
+    "result": {
+      "prompt": "OTTO_TASK: canvas_assist\nYou are drawing on an EXCALIDRAW canvas by EDITING the file `canvas.json` in your working directory. WRITE THE COMPLETE diagram each time as `{\"type\":\"excalidraw\",\"elements\":[ ... ]}` using ONLY the SIMPLIFIED element form below — the app expands it into a real Excalidraw scene (binds labels, ROUTES arrows). Re-express any existing elements in this simplified form + apply the change. Images, freehand strokes, lines and frames on the board are NOT in the file — the app keeps them automatically; never try to recreate them.\n\nCRITICAL — write EVERY element simplified. NEVER include `seed`, `versionNonce`, `version`, `index`, `updated`, `boundElements`, `containerId`, or arrow `points`/`x`/`y`. Put a shape's text in its own `label`; put an arrow's text in the ARROW's `label`. Do NOT create separate `text` elements for shape/arrow labels (that scatters them). Valid JSON only.\n\nSIMPLIFIED ELEMENTS:\n- Shape: {\"type\":\"rectangle\"|\"ellipse\"|\"diamond\",\"id\":\"n1\",\"x\":int,\"y\":int,\"width\":int,\"height\":int,\"backgroundColor\":\"#hex\",\"strokeColor\":\"#hex\",\"fillStyle\":\"solid\",\"roundness\":{\"type\":3},\"label\":{\"text\":\"...\",\"fontSize\":16,\"fontFamily\":2}}\n- Arrow (NO coordinates — routed by node id): {\"type\":\"arrow\",\"start\":{\"id\":\"n1\"},\"end\":{\"id\":\"n2\"},\"strokeColor\":\"#94a3b8\",\"label\":{\"text\":\"yes\"}}\n- Standalone caption only (not a shape/arrow label): {\"type\":\"text\",\"x\":int,\"y\":int,\"text\":\"...\",\"fontSize\":20}\n- fontFamily 3 = code (monospace); for a CODE BLOCK use a rectangle backgroundColor #0f172a + a fontFamily:3 label with the real code (\\n between lines).\n\nLAYOUT: every shape needs explicit x/y; lay nodes left→right or top→down, ~80px apart, NO overlaps, unique id per node, size boxes to their text (width ~= 28 + 9*chars, height ~= 28 + 22*lines), colour-code by role (start green, process indigo, decision amber DIAMOND, error red), prefix labels with a fitting emoji.\n\nThe file currently contains:\nCurrent {user_prompt}\n\n\nReply with ONE short sentence describing what you changed.\n\nRequest: draw {file} and {{literal}} <>&\n"
+    }
+  },
+  {
+    "name": "prompt-large",
+    "op": "prompt",
+    "result": {
+      "prompt": "OTTO_TASK: canvas_assist\nYou are drawing on an EXCALIDRAW canvas by EDITING the file `canvas.json` in your working directory. WRITE THE COMPLETE diagram each time as `{\"type\":\"excalidraw\",\"elements\":[ ... ]}` using ONLY the SIMPLIFIED element form below — the app expands it into a real Excalidraw scene (binds labels, ROUTES arrows). Re-express any existing elements in this simplified form + apply the change. Images, freehand strokes, lines and frames on the board are NOT in the file — the app keeps them automatically; never try to recreate them.\n\nCRITICAL — write EVERY element simplified. NEVER include `seed`, `versionNonce`, `version`, `index`, `updated`, `boundElements`, `containerId`, or arrow `points`/`x`/`y`. Put a shape's text in its own `label`; put an arrow's text in the ARROW's `label`. Do NOT create separate `text` elements for shape/arrow labels (that scatters them). Valid JSON only.\n\nSIMPLIFIED ELEMENTS:\n- Shape: {\"type\":\"rectangle\"|\"ellipse\"|\"diamond\",\"id\":\"n1\",\"x\":int,\"y\":int,\"width\":int,\"height\":int,\"backgroundColor\":\"#hex\",\"strokeColor\":\"#hex\",\"fillStyle\":\"solid\",\"roundness\":{\"type\":3},\"label\":{\"text\":\"...\",\"fontSize\":16,\"fontFamily\":2}}\n- Arrow (NO coordinates — routed by node id): {\"type\":\"arrow\",\"start\":{\"id\":\"n1\"},\"end\":{\"id\":\"n2\"},\"strokeColor\":\"#94a3b8\",\"label\":{\"text\":\"yes\"}}\n- Standalone caption only (not a shape/arrow label): {\"type\":\"text\",\"x\":int,\"y\":int,\"text\":\"...\",\"fontSize\":20}\n- fontFamily 3 = code (monospace); for a CODE BLOCK use a rectangle backgroundColor #0f172a + a fontFamily:3 label with the real code (\\n between lines).\n\nLAYOUT: every shape needs explicit x/y; lay nodes left→right or top→down, ~80px apart, NO overlaps, unique id per node, size boxes to their text (width ~= 28 + 9*chars, height ~= 28 + 22*lines), colour-code by role (start green, process indigo, decision amber DIAMOND, error red), prefix labels with a fitting emoji.\n\nThe file currently contains:\n(large — 12001 bytes; READ the file before editing it)\n\nReply with ONE short sentence describing what you changed.\n\nRequest: go\n"
+    }
+  },
+  {
+    "name": "files-plain",
+    "op": "files",
+    "result": {
+      "has_inline": false,
+      "doc": "{ \"format\":\"mermaid\", \"source\":\"flowchart TD\" }",
+      "format": "mermaid",
+      "files": [],
+      "refs": [],
+      "rehydrated": "{ \"format\":\"mermaid\", \"source\":\"flowchart TD\" }"
+    }
+  },
+  {
+    "name": "files-inline",
+    "op": "files",
+    "result": {
+      "has_inline": true,
+      "doc": "{\"type\":\"otto-canvas\",\"format\":\"excalidraw\",\"source\":\"{\\\"elements\\\":[{\\\"type\\\":\\\"image\\\",\\\"id\\\":\\\"im\\\"}],\\\"files\\\":{\\\"f\\\":{\\\"id\\\":\\\"f\\\",\\\"mimeType\\\":\\\"image/png\\\",\\\"dataURL\\\":\\\"otto-canvas-file:bde6da8e9d3902a86a1452ec62648cd07cb1cfbae0ec8dd5142ad881c7aa2ba0\\\"}}}\"}",
+      "format": "excalidraw",
+      "files": [
+        {
+          "sha256": "bde6da8e9d3902a86a1452ec62648cd07cb1cfbae0ec8dd5142ad881c7aa2ba0",
+          "mime": "image/png",
+          "data_url": "data:image/png;base64,AAAA"
+        }
+      ],
+      "refs": [
+        "bde6da8e9d3902a86a1452ec62648cd07cb1cfbae0ec8dd5142ad881c7aa2ba0"
+      ],
+      "rehydrated": "{\"type\":\"otto-canvas\",\"format\":\"excalidraw\",\"source\":\"{\\\"elements\\\":[{\\\"type\\\":\\\"image\\\",\\\"id\\\":\\\"im\\\"}],\\\"files\\\":{\\\"f\\\":{\\\"id\\\":\\\"f\\\",\\\"mimeType\\\":\\\"image/png\\\",\\\"dataURL\\\":\\\"data:image/png;base64,AAAA\\\"}}}\"}"
+    }
+  },
+  {
+    "name": "files-invalid",
+    "op": "files",
+    "result": {
+      "has_inline": true,
+      "doc": "{\"format\":\"excalidraw\",\"source\":\"bad JSON\",\"dataURL\":\"data:x\"}",
+      "format": "excalidraw",
+      "files": [],
+      "refs": [],
+      "rehydrated": "{\"format\":\"excalidraw\",\"source\":\"bad JSON\",\"dataURL\":\"data:x\"}"
+    }
+  },
+  {
+    "name": "files-marker-scan",
+    "op": "files",
+    "result": {
+      "has_inline": false,
+      "doc": "{\"source\":\"otto-canvas-file:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtail\"}",
+      "format": null,
+      "files": [],
+      "refs": [
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ],
+      "rehydrated": "{\"source\":\"otto-canvas-file:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtail\"}"
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "target": "/Users/otto-dev/claude_ade_new/.cache/rust/sql-ast",
+  "profile": "dev debug=0 incremental=false jobs=2",
+  "retained_file_bytes": 424630703,
+  "retained_file_count": 388,
+  "worker_binary_bytes": 35226560,
+  "parse_only_example_bytes": 10436816,
+  "reservation_bytes": 536870912,
+  "artifact_deletion_performed": false
+}

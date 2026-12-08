@@ -1,0 +1,43 @@
+# Development-only source oracle; never an application/runtime dependency.
+[package]
+name = "otto-script-source-oracle"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[dependencies]
+boa_engine = "=0.22.0"
+serde = { version = "=1.0.229", features = ["derive", "rc", "alloc"] }
+serde_json = { version = "=1.0.151", features = ["preserve_order", "raw_value"] }
+tokio = { version = "=1.53.1", features = ["full"] }
+libc = { version = "=0.2.190", features = ["extra_traits"] }
+
+# Reproduce the production ottod feature union for the oracle's dependency
+# closure. These are source-locked fixture dependencies, not runtime choices.
+syn = { version = "=2.0.119", default-features = false, features = ["visit"] }
+event-listener = "=5.4.2"
+futures-core = "=0.3.34"
+bitflags = { version = "=2.13.2", default-features = false, features = ["serde", "std"] }
+rustc-hash = "=2.1.3"
+once_cell = { version = "=1.21.4", default-features = false, features = ["critical-section", "portable-atomic"] }
+fastrand = "=2.5.0"
+serde_core = "=1.0.229"
+stable_deref_trait = "=1.2.1"
+memchr = "=2.8.3"
+smallvec = { version = "=1.16.2", default-features = false, features = ["const_generics", "const_new", "serde"] }
+either = { version = "=1.18.0", features = ["serde", "use_std"] }
+toml_edit = "=0.25.15"
+thiserror = "=2.0.21"
+time = "=0.3.55"
+bytes = { version = "=1.12.1", default-features = false, features = ["serde"] }
+
+[[bin]]
+name = "otto-script-source-oracle"
+path = "../source_oracle.rs"
+
+[profile.dev]
+debug = 0
+incremental = false

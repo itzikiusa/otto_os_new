@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "status": "Source inventory/typed seam proposal only; Go commands paused by coordinator storage issue",
+  "immutable_inventory_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "source_files": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/agent_prompt.rs",
+      "sha256": "a28995c895fdff448ed555ca724aeaf657bcfe6068595405573c0cbd0a5c02ba"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/prepare_context.rs",
+      "sha256": "75ef287236c02f52d337842ad00e680a0075206e8ecd4ffb26a7330ab89efc0f"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine.rs",
+      "sha256": "ebc6a318988dc05654651d3897c1d3a1428f5801d45831f4a5d741b2bcf2e38f"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/admission.rs",
+      "sha256": "30ccbf429ce2494d721ac1ba47e336d507631fbb70e08570a5363dfb2aa81582"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/identity.rs",
+      "sha256": "a49c1c948e1495982bf1864e77d085c8f2486436df562b04515ce86b6837aa58"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/schedule.rs",
+      "sha256": "83b42eb2e15745c7b62e302ee787194dc92d0862e716f9dc59e1f0a2814da6fe"
+    },
+    {
+      "path": "crates/otto-workflows/src/prepare.rs",
+      "sha256": "b89230e2f5c33fa981c3ac9f9362d8f2d140e74dfd87222a82652bb5acc43ae7"
+    },
+    {
+      "path": "crates/otto-workflows/src/context.rs",
+      "sha256": "b2e19ba1139a93284828dfbf0daa018027e2710c90a888bbd92fd77f1ea4b5de"
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "sha256": "f979f5a809aeaf86f94f8801a120d9b0c54a01ebb4afda07222d7cf6af8a53ad"
+    }
+  ],
+  "selected_cases": [
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:prepare_context_gets_agent_retry_budget_only_with_a_prompt",
+      "language": "rust",
+      "name": "prepare_context_gets_agent_retry_budget_only_with_a_prompt",
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "line": 932,
+      "end_line": 953,
+      "attribute_line": 931,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "48cb27b335349ab24a3f84637bd9d86aa11b0f2bbd60390ffe70f72b8271e3b9",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:935:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:943:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:947:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:952:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:skill_names_parse_skill_and_skills_deduped",
+      "language": "rust",
+      "name": "skill_names_parse_skill_and_skills_deduped",
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "line": 1009,
+      "end_line": 1026,
+      "attribute_line": 1008,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "69aa2c8391446a8679e541fb651d799ab88b9bdf45d9c5066c54a574b48c67a1",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1012:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1020:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1022:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:wf_step_rules_no_longer_forbid_subagents",
+      "language": "rust",
+      "name": "wf_step_rules_no_longer_forbid_subagents",
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "line": 1472,
+      "end_line": 1478,
+      "attribute_line": 1471,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "25d38f4fce898138b0a1fbf58d63bdfed60204acae99b7a385432fc0472a8ae8",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1475:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1476:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1477:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "language": "rust",
+      "name": "e2e_subagents_parses_count_and_hold",
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "line": 1481,
+      "end_line": 1498,
+      "attribute_line": 1480,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "a3d9378cdefdbdbe17da3d96b93b7478d0db7e4ba2f86b43ac88ce6ed8b27ab1",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1482:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1488:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1489:assert",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1491:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1492:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1493:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1494:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1497:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:phase_text_strips_the_glyph",
+      "language": "rust",
+      "name": "phase_text_strips_the_glyph",
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "line": 1726,
+      "end_line": 1739,
+      "attribute_line": 1725,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "365684113b270bd7f6eb48227372b9d8cf8330b6a3bad8eb35762ea0addc2e58",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_engine.rs:1727:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1731:assert_eq",
+        "crates/otto-server/tests/unit/workflow_engine.rs:1735:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/catalog.rs:prepare_context_output_schema_declares_jira",
+      "language": "rust",
+      "name": "prepare_context_output_schema_declares_jira",
+      "path": "crates/otto-workflows/src/catalog.rs",
+      "line": 249,
+      "end_line": 257,
+      "attribute_line": 248,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "f697697a13013a262b817be7e599081b6b722cd54a077b65627b2176bee9c9cc",
+      "assertions": [
+        "crates/otto-workflows/src/catalog.rs:251:assert_eq",
+        "crates/otto-workflows/src/catalog.rs:256:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:key_extraction_order_and_shape",
+      "language": "rust",
+      "name": "key_extraction_order_and_shape",
+      "path": "crates/otto-workflows/src/prepare.rs",
+      "line": 235,
+      "end_line": 257,
+      "attribute_line": 234,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "1212818ca5a68104c13e3bfe43fc8b48ab0d15c53262fb3a2eb67093dec481ee",
+      "assertions": [
+        "crates/otto-workflows/src/prepare.rs:236:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:240:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:244:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:248:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:252:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:256:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:jira_ticket_field_must_hold_a_key",
+      "language": "rust",
+      "name": "jira_ticket_field_must_hold_a_key",
+      "path": "crates/otto-workflows/src/prepare.rs",
+      "line": 263,
+      "end_line": 289,
+      "attribute_line": 262,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "abc439be9f0bcf286c238a12edc0c73285bf0d845a814c0a10262163a73b8c62",
+      "assertions": [
+        "crates/otto-workflows/src/prepare.rs:265:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:271:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:278:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:285:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:key_extraction_precedence",
+      "language": "rust",
+      "name": "key_extraction_precedence",
+      "path": "crates/otto-workflows/src/prepare.rs",
+      "line": 294,
+      "end_line": 314,
+      "attribute_line": 293,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "3c88ed04cb9d4f07dff367e436ad3a3f44e6d387093bf7140b3b9f36e6feb698",
+      "assertions": [
+        "crates/otto-workflows/src/prepare.rs:295:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:302:assert_eq",
+        "crates/otto-workflows/src/prepare.rs:309:assert_eq"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:issue_md_renders_everything",
+      "language": "rust",
+      "name": "issue_md_renders_everything",
+      "path": "crates/otto-workflows/src/prepare.rs",
+      "line": 377,
+      "end_line": 386,
+      "attribute_line": 376,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "9c0b49a0ca3bd2706aa4f12d1d55e19bbc8dfcfba9b7e8618284a7935a8e64f9",
+      "assertions": [
+        "crates/otto-workflows/src/prepare.rs:380:assert",
+        "crates/otto-workflows/src/prepare.rs:381:assert",
+        "crates/otto-workflows/src/prepare.rs:383:assert",
+        "crates/otto-workflows/src/prepare.rs:385:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "language": "rust",
+      "name": "issue_md_header_and_optional_sections",
+      "path": "crates/otto-workflows/src/prepare.rs",
+      "line": 389,
+      "end_line": 400,
+      "attribute_line": 388,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "4250531cb10404457d875a4156392604e562e494d517d53ca0d8ab53aea417d9",
+      "assertions": [
+        "crates/otto-workflows/src/prepare.rs:392:assert",
+        "crates/otto-workflows/src/prepare.rs:393:assert",
+        "crates/otto-workflows/src/prepare.rs:394:assert",
+        "crates/otto-workflows/src/prepare.rs:395:assert",
+        "crates/otto-workflows/src/prepare.rs:396:assert",
+        "crates/otto-workflows/src/prepare.rs:397:assert",
+        "crates/otto-workflows/src/prepare.rs:398:assert",
+        "crates/otto-workflows/src/prepare.rs:399:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:issue_md_skips_empty_optional_sections",
+      "language": "rust",
+      "name": "issue_md_skips_empty_optional_sections",
+      "path": "crates/otto-workflows/src/prepare.rs",
+      "line": 403,
+      "end_line": 416,
+      "attribute_line": 402,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "1f8be8074f1a16e600277ee170029f8f3752c87b49132efa7a0f52547369a55e",
+      "assertions": [
+        "crates/otto-workflows/src/prepare.rs:411:assert",
+        "crates/otto-workflows/src/prepare.rs:412:assert",
+        "crates/otto-workflows/src/prepare.rs:413:assert",
+        "crates/otto-workflows/src/prepare.rs:414:assert",
+        "crates/otto-workflows/src/prepare.rs:415:assert"
+      ],
+      "port_status": "pending",
+      "go_test": null,
+      "evidence": null
+    }
+  ],
+  "selected_assertions": [
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:935:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:prepare_context_gets_agent_retry_budget_only_with_a_prompt",
+      "line": 935,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:943:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:prepare_context_gets_agent_retry_budget_only_with_a_prompt",
+      "line": 943,
+      "source": "assert_eq!(resolve_retry(&blank_prompt).max_attempts, 0);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:947:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:prepare_context_gets_agent_retry_budget_only_with_a_prompt",
+      "line": 947,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:952:assert",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:prepare_context_gets_agent_retry_budget_only_with_a_prompt",
+      "line": 952,
+      "source": "assert!(is_retryable(\"prepare_context\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1012:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:skill_names_parse_skill_and_skills_deduped",
+      "line": 1012,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1020:assert",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:skill_names_parse_skill_and_skills_deduped",
+      "line": 1020,
+      "source": "assert!(node_skill_names(&json!({})).is_empty());",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1022:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:skill_names_parse_skill_and_skills_deduped",
+      "line": 1022,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1475:assert",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:wf_step_rules_no_longer_forbid_subagents",
+      "line": 1475,
+      "source": "assert!(!WF_STEP_RULES.contains(\"Do NOT spawn\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1476:assert",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:wf_step_rules_no_longer_forbid_subagents",
+      "line": 1476,
+      "source": "assert!(WF_STEP_RULES.contains(\"Write your handoff file LAST\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1477:assert",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:wf_step_rules_no_longer_forbid_subagents",
+      "line": 1477,
+      "source": "assert!(WF_STEP_RULES.contains(\"You MAY delegate to sub-agents\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1482:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "line": 1482,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1488:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "line": 1488,
+      "source": "assert_eq!(n, 3);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1489:assert",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "line": 1489,
+      "source": "assert!(hold >= Duration::from_millis(1000));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1491:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "line": 1491,
+      "source": "assert_eq!(e2e_subagents(\"OTTO_E2E_SUBAGENTS: 0\"), None);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1492:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "line": 1492,
+      "source": "assert_eq!(e2e_subagents(\"OTTO_E2E_SUBAGENTS: 41\"), None);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1493:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "line": 1493,
+      "source": "assert_eq!(e2e_subagents(\"OTTO_E2E_SUBAGENTS: many\"), None);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1494:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "line": 1494,
+      "source": "assert_eq!(e2e_subagents(\"a normal step prompt\"), None);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1497:assert",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:e2e_subagents_parses_count_and_hold",
+      "line": 1497,
+      "source": "assert!(hold >= Duration::from_millis(1000));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1727:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:phase_text_strips_the_glyph",
+      "line": 1727,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1731:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:phase_text_strips_the_glyph",
+      "line": 1731,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_engine.rs:1735:assert_eq",
+      "case": "crates/otto-server/tests/unit/workflow_engine.rs:phase_text_strips_the_glyph",
+      "line": 1735,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/catalog.rs:251:assert_eq",
+      "case": "crates/otto-workflows/src/catalog.rs:prepare_context_output_schema_declares_jira",
+      "line": 251,
+      "source": "assert_eq!(schema.get(\"type\").and_then(|v| v.as_str()), Some(\"object\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/catalog.rs:256:assert_eq",
+      "case": "crates/otto-workflows/src/catalog.rs:prepare_context_output_schema_declares_jira",
+      "line": 256,
+      "source": "assert_eq!(fields.get(\"jira\").and_then(|v| v.as_str()), Some(\"object\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:236:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_order_and_shape",
+      "line": 236,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:240:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_order_and_shape",
+      "line": 240,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:244:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_order_and_shape",
+      "line": 244,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:248:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_order_and_shape",
+      "line": 248,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:252:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_order_and_shape",
+      "line": 252,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:256:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_order_and_shape",
+      "line": 256,
+      "source": "assert_eq!(extract_jira_key(&json!({}), &json!({})), None);",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:265:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:jira_ticket_field_must_hold_a_key",
+      "line": 265,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:271:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:jira_ticket_field_must_hold_a_key",
+      "line": 271,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:278:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:jira_ticket_field_must_hold_a_key",
+      "line": 278,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:285:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:jira_ticket_field_must_hold_a_key",
+      "line": 285,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:295:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_precedence",
+      "line": 295,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:302:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_precedence",
+      "line": 302,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:309:assert_eq",
+      "case": "crates/otto-workflows/src/prepare.rs:key_extraction_precedence",
+      "line": 309,
+      "source": "assert_eq!(",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:380:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_renders_everything",
+      "line": 380,
+      "source": "assert!(md.contains(&issue.key) && md.contains(&issue.summary) && md.contains(&issue.url));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:381:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_renders_everything",
+      "line": 381,
+      "source": "assert!(md.contains(&issue.description_md));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:383:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_renders_everything",
+      "line": 383,
+      "source": "assert!(md.contains(&c.author) && md.contains(&c.body_md));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:385:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_renders_everything",
+      "line": 385,
+      "source": "assert!(md.contains(\"Comments\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:392:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "line": 392,
+      "source": "assert!(md.contains(\"In Progress\") && md.contains(\"Story\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:393:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "line": 393,
+      "source": "assert!(md.contains(\"Alice Assignee\") && md.contains(\"Bob Reporter\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:394:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "line": 394,
+      "source": "assert!(md.contains(\"High\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:395:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "line": 395,
+      "source": "assert!(md.contains(\"backend\") && md.contains(\"urgent\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:396:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "line": 396,
+      "source": "assert!(md.contains(\"5 pts\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:397:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "line": 397,
+      "source": "assert!(md.contains(\"## Fields\") && md.contains(\"Story Points\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:398:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "line": 398,
+      "source": "assert!(md.contains(\"## Links\") && md.contains(\"AB-2\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:399:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_header_and_optional_sections",
+      "line": 399,
+      "source": "assert!(md.contains(\"## Attachments\") && md.contains(\"diagram.png\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:411:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_skips_empty_optional_sections",
+      "line": 411,
+      "source": "assert!(!md.contains(\"## Fields\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:412:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_skips_empty_optional_sections",
+      "line": 412,
+      "source": "assert!(!md.contains(\"## Links\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:413:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_skips_empty_optional_sections",
+      "line": 413,
+      "source": "assert!(!md.contains(\"## Attachments\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:414:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_skips_empty_optional_sections",
+      "line": 414,
+      "source": "assert!(!md.contains(\"## Comments\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    },
+    {
+      "id": "crates/otto-workflows/src/prepare.rs:415:assert",
+      "case": "crates/otto-workflows/src/prepare.rs:issue_md_skips_empty_optional_sections",
+      "line": 415,
+      "source": "assert!(md.contains(\"_No description._\"));",
+      "status": "pending",
+      "go_assertion": null,
+      "evidence": null
+    }
+  ],
+  "selection_warning": "Convenience source helper/agent/prepare/phase/activity subset, not complete source assertion certification; all original statuses remain pending",
+  "execution": "No provider/Git/native/installed CLI executed; future private PTY source fixtures coordinator-only"
+}

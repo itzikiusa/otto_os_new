@@ -1,0 +1,5 @@
+{
+  "Replace": {
+    "/Users/otto-dev/claude_ade_new/internal/daemon/assistant_mount_test.go": "/Users/otto-dev/claude_ade_new/internal/daemon/testdata/assistant/assistant_mount_test.go.staged"
+  }
+}

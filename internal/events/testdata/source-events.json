@@ -1,0 +1,3774 @@
+[
+  {
+    "variant": "SessionStatus",
+    "tag": "session_status",
+    "fields": [
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "SessionStatus",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "session_status",
+        "session_id": "",
+        "workspace_id": "",
+        "status": "running"
+      },
+      {
+        "type": "session_status",
+        "session_id": "sample",
+        "workspace_id": "sample",
+        "status": "running"
+      }
+    ]
+  },
+  {
+    "variant": "SessionCreated",
+    "tag": "session_created",
+    "fields": [
+      {
+        "name": "session",
+        "rust_type": "Session",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "session_created",
+        "session": {
+          "id": "s",
+          "workspace_id": "w",
+          "kind": "agent",
+          "provider": "shell",
+          "title": "session",
+          "status": "running",
+          "cwd": "/tmp",
+          "provider_session_id": null,
+          "connection_id": null,
+          "created_by": "u",
+          "created_at": "2026-10-03T00:00:00Z",
+          "last_active_at": "2026-10-03T00:00:00Z",
+          "archived": false,
+          "meta": null
+        }
+      },
+      {
+        "type": "session_created",
+        "session": {
+          "id": "s",
+          "workspace_id": "w",
+          "kind": "agent",
+          "provider": "shell",
+          "title": "session",
+          "status": "running",
+          "cwd": "/tmp",
+          "provider_session_id": null,
+          "connection_id": null,
+          "created_by": "u",
+          "created_at": "2026-10-03T00:00:00Z",
+          "last_active_at": "2026-10-03T00:00:00Z",
+          "archived": false,
+          "meta": null
+        }
+      }
+    ]
+  },
+  {
+    "variant": "SessionArchiveChanged",
+    "tag": "session_archive_changed",
+    "fields": [
+      {
+        "name": "session",
+        "rust_type": "Session",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "session_archive_changed",
+        "session": {
+          "id": "s",
+          "workspace_id": "w",
+          "kind": "agent",
+          "provider": "shell",
+          "title": "session",
+          "status": "running",
+          "cwd": "/tmp",
+          "provider_session_id": null,
+          "connection_id": null,
+          "created_by": "u",
+          "created_at": "2026-10-03T00:00:00Z",
+          "last_active_at": "2026-10-03T00:00:00Z",
+          "archived": false,
+          "meta": null
+        }
+      },
+      {
+        "type": "session_archive_changed",
+        "session": {
+          "id": "s",
+          "workspace_id": "w",
+          "kind": "agent",
+          "provider": "shell",
+          "title": "session",
+          "status": "running",
+          "cwd": "/tmp",
+          "provider_session_id": null,
+          "connection_id": null,
+          "created_by": "u",
+          "created_at": "2026-10-03T00:00:00Z",
+          "last_active_at": "2026-10-03T00:00:00Z",
+          "archived": false,
+          "meta": null
+        }
+      }
+    ]
+  },
+  {
+    "variant": "SessionMetaUpdated",
+    "tag": "session_meta_updated",
+    "fields": [
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "meta",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "session_meta_updated",
+        "session_id": "",
+        "workspace_id": "",
+        "meta": null
+      },
+      {
+        "type": "session_meta_updated",
+        "session_id": "sample",
+        "workspace_id": "sample",
+        "meta": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "SessionRenamed",
+    "tag": "session_renamed",
+    "fields": [
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "title",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "session_renamed",
+        "session_id": "",
+        "workspace_id": "",
+        "title": ""
+      },
+      {
+        "type": "session_renamed",
+        "session_id": "sample",
+        "workspace_id": "sample",
+        "title": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "SessionRemoved",
+    "tag": "session_removed",
+    "fields": [
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "session_removed",
+        "session_id": "",
+        "workspace_id": ""
+      },
+      {
+        "type": "session_removed",
+        "session_id": "sample",
+        "workspace_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "SessionAttention",
+    "tag": "session_attention",
+    "fields": [
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "reason",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "session_attention",
+        "session_id": "",
+        "workspace_id": "",
+        "reason": ""
+      },
+      {
+        "type": "session_attention",
+        "session_id": "sample",
+        "workspace_id": "sample",
+        "reason": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "Notice",
+    "tag": "notice",
+    "fields": [
+      {
+        "name": "level",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "title",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "body",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "notice",
+        "level": "",
+        "title": "",
+        "body": ""
+      },
+      {
+        "type": "notice",
+        "level": "sample",
+        "title": "sample",
+        "body": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "Notification",
+    "tag": "notification",
+    "fields": [
+      {
+        "name": "notice",
+        "rust_type": "Notice",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "user_id",
+        "rust_type": "Option<Id>",
+        "omit_none": true,
+        "default": true
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "notification",
+        "notice": {
+          "id": "n",
+          "created_at": "2026-10-03T00:00:00Z",
+          "read": false,
+          "kind": "system",
+          "severity": "info",
+          "title": "notice",
+          "body": "body",
+          "source_key": null,
+          "action": null
+        }
+      },
+      {
+        "type": "notification",
+        "notice": {
+          "id": "n",
+          "created_at": "2026-10-03T00:00:00Z",
+          "read": false,
+          "kind": "system",
+          "severity": "info",
+          "title": "notice",
+          "body": "body",
+          "source_key": null,
+          "action": null
+        },
+        "user_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ImprovementRunStarted",
+    "tag": "improvement_run_started",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "improvement_run_started",
+        "workspace_id": "",
+        "run_id": ""
+      },
+      {
+        "type": "improvement_run_started",
+        "workspace_id": "sample",
+        "run_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ImprovementRunFinished",
+    "tag": "improvement_run_finished",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "applied",
+        "rust_type": "i64",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "pending",
+        "rust_type": "i64",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "improvement_run_finished",
+        "workspace_id": "",
+        "run_id": "",
+        "status": "",
+        "applied": 0,
+        "pending": 0
+      },
+      {
+        "type": "improvement_run_finished",
+        "workspace_id": "sample",
+        "run_id": "sample",
+        "status": "sample",
+        "applied": -7,
+        "pending": -7
+      }
+    ]
+  },
+  {
+    "variant": "ImprovementEditApplied",
+    "tag": "improvement_edit_applied",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "edit_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "target_ref",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "improvement_edit_applied",
+        "workspace_id": "",
+        "run_id": "",
+        "edit_id": "",
+        "target_ref": ""
+      },
+      {
+        "type": "improvement_edit_applied",
+        "workspace_id": "sample",
+        "run_id": "sample",
+        "edit_id": "sample",
+        "target_ref": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ImprovementApprovalPending",
+    "tag": "improvement_approval_pending",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "edit_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "target_ref",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "improvement_approval_pending",
+        "workspace_id": "",
+        "run_id": "",
+        "edit_id": "",
+        "target_ref": ""
+      },
+      {
+        "type": "improvement_approval_pending",
+        "workspace_id": "sample",
+        "run_id": "sample",
+        "edit_id": "sample",
+        "target_ref": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "TrailAppended",
+    "tag": "trail_appended",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "event",
+        "rust_type": "TrailEvent",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "trail_appended",
+        "workspace_id": "",
+        "session_id": "",
+        "event": {
+          "id": "tr",
+          "session_id": "s",
+          "workspace_id": "w",
+          "ts": "2026-10-03T00:00:00Z",
+          "source": "agent",
+          "kind": "note",
+          "level": "info",
+          "summary": "summary",
+          "detail": null
+        }
+      },
+      {
+        "type": "trail_appended",
+        "workspace_id": "sample",
+        "session_id": "sample",
+        "event": {
+          "id": "tr",
+          "session_id": "s",
+          "workspace_id": "w",
+          "ts": "2026-10-03T00:00:00Z",
+          "source": "agent",
+          "kind": "note",
+          "level": "info",
+          "summary": "summary",
+          "detail": null
+        }
+      }
+    ]
+  },
+  {
+    "variant": "TasksUpdated",
+    "tag": "tasks_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "tasks",
+        "rust_type": "Vec<AgentTask>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "tasks_updated",
+        "workspace_id": "",
+        "session_id": "",
+        "tasks": []
+      },
+      {
+        "type": "tasks_updated",
+        "workspace_id": "sample",
+        "session_id": "sample",
+        "tasks": [
+          {
+            "id": "task",
+            "session_id": "s",
+            "workspace_id": "w",
+            "ext_id": null,
+            "title": "task",
+            "status": "pending",
+            "position": -7,
+            "created_at": "2026-10-03T00:00:00Z",
+            "updated_at": "2026-10-03T00:00:00Z",
+            "source": "agent",
+            "description": null,
+            "nudge_pending": false,
+            "nudged_at": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "ApiHistoryAppended",
+    "tag": "api_history_appended",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "entry_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "source",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "request_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "api_history_appended",
+        "workspace_id": "",
+        "entry_id": "",
+        "source": "",
+        "session_id": null,
+        "request_id": null
+      },
+      {
+        "type": "api_history_appended",
+        "workspace_id": "sample",
+        "entry_id": "sample",
+        "source": "sample",
+        "session_id": "sample",
+        "request_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ApiRunProgress",
+    "tag": "api_run_progress",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "automation_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "steps_done",
+        "rust_type": "usize",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "api_run_progress",
+        "workspace_id": "",
+        "automation_id": "",
+        "run_id": "",
+        "status": "",
+        "steps_done": 0
+      },
+      {
+        "type": "api_run_progress",
+        "workspace_id": "sample",
+        "automation_id": "sample",
+        "run_id": "sample",
+        "status": "sample",
+        "steps_done": 18446744073709551615
+      }
+    ]
+  },
+  {
+    "variant": "ApiClientChanged",
+    "tag": "api_client_changed",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "kind",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "deleted",
+        "rust_type": "bool",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "api_client_changed",
+        "workspace_id": "",
+        "kind": "",
+        "id": null,
+        "deleted": false
+      },
+      {
+        "type": "api_client_changed",
+        "workspace_id": "sample",
+        "kind": "sample",
+        "id": "sample",
+        "deleted": true
+      }
+    ]
+  },
+  {
+    "variant": "SwarmRunUpdated",
+    "tag": "swarm_run_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "swarm_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "swarm_run_updated",
+        "workspace_id": "",
+        "swarm_id": "",
+        "run": null
+      },
+      {
+        "type": "swarm_run_updated",
+        "workspace_id": "sample",
+        "swarm_id": "sample",
+        "run": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "SwarmTaskUpdated",
+    "tag": "swarm_task_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "swarm_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "project_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "task",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "swarm_task_updated",
+        "workspace_id": "",
+        "swarm_id": "",
+        "project_id": "",
+        "task": null
+      },
+      {
+        "type": "swarm_task_updated",
+        "workspace_id": "sample",
+        "swarm_id": "sample",
+        "project_id": "sample",
+        "task": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "SwarmProjectCleared",
+    "tag": "swarm_project_cleared",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "swarm_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "project_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "swarm_project_cleared",
+        "workspace_id": "",
+        "swarm_id": "",
+        "project_id": ""
+      },
+      {
+        "type": "swarm_project_cleared",
+        "workspace_id": "sample",
+        "swarm_id": "sample",
+        "project_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "SwarmMessagePosted",
+    "tag": "swarm_message_posted",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "swarm_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "message",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "swarm_message_posted",
+        "workspace_id": "",
+        "swarm_id": "",
+        "message": null
+      },
+      {
+        "type": "swarm_message_posted",
+        "workspace_id": "sample",
+        "swarm_id": "sample",
+        "message": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "SwarmStatus",
+    "tag": "swarm_status",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "swarm_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "swarm_status",
+        "workspace_id": "",
+        "swarm_id": "",
+        "status": ""
+      },
+      {
+        "type": "swarm_status",
+        "workspace_id": "sample",
+        "swarm_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "SwarmGoalUpdated",
+    "tag": "swarm_goal_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "swarm_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "task_id",
+        "rust_type": "Option<Id>",
+        "omit_none": true,
+        "default": true
+      },
+      {
+        "name": "goal",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "swarm_goal_updated",
+        "workspace_id": "",
+        "swarm_id": "",
+        "goal": null
+      },
+      {
+        "type": "swarm_goal_updated",
+        "workspace_id": "sample",
+        "swarm_id": "sample",
+        "task_id": "sample",
+        "goal": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "UsageMetricsTick",
+    "tag": "usage_metrics_tick",
+    "fields": [
+      {
+        "name": "ts",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "usage_metrics_tick",
+        "ts": ""
+      },
+      {
+        "type": "usage_metrics_tick",
+        "ts": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ProductChanged",
+    "tag": "product_changed",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "story_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "section",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "product_changed",
+        "workspace_id": "",
+        "story_id": "",
+        "section": "",
+        "status": ""
+      },
+      {
+        "type": "product_changed",
+        "workspace_id": "sample",
+        "story_id": "sample",
+        "section": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "PlanRun",
+    "tag": "plan_run",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "story_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_ids",
+        "rust_type": "Vec<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "interactive",
+        "rust_type": "bool",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "plan_run",
+        "workspace_id": "",
+        "story_id": "",
+        "session_ids": [],
+        "interactive": false
+      },
+      {
+        "type": "plan_run",
+        "workspace_id": "sample",
+        "story_id": "sample",
+        "session_ids": [
+          "sample"
+        ],
+        "interactive": true
+      }
+    ]
+  },
+  {
+    "variant": "ReviewChanged",
+    "tag": "review_changed",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "review_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "review_changed",
+        "workspace_id": "",
+        "session_id": null,
+        "review_id": "",
+        "status": ""
+      },
+      {
+        "type": "review_changed",
+        "workspace_id": "sample",
+        "session_id": "sample",
+        "review_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "GoalLoopUpdated",
+    "tag": "goal_loop_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "loop_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "phase",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "current_iteration",
+        "rust_type": "u32",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "progress_pct",
+        "rust_type": "u32",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "goal_loop_updated",
+        "workspace_id": "",
+        "loop_id": "",
+        "status": "",
+        "phase": "",
+        "current_iteration": 0,
+        "progress_pct": 0
+      },
+      {
+        "type": "goal_loop_updated",
+        "workspace_id": "sample",
+        "loop_id": "sample",
+        "status": "sample",
+        "phase": "sample",
+        "current_iteration": 4294967295,
+        "progress_pct": 4294967295
+      }
+    ]
+  },
+  {
+    "variant": "ImprovementUpdated",
+    "tag": "improvement_updated",
+    "fields": [
+      {
+        "name": "kind",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "improvement_updated",
+        "kind": "",
+        "id": null
+      },
+      {
+        "type": "improvement_updated",
+        "kind": "sample",
+        "id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "WorkflowRunUpdated",
+    "tag": "workflow_run_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "node_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "rev",
+        "rust_type": "i64",
+        "omit_none": false,
+        "default": true
+      },
+      {
+        "name": "node",
+        "rust_type": "Option<serde_json::Value>",
+        "omit_none": true,
+        "default": true
+      },
+      {
+        "name": "nodes_done",
+        "rust_type": "u32",
+        "omit_none": false,
+        "default": true
+      },
+      {
+        "name": "nodes_total",
+        "rust_type": "u32",
+        "omit_none": false,
+        "default": true
+      },
+      {
+        "name": "waiting_approval",
+        "rust_type": "bool",
+        "omit_none": false,
+        "default": true
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "workflow_run_updated",
+        "workspace_id": "",
+        "run_id": "",
+        "status": "",
+        "node_id": null,
+        "rev": 0,
+        "nodes_done": 0,
+        "nodes_total": 0,
+        "waiting_approval": false
+      },
+      {
+        "type": "workflow_run_updated",
+        "workspace_id": "sample",
+        "run_id": "sample",
+        "status": "sample",
+        "node_id": "sample",
+        "rev": -7,
+        "node": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        },
+        "nodes_done": 4294967295,
+        "nodes_total": 4294967295,
+        "waiting_approval": true
+      }
+    ]
+  },
+  {
+    "variant": "SkillEvalUpdated",
+    "tag": "skill_eval_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "skill_eval_updated",
+        "workspace_id": "",
+        "run_id": "",
+        "status": ""
+      },
+      {
+        "type": "skill_eval_updated",
+        "workspace_id": "sample",
+        "run_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "SkillReviewUpdated",
+    "tag": "skill_review_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "review_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "skill_review_updated",
+        "workspace_id": "",
+        "review_id": "",
+        "status": ""
+      },
+      {
+        "type": "skill_review_updated",
+        "workspace_id": "sample",
+        "review_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "InsightReady",
+    "tag": "insight_ready",
+    "fields": [
+      {
+        "name": "period",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Option<Id>",
+        "omit_none": true,
+        "default": true
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "insight_ready",
+        "period": ""
+      },
+      {
+        "type": "insight_ready",
+        "period": "sample",
+        "session_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "BudgetExceeded",
+    "tag": "budget_exceeded",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "provider",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "spend_usd",
+        "rust_type": "f64",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "cap_usd",
+        "rust_type": "f64",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "direction",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "budget_exceeded",
+        "workspace_id": "",
+        "provider": "",
+        "spend_usd": 0.0,
+        "cap_usd": 0.0,
+        "direction": ""
+      },
+      {
+        "type": "budget_exceeded",
+        "workspace_id": "sample",
+        "provider": "sample",
+        "spend_usd": 1.5,
+        "cap_usd": 1.5,
+        "direction": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "CanvasUpdated",
+    "tag": "canvas_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "scene_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "doc",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "canvas_updated",
+        "workspace_id": "",
+        "scene_id": "",
+        "doc": null
+      },
+      {
+        "type": "canvas_updated",
+        "workspace_id": "sample",
+        "scene_id": "sample",
+        "doc": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "CanvasSessionStarted",
+    "tag": "canvas_session_started",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "scene_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "canvas_session_started",
+        "workspace_id": "",
+        "scene_id": "",
+        "session_id": ""
+      },
+      {
+        "type": "canvas_session_started",
+        "workspace_id": "sample",
+        "scene_id": "sample",
+        "session_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "MockupUpdated",
+    "tag": "mockup_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "story_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "attachment_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "format",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "content",
+        "rust_type": "Option<String>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "mockup_updated",
+        "workspace_id": "",
+        "story_id": "",
+        "attachment_id": "",
+        "format": "",
+        "content": null
+      },
+      {
+        "type": "mockup_updated",
+        "workspace_id": "sample",
+        "story_id": "sample",
+        "attachment_id": "sample",
+        "format": "sample",
+        "content": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "DesignArtifactUpdated",
+    "tag": "design_artifact_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "artifact_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "format",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "change",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "version_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "content",
+        "rust_type": "Option<String>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "design_artifact_updated",
+        "workspace_id": "",
+        "artifact_id": "",
+        "format": "",
+        "change": "",
+        "version_id": null,
+        "content": null
+      },
+      {
+        "type": "design_artifact_updated",
+        "workspace_id": "sample",
+        "artifact_id": "sample",
+        "format": "sample",
+        "change": "sample",
+        "version_id": "sample",
+        "content": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "DesignLinkUpdated",
+    "tag": "design_link_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "artifact_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "link_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "target_artifact_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "target_version_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "reason",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "design_link_updated",
+        "workspace_id": "",
+        "artifact_id": "",
+        "link_id": null,
+        "target_artifact_id": null,
+        "target_version_id": null,
+        "reason": ""
+      },
+      {
+        "type": "design_link_updated",
+        "workspace_id": "sample",
+        "artifact_id": "sample",
+        "link_id": "sample",
+        "target_artifact_id": "sample",
+        "target_version_id": "sample",
+        "reason": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "DesignLearningUpdate",
+    "tag": "design_learning_update",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "kind",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "signal_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "artifact_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "design_learning_update",
+        "workspace_id": "",
+        "kind": "",
+        "signal_id": null,
+        "artifact_id": null
+      },
+      {
+        "type": "design_learning_update",
+        "workspace_id": "sample",
+        "kind": "sample",
+        "signal_id": "sample",
+        "artifact_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "DesignAssistUpdated",
+    "tag": "design_assist_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "artifact_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "turn_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "mode",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "branch",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "version_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "error",
+        "rust_type": "Option<String>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "design_assist_updated",
+        "workspace_id": "",
+        "artifact_id": "",
+        "turn_id": "",
+        "status": "",
+        "mode": "",
+        "branch": "",
+        "session_id": null,
+        "version_id": null,
+        "error": null
+      },
+      {
+        "type": "design_assist_updated",
+        "workspace_id": "sample",
+        "artifact_id": "sample",
+        "turn_id": "sample",
+        "status": "sample",
+        "mode": "sample",
+        "branch": "sample",
+        "session_id": "sample",
+        "version_id": "sample",
+        "error": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "DesignVariantsReady",
+    "tag": "design_variants_ready",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "artifact_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "base_version_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "version_ids",
+        "rust_type": "Vec<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "failed",
+        "rust_type": "usize",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "design_variants_ready",
+        "workspace_id": "",
+        "artifact_id": "",
+        "run_id": "",
+        "base_version_id": null,
+        "version_ids": [],
+        "failed": 0
+      },
+      {
+        "type": "design_variants_ready",
+        "workspace_id": "sample",
+        "artifact_id": "sample",
+        "run_id": "sample",
+        "base_version_id": "sample",
+        "version_ids": [
+          "sample"
+        ],
+        "failed": 18446744073709551615
+      }
+    ]
+  },
+  {
+    "variant": "MockupSessionStarted",
+    "tag": "mockup_session_started",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "story_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "attachment_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "mockup_session_started",
+        "workspace_id": "",
+        "story_id": "",
+        "attachment_id": "",
+        "session_id": ""
+      },
+      {
+        "type": "mockup_session_started",
+        "workspace_id": "sample",
+        "story_id": "sample",
+        "attachment_id": "sample",
+        "session_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "DbAssistSessionStarted",
+    "tag": "db_assist_session_started",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "connection_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "assist_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "db_assist_session_started",
+        "workspace_id": "",
+        "connection_id": "",
+        "assist_id": "",
+        "session_id": ""
+      },
+      {
+        "type": "db_assist_session_started",
+        "workspace_id": "sample",
+        "connection_id": "sample",
+        "assist_id": "sample",
+        "session_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "DbAssistUpdated",
+    "tag": "db_assist_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "connection_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "assist_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "sql",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "note",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "db_assist_updated",
+        "workspace_id": "",
+        "connection_id": "",
+        "assist_id": "",
+        "sql": "",
+        "note": ""
+      },
+      {
+        "type": "db_assist_updated",
+        "workspace_id": "sample",
+        "connection_id": "sample",
+        "assist_id": "sample",
+        "sql": "sample",
+        "note": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "WorkGraphUpdated",
+    "tag": "work_graph_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "item_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "kind",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "work_graph_updated",
+        "workspace_id": "",
+        "item_id": "",
+        "kind": "",
+        "status": ""
+      },
+      {
+        "type": "work_graph_updated",
+        "workspace_id": "sample",
+        "item_id": "sample",
+        "kind": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "FindingUpdated",
+    "tag": "finding_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "review_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "finding_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "finding_updated",
+        "workspace_id": "",
+        "review_id": "",
+        "finding_id": "",
+        "status": ""
+      },
+      {
+        "type": "finding_updated",
+        "workspace_id": "sample",
+        "review_id": "sample",
+        "finding_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "FindingActionStarted",
+    "tag": "finding_action_started",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "review_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "finding_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "action",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Option<Id>",
+        "omit_none": true,
+        "default": true
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "finding_action_started",
+        "workspace_id": "",
+        "review_id": "",
+        "finding_id": "",
+        "action": ""
+      },
+      {
+        "type": "finding_action_started",
+        "workspace_id": "sample",
+        "review_id": "sample",
+        "finding_id": "sample",
+        "action": "sample",
+        "session_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ProofPackExported",
+    "tag": "proof_pack_exported",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "review_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "proof_pack_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "proof_pack_exported",
+        "workspace_id": "",
+        "review_id": "",
+        "proof_pack_id": ""
+      },
+      {
+        "type": "proof_pack_exported",
+        "workspace_id": "sample",
+        "review_id": "sample",
+        "proof_pack_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ProofPackUpdated",
+    "tag": "proof_pack_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "proof_pack_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "work_item_kind",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "work_item_id",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "risk_score",
+        "rust_type": "u8",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "done_score",
+        "rust_type": "u8",
+        "omit_none": false,
+        "default": true
+      },
+      {
+        "name": "badges",
+        "rust_type": "Option<Vec<String>>",
+        "omit_none": true,
+        "default": true
+      },
+      {
+        "name": "artifact_count",
+        "rust_type": "Option<u32>",
+        "omit_none": true,
+        "default": true
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "proof_pack_updated",
+        "workspace_id": "",
+        "proof_pack_id": "",
+        "work_item_kind": "",
+        "work_item_id": "",
+        "status": "",
+        "risk_score": 0,
+        "done_score": 0
+      },
+      {
+        "type": "proof_pack_updated",
+        "workspace_id": "sample",
+        "proof_pack_id": "sample",
+        "work_item_kind": "sample",
+        "work_item_id": "sample",
+        "status": "sample",
+        "risk_score": 255,
+        "done_score": 255,
+        "badges": [
+          "sample"
+        ],
+        "artifact_count": 4294967295
+      }
+    ]
+  },
+  {
+    "variant": "ScheduledTaskRunUpdated",
+    "tag": "scheduled_task_run_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "task_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "scheduled_task_run_updated",
+        "workspace_id": "",
+        "task_id": "",
+        "run_id": "",
+        "status": ""
+      },
+      {
+        "type": "scheduled_task_run_updated",
+        "workspace_id": "sample",
+        "task_id": "sample",
+        "run_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "PersonalAgentRunUpdated",
+    "tag": "personal_agent_run_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "agent_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "personal_agent_run_updated",
+        "workspace_id": "",
+        "agent_id": "",
+        "run_id": "",
+        "status": ""
+      },
+      {
+        "type": "personal_agent_run_updated",
+        "workspace_id": "sample",
+        "agent_id": "sample",
+        "run_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "PersonalAgentActivity",
+    "tag": "personal_agent_activity",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "agent_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "kind",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "personal_agent_activity",
+        "workspace_id": "",
+        "agent_id": "",
+        "kind": ""
+      },
+      {
+        "type": "personal_agent_activity",
+        "workspace_id": "sample",
+        "agent_id": "sample",
+        "kind": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "AgentRoomMessage",
+    "tag": "agent_room_message",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "room_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "message_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "author_kind",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "author_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "text",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "created_at",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "agent_room_message",
+        "workspace_id": "",
+        "room_id": "",
+        "message_id": "",
+        "author_kind": "",
+        "author_id": "",
+        "text": "",
+        "created_at": ""
+      },
+      {
+        "type": "agent_room_message",
+        "workspace_id": "sample",
+        "room_id": "sample",
+        "message_id": "sample",
+        "author_kind": "sample",
+        "author_id": "sample",
+        "text": "sample",
+        "created_at": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "OttoRunUpdated",
+    "tag": "otto_run_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "run_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "otto_run_updated",
+        "workspace_id": "",
+        "run_id": "",
+        "status": ""
+      },
+      {
+        "type": "otto_run_updated",
+        "workspace_id": "sample",
+        "run_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "CanvasRefsChanged",
+    "tag": "canvas_refs_changed",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "canvas_refs_changed",
+        "workspace_id": "",
+        "session_id": ""
+      },
+      {
+        "type": "canvas_refs_changed",
+        "workspace_id": "sample",
+        "session_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "RepoStatusChanged",
+    "tag": "repo_status_changed",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "repo_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "paths",
+        "rust_type": "Option<Vec<String>>",
+        "omit_none": true,
+        "default": true
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "repo_status_changed",
+        "workspace_id": "",
+        "repo_id": ""
+      },
+      {
+        "type": "repo_status_changed",
+        "workspace_id": "sample",
+        "repo_id": "sample",
+        "paths": [
+          "sample"
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "BrowserTabUpdated",
+    "tag": "browser_tab_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "tab",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "browser_tab_updated",
+        "workspace_id": "",
+        "tab": null
+      },
+      {
+        "type": "browser_tab_updated",
+        "workspace_id": "sample",
+        "tab": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "BrowserAnnotationAdded",
+    "tag": "browser_annotation_added",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "annotation",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "browser_annotation_added",
+        "workspace_id": "",
+        "annotation": null
+      },
+      {
+        "type": "browser_annotation_added",
+        "workspace_id": "sample",
+        "annotation": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "BrowserLiveSessionUpdated",
+    "tag": "browser_live_session_updated",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "tab_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "owner_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "state",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "browser_live_session_updated",
+        "workspace_id": "",
+        "tab_id": "",
+        "owner_id": "",
+        "state": ""
+      },
+      {
+        "type": "browser_live_session_updated",
+        "workspace_id": "sample",
+        "tab_id": "sample",
+        "owner_id": "sample",
+        "state": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "BrowserEngineInstallUpdated",
+    "tag": "browser_engine_install_updated",
+    "fields": [
+      {
+        "name": "build",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "version",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "state",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "received_bytes",
+        "rust_type": "u64",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "total_bytes",
+        "rust_type": "Option<u64>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "error",
+        "rust_type": "Option<String>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "browser_engine_install_updated",
+        "build": "",
+        "version": "",
+        "state": "",
+        "received_bytes": 0,
+        "total_bytes": null,
+        "error": null
+      },
+      {
+        "type": "browser_engine_install_updated",
+        "build": "sample",
+        "version": "sample",
+        "state": "sample",
+        "received_bytes": 18446744073709551615,
+        "total_bytes": 18446744073709551615,
+        "error": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "AwsAccountUpdated",
+    "tag": "aws_account_updated",
+    "fields": [
+      {
+        "name": "account_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "deleted",
+        "rust_type": "bool",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "aws_account_updated",
+        "account_id": "",
+        "deleted": false
+      },
+      {
+        "type": "aws_account_updated",
+        "account_id": "sample",
+        "deleted": true
+      }
+    ]
+  },
+  {
+    "variant": "AwsInstallUpdated",
+    "tag": "aws_install_updated",
+    "fields": [
+      {
+        "name": "tool",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "state",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "aws_install_updated",
+        "tool": "",
+        "state": ""
+      },
+      {
+        "type": "aws_install_updated",
+        "tool": "sample",
+        "state": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "K8sClusterUpdated",
+    "tag": "k8s_cluster_updated",
+    "fields": [
+      {
+        "name": "cluster_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "deleted",
+        "rust_type": "bool",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "k8s_cluster_updated",
+        "cluster_id": "",
+        "deleted": false
+      },
+      {
+        "type": "k8s_cluster_updated",
+        "cluster_id": "sample",
+        "deleted": true
+      }
+    ]
+  },
+  {
+    "variant": "K8sInstallUpdated",
+    "tag": "k8s_install_updated",
+    "fields": [
+      {
+        "name": "tool",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "state",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "k8s_install_updated",
+        "tool": "",
+        "state": ""
+      },
+      {
+        "type": "k8s_install_updated",
+        "tool": "sample",
+        "state": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "TranscriptAppended",
+    "tag": "transcript_appended",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "cursor",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "turns",
+        "rust_type": "Arc<[serde_json::Value]>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "transcript_appended",
+        "workspace_id": "",
+        "session_id": "",
+        "cursor": "",
+        "turns": []
+      },
+      {
+        "type": "transcript_appended",
+        "workspace_id": "sample",
+        "session_id": "sample",
+        "cursor": "sample",
+        "turns": [
+          {
+            "id": "t1",
+            "text": "hi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "variant": "TranscriptLive",
+    "tag": "transcript_live",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "text",
+        "rust_type": "Arc<str>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "input",
+        "rust_type": "Arc<str>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "status",
+        "rust_type": "Arc<str>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "branch",
+        "rust_type": "Option<String>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "transcript_live",
+        "workspace_id": "",
+        "session_id": "",
+        "text": "",
+        "input": "",
+        "status": "",
+        "branch": null
+      },
+      {
+        "type": "transcript_live",
+        "workspace_id": "sample",
+        "session_id": "sample",
+        "text": "sample",
+        "input": "sample",
+        "status": "sample",
+        "branch": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ArtifactAdded",
+    "tag": "artifact_added",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "artifact",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "artifact_added",
+        "workspace_id": "",
+        "session_id": "",
+        "artifact": null
+      },
+      {
+        "type": "artifact_added",
+        "workspace_id": "sample",
+        "session_id": "sample",
+        "artifact": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "HistoryIndexProgress",
+    "tag": "history_index_progress",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "scanned",
+        "rust_type": "u64",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "total",
+        "rust_type": "u64",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "done",
+        "rust_type": "bool",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "history_index_progress",
+        "workspace_id": "",
+        "scanned": 0,
+        "total": 0,
+        "done": false
+      },
+      {
+        "type": "history_index_progress",
+        "workspace_id": "sample",
+        "scanned": 18446744073709551615,
+        "total": 18446744073709551615,
+        "done": true
+      }
+    ]
+  },
+  {
+    "variant": "K8sMonitorCycle",
+    "tag": "k8s_monitor_cycle",
+    "fields": [
+      {
+        "name": "cluster_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "ok",
+        "rust_type": "bool",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "pods_scraped",
+        "rust_type": "u32",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "pods_failed",
+        "rust_type": "u32",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "cycle_ms",
+        "rust_type": "u64",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "k8s_monitor_cycle",
+        "cluster_id": "",
+        "ok": false,
+        "pods_scraped": 0,
+        "pods_failed": 0,
+        "cycle_ms": 0
+      },
+      {
+        "type": "k8s_monitor_cycle",
+        "cluster_id": "sample",
+        "ok": true,
+        "pods_scraped": 4294967295,
+        "pods_failed": 4294967295,
+        "cycle_ms": 18446744073709551615
+      }
+    ]
+  },
+  {
+    "variant": "AssistantTurn",
+    "tag": "assistant_turn",
+    "fields": [
+      {
+        "name": "user_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "thread_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "turn",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "thread",
+        "rust_type": "Option<serde_json::Value>",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "assistant_turn",
+        "user_id": "",
+        "thread_id": "",
+        "turn": null,
+        "thread": null
+      },
+      {
+        "type": "assistant_turn",
+        "user_id": "sample",
+        "thread_id": "sample",
+        "turn": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        },
+        "thread": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "AssistantTaskUpdate",
+    "tag": "assistant_task_update",
+    "fields": [
+      {
+        "name": "user_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "task",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "assistant_task_update",
+        "user_id": "",
+        "task": null
+      },
+      {
+        "type": "assistant_task_update",
+        "user_id": "sample",
+        "task": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "variant": "AssistantNeedsYou",
+    "tag": "assistant_needs_you",
+    "fields": [
+      {
+        "name": "user_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "task",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "open_count",
+        "rust_type": "i64",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "assistant_needs_you",
+        "user_id": "",
+        "task": null,
+        "open_count": 0
+      },
+      {
+        "type": "assistant_needs_you",
+        "user_id": "sample",
+        "task": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        },
+        "open_count": -7
+      }
+    ]
+  },
+  {
+    "variant": "AssistantLimit",
+    "tag": "assistant_limit",
+    "fields": [
+      {
+        "name": "user_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "thread_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "limit",
+        "rust_type": "serde_json::Value",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "suggestion",
+        "rust_type": "Option<serde_json::Value>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "task_id",
+        "rust_type": "Option<Id>",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "auto_switched",
+        "rust_type": "bool",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "assistant_limit",
+        "user_id": "",
+        "thread_id": null,
+        "limit": null,
+        "suggestion": null,
+        "task_id": null,
+        "auto_switched": false
+      },
+      {
+        "type": "assistant_limit",
+        "user_id": "sample",
+        "thread_id": "sample",
+        "limit": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        },
+        "suggestion": {
+          "source": [
+            true,
+            null,
+            9007199254740993
+          ]
+        },
+        "task_id": "sample",
+        "auto_switched": true
+      }
+    ]
+  },
+  {
+    "variant": "UiControlRequested",
+    "tag": "ui_control_requested",
+    "fields": [
+      {
+        "name": "user_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "session_title",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "module",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "command",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "ui_control_requested",
+        "user_id": "",
+        "workspace_id": "",
+        "session_id": "",
+        "session_title": "",
+        "module": "",
+        "command": ""
+      },
+      {
+        "type": "ui_control_requested",
+        "user_id": "sample",
+        "workspace_id": "sample",
+        "session_id": "sample",
+        "session_title": "sample",
+        "module": "sample",
+        "command": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "McpApprovalChanged",
+    "tag": "mcp_approval_changed",
+    "fields": [
+      {
+        "name": "approval_id",
+        "rust_type": "Option<Id>",
+        "omit_none": true,
+        "default": true
+      },
+      {
+        "name": "workspace_id",
+        "rust_type": "Option<Id>",
+        "omit_none": true,
+        "default": true
+      },
+      {
+        "name": "status",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "mcp_approval_changed",
+        "status": ""
+      },
+      {
+        "type": "mcp_approval_changed",
+        "approval_id": "sample",
+        "workspace_id": "sample",
+        "status": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "ResourceAccessChanged",
+    "tag": "resource_access_changed",
+    "fields": [
+      {
+        "name": "kind",
+        "rust_type": "Option<String>",
+        "omit_none": true,
+        "default": true
+      },
+      {
+        "name": "resource_id",
+        "rust_type": "Option<Id>",
+        "omit_none": true,
+        "default": true
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "resource_access_changed"
+      },
+      {
+        "type": "resource_access_changed",
+        "kind": "sample",
+        "resource_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "NotificationsChanged",
+    "tag": "notifications_changed",
+    "fields": [
+      {
+        "name": "user_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "notifications_changed",
+        "user_id": ""
+      },
+      {
+        "type": "notifications_changed",
+        "user_id": "sample"
+      }
+    ]
+  },
+  {
+    "variant": "WorkbenchDocChanged",
+    "tag": "workbench_doc_changed",
+    "fields": [
+      {
+        "name": "workspace_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "user_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "doc_id",
+        "rust_type": "Id",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "scope",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": true
+      },
+      {
+        "name": "action",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "rev",
+        "rust_type": "i64",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "content_hash",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": true
+      },
+      {
+        "name": "updated_at",
+        "rust_type": "String",
+        "omit_none": false,
+        "default": false
+      },
+      {
+        "name": "client_id",
+        "rust_type": "Option<String>",
+        "omit_none": true,
+        "default": true
+      }
+    ],
+    "fixtures": [
+      {
+        "type": "workbench_doc_changed",
+        "workspace_id": "",
+        "user_id": "",
+        "doc_id": "",
+        "scope": "",
+        "action": "",
+        "rev": 0,
+        "content_hash": "",
+        "updated_at": ""
+      },
+      {
+        "type": "workbench_doc_changed",
+        "workspace_id": "sample",
+        "user_id": "sample",
+        "doc_id": "sample",
+        "scope": "sample",
+        "action": "sample",
+        "rev": -7,
+        "content_hash": "sample",
+        "updated_at": "sample",
+        "client_id": "sample"
+      }
+    ]
+  }
+]

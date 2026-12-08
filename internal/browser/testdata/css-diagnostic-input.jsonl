@@ -1,0 +1,56 @@
+{"id": "diagnostic-000", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[1]"}
+{"id": "diagnostic-001", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[=x]"}
+{"id": "diagnostic-002", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[foo ? bar]"}
+{"id": "diagnostic-003", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[foo & bar]"}
+{"id": "diagnostic-004", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[a=1]"}
+{"id": "diagnostic-005", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[a=#id]"}
+{"id": "diagnostic-006", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[a=() ]"}
+{"id": "diagnostic-007", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[a|?]"}
+{"id": "diagnostic-008", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[*|?]"}
+{"id": "diagnostic-009", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[|?]"}
+{"id": "diagnostic-010", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "|?"}
+{"id": "diagnostic-011", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "*|?"}
+{"id": "diagnostic-012", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "x|?"}
+{"id": "diagnostic-013", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "div|"}
+{"id": "diagnostic-014", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[x|a]"}
+{"id": "diagnostic-015", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[foo|bar=x]"}
+{"id": "diagnostic-016", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p::1"}
+{"id": "diagnostic-017", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p::[x]"}
+{"id": "diagnostic-018", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:1"}
+{"id": "diagnostic-019", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:."}
+{"id": "diagnostic-020", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p::#x"}
+{"id": "diagnostic-021", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ".1"}
+{"id": "diagnostic-022", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ".[]"}
+{"id": "diagnostic-023", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p!"}
+{"id": "diagnostic-024", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "@rule"}
+{"id": "diagnostic-025", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[a=x Z]"}
+{"id": "diagnostic-026", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[a=x 4]"}
+{"id": "diagnostic-027", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[a=x +]"}
+{"id": "diagnostic-028", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:nth-child(2.5)"}
+{"id": "diagnostic-029", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:nth-child(2 n)"}
+{"id": "diagnostic-030", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:nth-child(n + foo)"}
+{"id": "diagnostic-031", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:nth-child(2 of .x)"}
+{"id": "diagnostic-032", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:nth-child(+ n)"}
+{"id": "diagnostic-033", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:nth-child(n-foo)"}
+{"id": "diagnostic-034", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:nth-child(2n + 1 x)"}
+{"id": "diagnostic-035", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:not([a=x z])"}
+{"id": "diagnostic-036", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:has([a=x z])"}
+{"id": "diagnostic-037", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:is([a=x z],b):nth-child(no)"}
+{"id": "diagnostic-038", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:where(:madeup,b):madeup2"}
+{"id": "diagnostic-039", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:is(x|p,b):nth-child(no)"}
+{"id": "diagnostic-040", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "p:not(:madeup),p:madeup2"}
+{"id": "diagnostic-041", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "ns|p,ns2|q"}
+{"id": "diagnostic-042", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":madeup(foo(\"x\"))"}
+{"id": "diagnostic-043", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":\\68over"}
+{"id": "diagnostic-044", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":π"}
+{"id": "diagnostic-045", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":HOVER"}
+{"id": "diagnostic-046", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":is(:madeup,p):checked"}
+{"id": "diagnostic-047", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":has(> :madeup)"}
+{"id": "diagnostic-048", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":not(\n[a=x z])"}
+{"id": "diagnostic-049", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[x=foo z] trailing tokens"}
+{"id": "diagnostic-050", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":nth-child(no) trailing tokens"}
+{"id": "diagnostic-051", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":is(:nth-child(no),p):nth-child(wrong)"}
+{"id": "diagnostic-052", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "[data-π=x nope]"}
+{"id": "diagnostic-053", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":is(p,???):not()"}
+{"id": "diagnostic-054", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": "*|p:not([a=x z])"}
+{"id": "diagnostic-055", "html": "<html><body><p a=\"x\">x</p><b>y</b></body></html>", "selector": ":not(:has(:has(p)))"}

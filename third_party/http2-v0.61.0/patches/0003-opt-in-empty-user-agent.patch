@@ -1,0 +1,70 @@
+--- a/http2/transport_common.go
++++ b/http2/transport_common.go
+@@ -46,6 +46,10 @@
+ //
+ // Deprecated: Use [http.Transport] instead.
+ type Transport struct {
++	// PreserveEmptyUserAgent emits an explicitly supplied empty first UA field.
++	// False retains the upstream omission behavior.
++	PreserveEmptyUserAgent bool
++
+ 	// DialTLSContext specifies an optional dial function with context for
+ 	// creating TLS connections for requests.
+ 	//
+--- a/http2/transport.go
++++ b/http2/transport.go
+@@ -1267,7 +1267,7 @@
+ 	// sent by writeRequestBody below, along with any Trailers,
+ 	// again in form HEADERS{1}, CONTINUATION{0,})
+ 	cc.hbuf.Reset()
+-	res, err := encodeRequestHeaders(req, cs.requestedGzip, cc.peerMaxHeaderListSize, func(name, value string) {
++	res, err := encodeRequestHeadersWithUserAgent(req, cs.requestedGzip, cc.peerMaxHeaderListSize, cc.t.PreserveEmptyUserAgent, func(name, value string) {
+ 		cc.writeHeader(name, value)
+ 	})
+ 	if err != nil {
+@@ -1284,6 +1284,10 @@
+ }
+ 
+ func encodeRequestHeaders(req *http.Request, addGzipHeader bool, peerMaxHeaderListSize uint64, headerf func(name, value string)) (httpcommon.EncodeHeadersResult, error) {
++	return encodeRequestHeadersWithUserAgent(req, addGzipHeader, peerMaxHeaderListSize, false, headerf)
++}
++
++func encodeRequestHeadersWithUserAgent(req *http.Request, addGzipHeader bool, peerMaxHeaderListSize uint64, preserveEmptyUserAgent bool, headerf func(name, value string)) (httpcommon.EncodeHeadersResult, error) {
+ 	return httpcommon.EncodeHeaders(req.Context(), httpcommon.EncodeHeadersParam{
+ 		Request: httpcommon.Request{
+ 			Header:              req.Header,
+@@ -1293,9 +1297,10 @@
+ 			Method:              req.Method,
+ 			ActualContentLength: actualContentLength(req),
+ 		},
+-		AddGzipHeader:         addGzipHeader,
+-		PeerMaxHeaderListSize: peerMaxHeaderListSize,
+-		DefaultUserAgent:      defaultUserAgent,
++		AddGzipHeader:          addGzipHeader,
++		PeerMaxHeaderListSize:  peerMaxHeaderListSize,
++		DefaultUserAgent:       defaultUserAgent,
++		PreserveEmptyUserAgent: preserveEmptyUserAgent,
+ 	}, headerf)
+ }
+ 
+--- a/internal/httpcommon/request.go
++++ b/internal/httpcommon/request.go
+@@ -49,6 +49,9 @@
+ 	// DefaultUserAgent is the User-Agent header to send when the request
+ 	// neither contains a User-Agent nor disables it.
+ 	DefaultUserAgent string
++
++	// PreserveEmptyUserAgent opts into retaining an explicit empty first value.
++	PreserveEmptyUserAgent bool
+ }
+ 
+ // EncodeHeadersResult is the result of EncodeHeaders.
+@@ -178,7 +181,7 @@
+ 					continue
+ 				}
+ 				vv = vv[:1]
+-				if vv[0] == "" {
++				if vv[0] == "" && !param.PreserveEmptyUserAgent {
+ 					continue
+ 				}
+ 			} else if asciiEqualFold(k, "cookie") {

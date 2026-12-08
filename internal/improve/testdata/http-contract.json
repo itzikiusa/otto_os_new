@@ -1,0 +1,82 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "sources": {
+    "crates/otto-improve/src/http.rs": "1518909727541c526b296f1bda3bcc4f9b8adf35377373f16d313dfc66eff1e8",
+    "crates/otto-core/src/api/improve.rs": "a50efc36a55af137a3650148a5e8cd8a0385e9df098ef9963c3546e755eb9ed1",
+    "crates/otto-server/src/policy.rs": "0612425ba11d50ec4d521d07a09a7c50d24364abd97cbb1d6f94b3697c394efc"
+  },
+  "bindings": [
+    {
+      "method": "GET",
+      "pattern": "/api/v1/workspaces/{id}/self-improvement",
+      "status": "physical"
+    },
+    {
+      "method": "PUT",
+      "pattern": "/api/v1/workspaces/{id}/self-improvement",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/workspaces/{id}/self-improvement/run",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/workspaces/{id}/improvement/runs",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/improvement/runs/{run_id}",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/workspaces/{id}/improvement/edits",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/improvement/edits/{eid}/approve",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/improvement/edits/{eid}/reject",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/improvement/edits/{eid}/rollback",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/sessions/{id}/evolve",
+      "status": "physical"
+    }
+  ],
+  "explicit_methods": 10,
+  "templates": 9,
+  "implicit_head": 4,
+  "daemon_mounted": false,
+  "host_guard": "MCP preflight in leaf; required host handles Admin config PUT and approve/reject/rollback then managed write policy; leaf handles scope then SelfImprovement grants then extractors/handler roles",
+  "source_manual_evolve_statuses": [
+    "running",
+    "working",
+    "idle"
+  ],
+  "archive_note": "actual source handler does not separately test archived despite its comment; live-watcher watched gate is separate and pending",
+  "private_evidence": {
+    "full_race": "/tmp/otto-improve-http-promoted-full-race.log",
+    "improve_seconds": 13.212,
+    "sourceform_seconds": 1.13
+  },
+  "unverified": [
+    "daemon mount",
+    "actual external provider CLI",
+    "scheduler/live supervisors",
+    "Design rule learning"
+  ]
+}

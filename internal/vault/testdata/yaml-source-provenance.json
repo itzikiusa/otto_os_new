@@ -1,0 +1,10 @@
+{
+  "source_path": "/Users/otto-dev/claude_ade/crates/otto-vault/src/parse.rs",
+  "source_sha256": "7cae02a8e9da030e9260c04b6665d5eb417e29236c7620c196c3c90a9a65fffd",
+  "input_sha256": "d0775fb6ec6aa109da26c9822a072a9974ef4055c14bde619009873a72d34af6",
+  "output_sha256": "5ee068d1d8d17dd276010c3fe246af47c1739878811ead886b7eec74326afba2",
+  "count": 20,
+  "build": "CARGO_BUILD_JOBS=2 cargo build --offline --manifest-path internal/serdejson/testdata/oracle/Cargo.toml --target-dir .cache/rust/sql-ast --bin vault_parse",
+  "build_seconds_reported": 1.26,
+  "scope": "Actual read-only source parser with synthetic supplied notes, no engine/profile/filesystem scanning."
+}

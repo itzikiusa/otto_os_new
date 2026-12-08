@@ -1,0 +1,10 @@
+{
+  "source": "std::fmt {:.2}, IEEE >=0.8/1.0, root-executed Rust fixture",
+  "fixture": "internal/serdejson/testdata/oracle/src/bin/budget_float.rs",
+  "fixture_sha256": "1bf1cf153ea8d138c23983bebd6408eaf5724d98a99d58bb083a5c73966b6a23",
+  "output_sha256": "3111d7e10124d4e51f9763757d98d6c25e5a246d1fe289f87a18831ea3e0d3f2",
+  "cases": 19,
+  "go_test": "TestRustBudgetFloatBitPatternOracle",
+  "observed_red": "Go +Inf/-Inf versus Rust inf/-inf",
+  "verified": "budget race PASS 1.743s"
+}

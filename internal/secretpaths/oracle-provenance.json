@@ -1,0 +1,9 @@
+{
+  "source": "/Users/otto-dev/claude_ade/crates/otto-core/src/secret_paths.rs",
+  "source_sha256": "7466286b020d05d2d4ed7ce5ca487e2d12c4b8f7576ecf94c6eeaaa05690c8e0",
+  "input_sha256": "ca14481b440c9df8b56d80f916df119bed266a0f0019ad98f6aa042bd934f30e",
+  "output_sha256": "540bb80dc93f41b514f34d51eca69e6dafbf0abacec3a8497ed20ec18f2ce792",
+  "fresh_processes": 3,
+  "normalization": "Only owned canonical fixture root replaced with $ROOT",
+  "private_data_removed_after_run": true
+}

@@ -1,0 +1,26 @@
+{"Time":"2026-10-23T23:22:45.491816+03:00","Action":"start","Package":"otto/internal/daemon"}
+{"Time":"2026-10-23T23:22:46.232744+03:00","Action":"run","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualHTTPBorrowedAuthorityAndClose"}
+{"Time":"2026-10-23T23:22:46.232831+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualHTTPBorrowedAuthorityAndClose","Output":"=== RUN   TestWorkflowHostActualHTTPBorrowedAuthorityAndClose\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:46.486252+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualHTTPBorrowedAuthorityAndClose","Output":"--- PASS: TestWorkflowHostActualHTTPBorrowedAuthorityAndClose (0.25s)\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:46.486303+03:00","Action":"pass","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualHTTPBorrowedAuthorityAndClose","Elapsed":0.25}
+{"Time":"2026-10-23T23:22:46.486332+03:00","Action":"run","Package":"otto/internal/daemon","Test":"TestWorkflowHostDoesNotRecoverCopiedRows"}
+{"Time":"2026-10-23T23:22:46.48634+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostDoesNotRecoverCopiedRows","Output":"=== RUN   TestWorkflowHostDoesNotRecoverCopiedRows\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:46.710775+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostDoesNotRecoverCopiedRows","Output":"--- PASS: TestWorkflowHostDoesNotRecoverCopiedRows (0.22s)\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:46.710803+03:00","Action":"pass","Package":"otto/internal/daemon","Test":"TestWorkflowHostDoesNotRecoverCopiedRows","Elapsed":0.22}
+{"Time":"2026-10-23T23:22:46.710814+03:00","Action":"run","Package":"otto/internal/daemon","Test":"TestWorkflowHostRejectsAbsentDependencies"}
+{"Time":"2026-10-23T23:22:46.710828+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostRejectsAbsentDependencies","Output":"=== RUN   TestWorkflowHostRejectsAbsentDependencies\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:46.905638+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostRejectsAbsentDependencies","Output":"--- PASS: TestWorkflowHostRejectsAbsentDependencies (0.19s)\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:46.905663+03:00","Action":"pass","Package":"otto/internal/daemon","Test":"TestWorkflowHostRejectsAbsentDependencies","Elapsed":0.19}
+{"Time":"2026-10-23T23:22:46.905672+03:00","Action":"run","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualBudgetAndHumanGate"}
+{"Time":"2026-10-23T23:22:46.905678+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualBudgetAndHumanGate","Output":"=== RUN   TestWorkflowHostActualBudgetAndHumanGate\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:47.095009+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualBudgetAndHumanGate","Output":"2026/10/23 23:22:47 WARN budget spend unavailable error=\"upstream: usage engine unavailable\" workspace_id=01M5N6WAHMZYD907403TYGHYYK provider=claude\n"}
+{"Time":"2026-10-23T23:22:47.103409+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualBudgetAndHumanGate","Output":"2026/10/23 23:22:47 WARN budget spend unavailable error=\"upstream: usage engine unavailable\" workspace_id=01M5N6WAHMZYD907403TYGHYYK provider=claude\n"}
+{"Time":"2026-10-23T23:22:47.12284+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualBudgetAndHumanGate","Output":"--- PASS: TestWorkflowHostActualBudgetAndHumanGate (0.22s)\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:47.122869+03:00","Action":"pass","Package":"otto/internal/daemon","Test":"TestWorkflowHostActualBudgetAndHumanGate","Elapsed":0.22}
+{"Time":"2026-10-23T23:22:47.122879+03:00","Action":"run","Package":"otto/internal/daemon","Test":"TestWorkflowHostCloseInterruptsAcceptedBodyAndParkedDriver"}
+{"Time":"2026-10-23T23:22:47.122885+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostCloseInterruptsAcceptedBodyAndParkedDriver","Output":"=== RUN   TestWorkflowHostCloseInterruptsAcceptedBodyAndParkedDriver\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:47.323192+03:00","Action":"output","Package":"otto/internal/daemon","Test":"TestWorkflowHostCloseInterruptsAcceptedBodyAndParkedDriver","Output":"--- PASS: TestWorkflowHostCloseInterruptsAcceptedBodyAndParkedDriver (0.20s)\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:47.323217+03:00","Action":"pass","Package":"otto/internal/daemon","Test":"TestWorkflowHostCloseInterruptsAcceptedBodyAndParkedDriver","Elapsed":0.2}
+{"Time":"2026-10-23T23:22:47.323226+03:00","Action":"output","Package":"otto/internal/daemon","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-10-23T23:22:48.331711+03:00","Action":"output","Package":"otto/internal/daemon","Output":"ok  \totto/internal/daemon\t2.840s\n"}
+{"Time":"2026-10-23T23:22:48.331751+03:00","Action":"pass","Package":"otto/internal/daemon","Elapsed":2.84}

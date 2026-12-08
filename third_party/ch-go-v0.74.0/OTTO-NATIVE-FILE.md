@@ -1,0 +1,9 @@
+# Candidate Native-file allocation guard
+
+This additive adaptation uses the existing pinned ch-go v0.74.0 block/column decoder; it does not copy or fork a second file decoder. Existing OTTO.patch and OTTO-PROVENANCE.json remain the baseline for the earlier handshake/auxiliary-result adaptation. OTTO-NATIVE-FILE.patch contains only the new two-file delta, with before/after hashes recorded separately. The upstream LICENSE is unchanged.
+
+Reader.SetAllocationLimit is opt-in: zero leaves ordinary native query transports without the new limit. Enabled readers reject oversized requested read/string lengths before Buffer.Ensure or the string caller allocates. ColStr also checks the requested batching growth before make. This limits an individual requested allocation, not aggregate heap/RSS; a stream containing many legal strings can accumulate more bytes. Existing query readers do not enable the limit.
+
+Otto's separate NativeColumn file option rejects recursive element counts and unsafe FixedString sizes before typed-vector allocation. Nil file options preserve existing query decoding. The candidate revision-0 identity Native file adapter uses the same raw-block decoder, preserves typed coefficient vectors, requires explicit budgets, and distinguishes EOF at block boundaries from a truncated block. The encoder validates typed schema/codecs before output and buffers each block before its byte-limit check; its limits are not an encoder heap quota.
+
+Status: exact frozen cohort promoted after root actual selected ClickHouse26.7.1.237 oracle PASS (package7.540s, harness23.011s), reports/local/clickhouse-native-file-oracle-b/report.json. Both owned process groups were joined and private data removed. This proves the tested identity/revision-0 fixture, not compressed/native-version support or app file activation. Native raw file capabilities remain disabled. No implicit HTTP reconnect is introduced.

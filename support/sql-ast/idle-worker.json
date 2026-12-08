@@ -1,0 +1,43 @@
+{
+  "scope": "standalone parser process only; Python fixture caller and full app excluded",
+  "samples": [
+    {
+      "stage": "hello",
+      "rss_bytes": 3751936,
+      "cpu_time": "0:00.00"
+    },
+    {
+      "stage": "after_small_parse",
+      "rss_bytes": 6750208,
+      "cpu_time": "0:00.00"
+    },
+    {
+      "stage": "small_idle_1s",
+      "rss_bytes": 6750208,
+      "cpu_time": "0:00.00"
+    },
+    {
+      "stage": "small_idle_3s",
+      "rss_bytes": 6750208,
+      "cpu_time": "0:00.00"
+    },
+    {
+      "stage": "after_3MiB_import",
+      "rss_bytes": 28344320,
+      "cpu_time": "0:00.09"
+    },
+    {
+      "stage": "import_idle_1s",
+      "rss_bytes": 28344320,
+      "cpu_time": "0:00.09"
+    },
+    {
+      "stage": "import_idle_3s",
+      "rss_bytes": 28344320,
+      "cpu_time": "0:00.09"
+    }
+  ],
+  "close_exit": 0,
+  "reaped_after_close": true,
+  "frontend_idle_timer": "Go lifecycle unit tests separately verify configured idle reaping; this probe holds worker open intentionally"
+}

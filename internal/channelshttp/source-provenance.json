@@ -1,0 +1,52 @@
+{
+  "scope": "Frozen source provenance. No full API/security/source-assertion certification inferred from component gates. Source public-entry cases outside otto-channels inventory remain separate obligations.",
+  "files": [
+    {
+      "path": "crates/otto-channels/src/http.rs",
+      "sha256": "49f52c7ca8b844d854314a052a0d1b5d8dc040714e4126e42e72433eacb39c4b",
+      "lines": 584
+    },
+    {
+      "path": "crates/otto-channels/src/seed.rs",
+      "sha256": "bcd5e91211152b58246f452a97be66e150b438b84273b69d131727bf5b882e5e",
+      "lines": 163
+    },
+    {
+      "path": "crates/otto-core/src/api/integrations.rs",
+      "sha256": "d9dcedb02c939be2d7fe19d16eb903c7dce2ccbd324733bf21bf852c99e895bd",
+      "lines": 124
+    },
+    {
+      "path": "crates/otto-server/src/routes/channel_webhook.rs",
+      "sha256": "07f1700146e982f5eb93631dc48dbd0d8fd969eae85536fadf032b1f7a0966cb",
+      "lines": 481
+    }
+  ],
+  "implemented": [
+    "six protected integration route patterns",
+    "strict UpsertIntegrationReq Serde boundary",
+    "source owner-only PUT/seed and Editor DELETE/test asymmetry",
+    "source listener uniqueness before any secret write",
+    "source private loom seed path/parse/default-disabled write ordering",
+    "shared enabled webhook and constant-time key credential gate",
+    "base public webhook raw body/guard/Serde/admission/actual Bridge dispatch"
+  ],
+  "unmounted": [
+    "daemon protected Handler composition",
+    "daemon public handler composition",
+    "listener/Bridge/Mirror/supervisor/notifier actual root lifetime composition"
+  ],
+  "source_cases": [
+    "http.rs::only_the_owner_configures_a_bridge",
+    "http.rs::a_listener_token_can_only_be_enabled_once"
+  ],
+  "additive_checks": [
+    "actual private Store/SecretStore route flows",
+    "actual Telegram /test HTTP and canceled request joined on Close",
+    "typed positional/default/duplicate/case/known-vs-unknown Unicode extraction",
+    "shared public key precedence/disabled state",
+    "actual Bridge/Mirror/Manager dispatch with source denied sender, zero provider sessions",
+    "anonymous UUID isolation and shared conversation admission429",
+    "raw body2MiB rejection before missing key and JSON parse after valid key"
+  ]
+}

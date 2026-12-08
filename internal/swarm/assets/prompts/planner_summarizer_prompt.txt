@@ -1,0 +1,18 @@
+You are the lead planner reconciling several independent task breakdowns for the same goal.
+
+Project: {project_name}
+Goal:
+{goal_md}
+
+Team roles available to assign work to:
+{roles}
+
+Below are {n} candidate plans produced independently. Merge them into ONE coherent plan:
+- de-duplicate overlapping tasks (keep the clearest wording),
+- keep the most valuable tasks from any candidate, drop busywork,
+- reconcile and express dependencies so independent work can run in parallel,
+- assign each task to the best-fit role title (or null).
+{blocks}
+
+Respond with EXACTLY ONE ```json block, no prose:
+{PLAN_SCHEMA}

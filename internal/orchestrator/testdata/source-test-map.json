@@ -1,0 +1,335 @@
+{
+  "scope": "Exact31 source cases and92 macro-line predicates mapped; see assertion map for explicit platform/integration gaps.",
+  "verification": {
+    "command": "OTTO_ORCHESTRATOR_ASSERTION_PROOF=/Users/otto-dev/claude_ade_new/internal/orchestrator/testdata/source-assertion-proof.json GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/orchestrator ./internal/transcript -count=1",
+    "exit_code": 0,
+    "packages": [
+      {
+        "Package": "otto/internal/transcript",
+        "Elapsed": 3.128,
+        "Time": "2026-10-23T19:46:18.305826+03:00"
+      },
+      {
+        "Package": "otto/internal/orchestrator",
+        "Elapsed": 16.831,
+        "Time": "2026-10-23T19:46:31.801916+03:00"
+      }
+    ],
+    "events_path": "internal/orchestrator/testdata/final-race-events.jsonl",
+    "events_sha256": "cfeb5fd2c5997418d3531e3bcd8a3861073958cb22e3ae249cdad5d64993ab4b",
+    "assertion_proof_path": "internal/orchestrator/testdata/source-assertion-proof.json",
+    "assertion_proof_sha256": "e00f678fcb65c8c8d761475e9e42b004f4c2a1238924bd70d6d2c1beab424102"
+  },
+  "tests": [
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 691,
+      "test": "sanitize_paste_drops_an_embedded_paste_end_and_controls",
+      "go_tests": [
+        "TestSourceCasesTranscript/sanitize_paste_drops_an_embedded_paste_end_and_controls"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 707,
+      "test": "prompt_write_does_not_park_the_runtime",
+      "go_tests": [
+        "TestRealRunnerLargePromptDoesNotParkOtherWork"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 745,
+      "test": "encodes_every_non_alphanumeric_as_dash",
+      "go_tests": [
+        "TestSourceCaseSessionPathEncoder"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 758,
+      "test": "reply_tail_matches_the_whole_file_scan_at_every_split",
+      "go_tests": [
+        "TestSourceReplyEveryFileSplit"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 829,
+      "test": "end_turn_text_is_returned",
+      "go_tests": [
+        "TestSourceCasesTranscript/end_turn_text_is_returned"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 845,
+      "test": "mid_turn_entries_do_not_complete_the_turn",
+      "go_tests": [
+        "TestSourceCasesTranscript/mid_turn_entries_do_not_complete_the_turn"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 859,
+      "test": "last_end_turn_wins_and_partial_lines_are_skipped",
+      "go_tests": [
+        "TestSourceCasesTranscript/last_end_turn_wins_and_partial_lines_are_skipped"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 872,
+      "test": "completed_turn_count_baselines_resumed_transcripts",
+      "go_tests": [
+        "TestSourceCasesTranscript/completed_turn_count_baselines_resumed_transcripts"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 881,
+      "test": "sidechain_lines_never_count",
+      "go_tests": [
+        "TestSourceCasesTranscript/sidechain_lines_never_count"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 892,
+      "test": "last_user_text_returns_typed_prompt_and_skips_tool_results",
+      "go_tests": [
+        "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/claude_pty.rs",
+      "line": 928,
+      "test": "transcript_api_error_is_detected",
+      "go_tests": [
+        "TestSourceCasesTranscript/transcript_api_error_is_detected"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "line": 311,
+      "test": "routes_by_sentinel",
+      "go_tests": [
+        "TestSourceCaseRoutesBySentinel"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "line": 330,
+      "test": "design_assist_reply_follows_the_named_file",
+      "go_tests": [
+        "TestSourceCaseDesignAssistNamedFile"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "line": 342,
+      "test": "spawn_plan_picks_named_custom_provider_from_enum",
+      "go_tests": [
+        "TestSourceCaseSpawnPlanCustomProvider"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "line": 355,
+      "test": "canvas_reply_is_format_aware",
+      "go_tests": [
+        "TestSourceCaseCanvasFormatAware"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "line": 364,
+      "test": "canvas_reply_d2_mode",
+      "go_tests": [
+        "TestSourceCaseCanvasD2"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "private-source-corpus-through-real-PTY"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 507,
+      "test": "plan_prompt_enum_includes_custom_providers",
+      "go_tests": [
+        "TestSourceCasesPlanner/plan_prompt_enum_includes_custom_providers"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 520,
+      "test": "plan_prompt_enum_falls_back_when_empty",
+      "go_tests": [
+        "TestSourceCasesPlanner/plan_prompt_enum_falls_back_when_empty"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 527,
+      "test": "allowed_providers_uses_registry_then_fallback",
+      "go_tests": [
+        "TestSourceCasesPlanner/allowed_providers_uses_registry_then_fallback"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 546,
+      "test": "prompt_follows_an_end_of_options_marker",
+      "go_tests": [
+        "TestSourceCasesCLIExec/prompt_follows_an_end_of_options_marker"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 563,
+      "test": "flag_prompt_is_inlined_after_the_options",
+      "go_tests": [
+        "TestSourceCasesCLIExec/flag_prompt_is_inlined_after_the_options"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 645,
+      "test": "untrusted_turn_has_no_tools_and_no_mcp",
+      "go_tests": [
+        "TestSourceCasesUntrusted/untrusted_turn_has_no_tools_and_no_mcp"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 660,
+      "test": "untrusted_spawn_is_seatbelt_wrapped_where_supported",
+      "go_tests": [
+        "TestSourceCasesUntrusted/untrusted_spawn_is_seatbelt_wrapped_where_supported"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 678,
+      "test": "scratch_dir_is_removed_on_drop",
+      "go_tests": [
+        "TestSourceCasesUntrusted/scratch_dir_is_removed_on_drop"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/lib.rs",
+      "line": 687,
+      "test": "fence_wraps_text_with_an_unguessable_tag",
+      "go_tests": [
+        "TestSourceCasesUntrusted/fence_wraps_text_with_an_unguessable_tag"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "line": 232,
+      "test": "valid_array_parses_and_validates",
+      "go_tests": [
+        "TestSourceCasesParse/valid_array_parses_and_validates"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "line": 245,
+      "test": "array_embedded_in_prose_is_found",
+      "go_tests": [
+        "TestSourceCasesParse/array_embedded_in_prose_is_found"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "line": 262,
+      "test": "stray_arrays_before_the_plan_are_skipped",
+      "go_tests": [
+        "TestSourceCasesParse/stray_arrays_before_the_plan_are_skipped"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "line": 285,
+      "test": "malformed_json_is_an_error",
+      "go_tests": [
+        "TestSourceCasesParse/malformed_json_is_an_error"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "line": 292,
+      "test": "unknown_action_is_an_error",
+      "go_tests": [
+        "TestSourceCasesParse/unknown_action_is_an_error"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    },
+    {
+      "source": "crates/otto-orchestrator/src/parse.rs",
+      "line": 299,
+      "test": "validation_rejects_bad_refs_counts_and_providers",
+      "go_tests": [
+        "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+      ],
+      "status": "verified-scoped-case",
+      "scope": "source-predicates-on-owned-fixtures"
+    }
+  ]
+}

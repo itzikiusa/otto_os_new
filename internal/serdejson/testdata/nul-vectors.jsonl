@@ -1,0 +1,15 @@
+{"id":"Revision-nul","schema":"Revision","bytes":[123,34,114,101,118,105,115,105,111,110,34,58,49,125,0]}
+{"id":"Revision-nul-garbage","schema":"Revision","bytes":[123,34,114,101,118,105,115,105,111,110,34,58,49,125,0,103,97,114,98,97,103,101]}
+{"id":"Revision-whitespace","schema":"Revision","bytes":[123,34,114,101,118,105,115,105,111,110,34,58,49,125,32,9,13,10]}
+{"id":"StringMap-nul","schema":"StringMap","bytes":[123,34,97,34,58,34,98,34,125,0]}
+{"id":"StringMap-nul-garbage","schema":"StringMap","bytes":[123,34,97,34,58,34,98,34,125,0,103,97,114,98,97,103,101]}
+{"id":"StringMap-whitespace","schema":"StringMap","bytes":[123,34,97,34,58,34,98,34,125,32,9,13,10]}
+{"id":"ValueReq-nul","schema":"ValueReq","bytes":[123,34,118,97,108,117,101,34,58,49,125,0]}
+{"id":"ValueReq-nul-garbage","schema":"ValueReq","bytes":[123,34,118,97,108,117,101,34,58,49,125,0,103,97,114,98,97,103,101]}
+{"id":"ValueReq-whitespace","schema":"ValueReq","bytes":[123,34,118,97,108,117,101,34,58,49,125,32,9,13,10]}
+{"id":"ResourceKind-nul","schema":"ResourceKind","bytes":[34,99,111,110,110,101,99,116,105,111,110,34,0]}
+{"id":"ResourceKind-nul-garbage","schema":"ResourceKind","bytes":[34,99,111,110,110,101,99,116,105,111,110,34,0,103,97,114,98,97,103,101]}
+{"id":"ResourceKind-whitespace","schema":"ResourceKind","bytes":[34,99,111,110,110,101,99,116,105,111,110,34,32,9,13,10]}
+{"id":"EmptyStringMap-nul","schema":"StringMap","bytes":[123,125,0]}
+{"id":"EmptyStringMap-nul-garbage","schema":"StringMap","bytes":[123,125,0,103,97,114,98,97,103,101]}
+{"id":"EmptyStringMap-whitespace","schema":"StringMap","bytes":[123,125,32,9,13,10]}

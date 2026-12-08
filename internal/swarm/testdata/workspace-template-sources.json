@@ -1,0 +1,59 @@
+{
+  "pinned_source": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "assets": [
+    {
+      "asset": "internal/swarm/assets/helpers/otto-post",
+      "source": "runtime/workspace.rs",
+      "anchor": "OTTO_POST",
+      "sha256": "d795f4eefb48edc8f42b815671e4e2f7c86a1c4c5a1fb1e306c69efd05282a47"
+    },
+    {
+      "asset": "internal/swarm/assets/helpers/otto-product",
+      "source": "runtime/workspace.rs",
+      "anchor": "OTTO_PRODUCT",
+      "sha256": "65409165e77d8b0a8b6144f75e45ab99dae9a2dbaffd5fa4c035fe9278934c4a"
+    },
+    {
+      "asset": "internal/swarm/assets/helpers/otto-mockup",
+      "source": "runtime/workspace.rs",
+      "anchor": "OTTO_MOCKUP",
+      "sha256": "5b0b8f597e91ab73292ff1fc94120ee3217ab451c1f569c979466e89aab2be23"
+    },
+    {
+      "asset": "internal/swarm/assets/helpers/otto-discovery-report",
+      "source": "runtime/workspace.rs",
+      "anchor": "OTTO_DISCOVERY_REPORT",
+      "sha256": "af363c4a8d9c0b7bc7b5ae453acc39a5e06ce009550ea6a069bf4db6706b4871"
+    },
+    {
+      "asset": "internal/swarm/assets/prompts/identity_team_footer.txt",
+      "source": "runtime/workspace.rs",
+      "anchor": "render_identity final push_str",
+      "sha256": "fe388420b96bb4de5665c2048d1866f436023fc6432f1de4bfc11546c963afc6"
+    },
+    {
+      "asset": "internal/swarm/assets/prompts/turn_delegate.txt",
+      "source": "runtime/run.rs",
+      "anchor": "build_prompt string 5",
+      "sha256": "2165eeab35361f90b235ad896086a4b5388e12ef5b1aea323c9411361b548359"
+    },
+    {
+      "asset": "internal/swarm/assets/prompts/turn_worker.txt",
+      "source": "runtime/run.rs",
+      "anchor": "build_prompt string 6",
+      "sha256": "d318ec646500c572b915d5a726486938d9a47313882da408501f6bfd5a806cbb"
+    },
+    {
+      "asset": "internal/swarm/assets/prompts/turn_output.txt",
+      "source": "runtime/run.rs",
+      "anchor": "build_prompt string 7",
+      "sha256": "5a7d406eef1092b1f7fa444bdce26fd21a57ba3a90f33d01525a33415709e245"
+    },
+    {
+      "asset": "internal/swarm/assets/prompts/turn_result_schema.txt",
+      "source": "runtime/run.rs",
+      "anchor": "RESULT_SCHEMA",
+      "sha256": "61e82c822e3ddaf721f657bacb810c55ae021fd12c70aa6ff760782b06ba3152"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "tasks": [
+    {
+      "title": "short imperative investigation goal",
+      "description": "what to investigate and what the finding should cover"
+    }
+  ]
+}

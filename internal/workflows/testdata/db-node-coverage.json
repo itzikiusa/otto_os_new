@@ -1,0 +1,94 @@
+{
+  "scope": "Workflow db_query node only; source mixed recovery integration has additional API assertions covered separately, not claimed all complete",
+  "sources": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/db_query.rs",
+      "sha256": "db09ac44269a8774de1c0f414a7f369d08d90bf3601683c1e86be557adecaa7c"
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_recovery_tests.rs",
+      "sha256": "040e8f1531e8e92f328769e2a5a802311e6b3bd5dc299f5cd0190dec525e0dde"
+    },
+    {
+      "path": "crates/otto-workflows/src/catalog.rs",
+      "sha256": "a26649eafae635dea4015feaeb8b5682d3221ee5c634cce98664156e32b06cd0"
+    },
+    {
+      "path": "crates/otto-workflows/src/validation.rs",
+      "sha256": "6a72f79bc10604d69821104f4452a99fdd3f1523ad85e2e4f9b986a0330b8d6a"
+    }
+  ],
+  "implementation": [
+    "internal/workflows/nodes_db.go",
+    "internal/workflows/driver.go::executePure db_query",
+    "internal/workflows/service.go::ServiceOptions.Database"
+  ],
+  "tests": [
+    "TestWorkflowDatabaseRequestMatchesSourceDefaultsAndIgnoresWriteOverride",
+    "TestWorkflowDatabaseReplyProjectsOnlySourceFields",
+    "TestWorkflowDatabaseMissingActualServiceIsExplicit",
+    "TestWorkflowDatabaseActualServiceMissingAndClosedNeverReportsSuccess",
+    "TestWorkflowDatabaseActualServiceRechecksConnectionAuthority"
+  ],
+  "observed_red": "undefined ParseDatabaseNodeRequest/databaseNodeReply before implementation",
+  "observed_green": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows ./internal/workflowhttp -run '^TestWorkflowDatabase' -count=1",
+    "workflows": "2.304s",
+    "workflowhttp": "1.597s [no selected HTTP behavior tests]",
+    "scope": "request/result semantics, nil actual host, actual five-driver Service missing-profile/closed paths; native fixture skipped without explicit Redis binary; later additional resource-denial regression gate pending",
+    "additional_final_gate": {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -run '^TestWorkflowDatabase' -count=1",
+      "workflows": "2.531s",
+      "scope": "also actual resource-policy refusal, before secrets or native parser execution; explicit Redis binary absent so native fixture skipped"
+    }
+  },
+  "root_actual_fixture": {
+    "test": "TestWorkflowDatabaseActualPrivateRedisReadAndWriteGuard",
+    "environment": "OTTO_WORKFLOW_REDIS_SERVER=/absolute/real/redis-server",
+    "status": "coordinator actual Redis leaf fixture passed",
+    "assertions": [
+      "actual GET success includes real seeded answer and rows_returned=1",
+      "readonly DEL refuses despite graph confirm_write=true",
+      "subsequent GET proves key unchanged",
+      "all state private temp directory; no persistence; loopback-only own process joined on cleanup"
+    ],
+    "evidence": {
+      "package_seconds": 1.975,
+      "report": "reports/local/workflow-db-actual-private-redis.log"
+    }
+  },
+  "pending": [
+    "source mixed recovery DB rows=[[42]] and rows_returned=1 via actual ClickHouse protocol fixture",
+    "complete workflows source/UI/native/resource parity"
+  ],
+  "source_cases": [
+    {
+      "path": "crates/otto-server/tests/unit/workflow_recovery_tests.rs",
+      "name": "workflow_integration_nodes_use_actor_environment_and_auth",
+      "lines": [
+        603,
+        604
+      ],
+      "assertions": [
+        "output[\"rows\"] == [[42]]",
+        "output[\"rows_returned\"] == 1"
+      ],
+      "status": "pending exact source ClickHouse protocol fixture; pure projection and additional actual service failure cases do not satisfy these execution assertions"
+    }
+  ],
+  "mounted_fixture": {
+    "path": "internal/daemon/workflows_db_mount_test.go",
+    "test": "TestWorkflowDatabaseMountedHTTPActualPrivateRedis",
+    "status": "coordinator actual mounted HTTP+Redis passed",
+    "evidence": {
+      "combined_root_package_seconds": 2.569,
+      "report": "reports/local/review-workflow-db-actual-mounted-shared-services.log",
+      "scope": "combined root selected Review/Git/DB gate, not solely DB elapsed"
+    },
+    "prior_red": {
+      "seconds": 1.403,
+      "report": "reports/local/review-mounted-workflow-db-actual-coherent-checkpoint.log",
+      "scope": "meaningful actual nil workflow database host before root forward"
+    }
+  }
+}

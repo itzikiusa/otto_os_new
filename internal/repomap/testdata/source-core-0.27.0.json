@@ -1,0 +1,66 @@
+{
+  "source_core": "0.27.0",
+  "source_core_archive_sha256": "2038684e0058edba0d17302619f62eabce4a8e11c6ac59506996a8d79848851d",
+  "fixtures": [
+    {
+      "ext": "rs",
+      "source": "fn f() {}",
+      "sexp": "(source_file (function_item name: (identifier) parameters: (parameters) body: (block)))"
+    },
+    {
+      "ext": "rs",
+      "source": "fn broken() { let x = ; }\nfn intact() {}",
+      "sexp": "(source_file (function_item name: (identifier) parameters: (parameters) body: (block (let_declaration pattern: (identifier) (ERROR)))) (function_item name: (identifier) parameters: (parameters) body: (block)))"
+    },
+    {
+      "ext": "ts",
+      "source": "interface Model {id: number}\nfunction use(x: Model) { return x.id; }",
+      "sexp": "(program (interface_declaration name: (type_identifier) body: (interface_body (property_signature name: (property_identifier) type: (type_annotation (predefined_type))))) (function_declaration name: (identifier) parameters: (formal_parameters (required_parameter pattern: (identifier) type: (type_annotation (type_identifier)))) body: (statement_block (return_statement (member_expression object: (identifier) property: (property_identifier))))))"
+    },
+    {
+      "ext": "ts",
+      "source": "function broken( { return ;\nclass Intact {}",
+      "sexp": "(program (ERROR (identifier) (identifier)) (empty_statement) (class_declaration name: (type_identifier) body: (class_body)))"
+    },
+    {
+      "ext": "tsx",
+      "source": "function View() { return <div>Hello</div>; }",
+      "sexp": "(program (function_declaration name: (identifier) parameters: (formal_parameters) body: (statement_block (return_statement (jsx_element open_tag: (jsx_opening_element name: (identifier)) (jsx_text) close_tag: (jsx_closing_element name: (identifier)))))))"
+    },
+    {
+      "ext": "tsx",
+      "source": "function View( { return <div> }\nclass Intact {}",
+      "sexp": "(program (ERROR (identifier) (ERROR (property_identifier) (type_parameters (type_parameter name: (type_identifier)))) (class name: (type_identifier) body: (class_body))))"
+    },
+    {
+      "ext": "js",
+      "source": "class Model { run() { return 1; } }\nfunction use() { return new Model(); }",
+      "sexp": "(program (class_declaration name: (identifier) body: (class_body member: (method_definition name: (property_identifier) parameters: (formal_parameters) body: (statement_block (return_statement (number)))))) (function_declaration name: (identifier) parameters: (formal_parameters) body: (statement_block (return_statement (new_expression constructor: (identifier) arguments: (arguments))))))"
+    },
+    {
+      "ext": "js",
+      "source": "function broken( { return ;\nclass Intact {}",
+      "sexp": "(program (ERROR (identifier) (identifier)) (empty_statement) (class_declaration name: (identifier) body: (class_body)))"
+    },
+    {
+      "ext": "py",
+      "source": "class Model:\n def run(self):\n  return 1\ndef use():\n return Model()\n",
+      "sexp": "(module (class_definition name: (identifier) body: (block (function_definition name: (identifier) parameters: (parameters (identifier)) body: (block (return_statement (integer)))))) (function_definition name: (identifier) parameters: (parameters) body: (block (return_statement (call function: (identifier) arguments: (argument_list))))))"
+    },
+    {
+      "ext": "py",
+      "source": "def broken(:\n return (\nclass Intact:\n pass\n",
+      "sexp": "(module (function_definition name: (identifier) parameters: (parameters (MISSING \")\")) (ERROR) body: (block)) (class_definition name: (identifier) body: (block (pass_statement))))"
+    },
+    {
+      "ext": "go",
+      "source": "package main\ntype Model struct { ID int }\nfunc use() Model { return Model{} }",
+      "sexp": "(source_file (package_clause (package_identifier)) (type_declaration (type_spec name: (type_identifier) type: (struct_type (field_declaration_list (field_declaration name: (field_identifier) type: (type_identifier)))))) (function_declaration name: (identifier) parameters: (parameter_list) result: (type_identifier) body: (block (statement_list (return_statement (expression_list (composite_literal type: (type_identifier) body: (literal_value))))))))"
+    },
+    {
+      "ext": "go",
+      "source": "package main\nfunc broken( { var x = ; }\ntype Intact struct {}",
+      "sexp": "(source_file (package_clause (package_identifier)) (function_declaration name: (identifier) parameters: (parameter_list (MISSING \")\")) body: (block (statement_list (var_declaration (var_spec name: (identifier) value: (expression_list (MISSING identifier))))))) (type_declaration (type_spec name: (type_identifier) type: (struct_type (field_declaration_list)))) (MISSING \"source_file_token1\"))"
+    }
+  ]
+}

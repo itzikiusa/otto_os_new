@@ -1,0 +1,2621 @@
+{
+  "scope": "Design Hall agent assist runtime, neutral cite/learn/variant prerequisites and source UI contracts; original immutable source read-only",
+  "files": [
+    {
+      "path": "crates/otto-design-assist/src/ctx.rs",
+      "sha256": "1a645498a4333a6156e7feff670a96e780879d3f7629ff079053f18c86bae77f",
+      "bytes": 4398,
+      "lines": 116
+    },
+    {
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "sha256": "6aae5fbc9ffb6b6be8ffa30bb3d0018653fdb2bcb1e34d2aba5192804529cd0a",
+      "bytes": 98403,
+      "lines": 2743
+    },
+    {
+      "path": "crates/otto-design-assist/src/job.rs",
+      "sha256": "2abbb35511c4d3e7c0232411c618c7ab12ebf0eb3db71d79cfaa580cb17cc6db",
+      "bytes": 22323,
+      "lines": 618
+    },
+    {
+      "path": "crates/otto-design/src/cite.rs",
+      "sha256": "7d2334b27d67e914e2d17aedf88689b6585688fd844257a1cf68bc0157e99115",
+      "bytes": 8811,
+      "lines": 234
+    },
+    {
+      "path": "crates/otto-design/src/learn.rs",
+      "sha256": "dbff7e97832c3e172ec874b8a5ee9b1ff6c83731495718a73d76d4aa99edd921",
+      "bytes": 18346,
+      "lines": 532
+    },
+    {
+      "path": "crates/otto-design/src/variants.rs",
+      "sha256": "37ada9f810b1ec9a18a243c4b29837e0ea4ed85089bc31c88c8b76a1bfc5f0d9",
+      "bytes": 18044,
+      "lines": 505
+    },
+    {
+      "path": "crates/otto-agent-run/src/assist/mod.rs",
+      "sha256": "90a9f09358d90127ec87a9d3691003ef007b2e4c59972033f127fd5ddd52c86d",
+      "bytes": 11436,
+      "lines": 336
+    },
+    {
+      "path": "crates/otto-agent-run/src/assist/tests.rs",
+      "sha256": "84580c2be9d32dfc04d02d119975f1bf273515b6e3d2c086a1c4c2805a713a93",
+      "bytes": 13973,
+      "lines": 454
+    },
+    {
+      "path": "crates/otto-server/src/modules/ctx_impls.rs",
+      "sha256": "ca639e7f2f3cced7d5873e409a5ebe873e35fb4be8341623fe8c50adc23b411f",
+      "bytes": 24627,
+      "lines": 730
+    },
+    {
+      "path": "crates/otto-server/src/modules.rs",
+      "sha256": "fe0f35d4708facce153b47d6fa78072d336755eceb4bf4d647ba027f13d586ad",
+      "bytes": 42043,
+      "lines": 1089
+    },
+    {
+      "path": "crates/otto-server/src/feature_guard.rs",
+      "sha256": "484b3f3daea03b9cfffee7155a265f7857bbf68ad6272a818fbd7fbd24b9e9bd",
+      "bytes": 44702,
+      "lines": 1061
+    },
+    {
+      "path": "ui/src/lib/api/types/design-assist.ts",
+      "sha256": "b408fa728a33e8ff2ede1a40ee8d861864689656290d8eb3d3d1f58eac0fd844",
+      "bytes": 13901,
+      "lines": 432
+    },
+    {
+      "path": "ui/src/modules/design-hall/assist/api.ts",
+      "sha256": "a16a60b3895672c4fc51898dbf7f5c765d69e94c30cd1ee7518f852a91f42be1",
+      "bytes": 4024,
+      "lines": 88
+    },
+    {
+      "path": "ui/src/modules/design-hall/assist/model.ts",
+      "sha256": "66b0fd101b84dc7e78378bc8c971dd335fafaff75897c6a243c540cc375b814b",
+      "bytes": 31703,
+      "lines": 745
+    },
+    {
+      "path": "ui/src/modules/design-hall/assist/run.ts",
+      "sha256": "16d4948cfd55d83cbfa4ca3c01ae38745ff732afb0e49aa24d9ece0f82a78c21",
+      "bytes": 1807,
+      "lines": 31
+    },
+    {
+      "path": "ui/unit/designAssist.test.ts",
+      "sha256": "43d6a0c317325a049b39462ce25fa42d230214791daa8b5a059509a1ef6f27bc",
+      "bytes": 15066,
+      "lines": 327
+    },
+    {
+      "path": "ui/unit/p10-design-assist-lost.test.ts",
+      "sha256": "4a4f6192e26711d9103fb399d71d02052c4c9f77e96440dbc942a027303626d9",
+      "bytes": 2617,
+      "lines": 47
+    },
+    {
+      "path": "ui/unit/designConsent.test.ts",
+      "sha256": "219ab737b9876fd9d06e106258bd1204b5dabfe8d0235770638d2cb6743260e5",
+      "bytes": 4213,
+      "lines": 69
+    },
+    {
+      "path": "ui/e2e/desktop-design-cocreate.spec.ts",
+      "sha256": "e34dcb5c3f13e3e7b588d29c38f8782a7134fc4b21d8e6a654848e8c07082574",
+      "bytes": 10133,
+      "lines": 195
+    },
+    {
+      "path": "ui/e2e/desktop-design-consent.spec.ts",
+      "sha256": "202510eb55420b70ca03bb6c76cd29d290dee44dbaab5b459ff585fc77cd989c",
+      "bytes": 3977,
+      "lines": 62
+    },
+    {
+      "path": "docs/contracts/api.md",
+      "sha256": "a735a665f79b024ee5c0f2a541fd49c2828512bbbbac2284c6a637d072987d31",
+      "bytes": 736429,
+      "lines": 6587
+    }
+  ],
+  "rust_case_count": 23,
+  "rust_assertion_macro_sites": 149,
+  "ui_lexical_case_declarations": 33,
+  "ui_case_assertion_sites": 138,
+  "count_caveat": "Rust macro sites are exact retained expressions, not loop-expanded runtime assertions. UI declarations include templated loops and whole adjacent case regions; helper assertions and browser suites remain independent pending obligations. Shared agent-run tests are pinned dependency input, not claimed again as Design cases.",
+  "source_cases": [
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:failed_turn_restore_preserves_a_newer_human_save",
+      "name": "failed_turn_restore_preserves_a_newer_human_save",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2320,
+      "end_line": 2375,
+      "body_sha256": "6c2ab7bd9dc0804c798b48e08144267dfdc7a832ddec5188d0acbfeff54fe843",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:failed_turn_restore_preserves_a_newer_human_save:2370",
+          "source_line": 2370,
+          "expression": "assert_eq!(tokio::fs::read(&work).await.unwrap(), latest)",
+          "sha256": "8f796a756de06557a877904d905ff253e7fa2186bde244dcda4f76987aafccec",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:failed_turn_restore_preserves_a_newer_human_save:2371",
+          "source_line": 2371,
+          "expression": "assert_eq!(\n            tokio::fs::read_to_string(&agent).await.unwrap(),\n            \"graph TD; Human-->Save\"\n        )",
+          "sha256": "5a04c64f75ce6fe5f1d3d90fee90f3252f52d62261bfe24c45bb55d0c91cf445",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits",
+      "name": "modes_parse_and_critique_never_edits",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2394,
+      "end_line": 2402,
+      "body_sha256": "d885ee6d4822f541e81384fe6cd6a7e0237f97793ccaf5b117f4a7c272a8df6d",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2395",
+          "source_line": 2395,
+          "expression": "assert_eq!(Mode::parse(None).unwrap(), Mode::Refine)",
+          "sha256": "e6010cce66e7bb0c5dd70d4542579217c115858b0f7ac53093a90839f21cce06",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2396",
+          "source_line": 2396,
+          "expression": "assert_eq!(Mode::parse(Some(\" a11y \")).unwrap(), Mode::A11y)",
+          "sha256": "8bc93f7184f58ba853c77910d0631d248145c5500c5d6310ea8943e4834044c9",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2397",
+          "source_line": 2397,
+          "expression": "assert_eq!(Mode::parse(Some(\"generate\")).unwrap(), Mode::Generate)",
+          "sha256": "42b3cce1a92e21c46c5e002fbc8f135a08dae788c230f7704a8629195cfeeaf0",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2398",
+          "source_line": 2398,
+          "expression": "assert!(Mode::parse(Some(\"variant\")).is_err())",
+          "sha256": "6436b88fd29d67614aacd557296509bf388d79db9f21bbf5439c45aac6825a6d",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2399",
+          "source_line": 2399,
+          "expression": "assert!(Mode::parse(Some(\"paint\")).is_err())",
+          "sha256": "71e1dbc82899a2a18e9b090240ac9ecbd5dc19db565436d276268828da696d11",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2400",
+          "source_line": 2400,
+          "expression": "assert!(!Mode::Critique.edits())",
+          "sha256": "25c58ffbc1f67e0245f0301ade8c68bef27ec91ef359d681f17da18124217fcd",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2401",
+          "source_line": 2401,
+          "expression": "assert!(Mode::A11y.edits() && Mode::Variant.edits())",
+          "sha256": "45db28bca55cafe5c9ce05b50eb3defe870762bdc212664c540771f105807f3b",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format",
+      "name": "adapters_pick_the_agent_file_per_format",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2405,
+      "end_line": 2436,
+      "body_sha256": "8260804ae550309b5ac519e3627e0c0d95cf1523fd583a9348030b0a5f5486f4",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2407",
+          "source_line": 2407,
+          "expression": "assert_eq!((h.agent_file, h.fence), (\"design.html\", \"html\"))",
+          "sha256": "4b0bc87d9f51be865fb2adb2b4756136a8817e95b6abbb6d2d5418081e17f909",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2408",
+          "source_line": 2408,
+          "expression": "assert_eq!(\n            adapter_for(\"scene3d\", b\"{}\").unwrap().agent_file,\n            \"scene.json\"\n        )",
+          "sha256": "7bfc9077d3e03e8769d50d426da1f1031edbf574e64fa9c929500ed1cc43cf2a",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2412",
+          "source_line": 2412,
+          "expression": "assert_eq!(adapter_for(\"otto-site\", b\"{}\").unwrap().fence, \"json\")",
+          "sha256": "87fe9565bbdcc546b3a30c8495e9f1d1d75810225131e26a52cf6d4ac56c54d2",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2413",
+          "source_line": 2413,
+          "expression": "assert!(adapter_for(\"png\", b\"x\").is_err())",
+          "sha256": "88ce16975ff3a4f953e737aabc470946b46bce1a5b6d86255c4eb596894fe403",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2414",
+          "source_line": 2414,
+          "expression": "assert!(adapter_for(\"nope\", b\"x\").is_err())",
+          "sha256": "f75f5efda35a526bb59cd30aa5765445dda9c72b6cbd3b77ede79ce52053e57b",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2420",
+          "source_line": 2420,
+          "expression": "assert_eq!((c.agent_file, c.canvas_inner), (\"source.d2\", Some(\"d2\")))",
+          "sha256": "0459ba14cc72ae50ce954bcd99f596c40c48d33543298cac408431bfbe86fc6b",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2421",
+          "source_line": 2421,
+          "expression": "assert_eq!(c.agent_source(doc), \"a -> b\")",
+          "sha256": "b3934bddf561faffe89ddc78731bcb6b396894adbdf410d02ec41fdae11ace00",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2423",
+          "source_line": 2423,
+          "expression": "assert_eq!(wrapped[\"source\"], \"a -> c\")",
+          "sha256": "98f4ecb0bcc8d345ba3e8610d136284a6e2091314cc4d6850545c547bf6722e4",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2424",
+          "source_line": 2424,
+          "expression": "assert_eq!(wrapped[\"section\"], \"x\")",
+          "sha256": "52f7c58f0e936c37b10ae9d91b0b5471ee86c82fd15cf37549155a477b187c4a",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2425",
+          "source_line": 2425,
+          "expression": "assert_eq!(wrapped[\"format\"], \"d2\")",
+          "sha256": "925f04eee852b1bd83f32a39443c0f3bc26d4301420148da015374e81a82ce05",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2428",
+          "source_line": 2428,
+          "expression": "assert_eq!(m.agent_file, \"source.mmd\")",
+          "sha256": "3e51d7f4641b8e287d7573e2ce8dad93dbaeef7686e43c782716e94fff5df751",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2429",
+          "source_line": 2429,
+          "expression": "assert_eq!(\n            m.agent_source(br#\"{\"type\":\"otto-canvas\"}\"#),\n            \"flowchart TD\\n\"\n        )",
+          "sha256": "35288e93b51be0170a72737e73c263cc2f5e03bbdd1b29a008359c840a73bd49",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2434",
+          "source_line": 2434,
+          "expression": "assert!(ex.wrap(b\"{}\", \"not json\").is_err())",
+          "sha256": "aeaa7e056292aa3b2f009172fdedd3ad1a2d28eed985f3d2270af24d1bbcf9d3",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2435",
+          "source_line": 2435,
+          "expression": "assert!(ex.wrap(b\"{}\", r#\"{\"type\":\"excalidraw\"}\"#).is_ok())",
+          "sha256": "8b63ee27de410de9055b208945b534ca3e5db232df3c2ef07254030cda27138c",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format",
+      "name": "documents_are_validated_per_format",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2439,
+      "end_line": 2458,
+      "body_sha256": "39cf5722737db28f6c7e841c246b0388c3279fcd0dcf6e6b2cb8f50405669f24",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format:2444",
+          "source_line": 2444,
+          "expression": "assert!(validate_doc(\"html\", b\"<h1>x</h1>\", no_deep).is_ok())",
+          "sha256": "e9d9ec8c27161fedb431db320fe38712ab18fc27caf35fa90ae876be1379474e",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format:2445",
+          "source_line": 2445,
+          "expression": "assert!(validate_doc(\"excalidraw\", b\"[1]\", no_deep).is_err())",
+          "sha256": "dbd933f0bfeb0843f7943d4cd067c4c28bd26f71fc7182d7fdd7743a68c69389",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format:2446",
+          "source_line": 2446,
+          "expression": "assert!(validate_doc(\n            \"scene3d\",\n            br#\"{\"type\":\"otto-scene3d\",\"version\":1,\"objects\":[]}\"#,\n            no_deep\n        )\n        .is_ok())",
+          "sha256": "cd46d6c1d9dbaee361d6385718ad51375e1c6ed9a509119e839b4eca0fa52b5b",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format:2452",
+          "source_line": 2452,
+          "expression": "assert!(validate_doc(\n            \"scene3d\",\n            br#\"{\"type\":\"otto-scene3d\",\"version\":1,\"objects\":[]}\"#,\n            deep_rejects\n        )\n        .is_err())",
+          "sha256": "6eb8068a54047ae091e99c69a2aad4244b099adedd71c9f6e0c1cd47fdb4ccf8",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs",
+      "name": "fences_summaries_terms_and_refs",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2461,
+      "end_line": 2482,
+      "body_sha256": "f07335978e02c0bd1d8c5735160ad9f69b2a61e9aa26884b4af952d588f4c3c0",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2462",
+          "source_line": 2462,
+          "expression": "assert_eq!(\n            extract_fenced(\"Done.\\n```html\\n<p>x</p>\\n```\", \"html\").as_deref(),\n            Some(\"<p>x</p>\")\n        )",
+          "sha256": "90700d72bbb43c43d366f5fedfe48c59dd0edbc34fa9d171727e4442252080cb",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2466",
+          "source_line": 2466,
+          "expression": "assert!(extract_fenced(\"no fence\", \"html\").is_none())",
+          "sha256": "33711232485f831295970f105e3aca326ee37789c8dfb6aafad8803dbba2c113",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2467",
+          "source_line": 2467,
+          "expression": "assert_eq!(\n            summary_line(\"\\n  Made it bolder [R1].\\nmore\").as_deref(),\n            Some(\"Made it bolder [R1].\")\n        )",
+          "sha256": "87c8e1cdd8d1427f0cfba1b68f2269af55b5023dec144ec6944880c16eaee372",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2471",
+          "source_line": 2471,
+          "expression": "assert_eq!(summary_line(\"```html\\n\"), None)",
+          "sha256": "5587d5b4561a3549c6c91c2361a44af87e195b5c2320a9ea22d62f3ca85c9055",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2472",
+          "source_line": 2472,
+          "expression": "assert_eq!(\n            prompt_terms(\"Make the hero bolder with testimonials, please 2024\", 3),\n            vec![\"testimonials\", \"bolder\", \"hero\"]\n        )",
+          "sha256": "cac635c17db754fdcc7315f809e1f7963c16c2d6b66c2379f20b752decf5003f",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2476",
+          "source_line": 2476,
+          "expression": "assert_eq!(parse_ref_spec(\"A1@v3\"), Some((\"A1\".into(), Some(3))))",
+          "sha256": "a9ab487b47aa11bc3d873530a0de4d33d06f6bf15cebc1e5a171754362393ec0",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2477",
+          "source_line": 2477,
+          "expression": "assert_eq!(\n            parse_ref_spec(\"otto://design/A1\"),\n            Some((\"A1\".into(), None))\n        )",
+          "sha256": "cd326b70c062b59efe10a7db2a28763a9a5850394d2bb6bf007b9545aebb916a",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2481",
+          "source_line": 2481,
+          "expression": "assert_eq!(parse_ref_spec(\"bad id!\"), None)",
+          "sha256": "6bb80e1cf9f0a3a7aaadf86e4611fa175b4d90529acc5d09d142db3c207821a1",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:findings_are_bounded_objects",
+      "name": "findings_are_bounded_objects",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2485,
+      "end_line": 2493,
+      "body_sha256": "dfa7b8fc9cc3a5fcaece6e4eb361c1a10c4880111960f8124b531b26227621c1",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:findings_are_bounded_objects:2487",
+          "source_line": 2487,
+          "expression": "assert_eq!(\n            parse_findings(&Value::Array(many).to_string()).len(),\n            MAX_FINDINGS\n        )",
+          "sha256": "dada614954099287dc9d1fcd6bceee320952c266ccaf1acdebe23697e63262d4",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:findings_are_bounded_objects:2491",
+          "source_line": 2491,
+          "expression": "assert_eq!(parse_findings(r#\"{\"findings\":[{\"a\":1},2]}\"#).len(), 1)",
+          "sha256": "4b12633105f479162fc3162995f86910648510bcc1fab766f207281f1a5c60cd",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:findings_are_bounded_objects:2492",
+          "source_line": 2492,
+          "expression": "assert!(parse_findings(\"nope\").is_empty())",
+          "sha256": "dc56694a452f0014df6514b1b9c75734f9abecbda3c6112bf67b30531c866563",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session",
+      "name": "learning_mode_and_stored_session",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2496,
+      "end_line": 2503,
+      "body_sha256": "39ead48c9b5b58a3c63d1c1896101b49038ce3118a3754848fd8b1e742deedce",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2497",
+          "source_line": 2497,
+          "expression": "assert_eq!(learning_mode(&json!({})), \"suggest\")",
+          "sha256": "0fa4000fe1085942f110ba79fd155c1e40dcf40111a5ecf4fbd7bea4fb9c23de",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2498",
+          "source_line": 2498,
+          "expression": "assert_eq!(learning_mode(&json!({\"design_learning\": \"off\"})), \"off\")",
+          "sha256": "9ee8a012ed8399ff492d5ad6adbf7520115986756b92fc55a28be3b251ca12a2",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2500",
+          "source_line": 2500,
+          "expression": "assert_eq!(stored_session(&meta, \"claude\").as_deref(), Some(\"s1\"))",
+          "sha256": "e1cd98ec14df1f0db211cc7a984205a48e517b93fe5d7c03164dacdf6e31a119",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2501",
+          "source_line": 2501,
+          "expression": "assert_eq!(stored_session(&meta, \"codex\"), None)",
+          "sha256": "b6381c893a9fafe169ce84ee972aba0c05fa1693789750fcc360fb804eeb058b",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2502",
+          "source_line": 2502,
+          "expression": "assert_eq!(stored_session(&json!({}), \"claude\"), None)",
+          "sha256": "d4554d540efed4c8026f0c6d427e6d59c16b76b4a5b6e4a2675a5e8fa40cf58b",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered",
+      "name": "brief_is_deterministic_bounded_and_numbered",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2506,
+      "end_line": 2540,
+      "body_sha256": "bb58e9c221061ce283c05c6d8fe58fbff1f966c166f6f8afcb18eaf11d7c969c",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2527",
+          "source_line": 2527,
+          "expression": "assert_eq!(s, render_brief(&b.clone()))",
+          "sha256": "a558b918a818465ad0d2d6781999867d8ac3f46ccc5c42eae8be8715a44322b7",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2528",
+          "source_line": 2528,
+          "expression": "assert!(s.contains(\"[R1] Ref 1 (site, shipped, v3) — otto://design/A1@v3\"))",
+          "sha256": "a03180b4df371d5e950c3c999d180ba581049f22b7037b7d286cbc5c6bf7fd1c",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2529",
+          "source_line": 2529,
+          "expression": "assert!(s.contains(\"thumbnail refs/R2.png\"))",
+          "sha256": "f03605c9f4629a2a3a661bbfd787fbaf0a4d0363792efe7ac90a7160d014757a",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2530",
+          "source_line": 2530,
+          "expression": "assert!(s.contains(\"LOY-142 Rewards+\") && s.contains(\"AC: join in one tap\"))",
+          "sha256": "95feb65ba8584b5b74eab10330fb674bd4757c5a0e3794d34a32a172678b6252",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2531",
+          "source_line": 2531,
+          "expression": "assert!(s.contains(\"- [variant_direction:bold] Lead bold.\"))",
+          "sha256": "cb13488ebf7c135445fbe5b22c763b31850dd4f1be88d54f011450983d699cc4",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2532",
+          "source_line": 2532,
+          "expression": "assert!(s.contains(\"render/current.png\"))",
+          "sha256": "7a4c03ba5a0a997134f454624ac610cd9e1e8c7b9bdae6d942c3e432529757a5",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2539",
+          "source_line": 2539,
+          "expression": "assert!(render_brief(&big).len() <= MAX_BRIEF_BYTES)",
+          "sha256": "c3f3f7d1de57a0949d11985487ab4b4ce8c791b805d3e7a5402aef2c5dd836e2",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction",
+      "name": "prompt_carries_sentinel_file_refs_rules_and_direction",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2543,
+      "end_line": 2580,
+      "body_sha256": "5e4e15caae331fc0a686fd7ecff3b4a9a07dd49926ff1a230cd5eb1f49d94703",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2559",
+          "source_line": 2559,
+          "expression": "assert!(p.starts_with(\"OTTO_TASK: design_assist\"))",
+          "sha256": "8d12748157a06cbe05b049c157eef27cdb66d38aad0c28c36d6da091753735e2",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2560",
+          "source_line": 2560,
+          "expression": "assert!(p.contains(\"`design.html`\"))",
+          "sha256": "857bf2e4ae044127e9868db1208a7ab4071f56870a72d761bdcabb2c794a589a",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2561",
+          "source_line": 2561,
+          "expression": "assert!(p.contains(\"[R1] Ref 1\"))",
+          "sha256": "56f88117acaef967963f99f783b03fd266f36a8aa0ffd7577bb73fdd78df91a9",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2562",
+          "source_line": 2562,
+          "expression": "assert!(p.contains(\"Applied your team rules\"))",
+          "sha256": "96f1a592ad5e1fcce93b827ba9bb8174835cfd971493ed6cc91c3630063f23c4",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2563",
+          "source_line": 2563,
+          "expression": "assert!(p.contains(\"variant 2 of 3, \\\"explore\\\"\"))",
+          "sha256": "32cda6ec433e020aa11eba9673f76b957b02c2e03252d6c3bf18adad2eb4ae67",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2564",
+          "source_line": 2564,
+          "expression": "assert!(p.contains(\"\\\"section_id\\\":\\\"hero\\\"\"))",
+          "sha256": "dc3a457120110eab2964f8bc8f28a40a3964a4e1eeba526bc50ac57e49f34fdf",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2565",
+          "source_line": 2565,
+          "expression": "assert!(p.contains(\"Request: bolder hero\"))",
+          "sha256": "59af2b7ddc56e36b61b562ef540456f3916f587a02abf4bae560bf24f52d87c0",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2577",
+          "source_line": 2577,
+          "expression": "assert!(c.contains(\"MODE: critique\") && c.contains(\"do NOT modify\"))",
+          "sha256": "2576019995585373424d4ba0c94aff1f56917ce996c9c947fac1e16e8ace9d31",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2578",
+          "source_line": 2578,
+          "expression": "assert!(c.contains(\"do not cite any\"))",
+          "sha256": "89eca7e273af1cf3f40076eafa9a5cce86fc82612e6e03e811e11c97c8a29cf8",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2579",
+          "source_line": 2579,
+          "expression": "assert!(!c.contains(\"TEAM RULES\"))",
+          "sha256": "66623bf602cc0b54b342a898db5029fdf011695feae69c20231188a6b0fe8e11",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded",
+      "name": "provenance_records_offered_cited_and_stays_bounded",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2583,
+      "end_line": 2633,
+      "body_sha256": "385de01c8e11ff9a38fd14fa48a2d32e626fb0f13e07e283ed2969908c98853e",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2600",
+          "source_line": 2600,
+          "expression": "assert_eq!(p[\"assist\"][\"turn_id\"], \"T1\")",
+          "sha256": "d0e2b7f007aefdaa1900d17bfafa40a675265d342109ff008b0de3c75b698258",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2601",
+          "source_line": 2601,
+          "expression": "assert_eq!(p[\"assist\"][\"branch\"], \"main\")",
+          "sha256": "ea59421f7777d9611a0226a3df36393c0c487a0c7bdd76b8e626bc0d39b7166b",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2602",
+          "source_line": 2602,
+          "expression": "assert_eq!(p[\"references_offered\"].as_array().unwrap().len(), 3)",
+          "sha256": "93b677e3d2ba050422fcd32737f58ce8db0d12db5a999f63633ca2b012bbd7a4",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2603",
+          "source_line": 2603,
+          "expression": "assert_eq!(p[\"references_cited\"][0][\"label\"], \"R2\")",
+          "sha256": "24718a2d812e9fc72949d1a692ee7addf9ec65e154ea2c9c97d352dc911e4518",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2604",
+          "source_line": 2604,
+          "expression": "assert_eq!(p[\"citations_unverified\"][0], \"R9\")",
+          "sha256": "5cdc34dd91da148ff1a888e446b6a5c4277eed680efc672561666583e6162207",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2605",
+          "source_line": 2605,
+          "expression": "assert_eq!(p[\"brand_kit\"][\"seq\"], 2)",
+          "sha256": "d4dc11734478f71bde4e4eabe62270c88c5e53787169a6cdeab34dd2594ab0f1",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2606",
+          "source_line": 2606,
+          "expression": "assert!(p[\"selection\"].is_string())",
+          "sha256": "115109a24b4514dd197e7cbabc3cec39a28f8e9a4d422049e2e027df0877d86d",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2625",
+          "source_line": 2625,
+          "expression": "assert_eq!(v[\"assist\"][\"direction\"], \"explore\")",
+          "sha256": "d33c60891861990e97f2f5ee397331af727bd09e2649498c22f4ab1baa90ad5b",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2626",
+          "source_line": 2626,
+          "expression": "assert_eq!(v[\"assist\"][\"branch\"], \"variant/R/2\")",
+          "sha256": "aa3978580ac0295c8e595e4f217ff30c990061b5137c65ed52e218429cc26b48",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2627",
+          "source_line": 2627,
+          "expression": "assert!(otto_design::service::bound_json(\n            v,\n            otto_design::service::MAX_PROVENANCE_BYTES,\n            \"p\"\n        )\n        .is_ok())",
+          "sha256": "154052c4a56d395525b7385f2309130ab9d25d21b95957e788bd803318bb0739",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:only_png_thumbnails_are_handed_to_agents",
+      "name": "only_png_thumbnails_are_handed_to_agents",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2636,
+      "end_line": 2645,
+      "body_sha256": "11d8a507bb63921f5df8281a6f009bd6e2086b3bd67405376e1a61938ae418c0",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:only_png_thumbnails_are_handed_to_agents:2642",
+          "source_line": 2642,
+          "expression": "assert!(is_png_file(&png))",
+          "sha256": "99f2ec6acea1324575bccdab9ea60eb7e0078b171d2fd340e381286971aa6e84",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:only_png_thumbnails_are_handed_to_agents:2643",
+          "source_line": 2643,
+          "expression": "assert!(!is_png_file(&webp))",
+          "sha256": "a961b782d6e78da9816b722b24428f27e8df681694ff9fb4f88f6e3ea8d2fbc2",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:only_png_thumbnails_are_handed_to_agents:2644",
+          "source_line": 2644,
+          "expression": "assert!(!is_png_file(&dir.path().join(\"missing\")))",
+          "sha256": "a7c2706372214a969917da48857f8e9997da7d57ac7d34dec91827947f976c42",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop",
+      "name": "registry_holds_one_run_per_artifact_and_releases_on_drop",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2648,
+      "end_line": 2711,
+      "body_sha256": "c92b9bb613f57abe77f739f38ea535e2edb1425df6d22394c368517e954caa5f",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2651",
+          "source_line": 2651,
+          "expression": "assert!(matches!(\n            try_busy(&aid, \"turn:2\".into()),\n            Err(Error::Conflict(_))\n        ))",
+          "sha256": "9fa6488cc3d180f7efed6a20163ea2d8b0823dbbc889905bcb1ab25e73f36806",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2655",
+          "source_line": 2655,
+          "expression": "assert_eq!(busy_of(&aid).as_deref(), Some(\"turn:1\"))",
+          "sha256": "49ad4dd7747adc252007f022ad08834e9cdd9a4de50596a42c92ef89f6cd144e",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2657",
+          "source_line": 2657,
+          "expression": "assert!(busy_of(&aid).is_none())",
+          "sha256": "545b934f5b2abf3bc3fcbbe607f95690e9664a77e5fa24c259db1acc6ffbecfa",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2703",
+          "source_line": 2703,
+          "expression": "assert_eq!(turns.len(), TURN_HISTORY)",
+          "sha256": "f8a6f22dff7cd122d41988d0d257d08358e2bbebacd6663041f6fc265c9f0ca6",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2704",
+          "source_line": 2704,
+          "expression": "assert_eq!(turns[0].turn_id, format!(\"t{}\", TURN_HISTORY + 4))",
+          "sha256": "99f4007f4ee4eb0f82ad3b96feff77ec93903ab32de19dd7e4bb9885d009d8d2",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2706",
+          "source_line": 2706,
+          "expression": "assert_eq!(upd.status, \"done\")",
+          "sha256": "bed67f622a31dd8f5aab32664e253eb1e1a87e45eac7f5fdbc0e742ee22e1405",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2707",
+          "source_line": 2707,
+          "expression": "assert!(\n            get_turn(&aid, \"t0\").is_none(),\n            \"the oldest turns are evicted\"\n        )",
+          "sha256": "6b785e4d78d777224b500c1d5a0ed9691d619e8ea6b59fabef077da08a089d91",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive",
+      "name": "histories_are_bounded_and_active_turns_survive",
+      "path": "crates/otto-design-assist/src/lib.rs",
+      "line": 2718,
+      "end_line": 2742,
+      "body_sha256": "22cc5e3d13c90a8f0df9dc1fe9f409ba9c0c0bddd086e90571fa0edd07f28ed6",
+      "assertions": [
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive:2738",
+          "source_line": 2738,
+          "expression": "assert_eq!(runs.len(), ARTIFACT_HISTORY + 1)",
+          "sha256": "6f5408548950f96a218247ffb033cc72fe25db57cc33dc149a7b6c16b406fc59",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive:2739",
+          "source_line": 2739,
+          "expression": "assert!(runs.contains_key(\"active\"))",
+          "sha256": "b7d2f376aac9497ae957fd8e00bf0d5d9ad5bb63bdab88fb65f4cae26da1446c",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive:2740",
+          "source_line": 2740,
+          "expression": "assert!(runs.contains_key(\"artifact-1023\"))",
+          "sha256": "15c728524e7eae7b768e8ec274b17ff453ebc7643b85fd81cc23fa9c9aa9e837",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive:2741",
+          "source_line": 2741,
+          "expression": "assert!(!runs.contains_key(\"artifact-0\"))",
+          "sha256": "14eb9a15e96dbe314dd5e5435ceecb6536c16d51e3ec4e6d3d592c26440396f4",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/cite.rs:markers_need_a_pure_bracket_group",
+      "name": "markers_need_a_pure_bracket_group",
+      "path": "crates/otto-design/src/cite.rs",
+      "line": 194,
+      "end_line": 201,
+      "body_sha256": "44fe001c9aec167b46dedbdf9112009c8ae0e08a2909ee3bb3eaba6cf5d891e1",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/cite.rs:markers_need_a_pure_bracket_group:195",
+          "source_line": 195,
+          "expression": "assert_eq!(\n            scan_markers(\"rhythm from [R1], palette [R2, r3] and [R1] again\"),\n            vec![\"R1\", \"R2\", \"R3\"]\n        )",
+          "sha256": "3189a73e4b15f24474fc9a406bcab58131595232a5d414533dc4b02f4de34652",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:markers_need_a_pure_bracket_group:199",
+          "source_line": 199,
+          "expression": "assert!(scan_markers(\"see [the R1 layout] and [link](x) [R0] [R1000]\").is_empty())",
+          "sha256": "9f8015b4570612cb1689473094957978a581d2f481bf63ef19b3fb308e022fee",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:markers_need_a_pure_bracket_group:200",
+          "source_line": 200,
+          "expression": "assert!(scan_markers(\"unclosed [R1\").is_empty())",
+          "sha256": "7c1aa8a8950537600b9ea3b24529bfd485689a2e8f689e22249329a43d686483",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest",
+      "name": "verify_keeps_offered_drops_the_rest",
+      "path": "crates/otto-design/src/cite.rs",
+      "line": 204,
+      "end_line": 222,
+      "body_sha256": "24fefd273391d9d9c63a2730e53e8cedf3a09f7c14a4d35abca44798738a0a1d",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:214",
+          "source_line": 214,
+          "expression": "assert_eq!(labels, vec![\"R1\", \"R2\"])",
+          "sha256": "6c4f0e7350b8c2ce37cae204c1b2a315e8a58fd974847474bdb199308fc0e37c",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:215",
+          "source_line": 215,
+          "expression": "assert_eq!(r.cited[0].version_id.as_deref(), Some(\"v-A1\"))",
+          "sha256": "37efc10de2a9d84f8609ffbc71a70f2b81346ef83954ddd4d7430cc39b09cb78",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:218",
+          "source_line": 218,
+          "expression": "assert!(r.unverified.contains(&\"R7\".to_string()))",
+          "sha256": "e2c1cd4cdf1c8f4e7208981d457116e0ef347008ad8bb8b335723a07e3e2c89c",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:219",
+          "source_line": 219,
+          "expression": "assert!(r.unverified.contains(&\"B2@v3\".to_string()))",
+          "sha256": "9cc063dae704b5677ef192f56a7668d501587f20964e38f07c0464441722893c",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:220",
+          "source_line": 220,
+          "expression": "assert!(r.unverified.contains(&\"ZZZ\".to_string()))",
+          "sha256": "50c99c2d85d9749370824198557634aec4c1b575aa7aac2afceac7b6eb18129a",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:221",
+          "source_line": 221,
+          "expression": "assert_eq!(r.why.as_deref(), Some(\"layout rhythm\"))",
+          "sha256": "60510cb03362dc08cda17ab9e86bcf2fc7c96bd066775b8d748a5f3fa2190661",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/cite.rs:nothing_offered_means_nothing_verifies",
+      "name": "nothing_offered_means_nothing_verifies",
+      "path": "crates/otto-design/src/cite.rs",
+      "line": 225,
+      "end_line": 233,
+      "body_sha256": "fdfc4ef58c51049dbac760857edbe33f0908f3269bd93cc4ac319fa6b13259a5",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/cite.rs:nothing_offered_means_nothing_verifies:227",
+          "source_line": 227,
+          "expression": "assert!(r.cited.is_empty())",
+          "sha256": "a8b9f8154aa86f6ff19bc67f642d2a2389e22c0acef221bd351242f653a6609d",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:nothing_offered_means_nothing_verifies:228",
+          "source_line": 228,
+          "expression": "assert_eq!(r.unverified, vec![\"R1\"])",
+          "sha256": "adb9a18d97190d4d32f7bf754ed2d4008847e1712b03f2dc4ddaf3a2a1473ef3",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/cite.rs:nothing_offered_means_nothing_verifies:229",
+          "source_line": 229,
+          "expression": "assert_eq!(\n            verify(&offered(), \"plain reply\", None),\n            CitationReport::default()\n        )",
+          "sha256": "69a9aab42b4e03e0f5fd8730b5f69d2b071e38daba61d814c1a9f5251ad4d91c",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize",
+      "name": "slugs_and_properties_normalize",
+      "path": "crates/otto-design/src/learn.rs",
+      "line": 341,
+      "end_line": 356,
+      "body_sha256": "0ff2fdb983abc8bde98205574ffc4b6decb804168d5b5cb3e64da8470ba3b7b1",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:342",
+          "source_line": 342,
+          "expression": "assert_eq!(slug(\"  Too Busy \"), \"too_busy\")",
+          "sha256": "b55e70926dc7602a2158b5d0c647f13822465e12f7d82843972ded2c5326696a",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:343",
+          "source_line": 343,
+          "expression": "assert_eq!(slug(\"Off-brand!\"), \"off-brand\")",
+          "sha256": "d388f277ec4ef300437841aee7768184a2ff9541f5b22a4fa509df0e7c1fce45",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:344",
+          "source_line": 344,
+          "expression": "assert_eq!(slug(\"???\"), \"\")",
+          "sha256": "3e154357ca5d954b1e21765a142aa9ff27c42cc2f22ca0a524062639e4e2eced",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:345",
+          "source_line": 345,
+          "expression": "assert_eq!(\n            property_of(\"objects[hero].material.color\").as_deref(),\n            Some(\"material.color\")\n        )",
+          "sha256": "a6831fd724fa3de8ebe07dc7d0454aee38d8708e1165179de5ab36935c31e583",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:349",
+          "source_line": 349,
+          "expression": "assert_eq!(\n            property_of(\"+pages[0].sections[faq]\").as_deref(),\n            Some(\"pages[].sections[]\")\n        )",
+          "sha256": "2dacc5b9def8245dc7ab8b1015bd305ca793a5b7695d6405921770f74c12c250",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:353",
+          "source_line": 353,
+          "expression": "assert_eq!(property_of(\"title\").as_deref(), Some(\"title\"))",
+          "sha256": "25e995366c18b62c7a421f706a55990027d6eb78bc2274a78c3c10071a3fe507",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:354",
+          "source_line": 354,
+          "expression": "assert_eq!(property_of(\"$\"), None)",
+          "sha256": "29fdcd26a4e117ea76b125398a2b78db2f6700001bd364f31901abd502c236de",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:355",
+          "source_line": 355,
+          "expression": "assert_eq!(property_of(\"-[x]\"), None)",
+          "sha256": "50fc54997c28847afb70c0f2965135726145edd3d1f3333d71ad87292bcad293",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference",
+      "name": "repeated_variant_choices_become_a_ready_preference",
+      "path": "crates/otto-design/src/learn.rs",
+      "line": 359,
+      "end_line": 416,
+      "body_sha256": "04e080b982d430ae965c8747fa3fe3c112fccf6e23d7ec42075fa3c29e685291",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:402",
+          "source_line": 402,
+          "expression": "assert!(bold.ready, \"{bold:?}\")",
+          "sha256": "20f66aa302d88fd6e13c849c5dcd72f3232b331de319265062f3edd02a650741",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:403",
+          "source_line": 403,
+          "expression": "assert_eq!(bold.signal_count, 3)",
+          "sha256": "0221ad2f834fb3bdf1937472b228bfb7a42eec81082f3daf4173e18f67d68578",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:404",
+          "source_line": 404,
+          "expression": "assert_eq!(bold.artifact_count, 2)",
+          "sha256": "b100a4576c26ad7ca7239e2035b2e169bae9ea1c3b75a643703dd9f4e287bb79",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:405",
+          "source_line": 405,
+          "expression": "assert_eq!(bold.signal_ids, vec![\"s1\", \"s2\", \"s3\"])",
+          "sha256": "53330efb8aeb1216b35c116020c80b231ea0bdf21ca435d31114257c807a93cc",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:406",
+          "source_line": 406,
+          "expression": "assert!(bold.rationale.contains(\"rejected 1×\"))",
+          "sha256": "3dccdf1e8e408f1a2c4bd3dd32978fee9eac495d7f556e56e10362fbe68be718",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:411",
+          "source_line": 411,
+          "expression": "assert!(!calm.ready)",
+          "sha256": "fd5b70e6329653e3be74df5d8ea4ada00bda8668eb183c59c7908239d4a06fe3",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:413",
+          "source_line": 413,
+          "expression": "assert_eq!(c[0].key, \"variant_direction:bold\")",
+          "sha256": "a8041a41b5b936f5bd64c7f5ce511198a08e77fcc836fddae29c23f8ad709be5",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:415",
+          "source_line": 415,
+          "expression": "assert_eq!(extract(&sigs), c)",
+          "sha256": "91be13842a20ee9d250447e9be877ee9e2358d801fab6f4e9aa1fd31c2a0b101",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/learn.rs:one_artifact_or_a_losing_direction_is_not_a_team_rule",
+      "name": "one_artifact_or_a_losing_direction_is_not_a_team_rule",
+      "path": "crates/otto-design/src/learn.rs",
+      "line": 419,
+      "end_line": 471,
+      "body_sha256": "032a869d5781ea408e54b27743231c584312779d86ad057b6e45b02fea56cebd",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/learn.rs:one_artifact_or_a_losing_direction_is_not_a_team_rule:431",
+          "source_line": 431,
+          "expression": "assert!(!extract(&same_art)[0].ready)",
+          "sha256": "56301dd6f112bbee9e26d094b976255b514310904188ddd026b5d1a244a45489",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:one_artifact_or_a_losing_direction_is_not_a_team_rule:465",
+          "source_line": 465,
+          "expression": "assert!(\n            !c.iter()\n                .find(|x| x.kind == \"variant_preference\")\n                .unwrap()\n                .ready\n        )",
+          "sha256": "af51fd23ecd73ee324bd38b25fa574e449f3938d410c077ea895e0db76037e15",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate",
+      "name": "edits_reject_reasons_and_a11y_fixes_aggregate",
+      "path": "crates/otto-design/src/learn.rs",
+      "line": 474,
+      "end_line": 531,
+      "body_sha256": "a59843292cf827e524df58e2955ac21deaab993f65f8ff2ad477b30767dd5677",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:522",
+          "source_line": 522,
+          "expression": "assert_eq!(color.signal_count, 3)",
+          "sha256": "d19c14668da81a2dbd0d84a2f176fc068ec6cd9f56cf189aeebeb9ea645f1f28",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:523",
+          "source_line": 523,
+          "expression": "assert!(color.ready)",
+          "sha256": "af259532f8cc67777d811aba4bd5ea9732b94de11fa9bfad2b62816dede17160",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:524",
+          "source_line": 524,
+          "expression": "assert!(color.rule.contains(\"scene3d\") && color.rule.contains(\"material.color\"))",
+          "sha256": "e11cdac5c4461be36dd18c3b49c1a7fa5434fd22e0237067267500cb78092963",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:525",
+          "source_line": 525,
+          "expression": "assert!(c\n            .iter()\n            .any(|x| x.key == \"reject_reason:too_busy\" && x.ready))",
+          "sha256": "d1ee958054b45a10af676ebe61e72477814dd52d856e6984aea0bee7eaa85b86",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:528",
+          "source_line": 528,
+          "expression": "assert!(!c.iter().any(|x| x.key == \"reject_reason:other\"))",
+          "sha256": "2a86be48578748809a60310ee75236f4a98c7b2cf52403f4e112709d9f6d5067",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:529",
+          "source_line": 529,
+          "expression": "assert!(c.iter().any(|x| x.key == \"a11y:color-contrast\" && x.ready))",
+          "sha256": "bd8a41db6378a78ae4493b646be71ffed1fe2ebfa89f0f797eabfa483efea18c",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:530",
+          "source_line": 530,
+          "expression": "assert!(!c.iter().any(|x| x.key == \"a11y:tap-target\"))",
+          "sha256": "22de2143e2b27a32ac0fdd74dc4f8a556fb2dfff9fd5dab8d82c2217cb98a3ee",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main",
+      "name": "branch_names_round_trip_and_reject_main",
+      "path": "crates/otto-design/src/variants.rs",
+      "line": 304,
+      "end_line": 313,
+      "body_sha256": "3134297d38ab8099bac18a2f57ec48e90a2c11433c7bfbc7a7d427af62ac9db9",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:305",
+          "source_line": 305,
+          "expression": "assert_eq!(branch_name(\"r1\", 2), \"variant/r1/2\")",
+          "sha256": "8a16cc263a005592d85866e081a25861cfcc136e7cfcfa2b8117d2332ed8d608",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:306",
+          "source_line": 306,
+          "expression": "assert_eq!(run_prefix(\"r1\"), \"variant/r1/\")",
+          "sha256": "f2c0d93a835b79ecec638b3d9ccfa8aaf48ee8030eea1b6286dc8d22d4790219",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:307",
+          "source_line": 307,
+          "expression": "assert_eq!(parse_branch(\"variant/r1/2\"), Some((\"r1\".into(), 2)))",
+          "sha256": "150f05082140d20a8878f48494cc992c91ae6bacfd04abf3e42c5f0ccd0d5a21",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:308",
+          "source_line": 308,
+          "expression": "assert_eq!(parse_branch(\"main\"), None)",
+          "sha256": "c109241d83c3bcd76eefcfcf120944a5a9ab30b87dacc9a3f17cac2ee8a579d0",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:309",
+          "source_line": 309,
+          "expression": "assert_eq!(parse_branch(\"variant//2\"), None)",
+          "sha256": "51302d05986caf36296fedb938c8dcd92e8482c803408f18aed69958146ea8bf",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:310",
+          "source_line": 310,
+          "expression": "assert_eq!(parse_branch(\"variant/r1/0\"), None)",
+          "sha256": "82ecf2e93beabfb617080fdbd2c9a816d9ad4bef4cf882d397a79314368abde5",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:311",
+          "source_line": 311,
+          "expression": "assert_eq!(parse_branch(\"variant/r1/x\"), None)",
+          "sha256": "b10908197937ea0f28f7ff5dd2c94756fa9d719639016b69dfd36ed36a5b4cf3",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:312",
+          "source_line": 312,
+          "expression": "assert_eq!(parse_branch(\"variant/a/b/3\"), None)",
+          "sha256": "8d2d731b5ec9f3a0d039f893911ea9699f6950d65448a3de85143de0736df1ac",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main",
+      "name": "variants_never_move_head_and_accept_fast_forwards_main",
+      "path": "crates/otto-design/src/variants.rs",
+      "line": 353,
+      "end_line": 452,
+      "body_sha256": "63fc50efc881d13e3cda0e22ff163dd581ff4f822192e1a1f6ccf5e0365d3a21",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:377",
+          "source_line": 377,
+          "expression": "assert_eq!(v.branch, format!(\"variant/run1/{k}\"))",
+          "sha256": "434ecfaf03438bda09334e6a66939ad2b36ffb870372076cf6e7ac21eb6e3cda",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:378",
+          "source_line": 378,
+          "expression": "assert_eq!(v.parent_version_id, base)",
+          "sha256": "738740332f03ad733a34253004a8b03b4465509669561601a7c37ddbd88bb1d6",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:383",
+          "source_line": 383,
+          "expression": "assert_eq!(now.head_version_id, base)",
+          "sha256": "133a09b2c054feff1b652eb671a2252b7d095de714d0f12e3a6068fd2741d406",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:384",
+          "source_line": 384,
+          "expression": "assert_eq!(std::fs::read_to_string(&wf).unwrap(), \"<h1>v1</h1>\")",
+          "sha256": "f6d7a7c907c68e8d04265da90096636e24c853bb524c026112cd10670c97e589",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:385",
+          "source_line": 385,
+          "expression": "assert_eq!(s.variant_versions(&a.id, \"run1\").await.unwrap().len(), 3)",
+          "sha256": "bbf0b86821c8e4186e0a0e55a368e2289f7669116c59e341ef3c403dad1d82df",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:387",
+          "source_line": 387,
+          "expression": "assert!(s\n            .commit_variant(\n                &a,\n                b\"<p/>\".to_vec(),\n                \"run1\",\n                9,\n                None,\n                agent(\"x\"),\n                \"\".into(),\n                json!({})\n            )\n            .await\n            .is_err())",
+          "sha256": "13f814b24b9a99df8fc2aef3c7455973b7245d09b8c62cf4cbed61ba98250824",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:406",
+          "source_line": 406,
+          "expression": "assert_eq!(out.run_id, \"run1\")",
+          "sha256": "195e8a100ebdbc40057b3845db00b05e976f30e5905895b7ecd26f102d6ed19e",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:407",
+          "source_line": 407,
+          "expression": "assert_eq!(out.saved.version.branch, \"main\")",
+          "sha256": "5a568df40e537007c324ae71ac222d7b83d80e20803d50d11c395ce7fb3392e4",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:408",
+          "source_line": 408,
+          "expression": "assert_eq!(out.saved.version.parent_version_id, base)",
+          "sha256": "d6c893905fdc2460f9f5ff3ee84ce8a4c2de3db01232f99e25b23f8a42f2b6f5",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:409",
+          "source_line": 409,
+          "expression": "assert_eq!(out.rejected.len(), 2)",
+          "sha256": "db5d2792ff028e4c0095cbb36d4b045f90145c160232d0037eb2aed7ae1a2731",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:411",
+          "source_line": 411,
+          "expression": "assert_eq!(bytes, b\"<h1>variant 2</h1>\")",
+          "sha256": "87ce09a2df16c5a4024e2d64f8d0b6b0e1db65f47bbdc8f581e6caf5d283e0c3",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:412",
+          "source_line": 412,
+          "expression": "assert_eq!(std::fs::read_to_string(&wf).unwrap(), \"<h1>variant 2</h1>\")",
+          "sha256": "ceda61d1642d444c317c4fff7fb19fb387e32c3e7e7cbc4070a7abfc301f1caa",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:413",
+          "source_line": 413,
+          "expression": "assert_eq!(out.saved.version.provenance[\"accepted_variant\"][\"k\"], 2)",
+          "sha256": "93d81baf4feb85537ed1ae9c8f47d4f713c240054934a6a1180ee8248e92276b",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:425",
+          "source_line": 425,
+          "expression": "assert_eq!(acc.len(), 1)",
+          "sha256": "7b0c5382b3be9fa82ae6c99e18541058934c330963841d83c3e7899c878abf69",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:426",
+          "source_line": 426,
+          "expression": "assert_eq!(acc[0].payload[\"direction\"], \"explore\")",
+          "sha256": "08ecbc7a1a1d01db822d19297e436b9e658206d82bd2d07504cae27a3807d362",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:438",
+          "source_line": 438,
+          "expression": "assert_eq!(rej.len(), 2)",
+          "sha256": "c442eb3341590c975ddf88e304db66fd82ab085b7fbf314c0e736298f5837ee4",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:441",
+          "source_line": 441,
+          "expression": "assert!(matches!(\n            s.accept_variant(&a.id, &ids[0], &Author::user(\"u1\"), true)\n                .await,\n            Err(Error::Conflict(_))\n        ))",
+          "sha256": "d469fc6c8b42cdd29ccac4dfe116e7420ead68072b13d4b0e53dd27575e2d9f2",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:447",
+          "source_line": 447,
+          "expression": "assert!(matches!(\n            s.accept_variant(&a.id, &main_id, &Author::user(\"u1\"), false)\n                .await,\n            Err(Error::Invalid(_))\n        ))",
+          "sha256": "49a751f973703369c19a1b3c821b4b28bc22d04a9523de1c624f96effe6a4b63",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "crates/otto-design/src/variants.rs:accept_refuses_a_moved_head_unless_forced",
+      "name": "accept_refuses_a_moved_head_unless_forced",
+      "path": "crates/otto-design/src/variants.rs",
+      "line": 455,
+      "end_line": 504,
+      "body_sha256": "33da2cb1d15f052105484f4f2b6a81bf3cf726a4bd514046beab6be2b28e5fb8",
+      "assertions": [
+        {
+          "id": "crates/otto-design/src/variants.rs:accept_refuses_a_moved_head_unless_forced:493",
+          "source_line": 493,
+          "expression": "assert!(matches!(\n            s.accept_variant(&a.id, &v.id, &Author::user(\"u1\"), false)\n                .await,\n            Err(Error::Conflict(_))\n        ))",
+          "sha256": "5844a6fd4f82bb9df429f91ec5bdfc9f4015e0e78f2d3de49127883ee6f21662",
+          "status": "pending"
+        },
+        {
+          "id": "crates/otto-design/src/variants.rs:accept_refuses_a_moved_head_unless_forced:503",
+          "source_line": 503,
+          "expression": "assert_eq!(bytes, b\"<h1>alt</h1>\")",
+          "sha256": "34f03ccddfa9654827ca7daa45a341e3c475415144b9318fbb4f32348dae8035",
+          "status": "pending"
+        }
+      ],
+      "status": "pending",
+      "destination": null
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:84",
+      "name_expression": "'status words: working states pulse, terminal states say what happened', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 84,
+      "end_line": 95,
+      "case_region_sha256": "73ace9cea13f425ed59dcf0ee971a91eaa203f748c9f5fa61c53247259440f43",
+      "assertion_sites": [
+        {
+          "line": 86,
+          "source_line": "assert.equal(statusInfo('running').working, true);",
+          "status": "pending"
+        },
+        {
+          "line": 87,
+          "source_line": "assert.equal(statusInfo('starting').label, 'Starting…');",
+          "status": "pending"
+        },
+        {
+          "line": 88,
+          "source_line": "assert.equal(statusInfo('done').tone, 'ok');",
+          "status": "pending"
+        },
+        {
+          "line": 89,
+          "source_line": "assert.equal(statusInfo('unchanged', 'critique').label, 'Review ready');",
+          "status": "pending"
+        },
+        {
+          "line": 90,
+          "source_line": "assert.equal(statusInfo('conflict').label, 'Kept as a draft');",
+          "status": "pending"
+        },
+        {
+          "line": 91,
+          "source_line": "assert.equal(statusInfo('failed').tone, 'bad');",
+          "status": "pending"
+        },
+        {
+          "line": 92,
+          "source_line": "assert.equal(isTerminal('done'), true);",
+          "status": "pending"
+        },
+        {
+          "line": 93,
+          "source_line": "assert.equal(isTerminal('running'), false);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:95",
+      "name_expression": "'an unknown turn from an event becomes a placeholder at the front', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 95,
+      "end_line": 104,
+      "case_region_sha256": "222357461c947a2e97b443c1dcce6a4fdbe7583d15ef5cb1621fe8d81cf20a94",
+      "assertion_sites": [
+        {
+          "line": 98,
+          "source_line": "assert.equal(r.turns.length, 2);",
+          "status": "pending"
+        },
+        {
+          "line": 99,
+          "source_line": "assert.equal(r.turns[0].turn_id, 't1');",
+          "status": "pending"
+        },
+        {
+          "line": 100,
+          "source_line": "assert.equal(r.turns[0].status, 'starting');",
+          "status": "pending"
+        },
+        {
+          "line": 101,
+          "source_line": "assert.equal(r.turns[0].started_at, '2026-09-23T11:00:00Z');",
+          "status": "pending"
+        },
+        {
+          "line": 102,
+          "source_line": "assert.equal(r.refetch, false);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:104",
+      "name_expression": "'running → done merges ids, keeps a known session and asks for the full turn', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 104,
+      "end_line": 116,
+      "case_region_sha256": "e10bffb47fce98e85cb72bc32b37d4ec73b7174da875e19b84c3e7b6d378baa4",
+      "assertion_sites": [
+        {
+          "line": 108,
+          "source_line": "assert.equal(r.turns[0].status, 'done');",
+          "status": "pending"
+        },
+        {
+          "line": 109,
+          "source_line": "assert.equal(r.turns[0].session_id, 's1', 'a null id never erases a known one');",
+          "status": "pending"
+        },
+        {
+          "line": 110,
+          "source_line": "assert.equal(r.turns[0].version_id, 'v2');",
+          "status": "pending"
+        },
+        {
+          "line": 111,
+          "source_line": "assert.equal(r.turns[0].finished_at, 'now');",
+          "status": "pending"
+        },
+        {
+          "line": 112,
+          "source_line": "assert.equal(r.refetch, true);",
+          "status": "pending"
+        },
+        {
+          "line": 114,
+          "source_line": "assert.equal(applyAssistEvent(r.turns, ev('t1', 'done', { version_id: 'v2' }), 'later').refetch, false);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:116",
+      "name_expression": "'a late \"running\" never regresses a finished turn', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 116,
+      "end_line": 123,
+      "case_region_sha256": "8c4f3e7e4bb63f5b4619f9fc910ba8d15b31fe77a7f0ff5842553df5222b2e24",
+      "assertion_sites": [
+        {
+          "line": 120,
+          "source_line": "assert.equal(r.turns, done);",
+          "status": "pending"
+        },
+        {
+          "line": 121,
+          "source_line": "assert.equal(r.turns[0].status, 'failed');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:123",
+      "name_expression": "'conflict carries the side version; failed carries the error', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 123,
+      "end_line": 131,
+      "case_region_sha256": "bfacd3fdcae9f63affb31851828a86f34e44f1e27d53854fc318670d88091828",
+      "assertion_sites": [
+        {
+          "line": 126,
+          "source_line": "assert.equal(r1.turns[0].version_id, 'side');",
+          "status": "pending"
+        },
+        {
+          "line": 127,
+          "source_line": "assert.equal(r1.turns[0].branch, 'variant/t1/1');",
+          "status": "pending"
+        },
+        {
+          "line": 129,
+          "source_line": "assert.equal(r2.turns[0].error, 'boom');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:131",
+      "name_expression": "'mergeTurns: the server copy wins, local-only and locally finished turns survive', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 131,
+      "end_line": 142,
+      "case_region_sha256": "a21acf32a7cf21607277d8cc7308e95241dba43d812dd91fa0c3a223369686ce",
+      "assertion_sites": [
+        {
+          "line": 136,
+          "source_line": "assert.deepEqual(m.map((t) => t.turn_id), ['c', 'a', 'b']);",
+          "status": "pending"
+        },
+        {
+          "line": 137,
+          "source_line": "assert.equal(m.find((t) => t.turn_id === 'a')!.status, 'done');",
+          "status": "pending"
+        },
+        {
+          "line": 138,
+          "source_line": "assert.equal(m.find((t) => t.turn_id === 'c')!.message, 'hi');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:142",
+      "name_expression": "'verified citations open the reference; unverified ones are flagged and inert', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 142,
+      "end_line": 165,
+      "case_region_sha256": "e0bc1626a54be153b4c6240b3cd8103f92bc9965968c044fd5e93d71ad7d51af",
+      "assertion_sites": [
+        {
+          "line": 157,
+          "source_line": "assert.deepEqual(chips.map((c) => [c.kind, c.label, c.verified, c.artifactId]), [",
+          "status": "pending"
+        },
+        {
+          "line": 162,
+          "source_line": "assert.match(chips[0].title, /v12/);",
+          "status": "pending"
+        },
+        {
+          "line": 163,
+          "source_line": "assert.match(chips[2].title, /not recorded/);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:165",
+      "name_expression": "'no provenance → only what the turn itself cites', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 165,
+      "end_line": 173,
+      "case_region_sha256": "a59a96360b026b41cf1bccc2415043b40c965f5a1c9f23d560010fb08b2a35e2",
+      "assertion_sites": [
+        {
+          "line": 167,
+          "source_line": "assert.deepEqual(provenanceChips(turn('t1')), []);",
+          "status": "pending"
+        },
+        {
+          "line": 169,
+          "source_line": "assert.equal(c[0].label, 'R3 Reference');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:173",
+      "name_expression": "'quick actions map to modes; checks never edit, fixes do', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 173,
+      "end_line": 194,
+      "case_region_sha256": "09393a2ce1bb49787eb76b4eef8aec603d13dbcd62bdcf8a78d67b7790b3e329",
+      "assertion_sites": [
+        {
+          "line": 177,
+          "source_line": "assert.equal(a11y.kind, 'assist');",
+          "status": "pending"
+        },
+        {
+          "line": 179,
+          "source_line": "assert.equal(a11y.body.mode, 'critique');",
+          "status": "pending"
+        },
+        {
+          "line": 180,
+          "source_line": "assert.deepEqual(a11y.body.selection, { node_id: 'hero', label: 'Hero' });",
+          "status": "pending"
+        },
+        {
+          "line": 181,
+          "source_line": "assert.equal(a11y.body.provider, 'codex');",
+          "status": "pending"
+        },
+        {
+          "line": 182,
+          "source_line": "assert.match(a11y.prompt, /Do not edit/);",
+          "status": "pending"
+        },
+        {
+          "line": 183,
+          "source_line": "assert.match(a11y.prompt, /“Hero”/);",
+          "status": "pending"
+        },
+        {
+          "line": 184,
+          "source_line": "assert.equal(a11y.display, 'Check accessibility', 'the thread shows the label, not the recipe');",
+          "status": "pending"
+        },
+        {
+          "line": 187,
+          "source_line": "assert.equal(brand.kind === 'assist' && brand.body.mode, 'critique');",
+          "status": "pending"
+        },
+        {
+          "line": 190,
+          "source_line": "assert.equal(r.kind === 'assist' && r.body.mode, 'refine', id);",
+          "status": "pending"
+        },
+        {
+          "line": 191,
+          "source_line": "assert.equal(r.kind === 'assist' && 'selection' in r.body, false, 'no selection → none sent');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:194",
+      "name_expression": "'\"3 variants\" is a variants run of 3 focused on the selection', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 194,
+      "end_line": 205,
+      "case_region_sha256": "6c5b9a28f29e2df98acfff773b7dfcfb592d88081b91e71cd231f7c6dfc2ab50",
+      "assertion_sites": [
+        {
+          "line": 197,
+          "source_line": "assert.equal(r.kind, 'variants');",
+          "status": "pending"
+        },
+        {
+          "line": 199,
+          "source_line": "assert.equal(r.body.n, 3);",
+          "status": "pending"
+        },
+        {
+          "line": 200,
+          "source_line": "assert.match(r.prompt, /Three distinct directions for “Hero”\\. bolder/);",
+          "status": "pending"
+        },
+        {
+          "line": 201,
+          "source_line": "assert.equal(r.display, '3 variants — bolder');",
+          "status": "pending"
+        },
+        {
+          "line": 202,
+          "source_line": "assert.deepEqual(r.body.references, ['a@v2']);",
+          "status": "pending"
+        },
+        {
+          "line": 203,
+          "source_line": "assert.deepEqual(r.body.selection, { node_id: 'hero', label: 'Hero' });",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:205",
+      "name_expression": "'composer text → refine; n > 1 → variants (clamped to 4); generate intent kept', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 205,
+      "end_line": 219,
+      "case_region_sha256": "1d9c8c4a8e05a62c71ca844d3c40a167c944f320f09d8db87e30445afb291c77",
+      "assertion_sites": [
+        {
+          "line": 208,
+          "source_line": "assert.equal(r.kind === 'assist' && r.body.mode, 'refine');",
+          "status": "pending"
+        },
+        {
+          "line": 209,
+          "source_line": "assert.equal(r.prompt, 'tighten the subhead');",
+          "status": "pending"
+        },
+        {
+          "line": 211,
+          "source_line": "assert.equal(v.kind, 'variants');",
+          "status": "pending"
+        },
+        {
+          "line": 212,
+          "source_line": "assert.equal(v.kind === 'variants' && v.body.n, 4);",
+          "status": "pending"
+        },
+        {
+          "line": 213,
+          "source_line": "assert.equal(v.intent, 'generate');",
+          "status": "pending"
+        },
+        {
+          "line": 215,
+          "source_line": "assert.equal(g.kind === 'assist' && g.body.mode, 'generate');",
+          "status": "pending"
+        },
+        {
+          "line": 217,
+          "source_line": "assert.equal(many.kind === 'assist' && many.body.references?.length, 8, 'at most 8 references');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:219",
+      "name_expression": "'Fix all: an accessibility review becomes an a11y turn quoting its findings', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 219,
+      "end_line": 241,
+      "case_region_sha256": "2096e1781d1da77a00e968eae9d9a20f4aac1b845455a5c7d9ade5f29289f2e7",
+      "assertion_sites": [
+        {
+          "line": 230,
+          "source_line": "assert.equal(fs.length, 2);",
+          "status": "pending"
+        },
+        {
+          "line": 231,
+          "source_line": "assert.deepEqual(fs.map((f) => f.index), [0, 2]);",
+          "status": "pending"
+        },
+        {
+          "line": 233,
+          "source_line": "assert.equal(r.intent, 'fix_a11y');",
+          "status": "pending"
+        },
+        {
+          "line": 234,
+          "source_line": "assert.equal(r.kind === 'assist' && r.body.mode, 'a11y');",
+          "status": "pending"
+        },
+        {
+          "line": 235,
+          "source_line": "assert.match(r.prompt, /\\[color-contrast\\] CTA text is 1\\.8:1 → use ink text/);",
+          "status": "pending"
+        },
+        {
+          "line": 237,
+          "source_line": "assert.equal(other.kind === 'assist' && other.body.mode, 'refine');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:241",
+      "name_expression": "'variant branches parse; direction names read well', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 241,
+      "end_line": 249,
+      "case_region_sha256": "4e078b58d2da0806c40173570dc222ea05a8d3d7bd3ca3914f425a5776e8021f",
+      "assertion_sites": [
+        {
+          "line": 243,
+          "source_line": "assert.deepEqual(parseBranch('variant/run1/2'), { run: 'run1', k: 2 });",
+          "status": "pending"
+        },
+        {
+          "line": 244,
+          "source_line": "assert.equal(parseBranch('main'), null);",
+          "status": "pending"
+        },
+        {
+          "line": 245,
+          "source_line": "assert.equal(directionName('defaults'), 'Team defaults');",
+          "status": "pending"
+        },
+        {
+          "line": 246,
+          "source_line": "assert.equal(directionName('bold'), 'Bold');",
+          "status": "pending"
+        },
+        {
+          "line": 247,
+          "source_line": "assert.equal(directionName(null), 'Variant');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:249",
+      "name_expression": "'variant cards: running, ready, failed, then accepted vs passed', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 249,
+      "end_line": 274,
+      "case_region_sha256": "4f364185d5b98a6d5cc8530b0b668d3b4f1756b31f1679728c3c0406797cf21c",
+      "assertion_sites": [
+        {
+          "line": 265,
+          "source_line": "assert.deepEqual(c.map((x) => [x.k, x.direction, x.state]), [",
+          "status": "pending"
+        },
+        {
+          "line": 270,
+          "source_line": "assert.equal(c[0].summary, 'Big headline');",
+          "status": "pending"
+        },
+        {
+          "line": 272,
+          "source_line": "assert.deepEqual(accepted.slice(0, 2).map((x) => x.state), ['accepted', 'passed']);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:274",
+      "name_expression": "'after a daemon restart (no live turns) cards come from versions + provenance', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 274,
+      "end_line": 283,
+      "case_region_sha256": "16d30e8ff15f4a4d59fff4104960230d89c40e59d9f43a0aecb5c493bacf200a",
+      "assertion_sites": [
+        {
+          "line": 281,
+          "source_line": "assert.deepEqual(c.map((x) => [x.k, x.direction, x.state]), [[2, 'story', 'ready']]);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:283",
+      "name_expression": "'a 👎 posts variant_rejected with the reason chip and direction', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 283,
+      "end_line": 293,
+      "case_region_sha256": "29bdabd317b8b3fa8ac2a62175e851ded40b16e29b36873f5befbf38d36bb207",
+      "assertion_sites": [
+        {
+          "line": 287,
+          "source_line": "assert.equal(s.kind, 'variant_rejected');",
+          "status": "pending"
+        },
+        {
+          "line": 288,
+          "source_line": "assert.equal(s.version_id, 'vB');",
+          "status": "pending"
+        },
+        {
+          "line": 289,
+          "source_line": "assert.deepEqual(s.payload, { source: 'variant_tray', reason: 'too_busy', run_id: 'r1', k: 2, direction: 'calm', rejected_version_id: 'vB', rejected_seq: 6 });",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:293",
+      "name_expression": "'thread: main turns and runs interleave by time; variant turns fold into their run', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 293,
+      "end_line": 314,
+      "case_region_sha256": "b059e02d5b4a6e26d28b005d577eca9b2c8b0d5c3be08ce1636403a5ae8c1b14",
+      "assertion_sites": [
+        {
+          "line": 307,
+          "source_line": "assert.deepEqual(",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:314",
+      "name_expression": "'candidate progress counts toward ≥ 3 signals across ≥ 2 designs', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 314,
+      "end_line": 322,
+      "case_region_sha256": "0bf312279a947868b33dadf0347c2be849324e8652936ddbcdb24ff593dedccf",
+      "assertion_sites": [
+        {
+          "line": 318,
+          "source_line": "assert.equal(p.text, '2 of 3 signals · 1 of 2 designs');",
+          "status": "pending"
+        },
+        {
+          "line": 319,
+          "source_line": "assert.equal(p.pct, 58);",
+          "status": "pending"
+        },
+        {
+          "line": 320,
+          "source_line": "assert.equal(candidateProgress({ ...c, signal_count: 5, artifact_count: 3, ready: true }).pct, 100);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designAssist.test.ts:322",
+      "name_expression": "'salient terms: no stop words, longest first, unique', () => {",
+      "path": "ui/unit/designAssist.test.ts",
+      "line": 322,
+      "end_line": 328,
+      "case_region_sha256": "a3cc4295b28077582e5b59b0f2c51a99f2a4fd18cbbcf68c1f35bf4bacfafd93",
+      "assertion_sites": [
+        {
+          "line": 324,
+          "source_line": "assert.deepEqual(salientTerms('A launch page for Rewards+ with a 3D card hero, a launch!'), ['rewards', 'launch', 'card']);",
+          "status": "pending"
+        },
+        {
+          "line": 325,
+          "source_line": "assert.deepEqual(salientTerms('the a of'), []);",
+          "status": "pending"
+        },
+        {
+          "line": 326,
+          "source_line": "assert.deepEqual(salientTerms('checkout flow diagram', 2), ['checkout', 'diagram']);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/p10-design-assist-lost.test.ts:13",
+      "name_expression": "'an authoritative resync fails a running turn the server no longer knows', () => {",
+      "path": "ui/unit/p10-design-assist-lost.test.ts",
+      "line": 13,
+      "end_line": 21,
+      "case_region_sha256": "a05400931c9d91db56b31599f004e688b8d4a58ef5b27ad2effe0b9f2966e1aa",
+      "assertion_sites": [
+        {
+          "line": 17,
+          "source_line": "assert.equal(m[0].status, 'failed');",
+          "status": "pending"
+        },
+        {
+          "line": 18,
+          "source_line": "assert.equal(m[0].error, LOST_TURN_ERROR);",
+          "status": "pending"
+        },
+        {
+          "line": 19,
+          "source_line": "assert.equal(busyTurn(m), null, 'Send is enabled again');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/p10-design-assist-lost.test.ts:21",
+      "name_expression": "'the optimistic window is safe: a turn sent after the request went out is kept running', () => {",
+      "path": "ui/unit/p10-design-assist-lost.test.ts",
+      "line": 21,
+      "end_line": 27,
+      "case_region_sha256": "659f8c553f4013d51efca71821b4cc056dbdcca29b6546e2faacd70dfc8e1124",
+      "assertion_sites": [
+        {
+          "line": 24,
+          "source_line": "assert.equal(m[0].status, 'running');",
+          "status": "pending"
+        },
+        {
+          "line": 25,
+          "source_line": "assert.equal(mergeTurns([turn('t1')], [])[0].status, 'running', 'a non-authoritative merge keeps it');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/p10-design-assist-lost.test.ts:27",
+      "name_expression": "'finished local turns the server dropped (it keeps ≤ 20) stay as they were', () => {",
+      "path": "ui/unit/p10-design-assist-lost.test.ts",
+      "line": 27,
+      "end_line": 33,
+      "case_region_sha256": "6ca817ee2a5c5500a7340ec410e333d79c3c6e8a03d7812d3e560aa5d86db592",
+      "assertion_sites": [
+        {
+          "line": 30,
+          "source_line": "assert.equal(m[0].status, 'done');",
+          "status": "pending"
+        },
+        {
+          "line": 31,
+          "source_line": "assert.equal(m[0].error, null);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/p10-design-assist-lost.test.ts:33",
+      "name_expression": "'Studio3D: a turn missing from a successful poll is lost (ends with an error), not still running', () => {",
+      "path": "ui/unit/p10-design-assist-lost.test.ts",
+      "line": 33,
+      "end_line": 42,
+      "case_region_sha256": "e03475e73d15ae35957b4b7493bd5c1c8468ed9ecb9daa0db99a75676c785ad4",
+      "assertion_sites": [
+        {
+          "line": 35,
+          "source_line": "assert.deepEqual(turnOutcome(undefined), { kind: 'error', title: 'Otto couldn’t finish', body: LOST_TURN_ERROR });",
+          "status": "pending"
+        },
+        {
+          "line": 36,
+          "source_line": "assert.equal(turnOutcome(turn('t', { status: 'running' })).kind, 'wait');",
+          "status": "pending"
+        },
+        {
+          "line": 37,
+          "source_line": "assert.equal(turnOutcome(turn('t', { status: 'starting' })).kind, 'wait');",
+          "status": "pending"
+        },
+        {
+          "line": 38,
+          "source_line": "assert.equal(turnOutcome(turn('t', { status: 'done' })).kind, 'success');",
+          "status": "pending"
+        },
+        {
+          "line": 39,
+          "source_line": "assert.equal(turnOutcome(turn('t', { status: 'conflict' })).kind, 'warn');",
+          "status": "pending"
+        },
+        {
+          "line": 40,
+          "source_line": "assert.deepEqual(turnOutcome(turn('t', { status: 'failed', error: 'boom' })), { kind: 'error', title: 'Otto couldn’t finish', body: 'boom' });",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/p10-design-assist-lost.test.ts:42",
+      "name_expression": "'Studio3D.poll routes every answer through turnOutcome', () => {",
+      "path": "ui/unit/p10-design-assist-lost.test.ts",
+      "line": 42,
+      "end_line": 48,
+      "case_region_sha256": "1fdc118c79c2eb49d48eae25d6a941d207d82b424dd66ccbe54a2a34deaeb75b",
+      "assertion_sites": [
+        {
+          "line": 45,
+          "source_line": "assert.doesNotMatch(src, /if \\(!t \\|\\| t\\.status === 'starting'/, 'a vanished turn must not reschedule the poll');",
+          "status": "pending"
+        },
+        {
+          "line": 46,
+          "source_line": "assert.match(src, /turnOutcome\\(turns\\.find/);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designConsent.test.ts:7",
+      "name_expression": "`${file} approves the version shown in the confirmation despite live updates`, async () => {",
+      "path": "ui/unit/designConsent.test.ts",
+      "line": 7,
+      "end_line": 27,
+      "case_region_sha256": "8705724ac0bb8fe4c0831a910d87c6495f0bdd6a463da67c7d608bbaf8d12c46",
+      "assertion_sites": [
+        {
+          "line": 21,
+          "source_line": "assert.deepEqual(calls, [['A', 'v1']]);",
+          "status": "pending"
+        },
+        {
+          "line": 22,
+          "source_line": "assert.equal((file === 'ArtifactView' ? state.detail.approved : state.approved).id, 'v1');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designConsent.test.ts:27",
+      "name_expression": "`project ${action} keeps the confirmed project across route changes`, async () => {",
+      "path": "ui/unit/designConsent.test.ts",
+      "line": 27,
+      "end_line": 44,
+      "case_region_sha256": "8c58f363ddb762b33f813f0297052aac59f07be9ad2c858c8641fe8b1d318e48",
+      "assertion_sites": [
+        {
+          "line": 38,
+          "source_line": "assert.equal(calls[0][0], 'A');",
+          "status": "pending"
+        },
+        {
+          "line": 39,
+          "source_line": "assert.deepEqual(navigation, [], 'completion must not navigate away from B');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designConsent.test.ts:44",
+      "name_expression": "`Product ${action} does not act after its confirmed story is replaced`, async () => {",
+      "path": "ui/unit/designConsent.test.ts",
+      "line": 44,
+      "end_line": 57,
+      "case_region_sha256": "b8373c6e8bbc4ee6b86f0e7f225feed1e5f112b9f94efe9ec1bf16841254386c",
+      "assertion_sites": [
+        {
+          "line": 54,
+          "source_line": "assert.deepEqual(calls, []);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/unit/designConsent.test.ts:57",
+      "name_expression": "'Product question posting does not follow a changed story after consent', async () => {",
+      "path": "ui/unit/designConsent.test.ts",
+      "line": 57,
+      "end_line": 70,
+      "case_region_sha256": "5f0413867117930fb8c909116ae2654043d84debc0a0bc106f774024e0ba9abc",
+      "assertion_sites": [
+        {
+          "line": 68,
+          "source_line": "assert.deepEqual(calls, []);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/e2e/desktop-design-cocreate.spec.ts:79",
+      "name_expression": "'lobby Generate opens the draft on Otto and the turn lands as a version', async ({ page }) => {",
+      "path": "ui/e2e/desktop-design-cocreate.spec.ts",
+      "line": 79,
+      "end_line": 101,
+      "case_region_sha256": "045b87252f0e79fedd94a13a6338776954cef239a4bbeae078a09092d6d5dac7",
+      "assertion_sites": [
+        {
+          "line": 85,
+          "source_line": "expect(page.getByTestId('design-prompt-ref-chips')).toContainText(REF_TITLE, { timeout: 15_000 });",
+          "status": "pending"
+        },
+        {
+          "line": 88,
+          "source_line": "expect(page).toHaveURL(/#\\/design\\/a\\/[^/]+\\/otto$/);",
+          "status": "pending"
+        },
+        {
+          "line": 90,
+          "source_line": "expect(panel).toBeVisible();",
+          "status": "pending"
+        },
+        {
+          "line": 92,
+          "source_line": "expect(turn).toContainText('Spring promo landing refresh'); // the ask, remembered",
+          "status": "pending"
+        },
+        {
+          "line": 93,
+          "source_line": "expect(turn.getByTestId('design-assist-status')).toHaveText(/New version/, { timeout: 60_000 });",
+          "status": "pending"
+        },
+        {
+          "line": 94,
+          "source_line": "expect(turn).toContainText('Built the screen');",
+          "status": "pending"
+        },
+        {
+          "line": 97,
+          "source_line": "expect(turn.getByTestId('design-prov-chip').first()).toContainText('R1');",
+          "status": "pending"
+        },
+        {
+          "line": 98,
+          "source_line": "expect(page.getByTestId('design-version-chip')).toHaveCount(2);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/e2e/desktop-design-cocreate.spec.ts:101",
+      "name_expression": "'Check accessibility is a review that changes nothing', async ({ page }) => {",
+      "path": "ui/e2e/desktop-design-cocreate.spec.ts",
+      "line": 101,
+      "end_line": 114,
+      "case_region_sha256": "fba9ec31acc089f16fac51a130336d27055eb63552b0b0ef2e2d036aea26c923",
+      "assertion_sites": [
+        {
+          "line": 106,
+          "source_line": "expect(panel).toBeVisible();",
+          "status": "pending"
+        },
+        {
+          "line": 107,
+          "source_line": "expect(page.getByTestId('design-version-chip')).toHaveCount(1);",
+          "status": "pending"
+        },
+        {
+          "line": 110,
+          "source_line": "expect(turn.getByTestId('design-assist-status')).toHaveText(/Review ready/, { timeout: 60_000 });",
+          "status": "pending"
+        },
+        {
+          "line": 111,
+          "source_line": "expect(turn).toContainText('Top finding');",
+          "status": "pending"
+        },
+        {
+          "line": 112,
+          "source_line": "expect(page.getByTestId('design-version-chip')).toHaveCount(1);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/e2e/desktop-design-cocreate.spec.ts:114",
+      "name_expression": "'3 variants: reject asks why, Apply makes the pick the new version', async ({ page }) => {",
+      "path": "ui/e2e/desktop-design-cocreate.spec.ts",
+      "line": 114,
+      "end_line": 149,
+      "case_region_sha256": "f3d41a1e6071da0a7ae472d39b2e7ad3c80dd8e2c937ad12f391f57bc9c90481",
+      "assertion_sites": [
+        {
+          "line": 123,
+          "source_line": "expect(tray.getByTestId('design-variant-card')).toHaveCount(3, { timeout: 30_000 });",
+          "status": "pending"
+        },
+        {
+          "line": 124,
+          "source_line": "expect(tray.locator('[data-testid=\"design-variant-card\"][data-state=\"ready\"]')).toHaveCount(3, { timeout: 90_000 });",
+          "status": "pending"
+        },
+        {
+          "line": 132,
+          "source_line": "expect(tray.getByTestId('design-variant-card').nth(1)).toContainText('Rejected · Too busy');",
+          "status": "pending"
+        },
+        {
+          "line": 142,
+          "source_line": "expect(page.getByTestId('design-otto-panel')).toContainText(/Applied .* as v\\d+/);",
+          "status": "pending"
+        },
+        {
+          "line": 143,
+          "source_line": "expect(tray.getByTestId('design-variant-card').first()).toHaveAttribute('data-state', 'accepted');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/e2e/desktop-design-cocreate.spec.ts:149",
+      "name_expression": "'What Otto learned: a proposal is approved and rolled back only after asking', async ({ page }) => {",
+      "path": "ui/e2e/desktop-design-cocreate.spec.ts",
+      "line": 149,
+      "end_line": 196,
+      "case_region_sha256": "1aa68fb569c097a2671c5f823b87b70a15f8b6e6df23f3bb87fcee6f71b7310e",
+      "assertion_sites": [
+        {
+          "line": 162,
+          "source_line": "expect(card).toContainText(/too busy/i, { timeout: 20_000 });",
+          "status": "pending"
+        },
+        {
+          "line": 166,
+          "source_line": "expect(confirm).toContainText('roll it back');",
+          "status": "pending"
+        },
+        {
+          "line": 170,
+          "source_line": "expect(rule).toContainText(/too busy/i);",
+          "status": "pending"
+        },
+        {
+          "line": 174,
+          "source_line": "expect(page.getByTestId('design-learned-evidence')).toContainText('Variant rejected');",
+          "status": "pending"
+        },
+        {
+          "line": 181,
+          "source_line": "expect(page.getByTestId('design-active-rule')).toHaveCount(0);",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    },
+    {
+      "id": "ui/e2e/desktop-design-consent.spec.ts:8",
+      "name_expression": "`${brand ? 'brand kit' : 'design'} approval stays on the version shown before a live update`, async ({ page }) => {",
+      "path": "ui/e2e/desktop-design-consent.spec.ts",
+      "line": 8,
+      "end_line": 63,
+      "case_region_sha256": "e448216edba93fa7063babc7c211e352f8df6e0d715307c7ca0de09943c6b81d",
+      "assertion_sites": [
+        {
+          "line": 15,
+          "source_line": "expect(response.ok()).toBeTruthy();",
+          "status": "pending"
+        },
+        {
+          "line": 21,
+          "source_line": "expect(page.getByTestId('brand-editor')).toBeVisible();",
+          "status": "pending"
+        },
+        {
+          "line": 24,
+          "source_line": "expect(page.getByTestId('design-stage')).toBeVisible();",
+          "status": "pending"
+        },
+        {
+          "line": 29,
+          "source_line": "expect(dialog).toContainText('v1');",
+          "status": "pending"
+        },
+        {
+          "line": 32,
+          "source_line": "expect(update.ok(), await update.text()).toBeTruthy();",
+          "status": "pending"
+        },
+        {
+          "line": 35,
+          "source_line": "expect(page.getByTestId('brand-approve')).toContainText('v2');",
+          "status": "pending"
+        },
+        {
+          "line": 36,
+          "source_line": "expect(page.getByTestId('design-version-chip').filter({ hasText: 'v2' })).toBeVisible();",
+          "status": "pending"
+        },
+        {
+          "line": 39,
+          "source_line": "expect((await sent).postDataJSON()).toEqual({ version_id: first.version.id });",
+          "status": "pending"
+        },
+        {
+          "line": 40,
+          "source_line": "expect(dialog).toHaveCount(0);",
+          "status": "pending"
+        },
+        {
+          "line": 43,
+          "source_line": "expect(page.getByTestId('design-status')).toContainText('Draft');",
+          "status": "pending"
+        },
+        {
+          "line": 44,
+          "source_line": "expect(page.getByTestId('design-status')).not.toContainText('Approved');",
+          "status": "pending"
+        },
+        {
+          "line": 47,
+          "source_line": "expect(page.getByTestId('brand-editor')).toContainText('still use v1');",
+          "status": "pending"
+        },
+        {
+          "line": 48,
+          "source_line": "expect(page.locator('.page-header-bar .ph-badge')).toContainText('Draft');",
+          "status": "pending"
+        },
+        {
+          "line": 49,
+          "source_line": "expect(page.locator('.page-header-bar .ph-badge')).not.toContainText('Approved');",
+          "status": "pending"
+        }
+      ],
+      "count_caveat": "lexical test declarations/regions, loops and helper assertions are retained separately; not runtime test/assertion counts",
+      "status": "pending",
+      "destination": "preserved UI files; execution pending"
+    }
+  ],
+  "routes": [
+    {
+      "path": "/design/artifacts/{id}/assist",
+      "methods": [
+        "GET",
+        "POST",
+        "HEAD"
+      ],
+      "status": "pending"
+    },
+    {
+      "path": "/design/artifacts/{id}/variants",
+      "methods": [
+        "GET",
+        "POST",
+        "HEAD"
+      ],
+      "status": "pending"
+    },
+    {
+      "path": "/design/artifacts/{id}/variants/{version}/accept",
+      "methods": [
+        "POST"
+      ],
+      "status": "pending"
+    },
+    {
+      "path": "/design/learned",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "status": "pending"
+    },
+    {
+      "path": "/design/learned/extract",
+      "methods": [
+        "POST"
+      ],
+      "status": "pending"
+    }
+  ],
+  "implementation_status": "source plan coherent; root authorized coherent cohort implementation; no production code yet",
+  "whole_family_certified": false,
+  "plan": "docs/plans/design-assist-port.md"
+}

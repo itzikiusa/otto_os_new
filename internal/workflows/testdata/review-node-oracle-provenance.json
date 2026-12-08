@@ -1,0 +1,23 @@
+{
+  "scope": "Code-only pure source review_score/blend/verdict/weights/goals/aggregate; no app or providers; root only offline capture",
+  "sources": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/review_run.rs",
+      "source_sha256": "e252d524fb0ca3e579858e28f82fb144637ad80eb2ee423f28a9f608736648a9",
+      "byte_start": 570,
+      "byte_end_exclusive": 7863,
+      "copied_sha256": "a2391b3e2d7fe8c7096c66c49e2fa7f7b8885a3b69512ec2d0c58ac58031c712"
+    },
+    {
+      "path": "crates/otto-core/src/text.rs",
+      "source_sha256": "8939f3ebe8dc34432114e867b99021ae0df6284d4eee141bd6c3766c1e9bf896",
+      "byte_start": 2899,
+      "byte_end_exclusive": 6608,
+      "copied_sha256": "4ce621e3e0c3a1d7b047bf2373cb002e16f6388359dfed7e2164a4e73e55dfd4"
+    }
+  ],
+  "oracle_sha256": "15b8a6034bb34dcc6da807aa1ffa6121e574117ac6395b225d5f5f8dcb7a40df",
+  "input_sha256": "17430b0fdc4e2bf7d3cf836fecb3280547c7067b96d8933caaf8568a91207ca3",
+  "vector_count": 166,
+  "harness_note": "Source declarations copied byte-identically inside source-compatible workflow_engine visibility namespace; minimal dispatch + stdin/stdout framing authored. Bounded score operands avoid debug-only overflow panic; no overflow/release parity claimed."
+}

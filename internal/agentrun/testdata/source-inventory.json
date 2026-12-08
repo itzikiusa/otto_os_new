@@ -1,0 +1,4291 @@
+{
+  "schema_version": 1,
+  "source_root_role": "read-only reference",
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "files": [
+    {
+      "path": "crates/otto-agent-run/src/agent_run.rs",
+      "bytes": 36250,
+      "sha256": "c2f26ab5314430ea5e6c8d2963be6b4739cc4e36e8510f001e10c4024af2f1e0",
+      "lines": 877,
+      "tests": [
+        {
+          "name": "incomplete_result_is_retained_until_a_valid_empty_verdict_arrives",
+          "line": 673,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "structured_file_without_transcript_fallback_rejects_partial_json",
+          "line": 694,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_result_written_before_the_process_ended_is_kept",
+          "line": 710,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "unvalidated_result_accepts_wrapped_json_but_not_a_partial_write",
+          "line": 732,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "final_failure_keeps_the_session_unless_stopped",
+          "line": 755,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "deadline_only_fires_on_a_quiet_agent",
+          "line": 769,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "deadline_never_discards_a_held_result",
+          "line": 784,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "superseded_has_a_stable_string_form",
+          "line": 791,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "findings_file_held_while_async_children_pending",
+          "line": 813,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "stuck_clock_suspended_while_out_file_exists",
+          "line": 840,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "watch_for_result_wrapper_has_no_guard",
+          "line": 851,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "lens_progress_note_reads_like_the_design_row",
+          "line": 861,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/result_test.go:11",
+            "internal/agentrun/result_test.go:35",
+            "internal/agentrun/result_test.go:84",
+            "internal/agentrun/result_test.go:56",
+            "internal/agentrun/watch_test.go:15",
+            "internal/agentrun/watch_test.go:45",
+            "internal/agentrun/watch_test.go:74",
+            "internal/agentrun/watch_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 680,
+          "macro": "assert",
+          "source": "assert!(take_result_file(&path, Some(valid)).await.is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 681,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 687,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 691,
+          "macro": "assert",
+          "source": "assert!(!path.exists());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 699,
+          "macro": "assert",
+          "source": "assert!(take_result_file(&path, None).await.is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 703,
+          "macro": "assert",
+          "source": "assert!(take_result_file(&path, None).await.is_some());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 716,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.reason, Some(FailReason::Exited));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 719,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.reason, Some(FailReason::SessionGone));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 720,
+          "macro": "assert",
+          "source": "assert!(path.exists(), \"a partial write is left in place\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 723,
+          "macro": "assert",
+          "source": "assert!(!out.errored(), \"{:?}\", out.reason);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 724,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.raw.as_deref(), Some(\"[]\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 725,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.session_id.as_ref(), Some(&sid));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 726,
+          "macro": "assert",
+          "source": "assert!(!path.exists(), \"adopted like any result\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 740,
+          "macro": "assert",
+          "source": "assert!(result_text_valid(ok, None), \"{ok}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 749,
+          "macro": "assert",
+          "source": "assert!(!result_text_valid(partial, None), \"{partial}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 757,
+          "macro": "assert",
+          "source": "assert!(retire_after_final_failure(Some(FailReason::Stopped)));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 765,
+          "macro": "assert",
+          "source": "assert!(!retire_after_final_failure(Some(r)), \"{r:?}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 773,
+          "macro": "assert",
+          "source": "assert!(!deadline_fires(Duration::from_secs(3), waiting, false));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 774,
+          "macro": "assert",
+          "source": "assert!(!deadline_fires(Duration::from_secs(119), waiting, false));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 776,
+          "macro": "assert",
+          "source": "assert!(deadline_fires(Duration::from_secs(120), waiting, false));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 777,
+          "macro": "assert",
+          "source": "assert!(deadline_fires(Duration::MAX, waiting, false));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 787,
+          "macro": "assert",
+          "source": "assert!(!deadline_fires(Duration::MAX, waiting, true));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 788,
+          "macro": "assert",
+          "source": "assert!(!deadline_fires(Duration::from_secs(600), waiting, true));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 793,
+          "macro": "assert_eq",
+          "source": "assert_eq!(FailReason::Superseded.as_str(), \"superseded\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 818,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 823,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 829,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 834,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 844,
+          "macro": "assert",
+          "source": "assert!(stuck_fires(Duration::from_secs(900), stuck, false));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 845,
+          "macro": "assert",
+          "source": "assert!(!stuck_fires(Duration::from_secs(899), stuck, false));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 848,
+          "macro": "assert",
+          "source": "assert!(!stuck_fires(Duration::from_secs(10_000), stuck, true));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 857,
+          "macro": "assert",
+          "source": "assert!(!g.pending_aware);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 858,
+          "macro": "assert",
+          "source": "assert!(g.lens_files.is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 863,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 872,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/assist/mod.rs",
+      "bytes": 11436,
+      "sha256": "90a9f09358d90127ec87a9d3691003ef007b2e4c59972033f127fd5ddd52c86d",
+      "lines": 336,
+      "tests": [],
+      "assertion_macro_lines": []
+    },
+    {
+      "path": "crates/otto-agent-run/src/assist/tests.rs",
+      "bytes": 13973,
+      "sha256": "84580c2be9d32dfc04d02d119975f1bf273515b6e3d2c086a1c4c2805a713a93",
+      "lines": 454,
+      "tests": [
+        {
+          "name": "success_applies_once_and_stops_the_live_poll",
+          "line": 273,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/assist_test.go:107",
+            "internal/agentrun/assist_test.go:134",
+            "internal/agentrun/assist_test.go:168",
+            "internal/agentrun/assist_test.go:201"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "stop_mid_turn_applies_nothing_and_stops_the_poll",
+          "line": 297,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/assist_test.go:107",
+            "internal/agentrun/assist_test.go:134",
+            "internal/agentrun/assist_test.go:168",
+            "internal/agentrun/assist_test.go:201"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "parse_failure_applies_nothing_and_reports_the_error",
+          "line": 320,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/assist_test.go:107",
+            "internal/agentrun/assist_test.go:134",
+            "internal/agentrun/assist_test.go:168",
+            "internal/agentrun/assist_test.go:201"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_second_claim_while_busy_is_refused_and_stop_flags_only_the_holder",
+          "line": 349,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/assist_test.go:107",
+            "internal/agentrun/assist_test.go:134",
+            "internal/agentrun/assist_test.go:168",
+            "internal/agentrun/assist_test.go:201"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_job_without_its_documents_claim_runs_nothing",
+          "line": 369,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/assist_test.go:107",
+            "internal/agentrun/assist_test.go:134",
+            "internal/agentrun/assist_test.go:168",
+            "internal/agentrun/assist_test.go:201"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "an_overrun_turn_is_killed_and_applies_nothing",
+          "line": 390,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/assist_test.go:107",
+            "internal/agentrun/assist_test.go:134",
+            "internal/agentrun/assist_test.go:168",
+            "internal/agentrun/assist_test.go:201"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_dropped_job_stops_its_live_poll",
+          "line": 416,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/assist_test.go:107",
+            "internal/agentrun/assist_test.go:134",
+            "internal/agentrun/assist_test.go:168",
+            "internal/agentrun/assist_test.go:201"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_failed_load_never_starts_the_turn",
+          "line": 433,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/assist_test.go:107",
+            "internal/agentrun/assist_test.go:134",
+            "internal/agentrun/assist_test.go:168",
+            "internal/agentrun/assist_test.go:201"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 246,
+          "macro": "assert",
+          "source": "assert!(slots.stop(\"doc\"), \"the job holds the claim\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 270,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.live(), before, \"the live poll outlived the job\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 282,
+          "macro": "assert_eq",
+          "source": "assert_eq!(applied, \"REPLY\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 283,
+          "macro": "assert_eq",
+          "source": "assert_eq!(session, \"sid-1\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 287,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.applied.load(Ordering::SeqCst), 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 288,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 293,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.states(), [\"running\", \"applying\", \"applied\"]);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 304,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 308,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 313,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.applied.load(Ordering::SeqCst), 0);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 315,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.live(), [\"draft one\"]);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 316,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.states(), [\"running\", \"stopped\"]);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 334,
+          "macro": "assert_eq",
+          "source": "assert_eq!(msg, \"the agent produced no diagram\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 335,
+          "macro": "assert_eq",
+          "source": "assert_eq!(s, \"sid-1\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 339,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.applied.load(Ordering::SeqCst), 0);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 340,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 352,
+          "macro": "assert",
+          "source": "assert!(!slots.stop(\"doc\"), \"nothing running\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 354,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 358,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 362,
+          "macro": "assert",
+          "source": "assert!(slots.stop(\"doc\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 363,
+          "macro": "assert",
+          "source": "assert!(first.stopped());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 366,
+          "macro": "assert",
+          "source": "assert!(!next.stopped(), \"a new job starts unflagged\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 376,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 386,
+          "macro": "assert_eq",
+          "source": "assert_eq!(runner.calls.load(Ordering::SeqCst), 0);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 387,
+          "macro": "assert",
+          "source": "assert!(!doc.file.exists(), \"load never ran\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 404,
+          "macro": "assert_eq",
+          "source": "assert_eq!(msg, \"the agent turn exceeded 0 minutes and was stopped\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 405,
+          "macro": "assert_eq",
+          "source": "assert_eq!(s, \"sid-1\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 409,
+          "macro": "assert_eq",
+          "source": "assert_eq!(*runner.killed.lock().unwrap(), [\"sid-1\"]);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 410,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.applied.load(Ordering::SeqCst), 0);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 428,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.live(), [\"draft one\"], \"it previewed while running\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 430,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.applied.load(Ordering::SeqCst), 0);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 441,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 452,
+          "macro": "assert_eq",
+          "source": "assert_eq!(runner.calls.load(Ordering::SeqCst), 0);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 453,
+          "macro": "assert_eq",
+          "source": "assert_eq!(doc.applied.load(Ordering::SeqCst), 0);",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/fanout/retry.rs",
+      "bytes": 11365,
+      "sha256": "3c0e0341681c573a3b5a3367fa15eb01aca4c8169b08688697dbed906cd33bfd",
+      "lines": 336,
+      "tests": [],
+      "assertion_macro_lines": []
+    },
+    {
+      "path": "crates/otto-agent-run/src/fanout/retry_tests.rs",
+      "bytes": 8973,
+      "sha256": "58ecc5800dabb57edb92e9e00c63cd7d23ab0d1dc0a5174b0efc1e33f18ac1a7",
+      "lines": 247,
+      "tests": [
+        {
+          "name": "a_user_retry_of_one_writer_reruns_only_that_slot",
+          "line": 34,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/retry_test.go:13",
+            "internal/agentrun/retry_test.go:49",
+            "internal/agentrun/retry_test.go:85",
+            "internal/agentrun/retry_test.go:131"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_failed_writer_gives_up_when_its_stage_closes_and_the_summarizer_still_runs",
+          "line": 102,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/retry_test.go:13",
+            "internal/agentrun/retry_test.go:49",
+            "internal/agentrun/retry_test.go:85",
+            "internal/agentrun/retry_test.go:131"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_failed_summarizer_yields_the_deterministic_fallback",
+          "line": 141,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/retry_test.go:13",
+            "internal/agentrun/retry_test.go:49",
+            "internal/agentrun/retry_test.go:85",
+            "internal/agentrun/retry_test.go:131"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_summarizer_retry_reruns_it_and_transient_errors_respawn_within_budget",
+          "line": 164,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/retry_test.go:13",
+            "internal/agentrun/retry_test.go:49",
+            "internal/agentrun/retry_test.go:85",
+            "internal/agentrun/retry_test.go:131"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "user_retries_are_capped_and_a_cancel_ends_a_waiting_slot",
+          "line": 210,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/retry_test.go:13",
+            "internal/agentrun/retry_test.go:49",
+            "internal/agentrun/retry_test.go:85",
+            "internal/agentrun/retry_test.go:131"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 78,
+          "macro": "assert_eq",
+          "source": "assert_eq!(done, vec![(0, 10), (1, 20)]);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 79,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 84,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 89,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 97,
+          "macro": "assert_eq",
+          "source": "assert_eq!(states(&log, Slot::Reviewer(0)), vec![SlotState::Done]);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 99,
+          "macro": "assert",
+          "source": "assert!(q.is_closed(0) && q.is_closed(1), \"settled slots are closed\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 115,
+          "macro": "assert_eq",
+          "source": "assert_eq!(done, vec![(0, 3)], \"the failed writer contributes nothing\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 128,
+          "macro": "assert",
+          "source": "assert!(!cancelled);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 129,
+          "macro": "assert_eq",
+          "source": "assert_eq!(summary.value, 3);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 130,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 135,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 155,
+          "macro": "assert",
+          "source": "assert!(!cancelled);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 156,
+          "macro": "assert_eq",
+          "source": "assert_eq!(summary.value, 7, \"the fallback merged the writer results\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 157,
+          "macro": "assert_eq",
+          "source": "assert_eq!(summary.error.as_deref(), Some(\"rate limited\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 158,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 192,
+          "macro": "assert_eq",
+          "source": "assert_eq!(summary.value, 42);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 193,
+          "macro": "assert_eq",
+          "source": "assert_eq!(calls.load(Ordering::SeqCst), 3);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 194,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 203,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 223,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 242,
+          "macro": "assert",
+          "source": "assert!(out.unwrap_err().cancelled);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 243,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/fanout.rs",
+      "bytes": 16576,
+      "sha256": "0251b9d5ede0c3af5a06c91ca3b918090b8990911cafdc5b54f532f1c273f8b1",
+      "lines": 469,
+      "tests": [
+        {
+          "name": "all_reviewers_ok_feed_the_summarizer_in_completion_order",
+          "line": 257,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/fanout_test.go:11",
+            "internal/agentrun/fanout_test.go:67",
+            "internal/agentrun/fanout_test.go:93"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "one_failed_reviewer_is_isolated_and_reported",
+          "line": 285,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/fanout_test.go:11",
+            "internal/agentrun/fanout_test.go:67",
+            "internal/agentrun/fanout_test.go:93"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_panicking_reviewer_fails_only_its_own_slot",
+          "line": 319,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/fanout_test.go:11",
+            "internal/agentrun/fanout_test.go:67",
+            "internal/agentrun/fanout_test.go:93"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_failed_summarizer_falls_back_to_the_deterministic_result",
+          "line": 345,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/fanout_test.go:11",
+            "internal/agentrun/fanout_test.go:67",
+            "internal/agentrun/fanout_test.go:93"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "a_cancelled_run_never_starts_the_summarizer",
+          "line": 368,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/fanout_test.go:11",
+            "internal/agentrun/fanout_test.go:67",
+            "internal/agentrun/fanout_test.go:93"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "below_the_quorum_the_fallback_stands_in_without_a_summarizer",
+          "line": 387,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/fanout_test.go:11",
+            "internal/agentrun/fanout_test.go:67",
+            "internal/agentrun/fanout_test.go:93"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "at_the_quorum_the_summarizer_runs_and_its_failure_falls_back",
+          "line": 412,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/fanout_test.go:11",
+            "internal/agentrun/fanout_test.go:67",
+            "internal/agentrun/fanout_test.go:93"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "summarizer_only_retry_reuses_the_reviewer_results",
+          "line": 433,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/fanout_test.go:11",
+            "internal/agentrun/fanout_test.go:67",
+            "internal/agentrun/fanout_test.go:93"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 270,
+          "macro": "assert_eq",
+          "source": "assert_eq!(order, vec![1, 2, 0], \"completion order, not slot order\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 271,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.summary.value, 70);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 272,
+          "macro": "assert",
+          "source": "assert!(out.summary.error.is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 274,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 279,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 306,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 312,
+          "macro": "assert_eq",
+          "source": "assert_eq!(seen, vec![0, 2]);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 313,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 338,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.summary.value, 3);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 339,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 357,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 361,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.summary.error.as_deref(), Some(\"rate limited\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 362,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 381,
+          "macro": "assert",
+          "source": "assert!(out.is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 382,
+          "macro": "assert",
+          "source": "assert!(states(&log, Slot::Summarizer).is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 402,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.summary.value, 7);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 403,
+          "macro": "assert",
+          "source": "assert!(out.summary.error.is_none(), \"nothing failed\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 404,
+          "macro": "assert",
+          "source": "assert!(states(&log, Slot::Summarizer).is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 405,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 425,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.summary.value, 5);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 426,
+          "macro": "assert_eq",
+          "source": "assert_eq!(out.summary.error.as_deref(), Some(\"exited\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 427,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 446,
+          "macro": "assert",
+          "source": "assert!(first.summary.error.is_some());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 456,
+          "macro": "assert_eq",
+          "source": "assert_eq!(retried.value, 700);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 457,
+          "macro": "assert",
+          "source": "assert!(retried.error.is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 458,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 466,
+          "macro": "assert_eq",
+          "source": "assert_eq!(Slot::Summarizer.retry_index(), SUMMARIZER_RETRY_IDX);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 467,
+          "macro": "assert_eq",
+          "source": "assert_eq!(Slot::Reviewer(3).retry_index(), 3);",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/fence.rs",
+      "bytes": 1567,
+      "sha256": "abfecbe2a762d3e1ad1622d532ea06a5b89a119564019d20ac8012e61751a38c",
+      "lines": 43,
+      "tests": [
+        {
+          "name": "first_block_of_the_language_trimmed",
+          "line": 22,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/artifacts_test.go:10"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 25,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 29,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 33,
+          "macro": "assert",
+          "source": "assert!(extract_fenced(\"no fence\", \"html\").is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 34,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 38,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/lib.rs",
+      "bytes": 1008,
+      "sha256": "5bb9fe17c20c9c69ca542b7f0eff05f1af14bb87ed964b6766714b6c5ffb9ca5",
+      "lines": 21,
+      "tests": [],
+      "assertion_macro_lines": []
+    },
+    {
+      "path": "crates/otto-agent-run/src/live_file.rs",
+      "bytes": 3159,
+      "sha256": "5c7577d391cd00d392838d3d744a0043297ee07c07b7d337c382e03ef503c727",
+      "lines": 83,
+      "tests": [
+        {
+          "name": "reads_only_when_len_or_mtime_changes",
+          "line": 62,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/artifacts_test.go:24"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 67,
+          "macro": "assert_eq",
+          "source": "assert_eq!(gate.poll(&p, 100).await, Poll::Missing);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 69,
+          "macro": "assert_eq",
+          "source": "assert_eq!(gate.poll(&p, 100).await, Poll::Changed(b\"one\".to_vec()));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 70,
+          "macro": "assert_eq",
+          "source": "assert_eq!(gate.poll(&p, 100).await, Poll::Unchanged);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 72,
+          "macro": "assert_eq",
+          "source": "assert_eq!(gate.poll(&p, 100).await, Poll::Changed(b\"three\".to_vec()));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 78,
+          "macro": "assert_eq",
+          "source": "assert_eq!(gate.poll(&p, 100).await, Poll::Changed(b\"THREE\".to_vec()));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 80,
+          "macro": "assert_eq",
+          "source": "assert_eq!(gate.poll(&p, 100).await, Poll::TooLarge(200));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 81,
+          "macro": "assert_eq",
+          "source": "assert_eq!(gate.poll(&p, 100).await, Poll::Unchanged, \"warned once\");",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/offload.rs",
+      "bytes": 1477,
+      "sha256": "bd3ec3779e9348a1816693f5eb448257a297c2d044a859b38a0898ed3ffeb35d",
+      "lines": 37,
+      "tests": [
+        {
+          "name": "returns_the_value_and_reraises_panics",
+          "line": 30,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/blocking_test.go:9"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 32,
+          "macro": "assert_eq",
+          "source": "assert_eq!(super::blocking(|| 2 + 2).await, 4);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 35,
+          "macro": "assert",
+          "source": "assert!(caught.unwrap_err().is_panic());",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/screen.rs",
+      "bytes": 427,
+      "sha256": "6e0e7f773a1c756866255a8157d53d5336f5c4331a0e6686f25a17a28ebfdfc8",
+      "lines": 13,
+      "tests": [],
+      "assertion_macro_lines": []
+    },
+    {
+      "path": "crates/otto-agent-run/src/session_turn/lifecycle.rs",
+      "bytes": 21226,
+      "sha256": "86271be30ee1b851bf02da5a68e21a865aa741e02128d3954f9206f21d62d04e",
+      "lines": 582,
+      "tests": [
+        {
+          "name": "cancelled_resume_cleanup_finishes_before_successor_admission",
+          "line": 269,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:136",
+            "internal/agentrun/private_shell_test.go:201",
+            "internal/agentrun/private_shell_test.go:364",
+            "internal/agentrun/private_shell_test.go:237",
+            "internal/agentrun/private_shell_test.go:282",
+            "internal/agentrun/private_shell_test.go:327"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "failed_turn_releases_a_resumed_session_and_retires_only_its_own",
+          "line": 361,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:136",
+            "internal/agentrun/private_shell_test.go:201",
+            "internal/agentrun/private_shell_test.go:364",
+            "internal/agentrun/private_shell_test.go:237",
+            "internal/agentrun/private_shell_test.go:282",
+            "internal/agentrun/private_shell_test.go:327"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "tracked_startup_cancellation_drains_created_and_resumed_cleanup",
+          "line": 406,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:136",
+            "internal/agentrun/private_shell_test.go:201",
+            "internal/agentrun/private_shell_test.go:364",
+            "internal/agentrun/private_shell_test.go:237",
+            "internal/agentrun/private_shell_test.go:282",
+            "internal/agentrun/private_shell_test.go:327"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "queued_tracked_resume_cancellation_does_not_stop_the_owner",
+          "line": 465,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:136",
+            "internal/agentrun/private_shell_test.go:201",
+            "internal/agentrun/private_shell_test.go:364",
+            "internal/agentrun/private_shell_test.go:237",
+            "internal/agentrun/private_shell_test.go:282",
+            "internal/agentrun/private_shell_test.go:327"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "cancellable_chat_wrapper_stops_its_resumed_turn_before_returning",
+          "line": 497,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:136",
+            "internal/agentrun/private_shell_test.go:201",
+            "internal/agentrun/private_shell_test.go:364",
+            "internal/agentrun/private_shell_test.go:237",
+            "internal/agentrun/private_shell_test.go:282",
+            "internal/agentrun/private_shell_test.go:327"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "leases_share_one_lock_per_session_and_prune_when_released",
+          "line": 535,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:136",
+            "internal/agentrun/private_shell_test.go:201",
+            "internal/agentrun/private_shell_test.go:364",
+            "internal/agentrun/private_shell_test.go:237",
+            "internal/agentrun/private_shell_test.go:282",
+            "internal/agentrun/private_shell_test.go:327"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "cancelled_admission_waiter_does_not_release_predecessor",
+          "line": 561,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:136",
+            "internal/agentrun/private_shell_test.go:201",
+            "internal/agentrun/private_shell_test.go:364",
+            "internal/agentrun/private_shell_test.go:237",
+            "internal/agentrun/private_shell_test.go:282",
+            "internal/agentrun/private_shell_test.go:327"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 282,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 290,
+          "macro": "assert",
+          "source": "assert!(tokio::time::timeout(Duration::from_secs(1), successor)",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 380,
+          "macro": "assert",
+          "source": "assert!(!exited(thread.clone()).await, \"cancelled={cancelled}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 382,
+          "macro": "assert",
+          "source": "assert!(manager.is_live(&thread), \"a failed turn leaves it open\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 385,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 400,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 442,
+          "macro": "assert",
+          "source": "assert!(tokio::time::timeout(Duration::from_millis(5), &mut drain)",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 448,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 452,
+          "macro": "assert",
+          "source": "assert!(owner.slot.lock().unwrap().is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 453,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 457,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 481,
+          "macro": "assert",
+          "source": "assert!(tokio::time::timeout(Duration::from_millis(5), queued)",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 487,
+          "macro": "assert",
+          "source": "assert!(manager.is_live(&id));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 488,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 523,
+          "macro": "assert",
+          "source": "assert!(result.is_err());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 524,
+          "macro": "assert",
+          "source": "assert!(!manager.is_live(&id));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 525,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 538,
+          "macro": "assert",
+          "source": "assert!(Arc::ptr_eq(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 543,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 547,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 555,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 565,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 570,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 576,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/session_turn/reply.rs",
+      "bytes": 5251,
+      "sha256": "b252d081ff57b2a6054e348c4d66886e92b8aac4ceed3c87010b071b694fa3cc",
+      "lines": 137,
+      "tests": [
+        {
+          "name": "reply_preserves_formatting_and_ignores_partial_or_empty_results",
+          "line": 71,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/reply_test.go:9",
+            "internal/agentrun/reply_test.go:28",
+            "internal/agentrun/private_shell_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "chat_only_answer_is_the_final_text_when_no_reply_file_was_written",
+          "line": 90,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/reply_test.go:9",
+            "internal/agentrun/reply_test.go:28",
+            "internal/agentrun/private_shell_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "reply_file_is_skipped_only_where_a_native_end_exists_and_prompts_are_on",
+          "line": 108,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/reply_test.go:9",
+            "internal/agentrun/reply_test.go:28",
+            "internal/agentrun/private_shell_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "each_turn_has_a_separate_result_and_cleans_up_only_its_own_directory",
+          "line": 125,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/reply_test.go:9",
+            "internal/agentrun/reply_test.go:28",
+            "internal/agentrun/private_shell_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 81,
+          "macro": "assert",
+          "source": "assert!(decode(invalid).is_none(), \"{invalid}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 83,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 92,
+          "macro": "assert_eq",
+          "source": "assert_eq!(final_text(r#\"{\"reply\":\"from file\"}\"#).unwrap(), \"from file\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 93,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 97,
+          "macro": "assert",
+          "source": "assert!(final_text(\"   \").is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 99,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 103,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 111,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 116,
+          "macro": "assert",
+          "source": "assert!(!wants_file(\"claude\", false));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 117,
+          "macro": "assert",
+          "source": "assert!(!wants_file(\"codex\", false));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 118,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 123,
+          "macro": "assert",
+          "source": "assert!(chat.done_file.is_none() && chat.oracle);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 130,
+          "macro": "assert_ne",
+          "source": "assert_ne!(first_path, second.path());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 134,
+          "macro": "assert",
+          "source": "assert!(!first_path.exists());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 135,
+          "macro": "assert",
+          "source": "assert!(second.path().exists());",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/session_turn/resume.rs",
+      "bytes": 6048,
+      "sha256": "748bba393c07b68580c5b130b25a80b34d4daf3bf7f44936e0e9188287f6fdfe",
+      "lines": 173,
+      "tests": [
+        {
+          "name": "owner_can_resume_live_and_persisted_sessions",
+          "line": 133,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:177",
+            "internal/agentrun/private_shell_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "absent_binding_retains_fresh_session_fallback",
+          "line": 143,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:177",
+            "internal/agentrun/private_shell_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "foreign_user_cannot_resume_live_or_persisted_session",
+          "line": 154,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:177",
+            "internal/agentrun/private_shell_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "foreign_workspace_cannot_resume_live_or_persisted_session",
+          "line": 164,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/private_shell_test.go:177",
+            "internal/agentrun/private_shell_test.go:109"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 159,
+          "macro": "assert",
+          "source": "assert!(matches!(r, Err(Error::Forbidden(_))), \"{r:?}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 169,
+          "macro": "assert",
+          "source": "assert!(matches!(r, Err(Error::Forbidden(_))), \"{r:?}\");",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/session_turn.rs",
+      "bytes": 62534,
+      "sha256": "2ad9bb00517573f976ee75dbaea03fe1e66c945c17723e4e55070780d0ec9cae",
+      "lines": 1472,
+      "tests": [
+        {
+          "name": "recovery_default_turn_requires_a_complete_provider_independent_reply",
+          "line": 1215,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "chat_turns_fall_back_to_native_text_while_engine_protocols_stay_strict",
+          "line": 1233,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "strict_result_protocol_fails_missing_final_result_after_native_grace",
+          "line": 1246,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "strict_result_protocol_accepts_validated_file_without_changing_legacy_completion",
+          "line": 1261,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "transcript_path_follows_the_injected_transcript_roots",
+          "line": 1279,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "normalize_ws_collapses_all_whitespace",
+          "line": 1339,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "confirm_needle_samples_a_distinctive_slice",
+          "line": 1344,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "prompt_entered_matches_only_our_user_turn",
+          "line": 1357,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "submit_confirm_scales_with_live_sessions",
+          "line": 1375,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "stall_trip_does_not_fire_during_handoff_linger",
+          "line": 1384,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "stall_trip_skipped_while_pending_children_progress",
+          "line": 1424,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "detects_injected_reminder_echo",
+          "line": 1457,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/turn_policy_test.go:9",
+            "internal/agentrun/private_shell_test.go:109",
+            "internal/agentrun/private_native_test.go:80",
+            "internal/agentrun/private_shell_test.go:307"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 1219,
+          "macro": "assert_eq",
+          "source": "assert_eq!(opts.done_file.as_deref(), Some(path));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1222,
+          "macro": "assert",
+          "source": "assert!(!valid(bad), \"must keep waiting for a complete reply: {bad}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1224,
+          "macro": "assert",
+          "source": "assert!(valid(\"{\\\"reply\\\":\\\"The finished answer\\\"}\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1225,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1236,
+          "macro": "assert",
+          "source": "assert!(!requires_validated_result(&chat));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1242,
+          "macro": "assert",
+          "source": "assert!(requires_validated_result(&engine));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1243,
+          "macro": "assert",
+          "source": "assert!(!requires_validated_result(&TurnOpts::default()));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1254,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1269,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1295,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1302,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1324,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1329,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1333,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1341,
+          "macro": "assert_eq",
+          "source": "assert_eq!(normalize_ws(\"a\\n\\n  b\\tc  \"), \"a b c\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1346,
+          "macro": "assert_eq",
+          "source": "assert_eq!(confirm_needle(\"do it\"), \"do it\"); // short prompts use the whole thing",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1350,
+          "macro": "assert",
+          "source": "assert!(!needle.is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1352,
+          "macro": "assert",
+          "source": "assert!(normalize_ws(long).contains(&needle), \"needle: {needle}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1354,
+          "macro": "assert",
+          "source": "assert!(!needle.starts_with(\"[workflow context]\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1367,
+          "macro": "assert",
+          "source": "assert!(prompt_entered(&mine, &needle));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1370,
+          "macro": "assert",
+          "source": "assert!(!prompt_entered(other, &needle));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1372,
+          "macro": "assert",
+          "source": "assert!(!prompt_entered(\"\", &needle));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1377,
+          "macro": "assert_eq",
+          "source": "assert_eq!(submit_confirm_for(0), Duration::from_secs(45));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1378,
+          "macro": "assert_eq",
+          "source": "assert_eq!(submit_confirm_for(9), Duration::from_secs(45));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1379,
+          "macro": "assert_eq",
+          "source": "assert_eq!(submit_confirm_for(25), Duration::from_secs(55));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1381,
+          "macro": "assert_eq",
+          "source": "assert_eq!(submit_confirm_for(1000), Duration::from_secs(180));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1391,
+          "macro": "assert",
+          "source": "assert!(!stall_trip_fires(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1397,
+          "macro": "assert",
+          "source": "assert!(!stall_trip_fires(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1405,
+          "macro": "assert",
+          "source": "assert!(!stall_trip_fires(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1413,
+          "macro": "assert",
+          "source": "assert!(!stall_trip_fires(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1430,
+          "macro": "assert",
+          "source": "assert!(!stall_trip_fires(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1440,
+          "macro": "assert",
+          "source": "assert!(stall_trip_fires(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1449,
+          "macro": "assert",
+          "source": "assert!(stall_trip_fires(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1464,
+          "macro": "assert",
+          "source": "assert!(is_injected_reminder_echo(echo));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1466,
+          "macro": "assert",
+          "source": "assert!(!is_injected_reminder_echo(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1470,
+          "macro": "assert",
+          "source": "assert!(!is_injected_reminder_echo(\"   \"));",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-agent-run/src/turn_oracle.rs",
+      "bytes": 82363,
+      "sha256": "fd1df55512831728ae9c219b3c65c651bbeef48c264b7b8c45a0272675deb82e",
+      "lines": 2093,
+      "tests": [
+        {
+          "name": "prompt_boundary_keeps_a_reply_completed_before_confirmation",
+          "line": 790,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "claude_tail_matches_whole_file_scan_across_ticks",
+          "line": 808,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "claude_tail_restarts_on_a_replaced_or_truncated_file",
+          "line": 868,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "codex_tail_matches_whole_file_scan_across_ticks",
+          "line": 898,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "early_end_turn_with_pending_async_is_not_complete",
+          "line": 960,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "notification_clears_pending_one_by_one",
+          "line": 991,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "notification_wakes_the_parent_so_tail_is_not_end_turn",
+          "line": 1025,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "notification_embedded_in_tool_result_clears_pending",
+          "line": 1052,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "queue_operation_enqueue_after_end_turn_means_not_tail",
+          "line": 1067,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "completed_child_with_null_stop_reason_is_done",
+          "line": 1109,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "cached_subagents_match_and_reread_only_changed_sidecars",
+          "line": 1145,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "send_message_resume_reopens_pending",
+          "line": 1189,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "background_bash_counts_as_pending",
+          "line": 1208,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "bash_only_pending_completes_after_linger_cap",
+          "line": 1220,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "task_stop_result_clears_the_pending_background_id",
+          "line": 1343,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "bash_linger_clock_survives_a_user_ping",
+          "line": 1402,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "bash_linger_honors_the_handoff_cap",
+          "line": 1487,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "legacy_sidechain_lines_never_count",
+          "line": 1526,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "done_file_before_children_waits_then_linger_cap",
+          "line": 1541,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "done_file_missing_accepts_after_grace",
+          "line": 1582,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "idle_confirm_keys_on_last_message_timestamp_not_file_mtime",
+          "line": 1602,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "idle_confirm_resets_when_a_subagent_file_moves",
+          "line": 1646,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "progress_stamp_includes_subagent_and_task_files",
+          "line": 1700,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "codex_task_complete_matches_latest_turn",
+          "line": 1733,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "codex_aborted_turn_then_new_turn_completes",
+          "line": 1786,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "codex_task_complete_of_prior_turn_ignored",
+          "line": 1838,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "partial_trailing_line_is_skipped",
+          "line": 1874,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "cap_evicts_only_phase_lines_oldest_first",
+          "line": 1886,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "cap_enforces_the_cap_when_only_decisions_remain",
+          "line": 1922,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "cap_is_linear",
+          "line": 1968,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "other_providers_complete_on_handoff_only",
+          "line": 1989,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        },
+        {
+          "name": "phase_lines_are_the_documented_texts",
+          "line": 2013,
+          "status": "pending",
+          "go_test": null,
+          "go_candidates": [
+            "internal/agentrun/oracle_test.go:10",
+            "internal/agentrun/oracle_test.go:31",
+            "internal/agentrun/oracle_test.go:60",
+            "internal/agentrun/oracle_test.go:79",
+            "internal/agentrun/oracle_test.go:102",
+            "internal/agentrun/subagents_test.go:14",
+            "internal/agentrun/progress_test.go:10",
+            "internal/agentrun/phase_test.go:10",
+            "internal/agentrun/phase_test.go:37",
+            "internal/agentrun/phase_test.go:59",
+            "internal/agentrun/phase_test.go:116"
+          ],
+          "mapping_note": "Starting group references only; exact source assertion-to-Go assertion equivalence remains unreviewed."
+        }
+      ],
+      "assertion_macro_lines": [
+        {
+          "line": 798,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 802,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.completed_before_last_user, 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 803,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.completed_turns, 2);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 804,
+          "macro": "assert",
+          "source": "assert!(scan.completed_turns > scan.completed_before_last_user);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 805,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.last_turn_text.as_deref(), Some(\"new\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 824,
+          "macro": "assert",
+          "source": "assert!(same_scan(&tail.poll().unwrap(), &scan_claude(\"\")));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 846,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 853,
+          "macro": "assert",
+          "source": "assert!(same_scan(&got, &want));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 854,
+          "macro": "assert_eq",
+          "source": "assert_eq!(tail.offset(), bytes.len() as u64);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 857,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.api_error, cp::transcript_api_error(&whole));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 858,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.api_error.as_deref(), Some(\"API Error: 529\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 859,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.completed_turns, cp::completed_turn_count(&whole));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 860,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.last_turn_text, cp::completed_turn_text(&whole));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 861,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.last_turn_text.as_deref(), Some(\"tail\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 862,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.last_user_text, cp::last_user_text(&whole));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 863,
+          "macro": "assert",
+          "source": "assert!(got.last_user_text.is_some());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 865,
+          "macro": "assert",
+          "source": "assert!(same_scan(&tail.poll().unwrap(), &want));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 879,
+          "macro": "assert_eq",
+          "source": "assert_eq!(tail.poll().unwrap().completed_turns, 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 884,
+          "macro": "assert",
+          "source": "assert!(same_scan(&got, &scan_claude(&short)));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 891,
+          "macro": "assert",
+          "source": "assert!(same_scan(&got, &scan_claude(&longer)));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 892,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.completed_turns, 2);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 895,
+          "macro": "assert",
+          "source": "assert!(tail.poll().is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 951,
+          "macro": "assert_eq",
+          "source": "assert_eq!(format!(\"{got:?}\"), format!(\"{want:?}\"), \"at byte {at}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 954,
+          "macro": "assert",
+          "source": "assert!(got.turn_complete);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 955,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.last_agent_message.as_deref(), Some(\"new \u2713\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 956,
+          "macro": "assert_eq",
+          "source": "assert_eq!(got.last_event_ordinal, 6);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 957,
+          "macro": "assert_eq",
+          "source": "assert_eq!(tail.after_ordinal(), 2);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 978,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.pending.len(), 4);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 979,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.completed_turns, 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 980,
+          "macro": "assert",
+          "source": "assert!(scan.tail_is_assistant_end_turn);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 982,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1009,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.pending.len(), 3 - i, \"after {id}\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1010,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.notified.len(), i + 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1012,
+          "macro": "assert",
+          "source": "assert!(!scan.tail_is_assistant_end_turn);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1020,
+          "macro": "assert",
+          "source": "assert!(scan.pending.is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1021,
+          "macro": "assert",
+          "source": "assert!(scan.tail_is_assistant_end_turn);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1022,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.notified.len(), 4);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1034,
+          "macro": "assert",
+          "source": "assert!(!scan.tail_is_assistant_end_turn);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1035,
+          "macro": "assert",
+          "source": "assert!(scan.pending.is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1038,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1060,
+          "macro": "assert",
+          "source": "assert!(scan.pending.is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1061,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1076,
+          "macro": "assert",
+          "source": "assert!(!scan.tail_is_assistant_end_turn);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1077,
+          "macro": "assert",
+          "source": "assert!(scan.tail_evidence_is_queue_only);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1082,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1095,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1135,
+          "macro": "assert_eq",
+          "source": "assert_eq!(aa.status, SubStatus::Done);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1136,
+          "macro": "assert_eq",
+          "source": "assert_eq!(aa.description, \"Sweep diff chunk aa\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1137,
+          "macro": "assert",
+          "source": "assert!(aa.finished_at.is_some());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1140,
+          "macro": "assert_eq",
+          "source": "assert_eq!(zz.status, SubStatus::Running);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1141,
+          "macro": "assert_eq",
+          "source": "assert_eq!(zz.description, \"Sweep with no files at all\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1142,
+          "macro": "assert",
+          "source": "assert!(zz.started_at.is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1164,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1177,
+          "macro": "assert_eq",
+          "source": "assert_eq!(desc(\"aa\"), \"memo\", \"unchanged sidecar not re-read\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1178,
+          "macro": "assert_eq",
+          "source": "assert_eq!(desc(\"bb\"), \"second\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1186,
+          "macro": "assert_eq",
+          "source": "assert_eq!(key(&got), key(&subagents(dir.path(), psid, &scan)));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1196,
+          "macro": "assert",
+          "source": "assert!(scan_claude(&base).pending.is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1199,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.pending.len(), 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1200,
+          "macro": "assert",
+          "source": "assert!(!scan.notified.contains_key(\"aa\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1205,
+          "macro": "assert",
+          "source": "assert!(scan_claude(&done).pending.is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1215,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.pending.len(), 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1216,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.pending[0].kind, TaskKind::Bash);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1217,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.pending[0].description, \"npm run dev\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1232,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1239,
+          "macro": "assert",
+          "source": "assert!(clock.bash_only_since.is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1246,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1253,
+          "macro": "assert",
+          "source": "assert!(started.is_some());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1268,
+          "macro": "assert_eq",
+          "source": "assert_eq!(clock.bash_only_since, started);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1277,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1289,
+          "macro": "assert_eq",
+          "source": "assert_eq!(clock.bash_only_since, Some(later));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1290,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1300,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1317,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1356,
+          "macro": "assert",
+          "source": "assert!(scan.pending.is_empty(), \"{:?}\", scan.pending);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1357,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1361,
+          "macro": "assert",
+          "source": "assert!(scan.notified_at.contains_key(\"bzrspf8cu\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1362,
+          "macro": "assert",
+          "source": "assert!(scan.tail_is_assistant_end_turn);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1366,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1378,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1399,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan_claude(&jsonl).pending.len(), 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1414,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1440,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1452,
+          "macro": "assert_eq",
+          "source": "assert_eq!(clock.bash_only_since, Some(t));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1455,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1467,
+          "macro": "assert_eq",
+          "source": "assert_eq!(clock.bash_only_since, Some(t));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1470,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1503,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1520,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1534,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.completed_turns, 0);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1535,
+          "macro": "assert",
+          "source": "assert!(!scan.tail_is_assistant_end_turn);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1538,
+          "macro": "assert",
+          "source": "assert!(scan_claude(with_launch).pending.is_empty());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1552,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1565,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1588,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1593,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1608,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1627,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan2.last_message_at, scan.last_message_at);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1629,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1654,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1669,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1683,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1705,
+          "macro": "assert",
+          "source": "assert!(progress_stamp(&main, None, None).is_some());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1719,
+          "macro": "assert_eq",
+          "source": "assert_eq!(stamp, main_m.max(child_m).max(out_m));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1720,
+          "macro": "assert",
+          "source": "assert!(stamp >= main_m);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1723,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1728,
+          "macro": "assert",
+          "source": "assert!(progress_stamp(&main, Some(&dir.path().join(\"nope\")), None).is_some());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1730,
+          "macro": "assert",
+          "source": "assert!(progress_stamp(&dir.path().join(\"gone.jsonl\"), None, None).is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1749,
+          "macro": "assert",
+          "source": "assert!(scan.turn_complete);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1750,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.last_agent_message.as_deref(), Some(\"all done\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1751,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.last_event_ordinal, 20);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1752,
+          "macro": "assert_eq",
+          "source": "assert_eq!(codex_last_ordinal(&rollout), 20);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1753,
+          "macro": "assert_eq",
+          "source": "assert_eq!(codex_last_ordinal(\"\"), 0);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1757,
+          "macro": "assert",
+          "source": "assert!(matches!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1769,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1802,
+          "macro": "assert",
+          "source": "assert!(scan.latest_turn.is_none());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1803,
+          "macro": "assert",
+          "source": "assert!(scan.aborted_at.is_some());",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1807,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1834,
+          "macro": "assert",
+          "source": "assert!(scan.turn_complete);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1835,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.latest_turn.as_deref(), Some(\"T2\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1860,
+          "macro": "assert",
+          "source": "assert!(!scan.turn_complete);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1861,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.latest_turn.as_deref(), Some(\"T1\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1871,
+          "macro": "assert",
+          "source": "assert!(!scan_codex(&stale, 2).turn_complete);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1882,
+          "macro": "assert_eq",
+          "source": "assert_eq!(scan.completed_turns, 1);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1883,
+          "macro": "assert",
+          "source": "assert!(scan.tail_is_assistant_end_turn);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1897,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs.len(), 200);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1898,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs[0], \"\u25b6 agent_prompt started\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1899,
+          "macro": "assert",
+          "source": "assert!(logs.iter().any(|l| l.starts_with('\u21bb')));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1900,
+          "macro": "assert",
+          "source": "assert!(logs.iter().any(|l| l.starts_with('\u26a0')));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1901,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1906,
+          "macro": "assert",
+          "source": "assert!(!logs",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1909,
+          "macro": "assert",
+          "source": "assert!(logs",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1915,
+          "macro": "assert_eq",
+          "source": "assert_eq!(short.len(), 10);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1926,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs.len(), 200);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1927,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs[0], \"\u2713 iteration 0\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1928,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs[49], \"\u2713 iteration 49\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1929,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs[50], \"\u2026 801 lines elided (log cap) \u2026\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1930,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs[51], \"\u2713 iteration 851\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1931,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs.last().unwrap(), \"\u2713 iteration 999\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1937,
+          "macro": "assert",
+          "source": "assert!(logs.len() <= 200);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1941,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1946,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs.last().unwrap(), \"\u2713 iteration 1499\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1958,
+          "macro": "assert_eq",
+          "source": "assert_eq!(mixed.len(), 150);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1959,
+          "macro": "assert_eq",
+          "source": "assert_eq!(mixed.iter().filter(|l| l.starts_with('\u2713')).count(), 100);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1960,
+          "macro": "assert",
+          "source": "assert!(mixed.iter().all(|l| elided_count(l).is_none()));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1964,
+          "macro": "assert_eq",
+          "source": "assert_eq!(tiny, vec![\"\u2713 8\".to_string(), \"\u2713 9\".to_string()]);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1981,
+          "macro": "assert_eq",
+          "source": "assert_eq!(logs.len(), 200);",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1982,
+          "macro": "assert",
+          "source": "assert!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 1992,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2007,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2015,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2019,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2023,
+          "macro": "assert_eq",
+          "source": "assert_eq!(phase_line(&Phase::Working, \"claude\"), \"\u2699 working\");",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2024,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2034,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2043,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2048,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2052,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2061,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2072,
+          "macro": "assert_eq",
+          "source": "assert_eq!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2080,
+          "macro": "assert_ne",
+          "source": "assert_ne!(",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2090,
+          "macro": "assert",
+          "source": "assert!(is_phase_line(\"\ud83d\udcc4 handoff file written\"));",
+          "status": "pending",
+          "go_assertions": []
+        },
+        {
+          "line": 2091,
+          "macro": "assert",
+          "source": "assert!(!is_phase_line(\"\u2713 step complete (handoff + idle turn)\"));",
+          "status": "pending",
+          "go_assertions": []
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "files": 16,
+    "lines": 7373,
+    "tests": 95,
+    "assertion_macro_lines": 372
+  },
+  "count_method": "Static Rust #[test]/#[tokio::test] functions and source lines containing assertion macro invocations; not expanded runtime assertion counts. Every source obligation remains pending until mapped and verified.",
+  "verification": [
+    {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/agentrun ./internal/sessionmanager",
+      "results": [
+        {
+          "package": "internal/agentrun",
+          "seconds": 25.747,
+          "status": "pass"
+        },
+        {
+          "package": "internal/sessionmanager",
+          "seconds": 31.49,
+          "status": "pass"
+        }
+      ],
+      "scope": "Production checkpoint before additional source fixture assertions; no overlays/exclusions."
+    },
+    {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 ./internal/agentrun -run '^(TestSourceResultDefaultPartial|TestSourceSessionLeases|TestManagedCanceledResumeStartup)'",
+      "seconds": 1.809,
+      "status": "pass"
+    },
+    {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/sessionmanager -run '^TestAgentRun'",
+      "seconds": 3.697,
+      "status": "pass",
+      "scope": "After source-faithful pre-epoch Codex cutoff correction; includes actual private descendant CPU probe."
+    }
+  ]
+}

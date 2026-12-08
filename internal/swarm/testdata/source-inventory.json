@@ -1,0 +1,1557 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "kind": "source declaration inventory; authored mapping and behavioral verification still required",
+  "files": [
+    {
+      "path": "crates/otto-swarm/src/http.rs",
+      "sha256": "394b6f3d903f8c2c5ec988f6644c36e3dfd54aef64a42bc323f2ae4cabb7f446",
+      "lines": 716,
+      "public_functions": [
+        {
+          "name": "router",
+          "async": false
+        }
+      ],
+      "test_cases": [
+        "identity_changes_flags_only_real_identity_edits"
+      ],
+      "routes": [
+        {
+          "path": "/workspaces/{id}/swarm/swarms",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "line": 78
+        },
+        {
+          "path": "/swarm/swarms/{sid}",
+          "methods": [
+            "GET",
+            "PATCH"
+          ],
+          "line": 82
+        },
+        {
+          "path": "/swarm/swarms/{sid}/agents",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "line": 89
+        },
+        {
+          "path": "/swarm/agents/{aid}",
+          "methods": [
+            "PATCH",
+            "DELETE"
+          ],
+          "line": 93
+        },
+        {
+          "path": "/swarm/swarms/{sid}/projects",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "line": 98
+        },
+        {
+          "path": "/swarm/projects/{pid}",
+          "methods": [
+            "PATCH"
+          ],
+          "line": 103
+        },
+        {
+          "path": "/swarm/projects/{pid}/tasks",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "line": 108
+        },
+        {
+          "path": "/swarm/swarms/{sid}/tasks",
+          "methods": [
+            "GET"
+          ],
+          "line": 113
+        },
+        {
+          "path": "/swarm/tasks/{tid}",
+          "methods": [
+            "PATCH",
+            "DELETE"
+          ],
+          "line": 114
+        },
+        {
+          "path": "/swarm/tasks/{tid}/story",
+          "methods": [
+            "GET"
+          ],
+          "line": 119
+        },
+        {
+          "path": "/workspaces/{id}/swarm/runs",
+          "methods": [
+            "GET"
+          ],
+          "line": 121
+        },
+        {
+          "path": "/swarm/runs/{rid}",
+          "methods": [
+            "GET"
+          ],
+          "line": 122
+        },
+        {
+          "path": "/swarm/swarms/{sid}/board",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "line": 124
+        },
+        {
+          "path": "/swarm/swarms/{sid}/graph",
+          "methods": [
+            "GET"
+          ],
+          "line": 129
+        },
+        {
+          "path": "/swarm/presets",
+          "methods": [
+            "GET"
+          ],
+          "line": 131
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-swarm/src/lib.rs",
+      "sha256": "548b747542ec458e19b41c4a583787418556c7a30b2dea20f68ae7d9552f2e8c",
+      "lines": 17,
+      "public_functions": [],
+      "test_cases": [],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/presets.rs",
+      "sha256": "6cdc30cc90e6c1e49e9e36ac7bdda71b98ecd3d4baf33d64a19c2d7f373ed98a",
+      "lines": 277,
+      "public_functions": [
+        {
+          "name": "list_presets",
+          "async": false
+        },
+        {
+          "name": "instantiate",
+          "async": true
+        },
+        {
+          "name": "seed",
+          "async": false
+        }
+      ],
+      "test_cases": [],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/recruiter.rs",
+      "sha256": "9a8a5b3c7298a177c03df5883588191aaeab51b6e82f9d619c1bcd34b8a24c76",
+      "lines": 394,
+      "public_functions": [
+        {
+          "name": "cap_skills_for_role",
+          "async": false
+        },
+        {
+          "name": "recruiter_prompt",
+          "async": false
+        },
+        {
+          "name": "is_plan",
+          "async": false
+        },
+        {
+          "name": "extract_plan",
+          "async": false
+        },
+        {
+          "name": "plan_ok",
+          "async": false
+        },
+        {
+          "name": "parse_recruited",
+          "async": false
+        },
+        {
+          "name": "planner_prompt",
+          "async": false
+        },
+        {
+          "name": "discovery_planner_prompt",
+          "async": false
+        },
+        {
+          "name": "planner_summarizer_prompt",
+          "async": false
+        }
+      ],
+      "test_cases": [
+        "plan_extraction_skips_brace_preambles",
+        "extract_fenced_json",
+        "extract_balanced_json",
+        "discovery_planner_prompt_is_investigation_framed",
+        "parse_recruited_minimal",
+        "cap_skills_respects_hard_limit",
+        "cap_skills_fewer_than_cap_returns_all",
+        "cap_skills_ranks_relevant_first"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/agent_run.rs",
+      "sha256": "baa36ae596a1182676e8d68fc3c7b84f8596a697d7629348a35cd2665a322c42",
+      "lines": 619,
+      "public_functions": [
+        {
+          "name": "cancelled",
+          "async": false
+        },
+        {
+          "name": "same_generation",
+          "async": false
+        },
+        {
+          "name": "detached",
+          "async": false
+        },
+        {
+          "name": "signal",
+          "async": false
+        },
+        {
+          "name": "kill_tracked",
+          "async": true
+        },
+        {
+          "name": "begin",
+          "async": false
+        },
+        {
+          "name": "end",
+          "async": false
+        },
+        {
+          "name": "admit",
+          "async": false
+        },
+        {
+          "name": "stop",
+          "async": true
+        },
+        {
+          "name": "run_swarm_agent",
+          "async": true
+        }
+      ],
+      "test_cases": [
+        "second_planner_cannot_replace_the_live_cancel_handle",
+        "plan_and_recruit_handles_are_independent",
+        "a_dropped_turn_frees_its_slot"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/channels.rs",
+      "sha256": "47d91abf0e180400e9c48ee0e529b0e12c780c29e311d71e9cc2c59c9507c4af",
+      "lines": 407,
+      "public_functions": [
+        {
+          "name": "launch",
+          "async": true
+        },
+        {
+          "name": "channel_start_refused",
+          "async": true
+        },
+        {
+          "name": "notify_origin",
+          "async": true
+        },
+        {
+          "name": "trigger_actor",
+          "async": true
+        }
+      ],
+      "test_cases": [
+        "a_channel_never_restarts_an_aborted_or_auto_paused_swarm",
+        "keyword_strip_is_case_insensitive_and_char_safe"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/engine.rs",
+      "sha256": "2b0b8f9bd8e478d180b6e360b68b55846d94a4a46885c11cd9e2d6820eaab44f",
+      "lines": 3519,
+      "public_functions": [
+        {
+          "name": "operation_guard",
+          "async": true
+        },
+        {
+          "name": "run_is_active",
+          "async": true
+        },
+        {
+          "name": "while_run_active",
+          "async": true
+        },
+        {
+          "name": "run_guard",
+          "async": false
+        },
+        {
+          "name": "submit_turn_prompt",
+          "async": true
+        },
+        {
+          "name": "new",
+          "async": false
+        },
+        {
+          "name": "new_registry",
+          "async": false
+        },
+        {
+          "name": "start_coordinator",
+          "async": false
+        },
+        {
+          "name": "stop_coordinator",
+          "async": false
+        },
+        {
+          "name": "set_paused",
+          "async": false
+        },
+        {
+          "name": "waiting_for",
+          "async": false
+        },
+        {
+          "name": "budget_exceeded",
+          "async": true
+        },
+        {
+          "name": "pause_for_budget",
+          "async": true
+        },
+        {
+          "name": "stop_runs_for_pause",
+          "async": true
+        },
+        {
+          "name": "agent_fit_score",
+          "async": false
+        },
+        {
+          "name": "route_result_inner",
+          "async": true
+        },
+        {
+          "name": "complete_parent_if_done",
+          "async": true
+        },
+        {
+          "name": "system_post_meta",
+          "async": true
+        },
+        {
+          "name": "emit_task_pub",
+          "async": true
+        },
+        {
+          "name": "is_over_budget",
+          "async": true
+        },
+        {
+          "name": "swarm_session_ids",
+          "async": true
+        },
+        {
+          "name": "routes",
+          "async": false
+        },
+        {
+          "name": "emit_status",
+          "async": false
+        }
+      ],
+      "test_cases": [
+        "run_count_is_admission_limit_not_active_turn_stop",
+        "run_guard_ends_on_a_stop_status_or_the_cancel_flag",
+        "deleting_a_swarm_halts_its_live_run_and_leaves_no_rows",
+        "stopping_during_readiness_does_not_wait_or_send_late_input",
+        "waiting_keeps_since_per_code_and_clears_started_tasks",
+        "workspace_scoped_row_handlers_check_row_ownership",
+        "scanner_flags_unchecked_handlers_of_any_binding_shape"
+      ],
+      "routes": [
+        {
+          "path": "/workspaces/{id}/swarm/swarms/{sid}/start",
+          "methods": [
+            "POST"
+          ],
+          "line": 1953
+        },
+        {
+          "path": "/workspaces/{id}/swarm/swarms/{sid}/pause",
+          "methods": [
+            "POST"
+          ],
+          "line": 1954
+        },
+        {
+          "path": "/workspaces/{id}/swarm/swarms/{sid}/abort",
+          "methods": [
+            "POST"
+          ],
+          "line": 1955
+        },
+        {
+          "path": "/workspaces/{id}/swarm/swarms/{sid}/resume",
+          "methods": [
+            "POST"
+          ],
+          "line": 1956
+        },
+        {
+          "path": "/swarm/tasks/{tid}/run",
+          "methods": [
+            "POST"
+          ],
+          "line": 1957
+        },
+        {
+          "path": "/swarm/runs/{rid}/stop",
+          "methods": [
+            "POST"
+          ],
+          "line": 1958
+        },
+        {
+          "path": "/workspaces/{id}/swarm/recruit",
+          "methods": [
+            "POST"
+          ],
+          "line": 1959
+        },
+        {
+          "path": "/workspaces/{id}/swarm/projects/{pid}/plan",
+          "methods": [
+            "POST"
+          ],
+          "line": 1960
+        },
+        {
+          "path": "/swarm/projects/{pid}/clear",
+          "methods": [
+            "POST"
+          ],
+          "line": 1961
+        },
+        {
+          "path": "/swarm/swarms/{sid}",
+          "methods": [
+            "DELETE"
+          ],
+          "line": 1964
+        },
+        {
+          "path": "/swarm/projects/{pid}",
+          "methods": [
+            "DELETE"
+          ],
+          "line": 1965
+        },
+        {
+          "path": "/swarm/swarms/{sid}/utilization",
+          "methods": [
+            "GET"
+          ],
+          "line": 1969
+        },
+        {
+          "path": "/swarm/swarms/{sid}/waiting",
+          "methods": [
+            "GET"
+          ],
+          "line": 1970
+        },
+        {
+          "path": "/workspaces/{id}/swarm/swarms/{sid}/agent-stop",
+          "methods": [
+            "POST"
+          ],
+          "line": 1971
+        },
+        {
+          "path": "/swarm/tasks/{tid}/goals",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "line": 1976
+        },
+        {
+          "path": "/swarm/projects/{pid}/goals",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "line": 1980
+        },
+        {
+          "path": "/swarm/goals/{gid}",
+          "methods": [
+            "PATCH",
+            "DELETE"
+          ],
+          "line": 1984
+        },
+        {
+          "path": "/swarm/swarms/{sid}/standing-goals",
+          "methods": [
+            "GET",
+            "PUT"
+          ],
+          "line": 1988
+        },
+        {
+          "path": "/swarm/tasks/{tid}/verify",
+          "methods": [
+            "POST"
+          ],
+          "line": 1993
+        },
+        {
+          "path": "/swarm/tasks/{tid}/verify/stop",
+          "methods": [
+            "POST"
+          ],
+          "line": 1994
+        },
+        {
+          "path": "/swarm/tasks/{tid}/verification",
+          "methods": [
+            "GET"
+          ],
+          "line": 1995
+        },
+        {
+          "path": "/swarm/swarms/{sid}/triggers",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "line": 1997
+        },
+        {
+          "path": "/swarm/triggers/{tid}",
+          "methods": [
+            "PATCH",
+            "DELETE"
+          ],
+          "line": 2001
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/host.rs",
+      "sha256": "cab4c86980041729c76d9e47803cc2db08fff58938f3a0521816e44de6580bf2",
+      "lines": 155,
+      "public_functions": [
+        {
+          "name": "new",
+          "async": false
+        }
+      ],
+      "test_cases": [],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/lifecycle.rs",
+      "sha256": "ecbab497667fd1860f32024222c3192498f82f7c093bc4f66fd4ad2f2479796e",
+      "lines": 105,
+      "public_functions": [
+        {
+          "name": "activate",
+          "async": true
+        },
+        {
+          "name": "pause",
+          "async": true
+        },
+        {
+          "name": "abort",
+          "async": true
+        }
+      ],
+      "test_cases": [],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/merge.rs",
+      "sha256": "2b8ce2477f603c01d477f55c901ed661d93955e8c85d21649095d0bf689b8c95",
+      "lines": 174,
+      "public_functions": [
+        {
+          "name": "merge_task_branch",
+          "async": true
+        }
+      ],
+      "test_cases": [
+        "a_conflict_does_not_wedge_later_merges"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/mod.rs",
+      "sha256": "87e9ca72836cb3e0527ab581f277650c450b4134745dd885bcf300268a2b3adb",
+      "lines": 22,
+      "public_functions": [],
+      "test_cases": [],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/run.rs",
+      "sha256": "8e9d7a24db4fdcc2ca3326dd76acdbbd44e82069dd23b1fdd6edd641806dec56",
+      "lines": 1372,
+      "public_functions": [
+        {
+          "name": "signal_cancel",
+          "async": false
+        },
+        {
+          "name": "parse_turn_result",
+          "async": false
+        },
+        {
+          "name": "find_agent_session",
+          "async": true
+        },
+        {
+          "name": "reusable_for",
+          "async": false
+        },
+        {
+          "name": "for_acting_user",
+          "async": false
+        },
+        {
+          "name": "resolve",
+          "async": true
+        },
+        {
+          "name": "acting_user",
+          "async": true
+        },
+        {
+          "name": "run_turn",
+          "async": true
+        },
+        {
+          "name": "session_usage",
+          "async": true
+        },
+        {
+          "name": "emit_run",
+          "async": true
+        },
+        {
+          "name": "forget_branch_files",
+          "async": false
+        },
+        {
+          "name": "forget_swarm_files",
+          "async": false
+        }
+      ],
+      "test_cases": [
+        "incomplete_turn_objects_are_not_successful_results",
+        "turn_result_after_a_brace_preamble_is_found",
+        "turn_cleanup_unregisters_and_removes_the_out_file",
+        "forgetting_the_last_branch_drops_the_swarm_entry",
+        "a_turn_session_is_owned_by_the_acting_user_on_both_paths",
+        "a_session_is_reused_only_by_its_agent_and_acting_user"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/scheduler.rs",
+      "sha256": "30833c65831f93b6eca743b39a6d56f7c56259826a09b6c0e43c70102fef1e87",
+      "lines": 890,
+      "public_functions": [
+        {
+          "name": "start",
+          "async": false
+        },
+        {
+          "name": "idle_agents",
+          "async": false
+        },
+        {
+          "name": "plan_rebalance",
+          "async": false
+        },
+        {
+          "name": "scheduled_turn_open",
+          "async": false
+        },
+        {
+          "name": "schedule_slot_open",
+          "async": false
+        },
+        {
+          "name": "is_due",
+          "async": false
+        }
+      ],
+      "test_cases": [
+        "rebalance_moves_work_off_a_busy_agent_onto_an_idle_one",
+        "rebalance_leaves_a_task_on_an_idle_agent_alone",
+        "escalation_is_rate_limited_per_swarm",
+        "rebalance_at_cap_moves_nothing",
+        "awaiting_tick_does_not_launch_after_stop",
+        "pause_reason_or_verification_closes_a_scheduled_turn",
+        "failed_cap_or_busy_read_does_not_open_a_scheduled_slot",
+        "once_cursor_is_the_fired_flag_and_recurring_cursor_is_the_served_slot",
+        "interval_due_when_never_run",
+        "interval_not_due_within_window",
+        "daily_armed_after_today_slot_waits_for_tomorrow",
+        "daily_respects_schedule_timezone",
+        "edited_schedule_keeps_cursor_so_it_does_not_refire"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/verify.rs",
+      "sha256": "945495f2a2c4a6c1e334256853f44c944fb1cbcd8164f85d2c9d48c294d39466",
+      "lines": 2034,
+      "public_functions": [
+        {
+          "name": "parse",
+          "async": false
+        },
+        {
+          "name": "classify",
+          "async": false
+        },
+        {
+          "name": "run_verification",
+          "async": true
+        },
+        {
+          "name": "agent_under_verification",
+          "async": false
+        },
+        {
+          "name": "is_verifying",
+          "async": false
+        },
+        {
+          "name": "stop_swarm",
+          "async": true
+        },
+        {
+          "name": "invalidate_task",
+          "async": false
+        },
+        {
+          "name": "stop_task",
+          "async": true
+        },
+        {
+          "name": "assemble_task_goals",
+          "async": true
+        },
+        {
+          "name": "ensure_standing_goals",
+          "async": true
+        },
+        {
+          "name": "task_has_goals",
+          "async": true
+        },
+        {
+          "name": "resolve_leader",
+          "async": true
+        },
+        {
+          "name": "start_verification",
+          "async": false
+        },
+        {
+          "name": "recover",
+          "async": true
+        },
+        {
+          "name": "classify_cwd_lookup",
+          "async": false
+        },
+        {
+          "name": "verify_tree",
+          "async": false
+        },
+        {
+          "name": "controller_gate",
+          "async": false
+        }
+      ],
+      "test_cases": [
+        "recorded_worktree_is_merged_and_a_mismatch_is_held",
+        "a_repository_error_is_not_missing_provenance",
+        "controller_selects_recorded_cwd_with_recorded_branch",
+        "missing_cwd_still_completes_a_branchless_scratch",
+        "run_controller_keeps_lookup_errors_and_pairs_cwd_with_branch",
+        "task_status_edit_cancels_its_verifier",
+        "recovery_skips_completed_goals",
+        "failed_merge_blocks_completion",
+        "cancelled_verdict_does_not_settle_or_fix_goal",
+        "old_controller_cleanup_keeps_replacement_registered",
+        "verdict_parse_reads_fields_and_fails_closed",
+        "classify_table",
+        "missing_blocking_verdict_never_merges",
+        "missing_advisory_verdict_remains_nonblocking",
+        "cancellation_during_final_verdict_never_merges",
+        "pass_first_then_merge",
+        "near_miss_warns_only_after_retries_then_merges",
+        "far_miss_blocks_merge_and_escalates",
+        "advisory_warns_without_fix_loop",
+        "sequential_later_goal_runs_after_earlier_passes",
+        "failed_fix_turn_is_distinct_and_does_not_burn_retries",
+        "over_budget_stops_with_escalation",
+        "cancel_short_circuits_before_merge"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/wake.rs",
+      "sha256": "d57cc4c34884ba992a26691313d905d899ad1777ad26e46af9242167e4dbc1ff",
+      "lines": 260,
+      "public_functions": [
+        {
+          "name": "register",
+          "async": false
+        },
+        {
+          "name": "poke",
+          "async": false
+        },
+        {
+          "name": "has_bell",
+          "async": false
+        },
+        {
+          "name": "ensure_listener",
+          "async": false
+        },
+        {
+          "name": "wait",
+          "async": true
+        }
+      ],
+      "test_cases": [
+        "a_poke_wakes_the_coordinator_after_the_min_gap",
+        "poke_never_inserts_and_the_last_guard_drops_the_bell",
+        "a_burst_of_pokes_is_one_tick",
+        "cancel_stops_the_wait_at_once",
+        "only_swarm_events_ring"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/runtime/workspace.rs",
+      "sha256": "6d9aa675ef6f83ecc35d9d9d2df0beb63d01dc2040add4b6d4a80d40ac9a0087",
+      "lines": 879,
+      "public_functions": [
+        {
+          "name": "agent_worktree",
+          "async": false
+        },
+        {
+          "name": "integration_branch_name",
+          "async": false
+        },
+        {
+          "name": "integration_worktree_path",
+          "async": false
+        },
+        {
+          "name": "ensure_integration_worktree",
+          "async": true
+        },
+        {
+          "name": "ensure_cwd_info",
+          "async": true
+        },
+        {
+          "name": "resolve_skills",
+          "async": false
+        },
+        {
+          "name": "render_identity",
+          "async": false
+        },
+        {
+          "name": "provision_agent",
+          "async": false
+        },
+        {
+          "name": "exclude_helpers",
+          "async": false
+        },
+        {
+          "name": "install_helper",
+          "async": false
+        }
+      ],
+      "test_cases": [
+        "agent_worktree_is_keyed_by_project",
+        "helpers_are_excluded_from_git_in_a_checkout",
+        "exclude_helpers_is_a_noop_outside_git",
+        "helper_scripts_parse_flags_and_fail_loud",
+        "resolve_skills_unions_team_project_agent",
+        "resolve_skills_agent_only_when_no_layers",
+        "cwd_mode_defaults_to_worktree_for_code_projects"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/service.rs",
+      "sha256": "8e6eccb09584cdbecd4e4f088819074d3f9dc6dffe8588ffc8796d104745d32e",
+      "lines": 636,
+      "public_functions": [
+        {
+          "name": "activation_refused",
+          "async": false
+        },
+        {
+          "name": "new",
+          "async": false
+        },
+        {
+          "name": "list_swarms",
+          "async": true
+        },
+        {
+          "name": "get_swarm",
+          "async": true
+        },
+        {
+          "name": "create_swarm",
+          "async": true
+        },
+        {
+          "name": "update_swarm",
+          "async": true
+        },
+        {
+          "name": "delete_swarm",
+          "async": true
+        },
+        {
+          "name": "detail",
+          "async": true
+        },
+        {
+          "name": "list_agents",
+          "async": true
+        },
+        {
+          "name": "get_agent",
+          "async": true
+        },
+        {
+          "name": "create_agent",
+          "async": true
+        },
+        {
+          "name": "update_agent",
+          "async": true
+        },
+        {
+          "name": "delete_agent",
+          "async": true
+        },
+        {
+          "name": "list_projects",
+          "async": true
+        },
+        {
+          "name": "get_project",
+          "async": true
+        },
+        {
+          "name": "create_project",
+          "async": true
+        },
+        {
+          "name": "update_project",
+          "async": true
+        },
+        {
+          "name": "delete_project",
+          "async": true
+        },
+        {
+          "name": "list_tasks",
+          "async": true
+        },
+        {
+          "name": "list_tasks_for_swarm",
+          "async": true
+        },
+        {
+          "name": "get_task",
+          "async": true
+        },
+        {
+          "name": "create_task",
+          "async": true
+        },
+        {
+          "name": "update_task",
+          "async": true
+        },
+        {
+          "name": "delete_task",
+          "async": true
+        },
+        {
+          "name": "list_runs",
+          "async": true
+        },
+        {
+          "name": "list_runs_lite",
+          "async": true
+        },
+        {
+          "name": "get_run",
+          "async": true
+        },
+        {
+          "name": "list_board",
+          "async": true
+        },
+        {
+          "name": "post_human_message",
+          "async": true
+        },
+        {
+          "name": "graph",
+          "async": true
+        }
+      ],
+      "test_cases": [
+        "a_person_may_keep_or_drop_but_not_add_a_source_run_label",
+        "activation_stays_closed_for_a_pause_reason_or_spent_budget"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-swarm/src/types.rs",
+      "sha256": "e2c128833555164a452d7da785359c935cc18feaae771d07aea6c9f7b7be137a",
+      "lines": 369,
+      "public_functions": [
+        {
+          "name": "de_double_option",
+          "async": false
+        }
+      ],
+      "test_cases": [],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-state/src/swarm.rs",
+      "sha256": "19d4011f60b6615bd3fa0596a5cd4e3268b3e1753d7d2536474f0a208b629fb5",
+      "lines": 2962,
+      "public_functions": [
+        {
+          "name": "merge_agent_schedule",
+          "async": false
+        },
+        {
+          "name": "new",
+          "async": false
+        },
+        {
+          "name": "list_swarms",
+          "async": true
+        },
+        {
+          "name": "list_all_active_swarms",
+          "async": true
+        },
+        {
+          "name": "get_swarm",
+          "async": true
+        },
+        {
+          "name": "create_swarm",
+          "async": true
+        },
+        {
+          "name": "update_swarm",
+          "async": true
+        },
+        {
+          "name": "set_swarm_status",
+          "async": true
+        },
+        {
+          "name": "pause_swarm_with_reason",
+          "async": true
+        },
+        {
+          "name": "swarm_spend",
+          "async": true
+        },
+        {
+          "name": "delete_swarm",
+          "async": true
+        },
+        {
+          "name": "list_agents",
+          "async": true
+        },
+        {
+          "name": "list_scheduled_agents",
+          "async": true
+        },
+        {
+          "name": "get_agent",
+          "async": true
+        },
+        {
+          "name": "create_agent",
+          "async": true
+        },
+        {
+          "name": "update_agent",
+          "async": true
+        },
+        {
+          "name": "delete_agent",
+          "async": true
+        },
+        {
+          "name": "list_projects",
+          "async": true
+        },
+        {
+          "name": "get_project",
+          "async": true
+        },
+        {
+          "name": "project_for_story",
+          "async": true
+        },
+        {
+          "name": "create_project",
+          "async": true
+        },
+        {
+          "name": "update_project",
+          "async": true
+        },
+        {
+          "name": "link_story_if_unlinked",
+          "async": true
+        },
+        {
+          "name": "delete_project",
+          "async": true
+        },
+        {
+          "name": "clear_project_board",
+          "async": true
+        },
+        {
+          "name": "stop_active_runs_for_project",
+          "async": true
+        },
+        {
+          "name": "list_tasks",
+          "async": true
+        },
+        {
+          "name": "count_tasks",
+          "async": true
+        },
+        {
+          "name": "list_tasks_for_swarm",
+          "async": true
+        },
+        {
+          "name": "get_task",
+          "async": true
+        },
+        {
+          "name": "create_task",
+          "async": true
+        },
+        {
+          "name": "update_task",
+          "async": true
+        },
+        {
+          "name": "set_task_status_if",
+          "async": true
+        },
+        {
+          "name": "claim_task",
+          "async": true
+        },
+        {
+          "name": "refund_task_attempt",
+          "async": true
+        },
+        {
+          "name": "delete_task",
+          "async": true
+        },
+        {
+          "name": "user_exists",
+          "async": true
+        },
+        {
+          "name": "set_task_prompt_editor",
+          "async": true
+        },
+        {
+          "name": "prompt_edit",
+          "async": true
+        },
+        {
+          "name": "task_prompt_editor",
+          "async": true
+        },
+        {
+          "name": "set_goal_editor",
+          "async": true
+        },
+        {
+          "name": "bump_task_attempt",
+          "async": true
+        },
+        {
+          "name": "ready_tasks",
+          "async": true
+        },
+        {
+          "name": "children_complete",
+          "async": true
+        },
+        {
+          "name": "reserve_run",
+          "async": true
+        },
+        {
+          "name": "reserve_scheduled_run",
+          "async": true
+        },
+        {
+          "name": "release_unstarted_scheduled_occurrence",
+          "async": true
+        },
+        {
+          "name": "create_run",
+          "async": true
+        },
+        {
+          "name": "get_run",
+          "async": true
+        },
+        {
+          "name": "run_status",
+          "async": true
+        },
+        {
+          "name": "update_run",
+          "async": true
+        },
+        {
+          "name": "update_run_if_status",
+          "async": true
+        },
+        {
+          "name": "running_count",
+          "async": true
+        },
+        {
+          "name": "active_run_count",
+          "async": true
+        },
+        {
+          "name": "total_run_count",
+          "async": true
+        },
+        {
+          "name": "total_cost",
+          "async": true
+        },
+        {
+          "name": "task_run_count",
+          "async": true
+        },
+        {
+          "name": "agent_has_active_run",
+          "async": true
+        },
+        {
+          "name": "busy_agents",
+          "async": true
+        },
+        {
+          "name": "task_status_counts",
+          "async": true
+        },
+        {
+          "name": "list_runs",
+          "async": true
+        },
+        {
+          "name": "stop_verification_runs",
+          "async": true
+        },
+        {
+          "name": "pending_task_results",
+          "async": true
+        },
+        {
+          "name": "finish_task_routing",
+          "async": true
+        },
+        {
+          "name": "list_runs_lite",
+          "async": true
+        },
+        {
+          "name": "latest_task_sessions",
+          "async": true
+        },
+        {
+          "name": "fail_running",
+          "async": true
+        },
+        {
+          "name": "stop_active_runs_with_reason",
+          "async": true
+        },
+        {
+          "name": "stop_active_runs",
+          "async": true
+        },
+        {
+          "name": "create_message",
+          "async": true
+        },
+        {
+          "name": "get_message",
+          "async": true
+        },
+        {
+          "name": "list_board",
+          "async": true
+        },
+        {
+          "name": "board_for_agent",
+          "async": true
+        },
+        {
+          "name": "create_goal",
+          "async": true
+        },
+        {
+          "name": "create_goal_by",
+          "async": true
+        },
+        {
+          "name": "get_goal",
+          "async": true
+        },
+        {
+          "name": "list_goals_for_task",
+          "async": true
+        },
+        {
+          "name": "list_goals_for_project",
+          "async": true
+        },
+        {
+          "name": "list_standing_goals",
+          "async": true
+        },
+        {
+          "name": "update_goal",
+          "async": true
+        },
+        {
+          "name": "replace_standing_goals",
+          "async": true
+        },
+        {
+          "name": "replace_standing_goals_by",
+          "async": true
+        },
+        {
+          "name": "delete_goal",
+          "async": true
+        },
+        {
+          "name": "create_trigger",
+          "async": true
+        },
+        {
+          "name": "get_trigger",
+          "async": true
+        },
+        {
+          "name": "list_triggers",
+          "async": true
+        },
+        {
+          "name": "find_triggers",
+          "async": true
+        },
+        {
+          "name": "update_trigger",
+          "async": true
+        },
+        {
+          "name": "delete_trigger",
+          "async": true
+        },
+        {
+          "name": "not_unstarted_scheduled_stop",
+          "async": false
+        }
+      ],
+      "test_cases": [],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-state/src/swarm/tests.rs",
+      "sha256": "2acf9abd145ce706ec21d3fee52d0c64039a2ab9132a302cdef3f2ce4d84c8c2",
+      "lines": 1683,
+      "public_functions": [],
+      "test_cases": [
+        "ready_tasks_picks_up_todo_excludes_backlog",
+        "lite_runs_and_latest_task_sessions",
+        "reservation_serializes_competing_producers_and_stop",
+        "active_pause_reason_refuses_reserve_and_does_not_advance_schedule",
+        "unstarted_scheduled_occurrence_rewinds_only_its_cursor",
+        "released_scheduled_occurrence_does_not_spend_the_lifetime_cap",
+        "null_error_stopped_scheduled_run_still_spends_the_lifetime_cap",
+        "swarm_budget_columns_roundtrip",
+        "swarm_spend_sums_cost_and_counts_runs",
+        "bump_task_attempt_increments",
+        "status_manages_runtime_anchor_and_pause_reason",
+        "fail_running_only_hits_non_terminal_runs",
+        "fail_running_preserves_success_waiting_for_routing",
+        "recovery_never_replays_success_from_an_older_attempt",
+        "ready_tasks_respects_dependencies",
+        "budget_run_queries_and_attempt_numbering",
+        "update_project_maps_story_unique_violation_to_conflict",
+        "link_story_if_unlinked_is_first_writer_wins",
+        "claim_task_is_first_writer_wins_and_keeps_an_assignee",
+        "refund_task_attempt_never_goes_negative",
+        "replace_standing_goals_swaps_the_set",
+        "set_task_status_if_is_a_compare_and_set",
+        "update_run_if_status_is_a_compare_and_set",
+        "stop_active_runs_with_reason_marks_only_in_flight_runs",
+        "fail_running_requeues_stranded_in_progress_tasks",
+        "busy_agents_and_task_status_counts",
+        "hot_swarm_queries_use_indexes",
+        "agent_schedule_null_clears_absent_keeps",
+        "agent_edit_carries_schedule_cursor",
+        "scheduled_reservation_never_reverts_a_concurrent_edit",
+        "fail_running_refunds_interrupted_attempt",
+        "fail_running_does_not_refund_uncharged_verify_turns",
+        "task_delete_and_board_clear_remove_task_goals",
+        "task_prompt_editor_round_trips_and_survives_a_status_move"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-server/src/swarm_host.rs",
+      "sha256": "65c9f6d833d6a47117c7177e4e4a9386b19122c7e51ea93eb887d419cae2a6f3",
+      "lines": 178,
+      "public_functions": [
+        {
+          "name": "swarm_rt",
+          "async": false
+        }
+      ],
+      "test_cases": [],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-server/src/routes/swarm_ingest.rs",
+      "sha256": "33f8c015f7c1c2ac67a9651377f649cc1200745dd6bd5c5a94beca7bad59b44d",
+      "lines": 891,
+      "public_functions": [
+        {
+          "name": "verified_swarm_scope",
+          "async": true
+        },
+        {
+          "name": "board_ingest",
+          "async": true
+        },
+        {
+          "name": "product_ingest",
+          "async": true
+        },
+        {
+          "name": "ingest_mockup",
+          "async": true
+        },
+        {
+          "name": "ingest_discovery_report",
+          "async": true
+        }
+      ],
+      "test_cases": [
+        "unknown_mockup_format_is_rejected_not_html",
+        "epic_title_prefers_goal_heading_then_name",
+        "title_dedupe_is_normalized",
+        "swarm_scope_rejects_ids_outside_the_session_workspace"
+      ],
+      "routes": []
+    },
+    {
+      "path": "crates/otto-server/src/routes/swarm_webhook.rs",
+      "sha256": "9432a6380d7bae309df66b8bc554ca5152f958042676b7dfb768d7065f19a709",
+      "lines": 267,
+      "public_functions": [
+        {
+          "name": "trigger",
+          "async": true
+        }
+      ],
+      "test_cases": [
+        "verify_cmd_from_the_webhook_is_detected",
+        "repo_path_must_be_a_registered_repo"
+      ],
+      "routes": []
+    }
+  ]
+}

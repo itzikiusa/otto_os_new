@@ -1,0 +1,182 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/{id}/personal-agents",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/{id}/personal-agents",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/personal-agents/{id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/personal-agents/{id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}/schedules",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/personal-agents/{id}/schedules",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/personal-agents/schedules/{schedule_id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/personal-agents/schedules/{schedule_id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}/memory",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/personal-agents/{id}/memory",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}/context",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/personal-agents/{id}/context",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/personal-agents/{id}/run",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}/runs",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/runs/{run_id}/report",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/personal-agents/runs/{run_id}/cancel",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/personal-agents/{id}/chat-session",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/workspaces/{id}/agent-rooms",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/workspaces/{id}/agent-rooms",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/agent-rooms/{id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/v1/agent-rooms/{id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/agent-rooms/{id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/agent-rooms/{id}/members",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/v1/agent-rooms/{id}/members/{agent_id}",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/agent-rooms/{id}/messages",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/agent-rooms/{id}/messages",
+    "source": "otto-server/src/routes/personal_agents.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}/autonomy",
+    "source": "otto-server/src/routes/personal_agents/autonomy.rs"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/personal-agents/{id}/autonomy",
+    "source": "otto-server/src/routes/personal_agents/autonomy.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/personal-agents/{id}/goals/{goal_id}/run",
+    "source": "otto-server/src/routes/personal_agents/autonomy.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}/activity",
+    "source": "otto-server/src/routes/personal_agents/autonomy.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}/memories",
+    "source": "otto-server/src/routes/personal_agents/autonomy.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/personal-agents/{id}/memories/edit",
+    "source": "otto-server/src/routes/personal_agents/autonomy.rs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/personal-agents/{id}/reset",
+    "source": "otto-server/src/routes/personal_agents/autonomy.rs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/personal-agents/{id}/routines",
+    "source": "otto-server/src/routes/personal_agents/own.rs"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/v1/personal-agents/{id}/personality",
+    "source": "otto-server/src/routes/personal_agents/own.rs"
+  }
+]

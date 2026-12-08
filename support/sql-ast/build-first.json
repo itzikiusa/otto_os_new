@@ -1,0 +1,14 @@
+{
+  "command": "cargo test --manifest-path support/sql-ast/Cargo.toml",
+  "target": "/Users/otto-dev/claude_ade_new/.cache/rust/sql-ast",
+  "jobs": 2,
+  "debug": 0,
+  "incremental": false,
+  "elapsed_seconds": 23.927035042084754,
+  "exit_code": -15,
+  "sampled_peak_target_bytes": 272330846,
+  "retained_target_bytes": 272330846,
+  "binary_bytes": 32832304,
+  "stopped_for_256MiB_reservation": true,
+  "log": "/Users/otto-dev/claude_ade_new/support/sql-ast/build-first.log"
+}

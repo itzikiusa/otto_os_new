@@ -1,0 +1,22 @@
+#!/bin/sh
+# otto-discovery-report — publish the consolidated discovery report (markdown).
+# Usage: otto-discovery-report "<markdown report>"
+BASE="${OTTO_INGEST_BASE:-http://127.0.0.1:7700}"
+REPORT=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --) shift; REPORT="$*"; break ;;
+    *) if [ -z "$REPORT" ]; then REPORT="$1"; else REPORT="$REPORT $1"; fi; shift ;;
+  esac
+done
+if [ -z "$REPORT" ]; then echo "usage: otto-discovery-report \"<markdown report>\"" >&2; exit 1; fi
+PAYLOAD=$(REPORT="$REPORT" python3 - <<'PY'
+import json, os
+print(json.dumps({"report_md": os.environ.get("REPORT","")}))
+PY
+)
+curl -s -X POST "$BASE/api/v1/ingest/swarm/discovery-report" \
+  -H "Content-Type: application/json" \
+  -H "X-Otto-Session: $OTTO_SESSION_ID" \
+  -H "X-Otto-Token: $OTTO_INGEST_TOKEN" \
+  -d "$PAYLOAD" >/dev/null 2>&1

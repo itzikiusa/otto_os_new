@@ -1,0 +1,25 @@
+{
+  "upstream": "github.com/twmb/franz-go",
+  "version": "v1.22.2",
+  "zip_sha256": "0be481f89836d9c0d02a55f2aab386d8893b4caa41fd5544890913a584140027",
+  "module_sum": "h1:EdwIHGzD/4mgCpl/sNS0C74JYn6cL/r2KYS+8UC96Ww=",
+  "license": "LICENSE (unchanged BSD-3-Clause)",
+  "scope": "Only zero connection idle timeout: validation+documentation, no reap ticker at zero, no on-demand idle retirement at zero; Close/deadlines/cancellation unchanged",
+  "files": {
+    "pkg/kgo/broker.go": {
+      "official_sha256": "ff5d5898782a57cdda8511e7d94fdcddf61908d53716eb8bb695d3d0b2b98d7b",
+      "patched_sha256": "2c26771b4661a5becfb764c7bdcc183c6a8c425f64c58b775fe8be64d3622a7a"
+    },
+    "pkg/kgo/config.go": {
+      "official_sha256": "c6704b2b0637c0a595b46cf4f5d01a30d5f528629a2d71b69e2562b7977d75b0",
+      "patched_sha256": "6a9fc14036cf4ee8b6eb77153acb74241601793aa8d5517f46f61f16b5f9edfa"
+    }
+  },
+  "official_file_count": 222,
+  "approval": "Root exact three-site zero-idle extension after actual retained constructor RED0.290s",
+  "tests": [
+    "TestKafkaSourceIdleZeroAccepted",
+    "TestKafkaEncodedMetadataAndIdleConnectionLifecycle"
+  ],
+  "evidence": "Focused Kafka race GREEN1.818s including encoded zero reuse, positive100ms reap, socket Close, original invalid boundary restrictions"
+}

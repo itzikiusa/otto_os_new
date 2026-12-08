@@ -1,0 +1,1588 @@
+[
+  {
+    "id": "u8-0",
+    "schema": "u8",
+    "raw": [
+      48
+    ],
+    "result": {
+      "category": "ok",
+      "value": 0
+    }
+  },
+  {
+    "id": "u8-1",
+    "schema": "u8",
+    "raw": [
+      50,
+      53,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 255
+    }
+  },
+  {
+    "id": "u8-2",
+    "schema": "u8",
+    "raw": [
+      50,
+      53,
+      54
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `256`, expected u8 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u8-3",
+    "schema": "u8",
+    "raw": [
+      52,
+      50,
+      57,
+      52,
+      57,
+      54,
+      55,
+      50,
+      57,
+      53
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `4294967295`, expected u8 at line 1 column 10",
+      "path": "",
+      "line": 1,
+      "column": 10
+    }
+  },
+  {
+    "id": "u8-4",
+    "schema": "u8",
+    "raw": [
+      52,
+      50,
+      57,
+      52,
+      57,
+      54,
+      55,
+      50,
+      57,
+      54
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `4294967296`, expected u8 at line 1 column 10",
+      "path": "",
+      "line": 1,
+      "column": 10
+    }
+  },
+  {
+    "id": "u8-5",
+    "schema": "u8",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `18446744073709551615`, expected u8 at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "u8-6",
+    "schema": "u8",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `1.8446744073709552e+19`, expected u8 at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "u8-7",
+    "schema": "u8",
+    "raw": [
+      45,
+      49
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `-1`, expected u8 at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u8-8",
+    "schema": "u8",
+    "raw": [
+      45,
+      48
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `-0.0`, expected u8 at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u8-9",
+    "schema": "u8",
+    "raw": [
+      49,
+      46,
+      48
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `1.0`, expected u8 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u8-10",
+    "schema": "u8",
+    "raw": [
+      49,
+      101,
+      50
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `100.0`, expected u8 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u8-11",
+    "schema": "u8",
+    "raw": [
+      34,
+      49,
+      34
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: string \"1\", expected u8 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u8-12",
+    "schema": "u8",
+    "raw": [
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: boolean `true`, expected u8 at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u8-13",
+    "schema": "u8",
+    "raw": [
+      110,
+      117,
+      108,
+      108
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: null, expected u8 at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u8-14",
+    "schema": "u8",
+    "raw": [
+      91,
+      93
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected u8 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "u8-15",
+    "schema": "u8",
+    "raw": [
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected u8 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "u8-16",
+    "schema": "u8",
+    "raw": [
+      32,
+      52,
+      50,
+      32,
+      10
+    ],
+    "result": {
+      "category": "ok",
+      "value": 42
+    }
+  },
+  {
+    "id": "u8-17",
+    "schema": "u8",
+    "raw": [
+      52,
+      50,
+      32,
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "trailing characters at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u8-18",
+    "schema": "u8",
+    "raw": [
+      48,
+      49
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "invalid number at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u8-19",
+    "schema": "u8",
+    "raw": [
+      43,
+      49
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "expected value at line 1 column 1",
+      "path": "",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "id": "u8-20",
+    "schema": "u8",
+    "raw": [
+      49,
+      101
+    ],
+    "result": {
+      "category": "eof",
+      "error": "EOF while parsing a value at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u8-21",
+    "schema": "u8",
+    "raw": [
+      49,
+      101,
+      57,
+      57,
+      57
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 5",
+      "path": "",
+      "line": 1,
+      "column": 5
+    }
+  },
+  {
+    "id": "u8-22",
+    "schema": "u8",
+    "raw": [],
+    "result": {
+      "category": "eof",
+      "error": "EOF while parsing a value at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "u32-0",
+    "schema": "u32",
+    "raw": [
+      48
+    ],
+    "result": {
+      "category": "ok",
+      "value": 0
+    }
+  },
+  {
+    "id": "u32-1",
+    "schema": "u32",
+    "raw": [
+      50,
+      53,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 255
+    }
+  },
+  {
+    "id": "u32-2",
+    "schema": "u32",
+    "raw": [
+      50,
+      53,
+      54
+    ],
+    "result": {
+      "category": "ok",
+      "value": 256
+    }
+  },
+  {
+    "id": "u32-3",
+    "schema": "u32",
+    "raw": [
+      52,
+      50,
+      57,
+      52,
+      57,
+      54,
+      55,
+      50,
+      57,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 4294967295
+    }
+  },
+  {
+    "id": "u32-4",
+    "schema": "u32",
+    "raw": [
+      52,
+      50,
+      57,
+      52,
+      57,
+      54,
+      55,
+      50,
+      57,
+      54
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `4294967296`, expected u32 at line 1 column 10",
+      "path": "",
+      "line": 1,
+      "column": 10
+    }
+  },
+  {
+    "id": "u32-5",
+    "schema": "u32",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `18446744073709551615`, expected u32 at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "u32-6",
+    "schema": "u32",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `1.8446744073709552e+19`, expected u32 at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "u32-7",
+    "schema": "u32",
+    "raw": [
+      45,
+      49
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `-1`, expected u32 at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u32-8",
+    "schema": "u32",
+    "raw": [
+      45,
+      48
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `-0.0`, expected u32 at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u32-9",
+    "schema": "u32",
+    "raw": [
+      49,
+      46,
+      48
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `1.0`, expected u32 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u32-10",
+    "schema": "u32",
+    "raw": [
+      49,
+      101,
+      50
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `100.0`, expected u32 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u32-11",
+    "schema": "u32",
+    "raw": [
+      34,
+      49,
+      34
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: string \"1\", expected u32 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u32-12",
+    "schema": "u32",
+    "raw": [
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: boolean `true`, expected u32 at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u32-13",
+    "schema": "u32",
+    "raw": [
+      110,
+      117,
+      108,
+      108
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: null, expected u32 at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u32-14",
+    "schema": "u32",
+    "raw": [
+      91,
+      93
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected u32 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "u32-15",
+    "schema": "u32",
+    "raw": [
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected u32 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "u32-16",
+    "schema": "u32",
+    "raw": [
+      32,
+      52,
+      50,
+      32,
+      10
+    ],
+    "result": {
+      "category": "ok",
+      "value": 42
+    }
+  },
+  {
+    "id": "u32-17",
+    "schema": "u32",
+    "raw": [
+      52,
+      50,
+      32,
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "trailing characters at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u32-18",
+    "schema": "u32",
+    "raw": [
+      48,
+      49
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "invalid number at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u32-19",
+    "schema": "u32",
+    "raw": [
+      43,
+      49
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "expected value at line 1 column 1",
+      "path": "",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "id": "u32-20",
+    "schema": "u32",
+    "raw": [
+      49,
+      101
+    ],
+    "result": {
+      "category": "eof",
+      "error": "EOF while parsing a value at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u32-21",
+    "schema": "u32",
+    "raw": [
+      49,
+      101,
+      57,
+      57,
+      57
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 5",
+      "path": "",
+      "line": 1,
+      "column": 5
+    }
+  },
+  {
+    "id": "u32-22",
+    "schema": "u32",
+    "raw": [],
+    "result": {
+      "category": "eof",
+      "error": "EOF while parsing a value at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "u64-0",
+    "schema": "u64",
+    "raw": [
+      48
+    ],
+    "result": {
+      "category": "ok",
+      "value": 0
+    }
+  },
+  {
+    "id": "u64-1",
+    "schema": "u64",
+    "raw": [
+      50,
+      53,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 255
+    }
+  },
+  {
+    "id": "u64-2",
+    "schema": "u64",
+    "raw": [
+      50,
+      53,
+      54
+    ],
+    "result": {
+      "category": "ok",
+      "value": 256
+    }
+  },
+  {
+    "id": "u64-3",
+    "schema": "u64",
+    "raw": [
+      52,
+      50,
+      57,
+      52,
+      57,
+      54,
+      55,
+      50,
+      57,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 4294967295
+    }
+  },
+  {
+    "id": "u64-4",
+    "schema": "u64",
+    "raw": [
+      52,
+      50,
+      57,
+      52,
+      57,
+      54,
+      55,
+      50,
+      57,
+      54
+    ],
+    "result": {
+      "category": "ok",
+      "value": 4294967296
+    }
+  },
+  {
+    "id": "u64-5",
+    "schema": "u64",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 18446744073709551615
+    }
+  },
+  {
+    "id": "u64-6",
+    "schema": "u64",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `1.8446744073709552e+19`, expected u64 at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "u64-7",
+    "schema": "u64",
+    "raw": [
+      45,
+      49
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `-1`, expected u64 at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u64-8",
+    "schema": "u64",
+    "raw": [
+      45,
+      48
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `-0.0`, expected u64 at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u64-9",
+    "schema": "u64",
+    "raw": [
+      49,
+      46,
+      48
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `1.0`, expected u64 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u64-10",
+    "schema": "u64",
+    "raw": [
+      49,
+      101,
+      50
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `100.0`, expected u64 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u64-11",
+    "schema": "u64",
+    "raw": [
+      34,
+      49,
+      34
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: string \"1\", expected u64 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "u64-12",
+    "schema": "u64",
+    "raw": [
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: boolean `true`, expected u64 at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u64-13",
+    "schema": "u64",
+    "raw": [
+      110,
+      117,
+      108,
+      108
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: null, expected u64 at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u64-14",
+    "schema": "u64",
+    "raw": [
+      91,
+      93
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected u64 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "u64-15",
+    "schema": "u64",
+    "raw": [
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected u64 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "u64-16",
+    "schema": "u64",
+    "raw": [
+      32,
+      52,
+      50,
+      32,
+      10
+    ],
+    "result": {
+      "category": "ok",
+      "value": 42
+    }
+  },
+  {
+    "id": "u64-17",
+    "schema": "u64",
+    "raw": [
+      52,
+      50,
+      32,
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "trailing characters at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "u64-18",
+    "schema": "u64",
+    "raw": [
+      48,
+      49
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "invalid number at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u64-19",
+    "schema": "u64",
+    "raw": [
+      43,
+      49
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "expected value at line 1 column 1",
+      "path": "",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "id": "u64-20",
+    "schema": "u64",
+    "raw": [
+      49,
+      101
+    ],
+    "result": {
+      "category": "eof",
+      "error": "EOF while parsing a value at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "u64-21",
+    "schema": "u64",
+    "raw": [
+      49,
+      101,
+      57,
+      57,
+      57
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 5",
+      "path": "",
+      "line": 1,
+      "column": 5
+    }
+  },
+  {
+    "id": "u64-22",
+    "schema": "u64",
+    "raw": [],
+    "result": {
+      "category": "eof",
+      "error": "EOF while parsing a value at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "usize-0",
+    "schema": "usize",
+    "raw": [
+      48
+    ],
+    "result": {
+      "category": "ok",
+      "value": 0
+    }
+  },
+  {
+    "id": "usize-1",
+    "schema": "usize",
+    "raw": [
+      50,
+      53,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 255
+    }
+  },
+  {
+    "id": "usize-2",
+    "schema": "usize",
+    "raw": [
+      50,
+      53,
+      54
+    ],
+    "result": {
+      "category": "ok",
+      "value": 256
+    }
+  },
+  {
+    "id": "usize-3",
+    "schema": "usize",
+    "raw": [
+      52,
+      50,
+      57,
+      52,
+      57,
+      54,
+      55,
+      50,
+      57,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 4294967295
+    }
+  },
+  {
+    "id": "usize-4",
+    "schema": "usize",
+    "raw": [
+      52,
+      50,
+      57,
+      52,
+      57,
+      54,
+      55,
+      50,
+      57,
+      54
+    ],
+    "result": {
+      "category": "ok",
+      "value": 4294967296
+    }
+  },
+  {
+    "id": "usize-5",
+    "schema": "usize",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 18446744073709551615
+    }
+  },
+  {
+    "id": "usize-6",
+    "schema": "usize",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `1.8446744073709552e+19`, expected usize at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "usize-7",
+    "schema": "usize",
+    "raw": [
+      45,
+      49
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid value: integer `-1`, expected usize at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "usize-8",
+    "schema": "usize",
+    "raw": [
+      45,
+      48
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `-0.0`, expected usize at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "usize-9",
+    "schema": "usize",
+    "raw": [
+      49,
+      46,
+      48
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `1.0`, expected usize at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "usize-10",
+    "schema": "usize",
+    "raw": [
+      49,
+      101,
+      50
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: floating point `100.0`, expected usize at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "usize-11",
+    "schema": "usize",
+    "raw": [
+      34,
+      49,
+      34
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: string \"1\", expected usize at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "usize-12",
+    "schema": "usize",
+    "raw": [
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: boolean `true`, expected usize at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "usize-13",
+    "schema": "usize",
+    "raw": [
+      110,
+      117,
+      108,
+      108
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: null, expected usize at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "usize-14",
+    "schema": "usize",
+    "raw": [
+      91,
+      93
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected usize at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "usize-15",
+    "schema": "usize",
+    "raw": [
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected usize at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "usize-16",
+    "schema": "usize",
+    "raw": [
+      32,
+      52,
+      50,
+      32,
+      10
+    ],
+    "result": {
+      "category": "ok",
+      "value": 42
+    }
+  },
+  {
+    "id": "usize-17",
+    "schema": "usize",
+    "raw": [
+      52,
+      50,
+      32,
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "trailing characters at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "usize-18",
+    "schema": "usize",
+    "raw": [
+      48,
+      49
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "invalid number at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "usize-19",
+    "schema": "usize",
+    "raw": [
+      43,
+      49
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "expected value at line 1 column 1",
+      "path": "",
+      "line": 1,
+      "column": 1
+    }
+  },
+  {
+    "id": "usize-20",
+    "schema": "usize",
+    "raw": [
+      49,
+      101
+    ],
+    "result": {
+      "category": "eof",
+      "error": "EOF while parsing a value at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "usize-21",
+    "schema": "usize",
+    "raw": [
+      49,
+      101,
+      57,
+      57,
+      57
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 5",
+      "path": "",
+      "line": 1,
+      "column": 5
+    }
+  },
+  {
+    "id": "usize-22",
+    "schema": "usize",
+    "raw": [],
+    "result": {
+      "category": "eof",
+      "error": "EOF while parsing a value at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  }
+]

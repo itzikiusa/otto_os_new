@@ -1,0 +1,90 @@
+{
+  "license_sha256": "cede95c28e6e9d67d1c1e49e8ba3c20250c7d4080c3faca1579b6732327ae40d",
+  "modified_or_generated_files": [
+    {
+      "path": "internal/assetserver/bundledassets/runtime.debug.js",
+      "selected_sha256": "5610fd1e64f311dccba59028b5f5239e2ba45b2be9ebfab2731817a8b59c125c",
+      "upstream_sha256": "a3519391bcb5ed8a2c7376ac0a06d27acb654ce8eb2c15144deb93e40d926e12"
+    },
+    {
+      "path": "internal/assetserver/bundledassets/runtime.js",
+      "selected_sha256": "a3540275e75dcc458dd2c6c41d9712787aa2bd2acd993e816dc75f7a022ea9bb",
+      "upstream_sha256": "8326f27a4c511e71cf1e64eb8b861fd201b9cf0ca6035bfd65fc4dfd2cb0f25b"
+    },
+    {
+      "path": "internal/runtime/desktop/@wailsio/runtime/src/runtime.ts",
+      "selected_sha256": "d381d787f052c709bc5615c8bd700e3845b4de5a8641da3d54338f06e37c9937",
+      "upstream_sha256": "a900a2022766b58418a0357b8ae678f47f688151c62de5b48f7e8f4cdd48bd6a"
+    },
+    {
+      "path": "internal/runtime/desktop/@wailsio/runtime/src/system.ts",
+      "selected_sha256": "db394ed0092789217f1b5456340bc7579b96e2eb5e2e04afbff042dbd44953ff",
+      "upstream_sha256": "5134aa630d05f99694904505fbd7359abfe2712f7f1bbb71c8d6c45e1fa581a4"
+    },
+    {
+      "path": "pkg/application/messageprocessor.go",
+      "selected_sha256": "f5e1c2dbcf2537b8b00b1ed4cd9ba2be5c5d4b8ce8254d3c783e30056e97a11e",
+      "upstream_sha256": "6455337249662bfb6088292e20d1a4b65773405ad3bfaef2824a016fa99ee669"
+    },
+    {
+      "path": "pkg/application/messageprocessor_call.go",
+      "selected_sha256": "28d23c5bc0b80f9c624ab660663ee70df5c7e78a80efa03f69bdab9202ebe2cb",
+      "upstream_sha256": "a67f52731c334fe776f58c6f300044c06a8e1c457e255d9d2fa8eddd2b2e93ce"
+    },
+    {
+      "path": "pkg/application/native_hooks.go",
+      "selected_sha256": "2e303293604a2c8010fa4c9432b376dbb4881141cc4cedd5a7cc46ee6024cc4d",
+      "upstream_sha256": null
+    },
+    {
+      "path": "pkg/application/native_hooks_darwin.go",
+      "selected_sha256": "f88545f2d1c322eb29c966202d43a2ef9916fcaa84e05f76f0863d5f9ac2bb5c",
+      "upstream_sha256": null
+    },
+    {
+      "path": "pkg/application/native_hooks_darwin.h",
+      "selected_sha256": "045771b860c4489f34a64aab37730584b0deb7e084dc4a0d9641529c6d2977bc",
+      "upstream_sha256": null
+    },
+    {
+      "path": "pkg/application/native_hooks_darwin.m",
+      "selected_sha256": "aebf5a04d8302f5026a3fe2376a17d0095176be517daba86d6092f5863835115",
+      "upstream_sha256": null
+    },
+    {
+      "path": "pkg/application/webview_window_darwin.go",
+      "selected_sha256": "aa953ddb7339881ca2f205964660e02ca3cb94bf4e158be9cc75c65cb1912595",
+      "upstream_sha256": "0baf08a52f70e51af9cc341a0535ed242616bf606d4c24f6edf4f1c7d0d01837"
+    },
+    {
+      "path": "pkg/application/webview_window_darwin.m",
+      "selected_sha256": "71d371b57edc0e1c1a3ab0e3d2af91162329b2e0f178c65b2d1e24f1e4481563",
+      "upstream_sha256": "bc08e14580837e9762ea4ff81148d7beaa1888a14889f3c565e849497ee35d71"
+    },
+    {
+      "path": "pkg/application/webview_window_options.go",
+      "selected_sha256": "c0179b2dc181ee54cb70fe9dd1cdfb25f58823b053ebfcd18fa7cff5a9a487c1",
+      "upstream_sha256": "153b19915e180d6f4d664539e76ef3e52e64a0995bd33d09919e5a3bc62a4eb6"
+    }
+  ],
+  "runtime_asset_outputs": [
+    {
+      "bytes": 56642,
+      "name": "runtime.js",
+      "sha256": "a3540275e75dcc458dd2c6c41d9712787aa2bd2acd993e816dc75f7a022ea9bb",
+      "source_count": 29
+    },
+    {
+      "bytes": 517796,
+      "name": "runtime.debug.js",
+      "sha256": "5610fd1e64f311dccba59028b5f5239e2ba45b2be9ebfab2731817a8b59c125c",
+      "source_count": 29
+    }
+  ],
+  "scope": "Complete selected module with native hooks, context-bound runtime calls and rebuilt runtime assets. No native acceptance claim.",
+  "selected_sdk_bytes": 47151034,
+  "selected_sdk_files": 4143,
+  "upstream_commit": "7b11001b92b712210b27d8cb53430e83f67ad8e4",
+  "upstream_source_url": "https://codeload.github.com/wailsapp/wails/tar.gz/7b11001b92b712210b27d8cb53430e83f67ad8e4",
+  "upstream_version": "v3.0.0"
+}

@@ -1,0 +1,460 @@
+--- a/http2/client_conn_pool.go
++++ b/http2/client_conn_pool.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ // Transport code's client connection pooling.
+ 
+--- a/http2/clientconn_go126_test.go
++++ b/http2/clientconn_go126_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build go1.26 && !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ // Go 1.26 and later: http.ClientConn available.
+ 
+--- a/http2/clientconn_nowrap_test.go
++++ b/http2/clientconn_nowrap_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ // Using the HTTP/2 implementation in this package:
+ // Internal package hooks available.
+@@ -12,7 +12,7 @@
+ import (
+ 	"testing/synctest"
+ 
+-	"golang.org/x/net/http2"
++	"otto/third_party/http2-v0.61.0/http2"
+ )
+ 
+ const wrappedAPI = false
+--- a/http2/clientconn_test.go
++++ b/http2/clientconn_test.go
+@@ -24,9 +24,9 @@
+ 	"testing/synctest"
+ 	"time"
+ 
+-	. "golang.org/x/net/http2"
++	. "otto/third_party/http2-v0.61.0/http2"
+ 	"golang.org/x/net/http2/hpack"
+-	"golang.org/x/net/internal/gate"
++	"otto/third_party/http2-v0.61.0/internal/gate"
+ )
+ 
+ // TestTestClientConn demonstrates usage of testClientConn.
+--- a/http2/config.go
++++ b/http2/config.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/config_test.go
++++ b/http2/config_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2_test
+ 
+@@ -11,7 +11,7 @@
+ 	"testing"
+ 	"time"
+ 
+-	. "golang.org/x/net/http2"
++	. "otto/third_party/http2-v0.61.0/http2"
+ )
+ 
+ func TestConfigServerSettings(t *testing.T) { synctestTest(t, testConfigServerSettings) }
+--- a/http2/connframes_test.go
++++ b/http2/connframes_test.go
+@@ -14,7 +14,7 @@
+ 	"testing"
+ 	"testing/synctest"
+ 
+-	. "golang.org/x/net/http2"
++	. "otto/third_party/http2-v0.61.0/http2"
+ 	"golang.org/x/net/http2/hpack"
+ )
+ 
+--- a/http2/export_test.go
++++ b/http2/export_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+@@ -16,7 +16,7 @@
+ 	"testing"
+ 
+ 	"golang.org/x/net/http2/hpack"
+-	"golang.org/x/net/internal/httpcommon"
++	"otto/third_party/http2-v0.61.0/internal/httpcommon"
+ )
+ 
+ const (
+--- a/http2/frame.go
++++ b/http2/frame.go
+@@ -17,7 +17,7 @@
+ 
+ 	"golang.org/x/net/http/httpguts"
+ 	"golang.org/x/net/http2/hpack"
+-	"golang.org/x/net/internal/httpsfv"
++	"otto/third_party/http2-v0.61.0/internal/httpsfv"
+ )
+ 
+ const frameHeaderLen = 9
+--- a/http2/http2.go
++++ b/http2/http2.go
+@@ -15,7 +15,7 @@
+ //
+ // To create HTTP/1 or HTTP/2 connections, see
+ // [http.Transport.NewClientConn].
+-package http2 // import "golang.org/x/net/http2"
++package http2 // import "otto/third_party/http2-v0.61.0/http2"
+ 
+ import (
+ 	"bufio"
+--- a/http2/netconn_test.go
++++ b/http2/netconn_test.go
+@@ -17,7 +17,7 @@
+ 	"testing/synctest"
+ 	"time"
+ 
+-	"golang.org/x/net/internal/gate"
++	"otto/third_party/http2-v0.61.0/internal/gate"
+ )
+ 
+ type synctestNetListener struct {
+--- a/http2/server.go
++++ b/http2/server.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ // TODO: turn off the serve goroutine when idle, so
+ // an idle conn only has the readFrames goroutine active. (which could
+@@ -52,7 +52,7 @@
+ 
+ 	"golang.org/x/net/http/httpguts"
+ 	"golang.org/x/net/http2/hpack"
+-	"golang.org/x/net/internal/httpcommon"
++	"otto/third_party/http2-v0.61.0/internal/httpcommon"
+ )
+ 
+ const (
+--- a/http2/server_api_test.go
++++ b/http2/server_api_test.go
+@@ -19,7 +19,7 @@
+ 	"testing/synctest"
+ 	"time"
+ 
+-	"golang.org/x/net/http2"
++	"otto/third_party/http2-v0.61.0/http2"
+ )
+ 
+ // TestAPIServerMaxConcurrentStreams tests the Server.MaxConcurrentStreams field.
+--- a/http2/server_common_test.go
++++ b/http2/server_common_test.go
+@@ -19,7 +19,7 @@
+ 	"testing/synctest"
+ 	"time"
+ 
+-	. "golang.org/x/net/http2"
++	. "otto/third_party/http2-v0.61.0/http2"
+ 	"golang.org/x/net/http2/hpack"
+ )
+ 
+--- a/http2/server_internal_test.go
++++ b/http2/server_internal_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/server_push_test.go
++++ b/http2/server_push_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2_test
+ 
+@@ -17,7 +17,7 @@
+ 	"testing/synctest"
+ 	"time"
+ 
+-	. "golang.org/x/net/http2"
++	. "otto/third_party/http2-v0.61.0/http2"
+ )
+ 
+ func TestServer_Push_Success(t *testing.T) { synctestTest(t, testServer_Push_Success) }
+--- a/http2/server_test.go
++++ b/http2/server_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2_test
+ 
+@@ -31,7 +31,7 @@
+ 	"testing/synctest"
+ 	"time"
+ 
+-	. "golang.org/x/net/http2"
++	. "otto/third_party/http2-v0.61.0/http2"
+ 	"golang.org/x/net/http2/hpack"
+ )
+ 
+--- a/http2/testcert_test.go
++++ b/http2/testcert_test.go
+@@ -3,7 +3,7 @@
+ import (
+ 	"crypto/tls"
+ 
+-	"golang.org/x/net/internal/testcert"
++	"otto/third_party/http2-v0.61.0/internal/testcert"
+ )
+ 
+ var (
+--- a/http2/transport.go
++++ b/http2/transport.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ // Transport code.
+ 
+@@ -35,7 +35,7 @@
+ 
+ 	"golang.org/x/net/http/httpguts"
+ 	"golang.org/x/net/http2/hpack"
+-	"golang.org/x/net/internal/httpcommon"
++	"otto/third_party/http2-v0.61.0/internal/httpcommon"
+ )
+ 
+ const (
+--- a/http2/transport_api_test.go
++++ b/http2/transport_api_test.go
+@@ -26,7 +26,7 @@
+ 	"testing/synctest"
+ 	"time"
+ 
+-	"golang.org/x/net/http2"
++	"otto/third_party/http2-v0.61.0/http2"
+ )
+ 
+ func synctestTestRoundTrip(t *testing.T, f func(t *testing.T, mode roundTripTestMode)) {
+--- a/http2/transport_configure_test.go
++++ b/http2/transport_configure_test.go
+@@ -11,7 +11,7 @@
+ 	"net/http/httptest"
+ 	"testing"
+ 
+-	. "golang.org/x/net/http2"
++	. "otto/third_party/http2-v0.61.0/http2"
+ )
+ 
+ // TestConfigureTransportEnablesHTTP2 verifies that ConfigureTransport and
+--- a/http2/transport_internal_test.go
++++ b/http2/transport_internal_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/transport_test.go
++++ b/http2/transport_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2_test
+ 
+@@ -37,7 +37,7 @@
+ 	"testing/synctest"
+ 	"time"
+ 
+-	. "golang.org/x/net/http2"
++	. "otto/third_party/http2-v0.61.0/http2"
+ 	"golang.org/x/net/http2/hpack"
+ )
+ 
+--- a/http2/write.go
++++ b/http2/write.go
+@@ -13,7 +13,7 @@
+ 
+ 	"golang.org/x/net/http/httpguts"
+ 	"golang.org/x/net/http2/hpack"
+-	"golang.org/x/net/internal/httpcommon"
++	"otto/third_party/http2-v0.61.0/internal/httpcommon"
+ )
+ 
+ // writeFramer is implemented by any type that is used to write frames.
+--- a/http2/writesched.go
++++ b/http2/writesched.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_priority_rfc7540.go
++++ b/http2/writesched_priority_rfc7540.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_priority_rfc7540_test.go
++++ b/http2/writesched_priority_rfc7540_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_priority_rfc9218.go
++++ b/http2/writesched_priority_rfc9218.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_priority_rfc9218_test.go
++++ b/http2/writesched_priority_rfc9218_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_random.go
++++ b/http2/writesched_random.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_random_test.go
++++ b/http2/writesched_random_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_roundrobin.go
++++ b/http2/writesched_roundrobin.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_roundrobin_test.go
++++ b/http2/writesched_roundrobin_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/http2/writesched_test.go
++++ b/http2/writesched_test.go
+@@ -2,7 +2,7 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-//go:build !(go1.27 && !http2legacy)
++//go:build go1.27
+ 
+ package http2
+ 
+--- a/internal/gate/gate_test.go
++++ b/internal/gate/gate_test.go
+@@ -9,7 +9,7 @@
+ 	"testing"
+ 	"time"
+ 
+-	"golang.org/x/net/internal/gate"
++	"otto/third_party/http2-v0.61.0/internal/gate"
+ )
+ 
+ func TestGateLockAndUnlock(t *testing.T) {

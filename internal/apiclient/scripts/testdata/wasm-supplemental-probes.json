@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "status": "AUTHORED_NOT_RUN_NATIVE_SOURCE_ORACLE_REQUIRED",
+  "original_frozen_53_unchanged": true,
+  "source_only_no_expected_values_fabricated": true,
+  "live_clock_policy": "Only two declared clock probes receive a fresh caller time window; both scripts remove those input variables before returning. No expected/actual output normalization. Native and WASI receive identical inputs within that window.",
+  "cases": [
+    {
+      "id": "date-local-winter",
+      "kind": "pre",
+      "family": "Date/local timezone",
+      "code": "const d=new Date('2026-01-15T12:00:00.000Z');console.log(d.getTimezoneOffset(),d.getHours(),d.toString());",
+      "live_clock_window": false
+    },
+    {
+      "id": "date-local-summer",
+      "kind": "pre",
+      "family": "Date/local timezone",
+      "code": "const d=new Date('2026-07-15T12:00:00.000Z');console.log(d.getTimezoneOffset(),d.getHours(),d.toString());",
+      "live_clock_window": false
+    },
+    {
+      "id": "date-dst-boundaries",
+      "kind": "pre",
+      "family": "Date/local timezone",
+      "code": "console.log(['2026-03-27T00:00:00Z','2026-03-27T02:00:00Z','2026-10-25T00:00:00Z','2026-10-25T02:00:00Z'].map(x=>{const d=new Date(x);return [d.getTimezoneOffset(),d.getHours()]}));",
+      "live_clock_window": false
+    },
+    {
+      "id": "date-negative-and-future-epochs",
+      "kind": "pre",
+      "family": "Date/platform ABI",
+      "code": "console.log(['1965-01-15T12:00:00Z','2045-07-15T12:00:00Z','2345-01-15T12:00:00Z'].map(x=>{const d=new Date(x);return [d.getTime(),d.getTimezoneOffset(),d.toISOString()]}));",
+      "live_clock_window": false
+    },
+    {
+      "id": "date-invalid-error",
+      "kind": "pre",
+      "family": "Date/runtime errors",
+      "code": "console.log(new Date('invalid').toISOString());",
+      "live_clock_window": false
+    },
+    {
+      "id": "date-live-wallclock",
+      "kind": "pre",
+      "family": "Date/WASI host clock",
+      "code": "const n=Date.now();console.log(n>=Number(pm.variables.get('__clock_lower'))&&n<=Number(pm.variables.get('__clock_upper')));pm.variables.unset('__clock_lower');pm.variables.unset('__clock_upper');",
+      "live_clock_window": true
+    },
+    {
+      "id": "temporal-calendar-duration",
+      "kind": "pre",
+      "family": "Temporal actual operations",
+      "code": "const date=Temporal.PlainDate.from('2024-02-29');console.log(date.add({years:1}).toString(),Temporal.Duration.from('P1DT2H').total({unit:'hours'}));",
+      "live_clock_window": false
+    },
+    {
+      "id": "temporal-zoned-seasonal-offsets",
+      "kind": "pre",
+      "family": "Temporal actual timezone data",
+      "code": "console.log([1,7].map(month=>{const z=Temporal.ZonedDateTime.from({timeZone:'Asia/Jerusalem',year:2026,month,day:15,hour:12});return [z.offset,z.toInstant().toString(),z.timeZoneId]}));",
+      "live_clock_window": false
+    },
+    {
+      "id": "temporal-dst-disambiguation",
+      "kind": "pre",
+      "family": "Temporal actual timezone data",
+      "code": "for(const disambiguation of ['earlier','later']){const z=Temporal.ZonedDateTime.from({timeZone:'America/New_York',year:2026,month:11,day:1,hour:1,minute:30},{disambiguation});console.log(z.offset,z.toInstant().toString());}",
+      "live_clock_window": false
+    },
+    {
+      "id": "temporal-noniso-calendar",
+      "kind": "pre",
+      "family": "Temporal actual calendars",
+      "code": "const d=Temporal.PlainDate.from('2024-10-03[u-ca=hebrew]');console.log(d.calendarId,d.year,d.month,d.day,d.add({months:1}).toString());",
+      "live_clock_window": false
+    },
+    {
+      "id": "temporal-invalid-zone-error",
+      "kind": "pre",
+      "family": "Temporal/runtime errors",
+      "code": "console.log(Temporal.ZonedDateTime.from({timeZone:'Otto/Not_A_Zone',year:2026,month:1,day:1}).toString());",
+      "live_clock_window": false
+    },
+    {
+      "id": "temporal-live-clock",
+      "kind": "pre",
+      "family": "Temporal/WASI host clock",
+      "code": "const n=Temporal.Now.instant().epochNanoseconds;console.log(n>=BigInt(pm.variables.get('__clock_lower'))*1000000n&&n<=BigInt(pm.variables.get('__clock_upper'))*1000000n);console.log(Temporal.Now.zonedDateTimeISO('Asia/Jerusalem').timeZoneId);pm.variables.unset('__clock_lower');pm.variables.unset('__clock_upper');",
+      "live_clock_window": true
+    },
+    {
+      "id": "promises-must-not-drain-hostile-jobs",
+      "kind": "pre",
+      "family": "Promise/job queue",
+      "code": "Promise.resolve().then(()=>{while(true){}});console.log('sync outcome before any job');",
+      "live_clock_window": false
+    },
+    {
+      "id": "async-rejection-remains-pending",
+      "kind": "pre",
+      "family": "Promise/job queue",
+      "code": "(async()=>{await 1;throw new Error('must remain pending')})();console.log('sync');",
+      "live_clock_window": false
+    },
+    {
+      "id": "dynamic-import-remains-pending",
+      "kind": "pre",
+      "family": "Promise/module loader",
+      "code": "const p=import('./missing-owned-module.mjs');p.catch(()=>pm.variables.set('late','wrong'));console.log(p instanceof Promise);",
+      "live_clock_window": false
+    },
+    {
+      "id": "atomics-sync-wait-policy",
+      "kind": "pre",
+      "family": "Atomics/source blocking policy",
+      "code": "console.log(Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,1));",
+      "live_clock_window": false
+    },
+    {
+      "id": "atomics-async-zero-timeout",
+      "kind": "pre",
+      "family": "Atomics/source blocking policy",
+      "code": "const r=Atomics.waitAsync(new Int32Array(new SharedArrayBuffer(4)),0,0,0);console.log(r.async,r.value);",
+      "live_clock_window": false
+    },
+    {
+      "id": "utf16-json-pairs-and-unpaired",
+      "kind": "pre",
+      "family": "JSON/UTF16",
+      "code": "for(const s of ['\"\\\\uD800\"','\"\\\\uDC58\"','\"\\\\uD835\\\\uDC9E\"']){try{const x=JSON.parse(s);console.log(x.length,[...x].map(c=>c.codePointAt(0)));}catch(e){console.log(e.name,e.message)}}",
+      "live_clock_window": false
+    },
+    {
+      "id": "utf16-string-result-conversion",
+      "kind": "pre",
+      "family": "JSON/UTF16 result coercion",
+      "code": "JSON.stringify=()=>String.fromCharCode(0xDC58,0xD83C,0x0015);",
+      "live_clock_window": false
+    },
+    {
+      "id": "json-nested-invalid-position",
+      "kind": "pre",
+      "family": "JSON/runtime errors",
+      "code": "JSON.parse('{\\n \"a\": [1,2,]\\n}');",
+      "live_clock_window": false
+    },
+    {
+      "id": "same-frame-loop-budget",
+      "kind": "pre",
+      "family": "VM/per-frame loop counter",
+      "code": "for(let i=0;i<600001;i++){}for(let j=0;j<600001;j++){}console.log('must not reach');",
+      "live_clock_window": false
+    },
+    {
+      "id": "different-frame-loop-budget",
+      "kind": "pre",
+      "family": "VM/per-frame loop counter",
+      "code": "function f(){for(let i=0;i<600001;i++){}return 'done'}console.log(f(),f());",
+      "live_clock_window": false
+    },
+    {
+      "id": "eval-loop-budget",
+      "kind": "pre",
+      "family": "VM/eval generated code",
+      "code": "eval('for(let i=0;i<1000001;i++){}');",
+      "live_clock_window": false
+    },
+    {
+      "id": "function-loop-budget",
+      "kind": "pre",
+      "family": "VM/Function generated code",
+      "code": "Function('for(let i=0;i<1000001;i++){}')();",
+      "live_clock_window": false
+    },
+    {
+      "id": "recursion-boundary",
+      "kind": "pre",
+      "family": "VM/recursion counter and errors",
+      "code": "function f(n){return n?f(n-1):'done'}console.log(f(512));",
+      "live_clock_window": false
+    },
+    {
+      "id": "math-random-real-source",
+      "kind": "pre",
+      "family": "WASI entropy/Math.random",
+      "code": "const a=Array.from({length:32},()=>Math.random());console.log(a.every(x=>Number.isFinite(x)&&x>=0&&x<1),new Set(a).size>1);",
+      "live_clock_window": false
+    },
+    {
+      "id": "native-globals-and-host-api-absence",
+      "kind": "pre",
+      "family": "Actual source globals",
+      "code": "console.log(typeof Temporal,typeof Intl,typeof process,typeof require,typeof fetch,typeof setTimeout,typeof pm.sendRequest);",
+      "live_clock_window": false
+    },
+    {
+      "id": "bigint-and-cycle-errors",
+      "kind": "pre",
+      "family": "Runtime general errors",
+      "code": "for(const f of [()=>JSON.stringify(1n),()=>{const x={};x.self=x;return JSON.stringify(x)}]){try{f()}catch(e){console.log(e.name,e.message)}}",
+      "live_clock_window": false
+    }
+  ]
+}

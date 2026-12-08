@@ -1,0 +1,85 @@
+--- upstream-v0.74.0/client.go
++++ otto/client.go
+@@ -331,16 +331,20 @@
+ 
+ // Options for Client. Zero value is valid.
+ type Options struct {
+-	Logger           *zap.Logger      // defaults to Nop.
+-	Address          string           // 127.0.0.1:9000
+-	Database         string           // "default"
+-	User             string           // "default"
+-	Password         string           // blank string by default
+-	QuotaKey         string           // blank string by default
+-	Compression      Compression      // disabled by default
+-	CompressionLevel CompressionLevel // compression algorithm specific default
+-	ClientName       string           // blank string by default
+-	Settings         []Setting        // none by default
++	Logger   *zap.Logger // defaults to Nop.
++	Address  string      // 127.0.0.1:9000
++	Database string      // "default"
++	// PreserveEmptyDatabase bypasses the empty-string default when true.
++	PreserveEmptyDatabase bool
++	// PreserveEmptyUser bypasses the empty-string default when true.
++	PreserveEmptyUser bool
++	User              string           // "default"
++	Password          string           // blank string by default
++	QuotaKey          string           // blank string by default
++	Compression       Compression      // disabled by default
++	CompressionLevel  CompressionLevel // compression algorithm specific default
++	ClientName        string           // blank string by default
++	Settings          []Setting        // none by default
+ 
+ 	// ReadTimeout is a timeout for reading a single packet from the server.
+ 	//
+@@ -390,10 +394,10 @@
+ 	if o.HandshakeTimeout == 0 {
+ 		o.HandshakeTimeout = DefaultHandshakeTimeout
+ 	}
+-	if o.Database == "" {
++	if o.Database == "" && !o.PreserveEmptyDatabase {
+ 		o.Database = DefaultDatabase
+ 	}
+-	if o.User == "" {
++	if o.User == "" && !o.PreserveEmptyUser {
+ 		o.User = DefaultUser
+ 	}
+ 	if o.Logger == nil {
+--- upstream-v0.74.0/query.go
++++ otto/query.go
+@@ -159,6 +159,10 @@
+ 
+ 	// Result columns for SELECT operations.
+ 	Result proto.Result
++	// AuxiliaryResult, when nonnil, consumes Totals and Extremes blocks
++	// independently of Result and OnResult. Nil preserves upstream behavior.
++	// Otto uses this for source-compatible auxiliary-packet discard.
++	AuxiliaryResult proto.Result
+ 	// OnResult is called when Result is filled with result block.
+ 	//
+ 	// Optional, but query will fail of more than one block is received
+@@ -765,12 +769,19 @@
+ 				return errors.Wrap(err, "packet")
+ 			}
+ 			switch code {
+-			case proto.ServerCodeData, proto.ServerCodeTotals:
+-				if err := c.decodeBlock(ctx, decodeOptions{
+-					Handler:      onResult,
+-					Result:       q.Result,
+-					Compressible: code.Compressible(),
+-				}); err != nil {
++			case proto.ServerCodeData, proto.ServerCodeTotals, proto.ServerCodeExtremes:
++				if code == proto.ServerCodeExtremes && q.AuxiliaryResult == nil {
++					if err := c.handlePacket(ctx, code, q); err != nil {
++						return errors.Wrap(err, "handle packet")
++					}
++					continue
++				}
++				result, handler := q.Result, onResult
++				if code != proto.ServerCodeData && q.AuxiliaryResult != nil {
++					result = q.AuxiliaryResult
++					handler = func(context.Context, proto.Block) error { return nil }
++				}
++				if err := c.decodeBlock(ctx, decodeOptions{Handler: handler, Result: result, Compressible: code.Compressible()}); err != nil {
+ 					return errors.Wrap(err, "decode block")
+ 				}
+ 			case proto.ServerCodeEndOfStream:

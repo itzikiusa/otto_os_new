@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Actual room provider fixture</title><body>Owned room command fixture<script>
+window.roomFirstScriptBridge = typeof window.__OTTO_NATIVE__ === 'object';
+window.__OTTO_NATIVE__.context().then(async context => {
+  window.roomNativeContext = context;
+  if (context.label.startsWith('host-room-')) {
+    try { window.roomCredential = await window.__OTTO_NATIVE__.invoke('get_host_room_context'); }
+    catch (error) { window.roomContextError = String(error); }
+  }
+}).catch(error => { window.roomContextError = String(error); });
+</script>

@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "purpose": "current driver/host evidence index; older ledgers are immutable historical scoped checkpoints, not current unsupported-kind lists",
+  "immutable_source_manifest": "docs/parity/workflows-source.json",
+  "immutable_source_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "counts": {
+    "source_catalog_kinds": 26,
+    "concrete_driver_paths": 25,
+    "explicitly_unsupported": 1,
+    "whole_workflow_family_certified": false,
+    "source_labeled_scaffold_engine": 1,
+    "real_game_engine_certified": false
+  },
+  "nodes": [
+    {
+      "kind": "manual_trigger",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/nodes-coverage.json"
+    },
+    {
+      "kind": "agent_prompt",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/agent-context-coverage.json"
+    },
+    {
+      "kind": "prepare_context",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/agent-context-coverage.json"
+    },
+    {
+      "kind": "http_request",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/http-node-coverage.json"
+    },
+    {
+      "kind": "transform",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/nodes-coverage.json"
+    },
+    {
+      "kind": "delay",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/nodes-coverage.json"
+    },
+    {
+      "kind": "log",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/nodes-coverage.json"
+    },
+    {
+      "kind": "game_engine",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "exact source explicitly labeled scaffold artifact",
+      "qualification": "not a real game engine or independent certifier",
+      "evidence_ledger": "internal/workflows/testdata/game-verifier-coverage.json"
+    },
+    {
+      "kind": "verifier",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual source private-file verifier branch plus explicitly labeled source scaffold fallback",
+      "qualification": "not a real game engine or independent certifier",
+      "evidence_ledger": "internal/workflows/testdata/game-verifier-coverage.json"
+    },
+    {
+      "kind": "db_query",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/db-node-coverage.json"
+    },
+    {
+      "kind": "broker_peek",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/broker-node-coverage.json"
+    },
+    {
+      "kind": "channel_notify",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/channel-node-coverage.json"
+    },
+    {
+      "kind": "budget_gate",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/nodes-coverage.json"
+    },
+    {
+      "kind": "human_approval",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/nodes-coverage.json"
+    },
+    {
+      "kind": "condition",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/nodes-coverage.json"
+    },
+    {
+      "kind": "loop",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/nodes-coverage.json"
+    },
+    {
+      "kind": "swarm_task",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete repository queue driver implemented; root actual shared Swarm binding pending",
+      "evidence_ledger": "internal/workflows/testdata/swarm-node-coverage.json"
+    },
+    {
+      "kind": "product_analyze",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; actual managed turn/root Product binding gate pending",
+      "evidence_ledger": "internal/workflows/testdata/product-node-coverage.json"
+    },
+    {
+      "kind": "product_rewrite",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; actual managed turn/root Product binding gate pending",
+      "evidence_ledger": "internal/workflows/testdata/product-node-coverage.json"
+    },
+    {
+      "kind": "product_plan",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; actual managed turn/root Product binding gate pending",
+      "evidence_ledger": "internal/workflows/testdata/product-node-coverage.json"
+    },
+    {
+      "kind": "product_publish",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "explicit unsupported error; no successful placeholder",
+      "prerequisite": "Product actual runtime owner in progress"
+    },
+    {
+      "kind": "canvas",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/canvas-node-coverage.json"
+    },
+    {
+      "kind": "review_run",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/review-node-coverage.json",
+      "qualification": "actual empty driver/managed pipeline/child ownership selected cases; corrected normal transfer actual gate and goals/mounted binding pending"
+    },
+    {
+      "kind": "git_pr",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/git-coverage.json"
+    },
+    {
+      "kind": "api_run",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/api-node-coverage.json"
+    },
+    {
+      "kind": "self_improve",
+      "source_case_assertion_certification": "pending full mapping; see immutable source manifest",
+      "driver": "actual concrete driver path implemented; required missing host fails explicitly",
+      "evidence_ledger": "internal/workflows/testdata/improve-node-coverage.json"
+    }
+  ],
+  "runtime_boundaries": {
+    "schedule_event": "actual explicit-start TriggerRuntime/private SQLite+bus+clock+atomic admission; automatic copied-state startup and recovery gates remain coordinator-owned",
+    "chat": "actual ChannelWorkflowTrigger start/control with private SQLite/authority/cancellation gates; root actual bridge pointer binding pending",
+    "progress_delivery": "actual source pump/final sender + generic top-level/loop driver privately verified; root shared Delivery/Proof mount and richer node posts pending",
+    "http": "31 source-bound workflow handler paths; generator pending actual orchestrator host. Scheduled conversion is a real Automation-owned route (scheduled_http_convert.go): actual Store.Create and task update with rollback Delete on failure; do not duplicate it here. Automation application mount remains coordinator-owned.",
+    "recovery": "source utility recovery/authority/checkpoint machinery exists; wider node/provider/private-native recovery and app startup certification remain pending"
+  },
+  "resource_scope": "private leaf/mounted fixture evidence only, not whole-app performance/resource proof"
+}

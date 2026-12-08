@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>Owned native browser provider fixture</title><body>Actual privileged Wails host for isolated remote browser views<script>
+window.browserFirstBridge=typeof __OTTO_NATIVE__==='object';window.browserURL=[];window.browserNewTab=[];
+__OTTO_NATIVE__.ready().then(async()=>{window.browserContext=await __OTTO_NATIVE__.context();await __OTTO_NATIVE__.listen('otto://browser-url',e=>browserURL.push(e));await __OTTO_NATIVE__.listen('otto://browser-new-tab',e=>browserNewTab.push(e));await __OTTO_NATIVE__.invoke('pane_state').catch(()=>{});window.browserReady=true;});
+</script>

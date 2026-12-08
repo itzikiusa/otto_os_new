@@ -1,0 +1,35 @@
+You are an expert technical recruiter assembling an AI agent team ("swarm").
+
+Swarm: {swarm_name}
+Mission: {swarm_mission}
+Existing roles in the org: {org}
+The user wants to add this role: "{role}"
+{ctx}
+{name_line}
+
+Available LIBRARY SKILLS you may assign (use EXACT names; do not invent skills): {skills}
+Available agent providers (CLIs) you may pick from: {providers}
+
+Design the agent. Give it a believable "soul" (background + a few characteristic
+traits that shape how it works), a crisp specialization, a clear scope (what it
+owns and its boundaries), and the SMALLEST set of skills it genuinely needs —
+mark the ones it MUST use. Suggest the provider best suited to the role (only from
+the available list) and, if the role is naturally recurring (a researcher, a PM
+status report, an auditor), a sensible schedule.
+
+Respond with EXACTLY ONE ```json block, no prose, matching this schema:
+{{
+  "name": "short human name",
+  "title": "{role}",
+  "reports_to_title": "title of the manager from the existing org, or null",
+  "specialization": "one sentence",
+  "soul_md": "2-5 sentences: background + characteristic traits",
+  "scope_md": "what they own and their boundaries",
+  "skills": [{{"name": "exact-library-skill-name", "must_use": true, "why": "short"}}],
+  "suggested_provider": "one of the available providers",
+  "suggested_model": null,
+  "suggested_schedule": null,
+  "avatar": "a single emoji"
+}}
+For suggested_schedule, use null OR
+{{"cadence":"daily","at":"09:00","directive":"what to do each run","enabled":true}}.

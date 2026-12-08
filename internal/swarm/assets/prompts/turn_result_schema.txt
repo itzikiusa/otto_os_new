@@ -1,0 +1,9 @@
+{
+  "status": "done | blocked | needs_review | in_progress",
+  "summary": "one or two sentences on what you did",
+  "artifacts": [{"type": "file|pr|doc|url", "path": "abs path or null", "url": "url or null", "label": "short"}],
+  "handoffs": [{"to_role": "a teammate's title", "brief": "what they should do"}],
+  "reviews_requested": [{"of": "artifact label/path", "reviewer_role": "a teammate's title"}],
+  "subtasks": [{"title": "...", "description": "...", "assignee_role": "title or null", "priority": "low|medium|high", "depends_on_titles": []}],
+  "concerns": [{"severity": "low|medium|high", "text": "if the plan/timeline looks wrong"}]
+}

@@ -1,0 +1,29 @@
+{
+  "source": "crates/otto-server/src/workflow_engine/nodes/swarm_task.rs",
+  "sha256": "1f7797af0656f731367e2bcdda3ab37d622ae93b8d698f62b4f565cf3c1c9bb0",
+  "status": "actual repository driver and mounted shared-repository queue verified; no automatic Swarm activation/session launch",
+  "source_contract": "project belongs to requested swarm; task workspace comes from actual project, no added current-workspace restriction; source create does not publish event/start producer",
+  "pending": [
+    "full immutable source assertion mapping",
+    "complete Swarm runtime/application certification remains separate from Workflow queue node"
+  ],
+  "gate": {
+    "race_seconds": 2.414,
+    "red": "undefined ServiceOptions.Swarm/executeSwarmTask",
+    "scope": "actual migrated SQLite Swarm+Project+Task; full source fields and source project workspace, value substitution incl uint64, missing project/wrong swarm/required fields, selected Store fence; no producer activated"
+  },
+  "mounted_gate": {
+    "overlay_command": "GOMAXPROCS=2 dev/go test -p 2 -race -overlay /var/folders/6p/t4qb4qmd2jj3gvd85w0shhmc0000gn/T/otto-workflow-swarm-mounted-8f0oscw9/overlay.json ./internal/daemon ./internal/workflows -run '^(TestIntegratedWorkflowsMountedEightKindsAndHumanApproval|TestIntegratedWorkflowSwarmTaskUsesActualSharedQueueWithoutLaunch|TestWorkflowSwarmNilHostRemainsExplicitlyUnsupported)$' -count=1",
+    "overlay_daemon_seconds": 2.516,
+    "overlay_workflows_seconds": 1.979,
+    "exit": 0,
+    "scope": "actual mounted selected Swarm repository, cross-workspace project authority, exact task fields/defaults/substitution incluint64; exactly1 task; no runs/agents/new sessions/activation; genuine missing-project error preserves run/node failure checks; nil-host explicit unsupported remains in leaf",
+    "root_previous_red": "reports/local/root-current-fixture-clones-full-race.jsonl; stale unsupported expectation after actual repository was lent"
+  },
+  "promoted_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/daemon ./internal/workflows -run '^(TestIntegratedWorkflowsMountedEightKindsAndHumanApproval|TestIntegratedWorkflowSwarmTaskUsesActualSharedQueueWithoutLaunch|TestWorkflowSwarmNilHostRemainsExplicitlyUnsupported)$' -count=1",
+    "daemon_seconds": 2.475,
+    "workflows_seconds": 1.928,
+    "exit": 0
+  }
+}

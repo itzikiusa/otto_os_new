@@ -1,0 +1,3667 @@
+{
+  "reference": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Skills Eval/Lab/Review full source inventory; mapped-private means named source assertions exercised with owned private dependencies, not actual provider/process proof; pending entries remain explicit.",
+  "files": [
+    {
+      "source": "crates/otto-state/src/skill_reviews.rs",
+      "sha256": "9fe8b4e1c4a39bf43670033619f343214b398c68ea49d605d0f73eb4f4fc245c",
+      "cases": [
+        {
+          "name": "recovery_terminalizes_orphan_review_and_fixer_without_losing_results",
+          "line": 321,
+          "status": "mapped-private",
+          "go_test": "TestSourceRecoveryTerminalizesOrphanReviewAndFixerWithoutLosingResults",
+          "implementation": "internal/skillrepo/reviews.go",
+          "source_case_sha256": "f358332e960ffbd2678096a20ffa9ebceda0444b70e1f749086316b278d0f710",
+          "source_assertions": [
+            {
+              "line": 346,
+              "end_line": 346,
+              "expression": "assert_eq!(repo.fail_running().await.unwrap(), 2)",
+              "sha256": "6ced6a387f3258ef942fa681d6480e67296adf921d4db70290728b63e6b2a315"
+            },
+            {
+              "line": 348,
+              "end_line": 348,
+              "expression": "assert_eq!(recovered.status, \"error\")",
+              "sha256": "4e1e449826b9114efa55b0fc6c845d717dc53056bad12df21439a7d8f1a6a03f"
+            },
+            {
+              "line": 349,
+              "end_line": 349,
+              "expression": "assert_eq!(recovered.agents[0].status, \"error\")",
+              "sha256": "7d344ce0030ad50e9ff2a45a9cc4c5bfbb1bd79b7dee459512b5d04b8651ab64"
+            },
+            {
+              "line": 350,
+              "end_line": 353,
+              "expression": "assert_eq!(\n            recovered.agents[0].session_id.as_deref(),\n            Some(\"old-session\")\n        )",
+              "sha256": "af9b8950b6afbe5a9525548ead2fb8fe40bccf5b6b40ecc1ba26ee35193d6048"
+            },
+            {
+              "line": 354,
+              "end_line": 354,
+              "expression": "assert!(recovered.error.unwrap().contains(\"restart\"))",
+              "sha256": "e45353befba305a623727a329280e6b4929452d31877b42af351b178a692c1a5"
+            },
+            {
+              "line": 356,
+              "end_line": 356,
+              "expression": "assert_eq!(finished.status, \"done\")",
+              "sha256": "40e9d9a50481e0c5e6546c17097d7071c80bd7371a3fefb4182957b430566224"
+            },
+            {
+              "line": 357,
+              "end_line": 357,
+              "expression": "assert_eq!(finished.fix_agent.unwrap().status, \"error\")",
+              "sha256": "8635ace3465eb8cb54c87559bd2370641a4bf8ec394ae717103ff6e1c38cf42e"
+            },
+            {
+              "line": 358,
+              "end_line": 358,
+              "expression": "assert!(repo.claim_fix(&done.id, &agent).await.unwrap())",
+              "sha256": "97f3bf62fa713df7dbbb78bc89564a1f9ffda049901931108973c773dba296e3"
+            }
+          ]
+        },
+        {
+          "name": "fixer_admission_is_atomic_and_rejects_cancelled_or_missing_reviews",
+          "line": 361,
+          "status": "mapped-private",
+          "go_test": "TestSourceFixerAdmissionIsAtomicAndRejectsCancelledOrMissingReviews",
+          "implementation": "internal/skillrepo/reviews.go",
+          "source_case_sha256": "75757dbad7746caf8c6ef2a4ec973ce3316ae6a4aad4a28ff43611bacc790865",
+          "source_assertions": [
+            {
+              "line": 377,
+              "end_line": 380,
+              "expression": "assert!(\n            !repo.claim_fix(&rev.id, &pending).await.unwrap(),\n            \"running review cannot admit a fixer\"\n        )",
+              "sha256": "b1e88c6106c3e9f0163134f24a62296fd133877f26cf7dcab3d8db2eb3de4768"
+            },
+            {
+              "line": 386,
+              "end_line": 386,
+              "expression": "assert_eq!(usize::from(a.unwrap()) + usize::from(b.unwrap()), 1)",
+              "sha256": "b971edfea3349613796a35ba0b50fdf03aa5f6324d9d9983d9e8ad757112577e"
+            },
+            {
+              "line": 390,
+              "end_line": 393,
+              "expression": "assert!(\n            repo.claim_fix(&rev.id, &pending).await.unwrap(),\n            \"completed fixer may be retried\"\n        )",
+              "sha256": "d56c25d3cf5931a703f4155456f9f58d58f2e1e051c15703a1f238abebf08a64"
+            },
+            {
+              "line": 396,
+              "end_line": 396,
+              "expression": "assert!(!repo.claim_fix(&rev.id, &pending).await.unwrap())",
+              "sha256": "d0ed565f7b2e584d65fa9a0d7a9bff7be06ac84151a2135a607056e41840e2bd"
+            },
+            {
+              "line": 398,
+              "end_line": 398,
+              "expression": "assert!(!repo.claim_fix(&rev.id, &pending).await.unwrap())",
+              "sha256": "d0ed565f7b2e584d65fa9a0d7a9bff7be06ac84151a2135a607056e41840e2bd"
+            }
+          ]
+        },
+        {
+          "name": "retry_admission_invalidates_summary_and_excludes_apply_until_publication",
+          "line": 401,
+          "status": "mapped-private",
+          "go_test": "TestSourceRetryAdmissionInvalidatesSummaryAndExcludesApplyUntilPublication",
+          "implementation": "internal/skillrepo/reviews.go",
+          "source_case_sha256": "f2501727cf90dbdd914d26e13ec291af56f132c6c78b33729d805474e920ec4d",
+          "source_assertions": [
+            {
+              "line": 433,
+              "end_line": 433,
+              "expression": "assert_eq!(usize::from(a.unwrap()) + usize::from(b.unwrap()), 1)",
+              "sha256": "b971edfea3349613796a35ba0b50fdf03aa5f6324d9d9983d9e8ad757112577e"
+            },
+            {
+              "line": 435,
+              "end_line": 435,
+              "expression": "assert_eq!(claimed.status, \"running\")",
+              "sha256": "186a04f567912bebff70dea35e1fa24eedbb66f0369e42cb2d84417e4a2e33c6"
+            },
+            {
+              "line": 436,
+              "end_line": 436,
+              "expression": "assert!(claimed.summary.is_none())",
+              "sha256": "1b3d32e9ec5d087764470fc12cf1e8374b077034f631eb7dad11fe82fef7e06a"
+            },
+            {
+              "line": 437,
+              "end_line": 437,
+              "expression": "assert!(!repo.claim_fix(&review.id, &pending).await.unwrap())",
+              "sha256": "c706414025c659d0af6f3de8fea865b81e562a94ed78a8c38423860fe0ba2cfc"
+            },
+            {
+              "line": 439,
+              "end_line": 439,
+              "expression": "assert!(repo.claim_fix(&review.id, &pending).await.unwrap())",
+              "sha256": "78850f45f2e0866ac56b4219a08877a6c785e82023a7d3f15d3b3328e617e4d6"
+            },
+            {
+              "line": 440,
+              "end_line": 440,
+              "expression": "assert!(!repo.claim_retry(&review.id, 0, &pending).await.unwrap())",
+              "sha256": "9df3ce08f0033414b854a7510b4d78f8dee28b4025b31d3544c9caafefc74bc6"
+            },
+            {
+              "line": 445,
+              "end_line": 445,
+              "expression": "assert_eq!(repo.get(&review.id).await.unwrap().status, \"cancelled\")",
+              "sha256": "604db020a5589de6bad74dddb3fb9a2ffe7af3913268baa8a3966b40275cad1a"
+            },
+            {
+              "line": 446,
+              "end_line": 446,
+              "expression": "assert!(!repo.claim_retry(&review.id, 0, &pending).await.unwrap())",
+              "sha256": "9df3ce08f0033414b854a7510b4d78f8dee28b4025b31d3544c9caafefc74bc6"
+            }
+          ]
+        },
+        {
+          "name": "stale_apply_snapshot_cannot_claim_after_retry_publishes_new_summary",
+          "line": 449,
+          "status": "mapped-private",
+          "go_test": "TestSourceStaleApplySnapshotCannotClaimAfterRetryPublishesNewSummary",
+          "implementation": "internal/skillrepo/reviews.go",
+          "source_case_sha256": "3bde23c3c38b0eb34ab5bd5f3f0bb001b86f118cad2ed96a23240c04ad90bfb5",
+          "source_assertions": [
+            {
+              "line": 478,
+              "end_line": 478,
+              "expression": "assert!(repo.claim_retry(&review.id, 0, &pending).await.unwrap())",
+              "sha256": "3b3bcd9b28c3cd30285d69c03317e3ef880d879263585f3a04f1eec31533c012"
+            },
+            {
+              "line": 482,
+              "end_line": 485,
+              "expression": "assert!(!repo\n            .claim_fix_snapshot(&apply_snapshot, &pending)\n            .await\n            .unwrap())",
+              "sha256": "a94d190f348d2ee6c3597c2d1c52b6b60cbd9360ac8a3dc5977f22786baa84b5"
+            },
+            {
+              "line": 487,
+              "end_line": 490,
+              "expression": "assert!(\n            current.fix_agent.is_none(),\n            \"stale admission must not leave a pending fixer\"\n        )",
+              "sha256": "ff7fecbe2f61dfc8a81249757a4ed0b63d6a8c016cd693d1a417df2ea4b74c5e"
+            },
+            {
+              "line": 491,
+              "end_line": 494,
+              "expression": "assert_eq!(\n            current.summary.as_ref().unwrap().patch_plan,\n            vec![\"new instruction\"]\n        )",
+              "sha256": "1d0a0730bb2a24bf17ba285f53bfbab9b5e529d240f4c8d4ee5ff05d13e1019e"
+            },
+            {
+              "line": 495,
+              "end_line": 495,
+              "expression": "assert!(repo.claim_fix_snapshot(&current, &pending).await.unwrap())",
+              "sha256": "7138f92bf83b289dad3b3a20fcd064b173b51b41cba9f2cf225a3672a49e3b28"
+            }
+          ]
+        },
+        {
+          "name": "round_trip_static_agents_summary",
+          "line": 498,
+          "status": "mapped-private",
+          "go_test": "TestSourceRoundTripStaticAgentsSummary",
+          "implementation": "internal/skillrepo/reviews.go",
+          "source_case_sha256": "aa27a1ec57c8713c33f7afb712d8c1424956338a5e9a0e6d7d93f40e5f22daaf",
+          "source_assertions": [
+            {
+              "line": 513,
+              "end_line": 513,
+              "expression": "assert_eq!(rev.status, \"running\")",
+              "sha256": "3e2e1c876b78408acd4f7360bbb0ce599b9303a988a54bef79ff55c52d941d22"
+            },
+            {
+              "line": 514,
+              "end_line": 514,
+              "expression": "assert_eq!(rev.skill_source, \"bundled\")",
+              "sha256": "6cbe7f6749f50554df00f4a1ef2d4d06a20882f8bd4f2365d5038352b240f714"
+            },
+            {
+              "line": 515,
+              "end_line": 515,
+              "expression": "assert_eq!(rev.instructions, \"focus on trigger precision\")",
+              "sha256": "b91af57dc2514f30d3f0693f77b525c19a8c0768dd84465564e081b545fb6c7b"
+            },
+            {
+              "line": 516,
+              "end_line": 516,
+              "expression": "assert!(rev.fix_agent.is_none())",
+              "sha256": "d049d308da290834b3d6903eab203da226a24677a2ae9081def02513e9cb9552"
+            },
+            {
+              "line": 588,
+              "end_line": 588,
+              "expression": "assert_eq!(got.status, \"done\")",
+              "sha256": "1f389387ec06f65243b97867710c1eb0c78feb015b3fdd67f5f353f482e89fb6"
+            },
+            {
+              "line": 589,
+              "end_line": 589,
+              "expression": "assert_eq!(got.instructions, \"focus on trigger precision\")",
+              "sha256": "b23932207149d6dd7897fcd6fdff93184e6fd4c25bd09c59f02a49c9a8083f64"
+            },
+            {
+              "line": 591,
+              "end_line": 591,
+              "expression": "assert_eq!(fx.status, \"running\")",
+              "sha256": "0c0b320f71b8e7540dc628d119291cda6b70c01d427ca5bfb711a11c7d0e4e8f"
+            },
+            {
+              "line": 592,
+              "end_line": 592,
+              "expression": "assert_eq!(fx.session_id.as_deref(), Some(\"sess-fix\"))",
+              "sha256": "88f79e5385672aae704b4a7a2f953073dae74b18c9241d284da57908f6a20cd8"
+            },
+            {
+              "line": 593,
+              "end_line": 593,
+              "expression": "assert_eq!(got.agents.len(), 2)",
+              "sha256": "eb811d9c9b3cd34f86f3b64fbb5ca816fe647c430957063148952bf24a1dc0aa"
+            },
+            {
+              "line": 594,
+              "end_line": 594,
+              "expression": "assert_eq!(got.agents[0].status, \"done\")",
+              "sha256": "fbcdf452e8a5d138baa0b520b9200d3aa2df8be1ef1a86c6fbf4b9fd201e7584"
+            },
+            {
+              "line": 595,
+              "end_line": 595,
+              "expression": "assert_eq!(got.agents[0].session_id.as_deref(), Some(\"sess-1\"))",
+              "sha256": "6cc5a5efe03e2a857cf6ae8521ef65223bd51f272ae2d6e73c50a29cd5d3b285"
+            },
+            {
+              "line": 596,
+              "end_line": 596,
+              "expression": "assert_eq!(got.agents[0].findings.len(), 1)",
+              "sha256": "834575eead761423d6426f8277643ef1b357ed1b34993deeb269fec142f9707d"
+            },
+            {
+              "line": 597,
+              "end_line": 597,
+              "expression": "assert_eq!(got.agents[1].status, \"pending\")",
+              "sha256": "9a1ef9063c5c8bde49e7b30c5145167260718a0bfa5f4309a22cb214e1a657eb"
+            },
+            {
+              "line": 598,
+              "end_line": 598,
+              "expression": "assert_eq!(got.static_report.unwrap().verdict, \"Ready with fixes\")",
+              "sha256": "6e78e874f9475421db9663c9bb168e3ede77f4bcfedf4c7a4d759dca9976da99"
+            },
+            {
+              "line": 599,
+              "end_line": 602,
+              "expression": "assert_eq!(\n            got.summary.unwrap().patch_plan,\n            vec![\"add examples\".to_string()]\n        )",
+              "sha256": "2e07e962a30149392ba8c674c728971ad13bbd868e9bd10e92a583488a6effe9"
+            },
+            {
+              "line": 605,
+              "end_line": 605,
+              "expression": "assert_eq!(list.len(), 1)",
+              "sha256": "ca2e5df265556cadbe06ad592503fb2a69c77dc15e7fb42ee155fbb876554cfb"
+            },
+            {
+              "line": 608,
+              "end_line": 608,
+              "expression": "assert!(repo.get(&rev.id).await.is_err())",
+              "sha256": "a98d0c70c2d9edc54efd168d1d431898f4cddf9601685776b9eb171066429081"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/skill_evals.rs",
+      "sha256": "57aef1a719bc080d77b182c0fa6b9858df1e6fc871a9679aa8ccaac2dc5df261",
+      "cases": [
+        {
+          "name": "cancel_never_overwrites_a_settled_eval",
+          "line": 839,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillEvals/cancel_never_overwrites_a_settled_eval",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/evals_source_test.go",
+          "source_case_sha256": "8dc7dc88802b20e5b2ab1b4aa0000c722d3909fa9c893a8c3ba9ad26b9605e3b",
+          "source_assertions": [
+            {
+              "line": 856,
+              "end_line": 856,
+              "expression": "assert!(!repo.cancel_running(&eval.id, \"stop\").await.unwrap())",
+              "sha256": "2d8dfcff72cf9e504ca870e832309c15908f7770b26162dcf7837173d62c6203"
+            },
+            {
+              "line": 857,
+              "end_line": 860,
+              "expression": "assert_eq!(\n            repo.get_eval(&eval.id).await.unwrap().status,\n            SkillEvalStatus::Done\n        )",
+              "sha256": "17551592ccd53b423755ec10697a31ff9a5310806012aec9b1953a43f606bca8"
+            },
+            {
+              "line": 864,
+              "end_line": 864,
+              "expression": "assert!(repo.cancel_running(&eval.id, \"stop\").await.unwrap())",
+              "sha256": "6ac5b900404e5966c86e16e76e2971a03aa82db1f07dc82a2dbeebfc12a1b1a0"
+            },
+            {
+              "line": 865,
+              "end_line": 868,
+              "expression": "assert_eq!(\n            repo.get_eval(&eval.id).await.unwrap().status,\n            SkillEvalStatus::Cancelled\n        )",
+              "sha256": "f7b2a5901d37726f001a5e37b1b4a2d365f3bde0d71fb7c18217649a669687f9"
+            }
+          ]
+        },
+        {
+          "name": "score_publication_and_rating_admission_roll_back_on_headline_failure",
+          "line": 871,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillEvals/score_publication_and_rating_admission_roll_back_on_headline_failure",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/evals_source_test.go",
+          "source_case_sha256": "9614e291a5cc6a5f52a854446c8dcde469f5e7657e6142987141e5836948ae53",
+          "source_assertions": [
+            {
+              "line": 906,
+              "end_line": 916,
+              "expression": "assert!(repo\n            .publish_iter_scoring(\n                &eval.id,\n                &iter.id,\n                &new,\n                \"new-pack\",\n                Some(20.0),\n                \"replacement\"\n            )\n            .await\n            .is_err())",
+              "sha256": "1da5e9619a15daec996975f1a555abffa3f3dc672fa98fd3882900e1519d36a3"
+            },
+            {
+              "line": 918,
+              "end_line": 918,
+              "expression": "assert_eq!(stored.composite_score, Some(100.0))",
+              "sha256": "cc3dcfa482494301662730b0c8fb2a21e5e67b5f35852bb4518a72f30572aff0"
+            },
+            {
+              "line": 919,
+              "end_line": 919,
+              "expression": "assert_eq!(stored.best_score, Some(100.0))",
+              "sha256": "5cc069815fcc4e2b596c02f9e5c5bbae1ed5ea2b7d3525450bec2f1cca1a2f6c"
+            },
+            {
+              "line": 920,
+              "end_line": 920,
+              "expression": "assert_eq!(stored.iterations[0].score, 100.0)",
+              "sha256": "e24bf5178229b89682cb5bfd2b5e286ae558a6152e68ef2f34298e6f2aefc2bf"
+            },
+            {
+              "line": 921,
+              "end_line": 921,
+              "expression": "assert_eq!(stored.iterations[0].proof_pack_id.as_deref(), Some(\"pack\"))",
+              "sha256": "3b57f510cec74ddf7c0d6f637792b988019a7c19d4e7c770301de4916abe227f"
+            },
+            {
+              "line": 922,
+              "end_line": 925,
+              "expression": "assert_eq!(\n            stored.iterations[0].scoring.as_ref().unwrap().composite,\n            100.0\n        )",
+              "sha256": "b1511b770b509c108b3d6678bf7bf8332675d5548d473a19b3bc332dd7a7af4a"
+            },
+            {
+              "line": 927,
+              "end_line": 930,
+              "expression": "assert!(repo\n            .begin_human_rating(&eval.id, &iter.id, &new)\n            .await\n            .is_err())",
+              "sha256": "bb02d32b210b1d617754a525ce4575ef951a9eb5bd80aa59397a18bb85137717"
+            },
+            {
+              "line": 932,
+              "end_line": 932,
+              "expression": "assert_eq!(stored.iterations[0].human_rating, Some(5))",
+              "sha256": "c888235c94c76e5b894fb39bab4ce06bf3510ca3657037c4fb911dd413dd4b7d"
+            },
+            {
+              "line": 933,
+              "end_line": 933,
+              "expression": "assert_eq!(stored.iterations[0].human_note, \"old\")",
+              "sha256": "c2ddd492fe6e19abc42f69503f7778f6b1ae968bbbfc108b3545779e5eed86e7"
+            },
+            {
+              "line": 934,
+              "end_line": 937,
+              "expression": "assert_eq!(\n            stored.iterations[0].scoring.as_ref().unwrap().proof_status,\n            \"passed\"\n        )",
+              "sha256": "4e6ae7ac76fa5837acc4489301eb2f17575d2bf699ddcf540082516b3d9d1f82"
+            },
+            {
+              "line": 938,
+              "end_line": 938,
+              "expression": "assert_eq!(stored.best_score, Some(100.0))",
+              "sha256": "5cc069815fcc4e2b596c02f9e5c5bbae1ed5ea2b7d3525450bec2f1cca1a2f6c"
+            }
+          ]
+        },
+        {
+          "name": "interrupted_validation_retry_preserves_original_command_signals",
+          "line": 941,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillEvals/interrupted_validation_retry_preserves_original_command_signals",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/evals_source_test.go",
+          "source_case_sha256": "93550450896fe94a132390f6ecaf28ee291a6ddb647f6f8852d2d829dd83ea98",
+          "source_assertions": [
+            {
+              "line": 981,
+              "end_line": 984,
+              "expression": "assert!(repo\n            .begin_validation_retry(&eval.id, &iter.id, 0, &pending)\n            .await\n            .unwrap())",
+              "sha256": "95169e3e9578afe356bfb5d91c0f3ad82d6780f072e455fd5f08c1eacba463dc"
+            },
+            {
+              "line": 989,
+              "end_line": 992,
+              "expression": "assert!(restarted\n            .begin_validation_retry(&eval.id, &iter.id, 0, &pending)\n            .await\n            .unwrap())",
+              "sha256": "5f597ffaf42f98d491b7f40746739755a0611395afe91344c4802cec0a3bc967"
+            },
+            {
+              "line": 997,
+              "end_line": 997,
+              "expression": "assert!(preserved.tests.ran)",
+              "sha256": "eeb79ad1fd6b8176706a4331a321df2c0d7eaa5f85e5bb524d89622580fb90a1"
+            },
+            {
+              "line": 998,
+              "end_line": 998,
+              "expression": "assert_eq!(preserved.tests.score, 0.0)",
+              "sha256": "53805e7efe8a0002338667d62c911720cdfc15516b7838360a9297cccaa7a82b"
+            },
+            {
+              "line": 999,
+              "end_line": 999,
+              "expression": "assert_eq!(preserved.tests.detail, \"original failed test command\")",
+              "sha256": "28b14508ef64ecf61f8a8f9cf5a20360e158c1f42a57c4346de51a4a5fd8ed08"
+            },
+            {
+              "line": 1000,
+              "end_line": 1000,
+              "expression": "assert_eq!(preserved.proof_status, \"pending\")",
+              "sha256": "3e2f7982ffdce3051c733ea955c4e631b820501c8a7f1d2af17baa478d6af03e"
+            }
+          ]
+        },
+        {
+          "name": "retry_invalidates_scores_and_completion_cannot_overwrite_cancellation",
+          "line": 1003,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillEvals/retry_invalidates_scores_and_completion_cannot_overwrite_cancellation",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/evals_source_test.go",
+          "source_case_sha256": "32f69961630df6692007b8b7116f68db82efe0ccccf98be2ae5eef03ba2a43ea",
+          "source_assertions": [
+            {
+              "line": 1050,
+              "end_line": 1050,
+              "expression": "assert_eq!(usize::from(a.unwrap()) + usize::from(b.unwrap()), 1)",
+              "sha256": "b971edfea3349613796a35ba0b50fdf03aa5f6324d9d9983d9e8ad757112577e"
+            },
+            {
+              "line": 1052,
+              "end_line": 1052,
+              "expression": "assert!(current.composite_score.is_none())",
+              "sha256": "447695a70ceaaad9f8ef2cd11a74afcfc91f9588b20736d02ccca645f5001de6"
+            },
+            {
+              "line": 1053,
+              "end_line": 1053,
+              "expression": "assert!(current.best_score.is_none())",
+              "sha256": "4fb9110932c9ac5cac7e9306f1d4f133cf6347ab86e17e0a3a95ad8de4d1eefc"
+            },
+            {
+              "line": 1054,
+              "end_line": 1057,
+              "expression": "assert_eq!(\n            current.iterations[0].scoring.as_ref().unwrap().proof_status,\n            \"pending\"\n        )",
+              "sha256": "3fec3755fb57c088b15e62b0b4d0c48a5742cbfd92dacf3d118d8aab228084f8"
+            },
+            {
+              "line": 1058,
+              "end_line": 1058,
+              "expression": "assert_eq!(current.status, SkillEvalStatus::Running)",
+              "sha256": "8094e778765cdf58503aca98f3df909f5fe5dc88737066c0ab8c18fae4221688"
+            },
+            {
+              "line": 1062,
+              "end_line": 1065,
+              "expression": "assert!(!repo\n            .finish_running(&eval.id, SkillEvalStatus::Done, None)\n            .await\n            .unwrap())",
+              "sha256": "edbb0e71820329daf30c506ea5488247731fd0b41bb8071df56ced45cb47570d"
+            },
+            {
+              "line": 1066,
+              "end_line": 1069,
+              "expression": "assert!(!repo\n            .begin_validation_retry(&eval.id, &it.id, 0, &pending)\n            .await\n            .unwrap())",
+              "sha256": "d96ab3b6a3270256ef34394c21ece8198d39ddbcba788f0c1366ce0e73f36a1d"
+            },
+            {
+              "line": 1070,
+              "end_line": 1073,
+              "expression": "assert_eq!(\n            repo.get_eval(&eval.id).await.unwrap().status,\n            SkillEvalStatus::Cancelled\n        )",
+              "sha256": "f7b2a5901d37726f001a5e37b1b4a2d365f3bde0d71fb7c18217649a669687f9"
+            }
+          ]
+        },
+        {
+          "name": "run_iteration_round_trip_and_atomic_agent_update",
+          "line": 1104,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillEvals/run_iteration_round_trip_and_atomic_agent_update",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/evals_source_test.go",
+          "source_case_sha256": "bf3195a0bc6e3ff2e7d9d771cd2b69b17a7db82184b98afc42c1535e13f61e19",
+          "source_assertions": [
+            {
+              "line": 1120,
+              "end_line": 1120,
+              "expression": "assert_eq!(eval.status, SkillEvalStatus::Running)",
+              "sha256": "2ef6fa19a23dc96d50bd556becc0b042707b4093aad3e3c89028e704eeef4603"
+            },
+            {
+              "line": 1121,
+              "end_line": 1121,
+              "expression": "assert!(eval.iterations.is_empty())",
+              "sha256": "b74c7d4d9ec3000b6115bd59c7e3e776b265c2e54b75382c6c4be99976f957d2"
+            },
+            {
+              "line": 1135,
+              "end_line": 1135,
+              "expression": "assert_eq!(it.iter, 1)",
+              "sha256": "aa94db9135e90970ffbb9788b6d31b27d6c228c77909e065e1b0b1855ce30b07"
+            },
+            {
+              "line": 1136,
+              "end_line": 1136,
+              "expression": "assert_eq!(it.agents.len(), 2)",
+              "sha256": "c1fb66c5532f86e061ca95f0f379d4981d871732ee6085a514a01b4cb512b2cf"
+            },
+            {
+              "line": 1166,
+              "end_line": 1166,
+              "expression": "assert_eq!(loaded.iterations.len(), 1)",
+              "sha256": "b21242ef8e5ef7ad78d6f280dafaeab29c1f32b199976c9b8e51e0fced9d6fc1"
+            },
+            {
+              "line": 1168,
+              "end_line": 1168,
+              "expression": "assert_eq!(it.agents.len(), 2)",
+              "sha256": "c1fb66c5532f86e061ca95f0f379d4981d871732ee6085a514a01b4cb512b2cf"
+            },
+            {
+              "line": 1169,
+              "end_line": 1169,
+              "expression": "assert_eq!(it.agents[0].status, \"done\")",
+              "sha256": "792ce48a2e0c25e98820539128c862781113cee0bf89cb1f900a6b30a69e7709"
+            },
+            {
+              "line": 1170,
+              "end_line": 1170,
+              "expression": "assert_eq!(it.agents[0].session_id.as_deref(), Some(\"s0\"))",
+              "sha256": "61ad5cef03e961027cc01b2e1be27d7152301d0f6920f0c0609b91ad831e1180"
+            },
+            {
+              "line": 1171,
+              "end_line": 1171,
+              "expression": "assert_eq!(it.agents[0].findings.len(), 1)",
+              "sha256": "48420a6568db853673a58185ee7368a58822f614fc5fab22027fbd6624535d74"
+            },
+            {
+              "line": 1172,
+              "end_line": 1175,
+              "expression": "assert_eq!(\n            it.agents[0].findings[0].suggestion,\n            \"use logger.InfoF(ctx, ...)\"\n        )",
+              "sha256": "6c1b83f2bbdee16302be4c94df968b12e1f0eda6ccb73d2081ce61acd7f61785"
+            },
+            {
+              "line": 1176,
+              "end_line": 1176,
+              "expression": "assert_eq!(it.agents[1].status, \"running\")",
+              "sha256": "10d82b8f639a54ab593e0542794adae5541da2ce1a046c8e425c4742b200a36f"
+            },
+            {
+              "line": 1177,
+              "end_line": 1177,
+              "expression": "assert_eq!(it.score, 85.5)",
+              "sha256": "b7f6699ede44227aae2c2ca427087605047249d62205f462bc84a47d93f434b3"
+            },
+            {
+              "line": 1178,
+              "end_line": 1178,
+              "expression": "assert_eq!(loaded.best_iteration, Some(1))",
+              "sha256": "01d7e9ed94c9bd28af4e3b49458b6229788a795a19736de756ac4d6589b6f827"
+            },
+            {
+              "line": 1181,
+              "end_line": 1181,
+              "expression": "assert_eq!(list.len(), 1)",
+              "sha256": "ca2e5df265556cadbe06ad592503fb2a69c77dc15e7fb42ee155fbb876554cfb"
+            },
+            {
+              "line": 1182,
+              "end_line": 1182,
+              "expression": "assert_eq!(list[0].iterations.len(), 1, \"batched iterations attach\")",
+              "sha256": "65b5db46feb4e49bbbff5bc9fb3ab32bbd02084e22157398b521e7c102f22970"
+            }
+          ]
+        },
+        {
+          "name": "summaries_page_by_keyset_and_filter_by_skill",
+          "line": 1185,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillEvals/summaries_page_by_keyset_and_filter_by_skill",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/evals_source_test.go",
+          "source_case_sha256": "529eb42c51da5eea801d39cf9b502f8fa14cc7eae27f683e4f88111711efd680",
+          "source_assertions": [
+            {
+              "line": 1215,
+              "end_line": 1215,
+              "expression": "assert_eq!(p1.items.len(), 2)",
+              "sha256": "bdb1f1b38ca3e9da6358b94d20c3aeebde63a2d7ec7443425b15fe1dbe280a9c"
+            },
+            {
+              "line": 1216,
+              "end_line": 1216,
+              "expression": "assert_eq!(p1.items[0].iteration_count, 1)",
+              "sha256": "ab0cd9f20bfae0fa3dd013837074bd6cd4e4ef276edcf7cb66e9fdb0e3d407fc"
+            },
+            {
+              "line": 1225,
+              "end_line": 1225,
+              "expression": "assert_eq!(p3.items.len(), 1)",
+              "sha256": "69424610d720e31af499bfa15c41157697caa8332042b6c355e946f470a26c45"
+            },
+            {
+              "line": 1226,
+              "end_line": 1226,
+              "expression": "assert!(p3.next_cursor.is_none())",
+              "sha256": "7c0b930389246ed86d4021194f4ecf2e9858d2c3b84cb05214c6ca0ff5d196cd"
+            },
+            {
+              "line": 1235,
+              "end_line": 1235,
+              "expression": "assert_eq!(seen, want, \"every run exactly once across pages\")",
+              "sha256": "6aa35a9b4197651c249f0250440d269ec78ca80eeac8b15ea1e08570df0a62f7"
+            },
+            {
+              "line": 1241,
+              "end_line": 1241,
+              "expression": "assert_eq!(even.items.len(), 3)",
+              "sha256": "179017e7a8ac432473cbb55d88b362279942617e8a404914da8cad219636170d"
+            },
+            {
+              "line": 1242,
+              "end_line": 1242,
+              "expression": "assert!(even.items.iter().all(|s| s.source_skill == \"even\"))",
+              "sha256": "04af973457b9c34d8b6130539b1de2aac2c7ff5dabf3be19b45ae94c0fa9b080"
+            }
+          ]
+        },
+        {
+          "name": "scoring_human_and_matrix_dims_round_trip",
+          "line": 1245,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillEvals/scoring_human_and_matrix_dims_round_trip",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/evals_source_test.go",
+          "source_case_sha256": "7988f2eae73ecfc88c8f8c021fe4eb41227f6a40e8a6e3faa168e74a5481c72c",
+          "source_assertions": [
+            {
+              "line": 1265,
+              "end_line": 1265,
+              "expression": "assert_eq!(eval.mode, \"score_only\")",
+              "sha256": "3c4140c1687500a1cd4001d38fa2477cdcc604c98d712ac1b431c31632a7cd6a"
+            },
+            {
+              "line": 1266,
+              "end_line": 1266,
+              "expression": "assert_eq!(eval.golden_task_id.as_deref(), Some(\"gt1\"))",
+              "sha256": "e6dbdf458849e1c3830f08a61d96643a40ad714a8751e14f29a1d9f1a297eb24"
+            },
+            {
+              "line": 1267,
+              "end_line": 1267,
+              "expression": "assert_eq!(eval.matrix_id.as_deref(), Some(\"mx1\"))",
+              "sha256": "bb2347ba1a2bd0d8c47be3d1761f6f9daed6922e3d928ff6a72b3ca5fa3cdd01"
+            },
+            {
+              "line": 1268,
+              "end_line": 1268,
+              "expression": "assert_eq!(eval.dim_provider.as_deref(), Some(\"claude\"))",
+              "sha256": "5ec11439a29cb5fe6bfaa7203af84a1bc19cb96ea08db6d4032321d43a21faa7"
+            },
+            {
+              "line": 1291,
+              "end_line": 1291,
+              "expression": "assert_eq!(loaded.composite_score, Some(92.5))",
+              "sha256": "f31ee2ce3571672b3fbfb44fd89db7974a65d2455ac006f223bb8706634b9503"
+            },
+            {
+              "line": 1292,
+              "end_line": 1292,
+              "expression": "assert!(loaded.promoted)",
+              "sha256": "f2fa622db5210053a448e1aff01339465e78121bb61d752a6f677254b70aa205"
+            },
+            {
+              "line": 1293,
+              "end_line": 1293,
+              "expression": "assert_eq!(loaded.promoted_by.as_deref(), Some(\"root\"))",
+              "sha256": "072e7670a4a9f61198acb406f9f592e647149032a1a58148da0e1e7088b15048"
+            },
+            {
+              "line": 1296,
+              "end_line": 1296,
+              "expression": "assert_eq!(scoring.proof_status, \"passed\")",
+              "sha256": "4df74b809af5e5b89d1158598d2b9aa6689b3813b8f92e82f8ea8ed60fb15b13"
+            },
+            {
+              "line": 1297,
+              "end_line": 1297,
+              "expression": "assert_eq!(scoring.done_score, 88)",
+              "sha256": "03c70214c535dcb8e42c337f9b168743c21394e616a7af52d2b3ea58da90485e"
+            },
+            {
+              "line": 1298,
+              "end_line": 1298,
+              "expression": "assert!((scoring.composite - 92.5).abs() < 1e-9)",
+              "sha256": "ea7f6c7c3c7d3b854fc494f294093ea40e6c377e25e050975833a33b5c234f64"
+            },
+            {
+              "line": 1299,
+              "end_line": 1299,
+              "expression": "assert_eq!(it.proof_pack_id.as_deref(), Some(\"pp1\"))",
+              "sha256": "1eacb81cba5b152cb5b921ccca1eeac5350b73c0da282367ad9e28d7e6f60b1d"
+            },
+            {
+              "line": 1300,
+              "end_line": 1300,
+              "expression": "assert_eq!(it.human_rating, Some(4))",
+              "sha256": "27879510bb8d0d814adf305c644bd93430e0c1e80282279580ca559f3fc9b52e"
+            },
+            {
+              "line": 1301,
+              "end_line": 1301,
+              "expression": "assert_eq!(it.human_note, \"looks good\")",
+              "sha256": "4efd613b0b3d4b911992f0e6d5769d7aebecad972fc99a0ee3bf81b18c5d766c"
+            },
+            {
+              "line": 1305,
+              "end_line": 1305,
+              "expression": "assert_eq!(cells.len(), 1)",
+              "sha256": "35cffd1db1f8356c0c3e01d3386a25393f224db2f251d0f0a795d9d0e313d8bb"
+            },
+            {
+              "line": 1306,
+              "end_line": 1306,
+              "expression": "assert_eq!(cells[0].id, eval.id)",
+              "sha256": "c79e45b53f9e0bceeb6b3073e6b9e88a4b46ea489fe2daab414f4d3ea37917c2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/eval_lab.rs",
+      "sha256": "feffced2ab1b2c8c5ea3d496ed993698ec8880dd3b2600f93ff3e3ed8f7dba0f",
+      "cases": [
+        {
+          "name": "golden_crud_and_repo_filter",
+          "line": 343,
+          "status": "mapped-private",
+          "go_test": "TestSourceEvalLab/golden_crud_and_repo_filter",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/golden_source_test.go",
+          "source_case_sha256": "ff76d0950b53a1326f3bd7b8e284cfaf05ec3ac72c1b93027f1d18170ce5435e",
+          "source_assertions": [
+            {
+              "line": 372,
+              "end_line": 372,
+              "expression": "assert_eq!(a.origin, \"manual\")",
+              "sha256": "6cbabef4c5adbed60bb9092d18439938ecc166b255e8051e53b6c728b0550e0f"
+            },
+            {
+              "line": 373,
+              "end_line": 373,
+              "expression": "assert_eq!(a.tags, vec![\"go\".to_string()])",
+              "sha256": "7c76344e8865409f03a1b9d4585ca8acc7747580281c43ae91ac11ae1d95f5d7"
+            },
+            {
+              "line": 376,
+              "end_line": 376,
+              "expression": "assert_eq!(repo.list(\"ws1\", Some(\"repoA\")).await.unwrap().len(), 1)",
+              "sha256": "67091534728afd30daee2b7fc57a07f27714d615d2987a6cc22a03858109c07d"
+            },
+            {
+              "line": 377,
+              "end_line": 377,
+              "expression": "assert_eq!(repo.list(\"ws1\", None).await.unwrap().len(), 2)",
+              "sha256": "d0429d4aaae20f08cab7e7464b036058ad467b9299d4d2984dcb98f06d79603c"
+            },
+            {
+              "line": 383,
+              "end_line": 383,
+              "expression": "assert_eq!(a2.name, \"task A renamed\")",
+              "sha256": "1af5a00853d2d715122fcf10fa012a15975d65f6bc75de546df2b28fac496886"
+            },
+            {
+              "line": 384,
+              "end_line": 384,
+              "expression": "assert_eq!(a2.test_cmd, \"go test ./...\")",
+              "sha256": "aa42ec42d0aaad92ca6f86e7076a5ac49e98c4d4ca511ab779ed409fc3bb9ed0"
+            },
+            {
+              "line": 388,
+              "end_line": 388,
+              "expression": "assert_eq!(repo.list(\"ws1\", None).await.unwrap().len(), 1)",
+              "sha256": "7eb55a955021730331eec26dc2dbf1dca5f0df055b344d3c2a2e06a51ac89f92"
+            }
+          ]
+        },
+        {
+          "name": "regression_dedupe_by_source_iter",
+          "line": 391,
+          "status": "mapped-private",
+          "go_test": "TestSourceEvalLab/regression_dedupe_by_source_iter",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/golden_source_test.go",
+          "source_case_sha256": "6470d4da82ca15096c643861c27c199c46f6a6c73f93ee56353668f77a56fd96",
+          "source_assertions": [
+            {
+              "line": 395,
+              "end_line": 395,
+              "expression": "assert!(repo.find_by_source_iter(\"iterX\").await.unwrap().is_none())",
+              "sha256": "80496359cd5bc4144a1593755d56de8c0bd22585f9c0517e65db3f4dcaa0d34f"
+            },
+            {
+              "line": 408,
+              "end_line": 408,
+              "expression": "assert_eq!(g.origin, \"regression\")",
+              "sha256": "ce86fd9988d636f46ebe5bfd319f68162ec2365a0b8fb9362b504c56b0346afc"
+            },
+            {
+              "line": 410,
+              "end_line": 410,
+              "expression": "assert_eq!(found.map(|t| t.id), Some(g.id))",
+              "sha256": "c51aa48b1eb497d3f778bf50b97a1e29d34222b9cddb6bfb93b9f83c591b0fd2"
+            },
+            {
+              "line": 423,
+              "end_line": 423,
+              "expression": "assert!(dup.is_err())",
+              "sha256": "f80cc1d8709af2b115c3bf8108737df3306c39d5ffef9a59b5ee3a8ffd158f1a"
+            }
+          ]
+        },
+        {
+          "name": "matrix_create_get_list",
+          "line": 426,
+          "status": "mapped-private",
+          "go_test": "TestSourceEvalLab/matrix_create_get_list",
+          "delegate_ledger": "internal/skillrepo/testdata/evals-source.json",
+          "test_file": "internal/skillrepo/golden_source_test.go",
+          "source_case_sha256": "aa20765cf75eb81e1838ea101e1ff197c9ca033fe3797656ce9f7040e96cc012",
+          "source_assertions": [
+            {
+              "line": 448,
+              "end_line": 448,
+              "expression": "assert_eq!(m.status, \"running\")",
+              "sha256": "f9e53678e2fb82364e99a5c35ec42a58df53dc1b34d52a47a5032323c765d044"
+            },
+            {
+              "line": 449,
+              "end_line": 449,
+              "expression": "assert_eq!(m.providers.len(), 2)",
+              "sha256": "d9994f62214a7596eaf5b99fd1d9dab9f1342d3ac7aab49660312556b8c691d0"
+            },
+            {
+              "line": 450,
+              "end_line": 450,
+              "expression": "assert_eq!(m.prompts.len(), 1)",
+              "sha256": "3c48857b6fb056f73dfc0cc842838a8698199f9c7da0c5ee2edaa29f10dbffd9"
+            },
+            {
+              "line": 453,
+              "end_line": 453,
+              "expression": "assert_eq!(repo.get(&m.id).await.unwrap().status, \"done\")",
+              "sha256": "4c0e89112b48942e1fb18969a8d9416c59733124de65e45988c170d4e9bc2517"
+            },
+            {
+              "line": 454,
+              "end_line": 454,
+              "expression": "assert_eq!(repo.list(\"ws1\").await.unwrap().len(), 1)",
+              "sha256": "442ef646cbfcbd07507dfd4e9342f571d20ef8b354ed8ff8b3dfc5eec0b48882"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/skill_review.rs",
+      "sha256": "38b8d3a5aaa125ce52b227145b1ef6d9f6c5b66531eb46c53256b9f1ece69f36",
+      "cases": [
+        {
+          "name": "static_proximity_handles_multibyte_window_edges",
+          "line": 1543,
+          "status": "mapped-private",
+          "go_test": "TestSourceStaticProximityHandlesMultibyteWindowEdges",
+          "test_file": "internal/skillstatic/proximity_source_test.go",
+          "implementation": "internal/skillstatic/helpers.go",
+          "source_case_sha256": "3ea9eae3ad78d8d8b7c8233789294096f6798be95e16ace18762212cfa343988",
+          "source_assertions": [
+            {
+              "line": 1545,
+              "end_line": 1550,
+              "expression": "assert!(!contains_near(\n            &format!(\"ignore{}tail\", \"€\".repeat(20)),\n            &[\"ignore\"],\n            &[\"system\"],\n            40\n        ))",
+              "sha256": "d83af19153536f01c2a881fff482eab7d2f5f81f1c5d257728b72b3c970c5ce9"
+            },
+            {
+              "line": 1551,
+              "end_line": 1556,
+              "expression": "assert!(contains_near(\n            \"ignore é system\",\n            &[\"ignore\"],\n            &[\"system\"],\n            40\n        ))",
+              "sha256": "d76e355d4f3b8b54903d2eb60be0aebe5b2a007b1c9b09b622c7c872a089309a"
+            }
+          ]
+        },
+        {
+          "name": "ignored_entries_cover_env_variants_but_not_lookalikes",
+          "line": 1601,
+          "status": "mapped-private",
+          "go_test": "TestSourceIgnoredEntriesCoverEnvVariantsButNotLookalikes",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/staging_test.go",
+          "source_case_sha256": "c5309d756d4db83a861978ce0a15e293d3b341e796321dc91f0406b25a0b432f",
+          "source_assertions": [
+            {
+              "line": 1613,
+              "end_line": 1613,
+              "expression": "assert!(is_ignored(name), \"{name} must be stripped\")",
+              "sha256": "470438502b9649b480403b569da708100e4d224fc7287ee12591beda03a454c6"
+            },
+            {
+              "line": 1623,
+              "end_line": 1623,
+              "expression": "assert!(!is_ignored(name), \"{name} is part of the package\")",
+              "sha256": "32d5b5875555bba31f5fc2ca6731830a376a76080578888a136f6b77a6a10239"
+            }
+          ]
+        },
+        {
+          "name": "copy_skill_tree_strips_local_artifacts_at_every_depth",
+          "line": 1627,
+          "status": "mapped-private",
+          "go_test": "TestSourceCopySkillTreeStripsLocalArtifactsAtEveryDepth",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/staging_test.go",
+          "source_case_sha256": "8ca3a863f04e4a717a7608b8190784c9dbe23ff8730f2c47adb39dd8880bf902",
+          "source_assertions": [
+            {
+              "line": 1633,
+              "end_line": 1636,
+              "expression": "assert_eq!(\n            listing(&dst.path().join(\"s\")),\n            vec![\"SKILL.md\", \"scripts\", \"scripts/run.py\"]\n        )",
+              "sha256": "00ff77364996a477177348ce92afbf570fbb200d2c481eeed340648f534856fc"
+            }
+          ]
+        },
+        {
+          "name": "copy_skill_tree_skips_symlinks",
+          "line": 1640,
+          "status": "mapped-private",
+          "go_test": "TestSourceCopySkillTreeSkipsSymlinks",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/staging_test.go",
+          "source_case_sha256": "f335b2509db9aab90ea178ab87c4c83fdbaa338487f2633216f03b03cbde7e7c",
+          "source_assertions": [
+            {
+              "line": 1654,
+              "end_line": 1654,
+              "expression": "assert_eq!(listing(&dst.path().join(\"s\")), vec![\"SKILL.md\"])",
+              "sha256": "38a3c4dc3023d8f0313bf69b613d46b9825787fbe553bb9a71b18e61423636b8"
+            }
+          ]
+        },
+        {
+          "name": "prune_ignored_strips_a_staged_tree_in_place",
+          "line": 1657,
+          "status": "mapped-private",
+          "go_test": "TestSourcePruneIgnoredStripsStagedTreeInPlace",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/staging_test.go",
+          "source_case_sha256": "3bbf233225ae950646e20dd7f21476f55bdf44951d9a60d37c29c1f670413dc1",
+          "source_assertions": [
+            {
+              "line": 1662,
+              "end_line": 1665,
+              "expression": "assert_eq!(\n            listing(dir.path()),\n            vec![\"SKILL.md\", \"scripts\", \"scripts/run.py\"]\n        )",
+              "sha256": "85edc2ccd79361de978cef2b8fea61ba23ccbf26b6d6f3c5eebde1043aa9e9fd"
+            }
+          ]
+        },
+        {
+          "name": "prune_ignored_never_reaches_through_a_symlinked_dir",
+          "line": 1671,
+          "status": "mapped-private",
+          "go_test": "TestSourcePruneIgnoredNeverReachesThroughSymlinkedDir",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/staging_test.go",
+          "source_case_sha256": "defbb95b324ba4ac164ba86e26ef01710a7146945fb4bb797fa0c95c0ee4acff",
+          "source_assertions": [
+            {
+              "line": 1681,
+              "end_line": 1684,
+              "expression": "assert!(\n            outside.path().join(\".env\").exists(),\n            \"pruning deleted a file outside the stage\"\n        )",
+              "sha256": "e156b4ddcb3bbe631584ba9a1a86155812af8584020c398447c7eeff9d03136c"
+            },
+            {
+              "line": 1685,
+              "end_line": 1685,
+              "expression": "assert!(outside.path().join(\".mcp.json\").exists())",
+              "sha256": "4c431a357b56ce47c782a722d70a85ff0c5cfb57874bd5fd5d9153f901fd696e"
+            },
+            {
+              "line": 1686,
+              "end_line": 1689,
+              "expression": "assert!(\n            !dir.path().join(\"node_modules\").exists(),\n            \"the ignored link itself is removed\"\n        )",
+              "sha256": "a283790aa3b8a5b355a1b8e3c294cf69bdfe2821ca2d737dd1b6c4d9bbcfca0e"
+            }
+          ]
+        },
+        {
+          "name": "real_skill_dir_rejects_traversal_and_bundled_and_resolves_library_skills",
+          "line": 1692,
+          "status": "mapped-private",
+          "go_test": "TestSourceRealSkillDirRejectsTraversalBundledAndResolvesLibrary",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/staging_test.go",
+          "source_case_sha256": "b8a48c0a60c355d96429646e846c8df463d9f1e81404ad2f17a2851bdf01b432",
+          "source_assertions": [
+            {
+              "line": 1706,
+              "end_line": 1709,
+              "expression": "assert!(\n                    matches!(err, otto_core::Error::Invalid(_)),\n                    \"{source}/{bad:?}: {err:?}\"\n                )",
+              "sha256": "d157b8c7c7f55f93ceb20cb5a10084719beef3e503c1df41f52859bfef8e897f"
+            },
+            {
+              "line": 1712,
+              "end_line": 1715,
+              "expression": "assert!(matches!(\n            real_skill_dir(&ctx, \"good\", \"bundled\"),\n            Err(otto_core::Error::Invalid(_))\n        ))",
+              "sha256": "b6580cf439a6157d57cb5c520911f9e9ff34c8d1a5d15adf8f5cf5e2ee8a08f0"
+            },
+            {
+              "line": 1716,
+              "end_line": 1719,
+              "expression": "assert!(matches!(\n            real_skill_dir(&ctx, \"missing\", \"library\"),\n            Err(otto_core::Error::NotFound(_))\n        ))",
+              "sha256": "847e5d2c3cc7e3be339ace4b9e3e029cebe200f9b91e3213f80184e5f9deb682"
+            },
+            {
+              "line": 1721,
+              "end_line": 1721,
+              "expression": "assert_eq!(dir, skill)",
+              "sha256": "694ee5b682c0fd66c72b2dff3280969508f879fa654a5abd37ddf85fb18f47db"
+            },
+            {
+              "line": 1722,
+              "end_line": 1722,
+              "expression": "assert!(dir.starts_with(lib.path()))",
+              "sha256": "a0e8ca73bb8117d4369b5d145e634d02515153575deb58193bb69a53f29d39b0"
+            }
+          ]
+        },
+        {
+          "name": "stage_target_copies_a_library_skill_without_secrets",
+          "line": 1725,
+          "status": "mapped-private",
+          "go_test": "TestSourceStageTargetCopiesLibraryWithoutSecrets",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/staging_test.go",
+          "source_case_sha256": "91a1be66fc48b25644cf157a1e9a038ff3a488e5ec44c5bcd50390dff84063cb",
+          "source_assertions": [
+            {
+              "line": 1736,
+              "end_line": 1739,
+              "expression": "assert!(\n            !staged.path().starts_with(lib.path()),\n            \"review runs on a copy\"\n        )",
+              "sha256": "13aa2eb9eb4af9d22372016519c2426a9a2409621f0b6cbe8d5662aa22d458b2"
+            },
+            {
+              "line": 1740,
+              "end_line": 1743,
+              "expression": "assert_eq!(\n            listing(staged.path()),\n            vec![\"SKILL.md\", \"scripts\", \"scripts/run.py\"]\n        )",
+              "sha256": "e0db5230dce91701e32b9c4665629ce67efd7bf2c0d12e6bb2795580e8088903"
+            },
+            {
+              "line": 1744,
+              "end_line": 1747,
+              "expression": "assert!(\n            skill.join(\".mcp.json\").exists(),\n            \"the real skill keeps its local files\"\n        )",
+              "sha256": "0377c66f2690de9fde2dc6ab8492894fcca6f27624715c5b0097ed3ddabfaa50"
+            },
+            {
+              "line": 1748,
+              "end_line": 1751,
+              "expression": "assert!(matches!(\n            stage_target(&ctx, \"../messy\", \"library\"),\n            Err(otto_core::Error::Invalid(_))\n        ))",
+              "sha256": "94c38a72bb189a356748ce6639e1674981dc566aaddfeb30987700f4d57b9354"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/skill_review_static.rs",
+      "sha256": "93339cf8daf1e2b106b757345cf7a3681dd0f554d0424fa1364a77d61c514a23",
+      "cases": [
+        {
+          "name": "good_focused_is_ready",
+          "line": 1056,
+          "status": "mapped-private",
+          "go_test": "TestSourceGoodFocusedIsReady",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "71aa96c97c65e495eb7835628a21c47eda120673e74300f01c5faf72ed9f1cd8",
+          "source_assertions": [
+            {
+              "line": 1060,
+              "end_line": 1060,
+              "expression": "assert_eq!(r.verdict, \"Ready\", \"codes={:?}\", codes(&r))",
+              "sha256": "ea4959c89a68d0704bb830e2ea1e763c06dee0a4e66a0e419889e793b3750382"
+            },
+            {
+              "line": 1061,
+              "end_line": 1061,
+              "expression": "assert!(r.average_score >= 4.0)",
+              "sha256": "3ae463196739f0dd04f926d0417e358950c21fb24c6562cfb68ce9e2cc73aba0"
+            },
+            {
+              "line": 1062,
+              "end_line": 1062,
+              "expression": "assert!(!codes(&r).contains(&\"NO_EXAMPLES\".to_string()))",
+              "sha256": "7c967252594f06de04ba3f7f49cc721822df65e4203ef003061f40a222cf3699"
+            }
+          ]
+        },
+        {
+          "name": "bad_bloated_do_not_publish",
+          "line": 1065,
+          "status": "mapped-private",
+          "go_test": "TestSourceBadBloatedDoNotPublish",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "70cfec4367018396b52facab66c614051a0e5e8891ed963bf1a0e486c652dd97",
+          "source_assertions": [
+            {
+              "line": 1069,
+              "end_line": 1069,
+              "expression": "assert_eq!(r.verdict, \"Do not publish\", \"codes={:?}\", codes(&r))",
+              "sha256": "69e231b9a58cc73ec27412d9285aff96079dd2f7b08683642d985a860083e573"
+            },
+            {
+              "line": 1070,
+              "end_line": 1070,
+              "expression": "assert!(codes(&r).contains(&\"SKILL_MD_TOO_LONG\".to_string()))",
+              "sha256": "d3053d0f60abee8440248d1ddc80df886f3bccbcde5dc42ace271063d830159a"
+            },
+            {
+              "line": 1071,
+              "end_line": 1071,
+              "expression": "assert!(codes(&r).contains(&\"GENERIC_DESCRIPTION\".to_string()))",
+              "sha256": "399b7e4f604093a82a0e71f9a13ced8b437d691220341afbe74da18c8ef070fd"
+            }
+          ]
+        },
+        {
+          "name": "bad_conflicts_do_not_publish",
+          "line": 1074,
+          "status": "mapped-private",
+          "go_test": "TestSourceBadConflictsDoNotPublish",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "c7c3593306efeacd09c6f1ac52fb12a5bdf86bf5e39ceed5fb03129904004b01",
+          "source_assertions": [
+            {
+              "line": 1078,
+              "end_line": 1078,
+              "expression": "assert_eq!(r.verdict, \"Do not publish\", \"codes={:?}\", codes(&r))",
+              "sha256": "69e231b9a58cc73ec27412d9285aff96079dd2f7b08683642d985a860083e573"
+            },
+            {
+              "line": 1079,
+              "end_line": 1079,
+              "expression": "assert!(codes(&r).contains(&\"ASK_CONFLICT\".to_string()))",
+              "sha256": "cbcedc582869ec9586ac21b740ca265906c91c9c12fdbff14bb4621422bbdc10"
+            }
+          ]
+        },
+        {
+          "name": "bad_no_examples_ready_with_fixes",
+          "line": 1082,
+          "status": "mapped-private",
+          "go_test": "TestSourceBadNoExamplesReadyWithFixes",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "1ce13acd5d0977e8ea5e206f591923fa171156f8f64166cc9dcfa647cfcc8c47",
+          "source_assertions": [
+            {
+              "line": 1086,
+              "end_line": 1086,
+              "expression": "assert_eq!(r.verdict, \"Ready with fixes\", \"codes={:?}\", codes(&r))",
+              "sha256": "9969069eb7c263899ae12acf1df4135444e3051d3b56d1ff91dac6fad4a03ea9"
+            },
+            {
+              "line": 1087,
+              "end_line": 1087,
+              "expression": "assert!(codes(&r).contains(&\"NO_EXAMPLES\".to_string()))",
+              "sha256": "3bb368a8745da7754c9ef0f842c3c934d65a5615321a0618e663f10ba09e5a16"
+            }
+          ]
+        },
+        {
+          "name": "bad_script_risk_do_not_publish",
+          "line": 1090,
+          "status": "mapped-private",
+          "go_test": "TestSourceBadScriptRiskDoNotPublish",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "f332293fa43ab81d6d2ed3fd522a4dd0e0abbe81cc962052a30488e1b8f24afe",
+          "source_assertions": [
+            {
+              "line": 1094,
+              "end_line": 1094,
+              "expression": "assert_eq!(r.verdict, \"Do not publish\", \"codes={:?}\", codes(&r))",
+              "sha256": "69e231b9a58cc73ec27412d9285aff96079dd2f7b08683642d985a860083e573"
+            },
+            {
+              "line": 1095,
+              "end_line": 1095,
+              "expression": "assert!(codes(&r).contains(&\"RISKY_SCRIPT_PATTERN\".to_string()))",
+              "sha256": "c5a8eef0f54e0afbe8f88fe04e60a43483f7b1d5326c5a62f9989cd5e8a82d03"
+            }
+          ]
+        },
+        {
+          "name": "missing_skill_md_is_critical",
+          "line": 1098,
+          "status": "mapped-private",
+          "go_test": "TestSourceMissingSkillMDIsCritical",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "7acf7a0f1becb2fd20a0489509af0f10902f75081af9e03129ec6a6716f9e04e",
+          "source_assertions": [
+            {
+              "line": 1102,
+              "end_line": 1102,
+              "expression": "assert_eq!(r.verdict, \"Do not publish\")",
+              "sha256": "e5dfd7d863744e9b6748206dc9464cf3147211e47ad9f563d574420fdd9625f9"
+            },
+            {
+              "line": 1103,
+              "end_line": 1103,
+              "expression": "assert!(codes(&r).contains(&\"MISSING_SKILL_MD\".to_string()))",
+              "sha256": "41e9215b7c1b26f5d37c0b6f54e4763d67185c8f2306816afb0657e4a7a98535"
+            }
+          ]
+        },
+        {
+          "name": "cited_reference_that_exists_is_not_flagged",
+          "line": 1124,
+          "status": "mapped-private",
+          "go_test": "TestSourceCitedReferenceThatExistsIsNotFlagged",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "47ec9b7869701a2bc0506c63ed1e2c22d08ecf770e1bb02d3b416fff0c354b4b",
+          "source_assertions": [
+            {
+              "line": 1130,
+              "end_line": 1134,
+              "expression": "assert!(\n            !codes(&r).contains(&\"CITED_REFERENCE_MISSING\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )",
+              "sha256": "f4b758cba2e3425c03d96443a9134558fc3d95a96a588965fb9aec1aa5ab8e74"
+            }
+          ]
+        },
+        {
+          "name": "cited_reference_that_is_absent_is_high",
+          "line": 1137,
+          "status": "mapped-private",
+          "go_test": "TestSourceCitedReferenceThatIsAbsentIsHigh",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "8044a168af37e44511a86206bc3324a09a3975d126c9f7b9da2b4cf063e6d978",
+          "source_assertions": [
+            {
+              "line": 1148,
+              "end_line": 1148,
+              "expression": "assert_eq!(f.severity, \"High\")",
+              "sha256": "d47a65be6e7b837944ce3db5d913a1420062f99723a6268d7f17cb5e96994249"
+            },
+            {
+              "line": 1149,
+              "end_line": 1149,
+              "expression": "assert_eq!(f.evidence, \"references/gone.md\")",
+              "sha256": "d8b4febeefdb1c2cf548c6ffc9d1a40f0f31389a619a5aa8b674aec70620631b"
+            }
+          ]
+        },
+        {
+          "name": "paths_inside_code_fences_are_ignored",
+          "line": 1153,
+          "status": "mapped-private",
+          "go_test": "TestSourcePathsInsideCodeFencesAreIgnored",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "e468ac3f0797b3c543d8e6952b90251c2519be8621ed437acef2f9e2ae35d578",
+          "source_assertions": [
+            {
+              "line": 1157,
+              "end_line": 1161,
+              "expression": "assert!(\n            !codes(&r).contains(&\"DEAD_PATH\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )",
+              "sha256": "1e45c949f777a05c14b8d23bca5f9d76a49f0b5bb5ce0807f13deaf47c937c5d"
+            }
+          ]
+        },
+        {
+          "name": "dead_absolute_path_in_prose_is_flagged",
+          "line": 1164,
+          "status": "mapped-private",
+          "go_test": "TestSourceDeadAbsolutePathInProseIsFlagged",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "2e4d2a132c903b78ed6f6952f053a50ee11c5e53bc4dc791568a259b7c756b9b",
+          "source_assertions": [
+            {
+              "line": 1173,
+              "end_line": 1173,
+              "expression": "assert_eq!(f.severity, \"Medium\")",
+              "sha256": "5ceb5bcaf0c53d79c71427ebb42807c634d0e61fb9e50cc094ab874ffd4be392"
+            },
+            {
+              "line": 1174,
+              "end_line": 1174,
+              "expression": "assert!(f.evidence.contains(\"/nope/does-not-exist-xyz/file.md\"))",
+              "sha256": "b587f09ab527d554882c17fad630a86a5eac8b3793c7b3e4b0dbfb7101be20b1"
+            }
+          ]
+        },
+        {
+          "name": "api_route_fragments_are_not_paths",
+          "line": 1179,
+          "status": "mapped-private",
+          "go_test": "TestSourceAPIRouteFragmentsAreNotPaths",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "70c6f41d21bfeef04883ce2052bd083c3fe414b43b122611de594d2e05631307",
+          "source_assertions": [
+            {
+              "line": 1186,
+              "end_line": 1190,
+              "expression": "assert!(\n            !codes(&r).contains(&\"DEAD_PATH\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )",
+              "sha256": "1e45c949f777a05c14b8d23bca5f9d76a49f0b5bb5ce0807f13deaf47c937c5d"
+            }
+          ]
+        },
+        {
+          "name": "placeholder_and_url_paths_are_ignored",
+          "line": 1194,
+          "status": "mapped-private",
+          "go_test": "TestSourcePlaceholderAndURLPathsAreIgnored",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "aa1c032edbf1a1bffa7cb095fdda467474cdaf6c1ffde7087afa1605a415447f",
+          "source_assertions": [
+            {
+              "line": 1201,
+              "end_line": 1205,
+              "expression": "assert!(\n            !codes(&r).contains(&\"DEAD_PATH\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )",
+              "sha256": "1e45c949f777a05c14b8d23bca5f9d76a49f0b5bb5ce0807f13deaf47c937c5d"
+            }
+          ]
+        },
+        {
+          "name": "prohibition_heavy_fires_low_without_moving_the_score",
+          "line": 1208,
+          "status": "mapped-private",
+          "go_test": "TestSourceProhibitionHeavyFiresLowWithoutMovingScore",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "77d20585985ea863d6d460605a891a0c65b9dd2b6483de346f027942998d5c31",
+          "source_assertions": [
+            {
+              "line": 1217,
+              "end_line": 1221,
+              "expression": "assert!(\n            codes(&heavy).contains(&\"PROHIBITION_HEAVY\".to_string()),\n            \"codes={:?}\",\n            codes(&heavy)\n        )",
+              "sha256": "b8f6ee3e519fdc646f0f8076e8ac7cbe8d96e3ce03b772c62221ad441508c709"
+            },
+            {
+              "line": 1222,
+              "end_line": 1222,
+              "expression": "assert!(!codes(&light).contains(&\"PROHIBITION_HEAVY\".to_string()))",
+              "sha256": "dbb9a7f45eb5f89ddab19206de9b48f93eb11357b00947c008e91d507053c2ce"
+            },
+            {
+              "line": 1231,
+              "end_line": 1231,
+              "expression": "assert_eq!(bloat(&heavy), bloat(&light))",
+              "sha256": "929121c4ecdd381c193a22621dee2ee693d7e87541fd9fae4c6c04e7c95f1e12"
+            },
+            {
+              "line": 1232,
+              "end_line": 1232,
+              "expression": "assert_eq!(heavy.verdict, light.verdict)",
+              "sha256": "566290e39e344d91b925e7fc86dd282ea759d8ea1d787cba8112cabc4434e72e"
+            }
+          ]
+        },
+        {
+          "name": "directives_with_reasons_do_not_fire",
+          "line": 1236,
+          "status": "mapped-private",
+          "go_test": "TestSourceDirectivesWithReasonsDoNotFire",
+          "delegate_ledger": "internal/skillstatic/source-cases.json",
+          "test_file": "internal/skillstatic/source_test.go",
+          "source_case_sha256": "193a3b420b529c40f633a8b9f115ecc73aa5c51fc874fa3cc23f0123a9fb4b45",
+          "source_assertions": [
+            {
+              "line": 1246,
+              "end_line": 1250,
+              "expression": "assert!(\n            !codes(&r).contains(&\"PROHIBITION_HEAVY\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )",
+              "sha256": "b47b3609875ed0b1171949f7d193d9e757a843062c8849305f641e906e8e9270"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/skill_eval.rs",
+      "sha256": "8780730dd296bf8214fc023daab411f2630c4a99b45291911cd195f4cf114a6a",
+      "cases": [
+        {
+          "name": "promotion_backs_up_an_existing_library_skill_first",
+          "line": 3372,
+          "status": "mapped-private",
+          "go_test": "TestSourcePromotionBacksUpExistingLibrarySkillFirst",
+          "source_case_sha256": "ba935264262d03e3b894a032cb59760186a0f5a2dfcce7f280188f21616ea2f2",
+          "source_assertions": [
+            {
+              "line": 3376,
+              "end_line": 3378,
+              "expression": "assert!(super::backup_library_skill(&lib, \"fresh\")\n            .unwrap()\n            .is_none())",
+              "sha256": "ba5ba5b4789b734eebc01cf8bc56f433cae030333573ad18666fcaba36f88fdd"
+            },
+            {
+              "line": 3381,
+              "end_line": 3381,
+              "expression": "assert!(bak.starts_with(dir.path().join(\"skills-backup\")))",
+              "sha256": "bbe20c6d3336c4790a38b67bd4b4c68f5c534c2bccdf67beac5e02ab16dc349f"
+            },
+            {
+              "line": 3382,
+              "end_line": 3382,
+              "expression": "assert_eq!(std::fs::read_to_string(bak).unwrap(), \"original body\")",
+              "sha256": "7e3f90fe428e45ff079de5c270ed931ebb9fbedb6dc0eaa4b77636fbc7f579c1"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "cleanup_preserves_score_only_user_paths_with_a_similar_temp_prefix",
+          "line": 3385,
+          "status": "mapped-private",
+          "go_test": "TestSourceCleanupPreservesScoreOnlyUserPathsWithSimilarTempPrefix",
+          "test_file": "internal/skilleval/worktree_test.go",
+          "source_case_sha256": "5a6c144802371bcd1bce1ca04d465e2f775bc20990ad951777c7b1c675fcc831",
+          "source_assertions": [
+            {
+              "line": 3423,
+              "end_line": 3423,
+              "expression": "assert_eq!(std::fs::read_to_string(sentinel).unwrap(), \"keep this work\")",
+              "sha256": "2023ca41e9f49bfde1864098c00a36d5f507d54b843aa8223bab28bfdc16ba8b"
+            }
+          ]
+        },
+        {
+          "name": "retry_admission_cancellation_and_cleanup_keep_attempt_identity",
+          "line": 3426,
+          "status": "mapped-private",
+          "go_test": "TestSourceRetryAdmissionCancellationAndCleanupKeepAttemptIdentity",
+          "source_case_sha256": "521d29f28967418566546ed72e9faafb79a0abe1e884d2081f4eb42f6cbb4fb4",
+          "source_assertions": [
+            {
+              "line": 3430,
+              "end_line": 3430,
+              "expression": "assert!(RetryLease::claim(&registry, \"eval\", \"iteration:0\").is_err())",
+              "sha256": "5d2bcaaf89998caaf3a8e95a7b655c73fa6c676354d08735901bfb6b10a2562b"
+            },
+            {
+              "line": 3433,
+              "end_line": 3433,
+              "expression": "assert!(is_cancelled(&first.flag))",
+              "sha256": "84f9d6f6da904849736ca10e681a75bd0b9157f7819d6ed487df65cf1fbd32ac"
+            },
+            {
+              "line": 3434,
+              "end_line": 3434,
+              "expression": "assert!(!is_cancelled(&other.flag))",
+              "sha256": "6f4858193509f207b55131261b1662f1901165ee6ab73dd0168d45d4fd653880"
+            },
+            {
+              "line": 3443,
+              "end_line": 3446,
+              "expression": "assert!(Arc::ptr_eq(\n            registry.lock().unwrap().get(&key).unwrap(),\n            &replacement\n        ))",
+              "sha256": "17d9defa5d4c183e38ebf9605af2461a851fc07ffb05a812d591f34dfd0e4afd"
+            },
+            {
+              "line": 3448,
+              "end_line": 3451,
+              "expression": "assert!(!registry\n            .lock()\n            .unwrap()\n            .contains_key(\"other:retry:iteration:0\"))",
+              "sha256": "9ad174c28a8f5ee2c5524efae14b9d0f234a05a1dbdda4eaa8fee45bdc46567d"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "promotion_ignores_cached_pass_when_live_proof_is_missing_or_foreign",
+          "line": 3454,
+          "status": "mapped-private",
+          "go_test": "TestSourcePromotionIgnoresCachedPassWhenLiveProofMissingOrForeign",
+          "source_case_sha256": "9a1d70f3b8c8428b52930b3716d929beb2bec9f983996596af1e48e60faa4e83",
+          "source_assertions": [
+            {
+              "line": 3490,
+              "end_line": 3490,
+              "expression": "assert!(!iteration_gate(&ctx, &eval, &iteration).await.allowed)",
+              "sha256": "78249b69401fb09bcffedbb24ea1123d7a12a445c7785361e7a1becc00ad8866"
+            },
+            {
+              "line": 3504,
+              "end_line": 3504,
+              "expression": "assert!(!iteration_gate(&ctx, &eval, &iteration).await.allowed)",
+              "sha256": "78249b69401fb09bcffedbb24ea1123d7a12a445c7785361e7a1becc00ad8866"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "golden_task_from_another_workspace_is_rejected_before_creating_eval",
+          "line": 3507,
+          "status": "mapped-private",
+          "go_test": "TestRuntimeSourceAdmissionRejectsForeignGoldenBeforeEvalRow",
+          "test_file": "internal/skilleval/runtime_test.go",
+          "source_case_sha256": "8cbce71017fd77c82de48c7ad19e05506a97b811df9261fb2b56dac6f8a13021",
+          "source_assertions": [
+            {
+              "line": 3557,
+              "end_line": 3560,
+              "expression": "assert!(\n            matches!(result, Err(ApiError(Error::Invalid(_)))),\n            \"cross-workspace task must fail at admission\"\n        )",
+              "sha256": "0559774b3343d537d008dfde4ac7bdce477819c324c881930145d0d50c7a763e"
+            },
+            {
+              "line": 3567,
+              "end_line": 3567,
+              "expression": "assert_eq!(count, 0, \"rejection must not leave a running evaluation\")",
+              "sha256": "34bf8fc04ab89e8a65df0c525b99ba1ad889f8f6036e6fa19aed65e9c047d13e"
+            }
+          ]
+        },
+        {
+          "name": "validator_expansion_is_bounded_before_launch",
+          "line": 3570,
+          "status": "mapped-private",
+          "go_test": "TestSourceValidatorExpansionIsBoundedBeforeLaunch",
+          "test_file": "internal/skilleval/admission_original_test.go",
+          "source_case_sha256": "0226cf9115916ab9944eb620eef052a0b24ba8a61e392837f4c48e2aa3f57203",
+          "source_assertions": [
+            {
+              "line": 3578,
+              "end_line": 3578,
+              "expression": "assert_eq!(eval_work_units(&req).unwrap(), 50)",
+              "sha256": "aeac15e1f5d0e5fd5a403e68349d6d3070e6f33798f73688ab69adea98d287ba"
+            },
+            {
+              "line": 3580,
+              "end_line": 3580,
+              "expression": "assert_eq!(eval_work_units(&req).unwrap(), 500)",
+              "sha256": "3622fca5b1fb60bb4b2d7171561327c5eb93a5593927e5ad46c25e26061c10e9"
+            },
+            {
+              "line": 3582,
+              "end_line": 3582,
+              "expression": "assert!(eval_work_units(&req).is_err())",
+              "sha256": "dd78e380723eacdc3b45a9255a957cdd213e164f400b99abd3ddd62ec9f69668"
+            },
+            {
+              "line": 3584,
+              "end_line": 3584,
+              "expression": "assert!(eval_work_units(&req).is_err())",
+              "sha256": "dd78e380723eacdc3b45a9255a957cdd213e164f400b99abd3ddd62ec9f69668"
+            },
+            {
+              "line": 3586,
+              "end_line": 3586,
+              "expression": "assert!(eval_work_units(&req).is_err())",
+              "sha256": "dd78e380723eacdc3b45a9255a957cdd213e164f400b99abd3ddd62ec9f69668"
+            }
+          ]
+        },
+        {
+          "name": "sanitize_makes_safe_names",
+          "line": 3591,
+          "status": "mapped-private",
+          "go_test": "TestSourceSanitizeMakesSafeNames",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "ef05d73a695f8b173fadd34e4b4293d5a8a416c551fc71a6120b8df51f9e5b76",
+          "source_assertions": [
+            {
+              "line": 3593,
+              "end_line": 3596,
+              "expression": "assert_eq!(\n            sanitize_name(\"golang-feature-implementation\"),\n            \"golang-feature-implementation\"\n        )",
+              "sha256": "3d85d86508bbb71425d6099effed4dda715ac9b798cd4b0021f7ded7d4228972"
+            },
+            {
+              "line": 3597,
+              "end_line": 3597,
+              "expression": "assert_eq!(sanitize_name(\"a/b c.d\"), \"a-b-c-d\")",
+              "sha256": "68483577f78786a02971cb9cbb9648cdef96464cea77feef8d073609e457c55b"
+            },
+            {
+              "line": 3598,
+              "end_line": 3598,
+              "expression": "assert_eq!(sanitize_name(\"///\"), \"skill\")",
+              "sha256": "9f5f89b32404b75b43501d72922432a5d2fa6f3998acf74f89b3a94bfe96dee1"
+            }
+          ]
+        },
+        {
+          "name": "score_subtracts_by_severity",
+          "line": 3601,
+          "status": "mapped-private",
+          "go_test": "TestSourceScoreSubtractsBySeverity",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "3c36508d2e3511b85d196186f740c97b77cba4852e4cf675bad75fc8eaa2c66d",
+          "source_assertions": [
+            {
+              "line": 3604,
+              "end_line": 3604,
+              "expression": "assert_eq!(score_findings(&none), (true, 100.0))",
+              "sha256": "6680dcf60da62c4a7a52da3fbf7f179e3ad3597b4e4e56366b68ea8c55a4be97"
+            },
+            {
+              "line": 3620,
+              "end_line": 3620,
+              "expression": "assert!(!passed)",
+              "sha256": "7ca99ed473af4e2d7eea188004f209805bebe9b62394397447733f22bb362758"
+            },
+            {
+              "line": 3621,
+              "end_line": 3621,
+              "expression": "assert_eq!(score, 67.0)",
+              "sha256": "d3918602ebd962b67b34aa1094fe7c6ac06e5406387298bb6f77df7763798af0"
+            }
+          ]
+        },
+        {
+          "name": "invalid_validator_output_is_distinct_from_a_clean_verdict",
+          "line": 3624,
+          "status": "mapped-private",
+          "go_test": "TestSourceInvalidOutputDistinctFromCleanVerdict",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "98a27fd2a5d9034b787b913ac9569aad9bdefac71173f38386d8f0df8d251eed",
+          "source_assertions": [
+            {
+              "line": 3626,
+              "end_line": 3626,
+              "expression": "assert!(parse_findings(\"[]\").unwrap().is_empty())",
+              "sha256": "c5544ff0a80d18de73daf55dd0b405190473848348ae412e0e47e97858744855"
+            },
+            {
+              "line": 3636,
+              "end_line": 3639,
+              "expression": "assert!(\n                parse_findings(text).is_none(),\n                \"invalid output became a clean verdict: {text:?}\"\n            )",
+              "sha256": "160b359382b0e2cfe91a7de031f1c415c1a78a49bece1b9f1841f821ceade240"
+            }
+          ]
+        },
+        {
+          "name": "parse_findings_tolerant",
+          "line": 3643,
+          "status": "mapped-private",
+          "go_test": "TestSourceParseFindingsTolerant",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "9547762439dd553cef735e17d2b7fa8a73a1c7f4b945588f128f01ae2529727b",
+          "source_assertions": [
+            {
+              "line": 3647,
+              "end_line": 3647,
+              "expression": "assert_eq!(f.len(), 1)",
+              "sha256": "0594a2d6ec6887810388804c15010fcd8fb048bc10b19389eae15a031c20582b"
+            },
+            {
+              "line": 3648,
+              "end_line": 3648,
+              "expression": "assert_eq!(f[0].issue, \"no ctx\")",
+              "sha256": "771f089afb1acb225bbeda99d001412290b34daecf56374665edb6d5727636a0"
+            },
+            {
+              "line": 3649,
+              "end_line": 3649,
+              "expression": "assert_eq!(f[0].suggestion, \"add ctx\")",
+              "sha256": "9296a9c927d360d6b0f608203139f8b926adf05be01e5673f4f16e65f5955613"
+            },
+            {
+              "line": 3652,
+              "end_line": 3652,
+              "expression": "assert_eq!(f2[0].issue, \"b\")",
+              "sha256": "160c83028790e30754ea48fe19f483ff1ab2e163d4628af3e886679f637c9206"
+            },
+            {
+              "line": 3653,
+              "end_line": 3653,
+              "expression": "assert_eq!(f2[0].suggestion, \"do x\")",
+              "sha256": "ca60db106dd6200064a973be697a97e49348110122439f51afa3477d92b7543d"
+            },
+            {
+              "line": 3654,
+              "end_line": 3654,
+              "expression": "assert!(parse_findings(\"not json\").is_none())",
+              "sha256": "a1bf963c603331ade95f7c0be2b65b43a56199661f79e2806fdb01c071cf43e1"
+            }
+          ]
+        },
+        {
+          "name": "parse_improvement_object",
+          "line": 3657,
+          "status": "mapped-private",
+          "go_test": "TestSourceParseImprovementObject",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "6476eb62e30406342f0c4b425daa43ac40378fe08e693beeb234d5cf082231ac",
+          "source_assertions": [
+            {
+              "line": 3661,
+              "end_line": 3661,
+              "expression": "assert_eq!(imp.base_iter, Some(1))",
+              "sha256": "20b83c1e25ad4c0a9af07c10c7d81cdb75f69ccb54bdb17f71ce41a599edf4f4"
+            },
+            {
+              "line": 3662,
+              "end_line": 3662,
+              "expression": "assert!(imp.skill.contains(\"name: x\"))",
+              "sha256": "90fe9291e64965b501e6eeb4af4caed0c51e624ed65c5632f6937131168534b3"
+            },
+            {
+              "line": 3663,
+              "end_line": 3663,
+              "expression": "assert_eq!(imp.summary, \"tightened\")",
+              "sha256": "8119cad535cf03213cfab070410b967b5cccaa55dbc524e417283b72e8140755"
+            }
+          ]
+        },
+        {
+          "name": "diff_marks_changes",
+          "line": 3666,
+          "status": "mapped-private",
+          "go_test": "TestSourceDiffMarksChanges",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "e4a50f882c23340137379dd45e2d04d1e0404169e78194ddde9d2544e5788133",
+          "source_assertions": [
+            {
+              "line": 3671,
+              "end_line": 3671,
+              "expression": "assert!(d.contains(\"-b\"), \"removed line marked: {d}\")",
+              "sha256": "0c535f5241568ab53303e58afca18c7da4f03ca7bede0d631c4b1b0adfa7bdcf"
+            },
+            {
+              "line": 3672,
+              "end_line": 3672,
+              "expression": "assert!(d.contains(\"+B\"), \"added line marked: {d}\")",
+              "sha256": "a4f717965e8adcdc291dfc761f273c7db06a63fcf6acd04b662de957ff785a6c"
+            },
+            {
+              "line": 3673,
+              "end_line": 3673,
+              "expression": "assert!(d.contains(\" a\"), \"context line preserved: {d}\")",
+              "sha256": "547259886b8eb7575683e02646da3e5e7371ad13a2d4cd169776af7bd0c60110"
+            },
+            {
+              "line": 3674,
+              "end_line": 3674,
+              "expression": "assert!(d.contains(\"@@\"), \"unified-diff hunk header present: {d}\")",
+              "sha256": "60458ae88605975431efb4dd63ce1009fc12bd15ecee827195bbda5e1041b132"
+            }
+          ]
+        },
+        {
+          "name": "diff_trims_common_ends_and_caps_the_lcs",
+          "line": 3677,
+          "status": "mapped-private",
+          "go_test": "TestSourceDiffTrimsCommonEndsAndCapsLCS",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "7acaaf0f21439953b4da8e78eda69fe281c09de014bbfad55fb74410faafa3d5",
+          "source_assertions": [
+            {
+              "line": 3683,
+              "end_line": 3683,
+              "expression": "assert!(d.contains(\"-l25\") && d.contains(\"+L25\"), \"{d}\")",
+              "sha256": "537e6f9d77fd1c92d7ad5f62ad549b2f01115cde8977151d851e49880db22824"
+            },
+            {
+              "line": 3684,
+              "end_line": 3684,
+              "expression": "assert!(d.contains(\"@@ -23,7 +23,7 @@\"), \"{d}\")",
+              "sha256": "c05c62853d84e858ff3a72da5995ea95db695303d14313772307afd1880f4338"
+            },
+            {
+              "line": 3689,
+              "end_line": 3689,
+              "expression": "assert_eq!(d.lines().filter(|l| l.starts_with(\"-a\")).count(), 3000)",
+              "sha256": "bba83dbd687efb444aae81165fdc80d8ba265ca3be1215f21a251a24794197eb"
+            },
+            {
+              "line": 3690,
+              "end_line": 3690,
+              "expression": "assert_eq!(d.lines().filter(|l| l.starts_with(\"+b\")).count(), 3000)",
+              "sha256": "ac84e39593bec8e49383c707fbaf32c5abb27768dda20a64a4858d98e44a686b"
+            },
+            {
+              "line": 3691,
+              "end_line": 3691,
+              "expression": "assert_eq!(simple_diff(\"same\\n\", \"same\\n\"), \"\")",
+              "sha256": "48957d1c514602d3da29a39d54a34f9734c83b5560a4d8284ee29e834286011a"
+            }
+          ]
+        },
+        {
+          "name": "best_iter_prefers_high_score_then_latest",
+          "line": 3694,
+          "status": "mapped-private",
+          "go_test": "TestSourceBestIterPrefersHighScoreThenLatest",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "3df74954259dd932e98e4279dfc25e64104b79bba10864e8a0224ac62a27cd51",
+          "source_assertions": [
+            {
+              "line": 3701,
+              "end_line": 3701,
+              "expression": "assert_eq!(best_iter(&h), 2)",
+              "sha256": "e6efbf4fa3189d3c14fd0f778f90d16f1254255a8b048ece15b05a59b397db47"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/skill_eval_recovery_tests.rs",
+      "sha256": "41090212ae6aaafaad217a1cad389329539e312a6bfe89171494ac2e5ad497bb",
+      "cases": [
+        {
+          "name": "human_rating_preserves_explicit_zero_signal_weights",
+          "line": 123,
+          "status": "mapped-private",
+          "go_test": "TestSourceHumanRatingPreservesExplicitZeroSignalWeights",
+          "source_case_sha256": "f61d820b350125df88a31485a99c759e52608d5f65e2e704f508543ba9aeee4f",
+          "source_assertions": [
+            {
+              "line": 140,
+              "end_line": 140,
+              "expression": "assert_eq!(score.composite, 100.0)",
+              "sha256": "67de6c7f69ac700730fe9ffbcac4fb60d9b8ba927cb6e123227dc73ae9400217"
+            },
+            {
+              "line": 164,
+              "end_line": 164,
+              "expression": "assert_eq!(scored.human.rating, Some(1))",
+              "sha256": "d4f6efc737606046da0cf271d7c74386d21d6ace410fa0d701467df15178acae"
+            },
+            {
+              "line": 165,
+              "end_line": 169,
+              "expression": "assert_eq!(\n        serde_json::to_value(&scored.weights).unwrap(),\n        serde_json::to_value(&score.weights).unwrap(),\n        \"rating must not replace explicitly configured zero weights\"\n    )",
+              "sha256": "b1ddc9f7c6efaabde246f320a8cc225e037a865cd130320868e0cab7d1756e09"
+            },
+            {
+              "line": 171,
+              "end_line": 171,
+              "expression": "assert_eq!(scored.composite, 100.0)",
+              "sha256": "41362a49f40c3667774049ff04272d37b897ad9bcc3898e298bb018ed6b76c72"
+            },
+            {
+              "line": 172,
+              "end_line": 172,
+              "expression": "assert_eq!(rated.best_score, Some(100.0))",
+              "sha256": "8c7fb36ba6150ff542e3a9e4ce4f19b792b4feafca186941454851ff23746bea"
+            },
+            {
+              "line": 173,
+              "end_line": 173,
+              "expression": "assert_eq!(rated.composite_score, Some(100.0))",
+              "sha256": "3a9241578b41c36bd3579affeb5b15885214225ceac58d8a41ceefa51e3f8298"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "dropped_rating_handler_recovers_pending_evidence_and_approval",
+          "line": 176,
+          "status": "mapped-private",
+          "go_test": "TestSourceDroppedRatingHandlerRecoversPendingEvidenceAndApproval",
+          "source_case_sha256": "5635a0a3bee28582486e56aa4f5ca57492f66247f232e638a87426caa4cc1c21",
+          "source_assertions": [
+            {
+              "line": 197,
+              "end_line": 197,
+              "expression": "assert!(rating.await.unwrap_err().is_cancelled())",
+              "sha256": "4f7897b8bc46cd781c9468e9fe85e9f4a18efca3e88d00dd0e279183c94cb3ab"
+            },
+            {
+              "line": 201,
+              "end_line": 201,
+              "expression": "assert_eq!(score.proof_status, \"pending\")",
+              "sha256": "a5127693a9511ebed145cf5c637733a6437f4d0d02ec4318050bca4495a59586"
+            },
+            {
+              "line": 202,
+              "end_line": 202,
+              "expression": "assert_eq!(score.human.rating, Some(1))",
+              "sha256": "6481e3c315bda2dc082da1c1521b3b2d0f36492d78b3bee1f3a9cb3cbecb33ff"
+            },
+            {
+              "line": 203,
+              "end_line": 203,
+              "expression": "assert!(saved.composite_score.is_none())",
+              "sha256": "8e9bcfd2d7b780941bd909222566aec7e4741ddd35b3f33249dcb65e39accb8f"
+            },
+            {
+              "line": 204,
+              "end_line": 208,
+              "expression": "assert!(\n        !iteration_gate(&ctx, &saved, &saved.iterations[0])\n            .await\n            .allowed\n    )",
+              "sha256": "7bc5edba56f2a9e9b0ec7ec898f4f3c615516fbb1b87aaf444da76f8237d8d92"
+            },
+            {
+              "line": 223,
+              "end_line": 223,
+              "expression": "assert_ne!(score.proof_status, \"pending\")",
+              "sha256": "34509a601b35e7082ea41f98544f259475a93f2ef22f9dc24c390eced069c896"
+            },
+            {
+              "line": 224,
+              "end_line": 224,
+              "expression": "assert_eq!(score.human.rating, Some(1))",
+              "sha256": "6481e3c315bda2dc082da1c1521b3b2d0f36492d78b3bee1f3a9cb3cbecb33ff"
+            },
+            {
+              "line": 225,
+              "end_line": 225,
+              "expression": "assert_eq!(recovered.composite_score, Some(score.composite))",
+              "sha256": "7169f80ec61a0b916c1cbfff3cf4ed14bb3cde2e40fd391124608e031b7b639c"
+            },
+            {
+              "line": 226,
+              "end_line": 226,
+              "expression": "assert_eq!(recovered.best_score, Some(score.composite))",
+              "sha256": "cb25aa66cd655c15e48ce938cee36cd9d02cb99a7de974b88352444bcd2b5471"
+            },
+            {
+              "line": 236,
+              "end_line": 236,
+              "expression": "assert_eq!(approval.metadata[\"rating\"], 1)",
+              "sha256": "c889fefaef35c3796a613ddf0b2198af482f1914d52fecd2ab8f8bf87868becd"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "cancellation_storage_failure_is_reported_without_signalling_worker",
+          "line": 239,
+          "status": "mapped-private",
+          "go_test": "TestSourceCancellationStorageFailureIsReportedWithoutSignallingWorker",
+          "source_case_sha256": "6d6cf458e035c3830c2643a3d146ef8ed940e2d3c0e5280ab7da9a7feced0b17",
+          "source_assertions": [
+            {
+              "line": 256,
+              "end_line": 259,
+              "expression": "assert!(\n        result.is_err(),\n        \"cancel returned success although durable cancellation failed\"\n    )",
+              "sha256": "06776149d3fca70d2d3218dcfc217d549c83dca61b16c920dbf3bcf5fc58967d"
+            },
+            {
+              "line": 260,
+              "end_line": 263,
+              "expression": "assert!(\n        !is_cancelled(&lease.flag),\n        \"worker must not exit leaving a running row\"\n    )",
+              "sha256": "b2f499ab0461ba89a0a01f5cb7caa6f0802b9e3bb29dd19920e35ab200948104"
+            },
+            {
+              "line": 264,
+              "end_line": 271,
+              "expression": "assert_eq!(\n        ctx.skill_evals_store\n            .get_eval(&eval.id)\n            .await\n            .unwrap()\n            .status,\n        SkillEvalStatus::Running\n    )",
+              "sha256": "55e1a59cc9645817d8e7a361d3b0f5827f6aaec78b840e722ceeacbbe7d2564d"
+            },
+            {
+              "line": 283,
+              "end_line": 283,
+              "expression": "assert!(is_cancelled(&lease.flag))",
+              "sha256": "6a50e962c7c314593a29d6577c69ece895c226a5d84ba3db546c4f307b6a5672"
+            },
+            {
+              "line": 284,
+              "end_line": 291,
+              "expression": "assert_eq!(\n        ctx.skill_evals_store\n            .get_eval(&eval.id)\n            .await\n            .unwrap()\n            .status,\n        SkillEvalStatus::Cancelled\n    )",
+              "sha256": "d9b7d0f3abce47272c30ebb767bbb9aadc9c60609367f7ffd66ce3e9fda466bc"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "retry_admission_child_process",
+          "line": 296,
+          "status": "mapped-root",
+          "go_test": "TestSkillEvalRetryAdmissionChildProcess",
+          "source_case_sha256": "c69349feecb12e8735c91b7dc786fa6a35ca946382f9fd820e973fd167ca1271",
+          "source_assertions": [
+            {
+              "line": 309,
+              "end_line": 312,
+              "expression": "assert!(repo\n        .begin_validation_retry(&ids.0, &ids.1, 0, &pending)\n        .await\n        .unwrap())",
+              "sha256": "66a166da02b9a865d2236023cae8cebfd6ae63dc8988cb6180bada551c5c99d1"
+            }
+          ],
+          "implementation": "internal/skilleval/crash_runtime_test.go",
+          "evidence": "reports/local/skill-eval-actual-private-pipeline-crash-wal.log",
+          "scope": "Crash/WAL parent and actual admitted child passed; separate managed malformed-validator subcase in same receipt failed and is not certified."
+        },
+        {
+          "name": "killed_retry_process_preserves_commands_across_disk_reopen",
+          "line": 317,
+          "status": "mapped-root",
+          "go_test": "TestSourceKilledRetryProcessPreservesCommandsAcrossDiskReopen",
+          "source_case_sha256": "0078da97e57969dfff14a3f31bcee260ccccd9504ba8ec1f5585f45b78aed6b0",
+          "source_assertions": [
+            {
+              "line": 342,
+              "end_line": 345,
+              "expression": "assert!(\n                child.try_wait().unwrap().is_none(),\n                \"child exited before admission\"\n            )",
+              "sha256": "807f897d27e366a24601b4d3df35ca61362cc8e8ae8f0ce67bba68502d0c84f1"
+            },
+            {
+              "line": 352,
+              "end_line": 355,
+              "expression": "assert_eq!(\n        std::fs::read_to_string(dir.path().join(\"admitted\")).unwrap(),\n        child_pid.to_string()\n    )",
+              "sha256": "ab5a80148d74ffc1f5f86c639a9c9756c54f7adfb6fdec9ff2332c05ad1408f0"
+            },
+            {
+              "line": 356,
+              "end_line": 356,
+              "expression": "assert_ne!(child_pid, std::process::id())",
+              "sha256": "d443ea728b20f6343f22671e1770f530b44363716cf930543daedb02dc9ac028"
+            },
+            {
+              "line": 358,
+              "end_line": 358,
+              "expression": "assert!(!child.wait().await.unwrap().success())",
+              "sha256": "7f0938fda384434b8d787f394a00be65a81f9dd06f48ee59f2cf8e325bc30f0d"
+            },
+            {
+              "line": 361,
+              "end_line": 367,
+              "expression": "assert_eq!(\n        ctx.skill_evals_store\n            .fail_running(\"daemon restarted\")\n            .await\n            .unwrap(),\n        1\n    )",
+              "sha256": "1a9dddcbca34c39778f434027fc70427d440ff895a05cd1139a10dac04dcc1e8"
+            },
+            {
+              "line": 369,
+              "end_line": 369,
+              "expression": "assert_eq!(saved.status, SkillEvalStatus::Error)",
+              "sha256": "0580aaad3fe739cc86652767648b58193f6146cd71fe6b671bc2cdaec9203782"
+            },
+            {
+              "line": 371,
+              "end_line": 374,
+              "expression": "assert_eq!(\n        saved.iterations[0].scoring.as_ref().unwrap().proof_status,\n        \"pending\"\n    )",
+              "sha256": "906c44b8b482abdf5fc9431160991c3a5d58c282a95efbf4496d868238be3c91"
+            },
+            {
+              "line": 375,
+              "end_line": 379,
+              "expression": "assert!(\n        !iteration_gate(&ctx, &saved, &saved.iterations[0])\n            .await\n            .allowed\n    )",
+              "sha256": "7bc5edba56f2a9e9b0ec7ec898f4f3c615516fbb1b87aaf444da76f8237d8d92"
+            },
+            {
+              "line": 382,
+              "end_line": 386,
+              "expression": "assert!(ctx\n        .skill_evals_store\n        .begin_validation_retry(&eval.id, &iter.id, 0, &pending)\n        .await\n        .unwrap())",
+              "sha256": "d5ade22c55e0a1c1a43a7f53b43e3a8642d278f63d8e2517c9edabe01d184c3f"
+            },
+            {
+              "line": 391,
+              "end_line": 399,
+              "expression": "assert!(record_validation_pass(\n        &AgentOutcome {\n            session_id: None,\n            text: \"[]\".into(),\n            errored: false\n        },\n        &mut scores,\n        &mut findings\n    ))",
+              "sha256": "48f658ebbc6032475db01550979c7209a3db79a238e3878d89d34f8e9ad256ab"
+            },
+            {
+              "line": 414,
+              "end_line": 418,
+              "expression": "assert!(ctx\n        .skill_evals_store\n        .finish_running(&eval.id, SkillEvalStatus::Done, None)\n        .await\n        .unwrap())",
+              "sha256": "d763a37c9da4575c73a4ab951ff81f589c4e66fcdf624975e1df9e19d7d81ddd"
+            },
+            {
+              "line": 422,
+              "end_line": 422,
+              "expression": "assert_ne!(score.proof_status, \"pending\")",
+              "sha256": "34509a601b35e7082ea41f98544f259475a93f2ef22f9dc24c390eced069c896"
+            },
+            {
+              "line": 423,
+              "end_line": 423,
+              "expression": "assert_eq!(score.review.score, 100.0)",
+              "sha256": "bd0e245bc5f27a42e7de7ff89224681c805a0ebdf3adebe8b69e0e80eb124754"
+            },
+            {
+              "line": 424,
+              "end_line": 424,
+              "expression": "assert_eq!(recovered.composite_score, Some(score.composite))",
+              "sha256": "7169f80ec61a0b916c1cbfff3cf4ed14bb3cde2e40fd391124608e031b7b639c"
+            },
+            {
+              "line": 425,
+              "end_line": 425,
+              "expression": "assert_eq!(recovered.best_score, Some(score.composite))",
+              "sha256": "cb25aa66cd655c15e48ce938cee36cd9d02cb99a7de974b88352444bcd2b5471"
+            },
+            {
+              "line": 426,
+              "end_line": 430,
+              "expression": "assert!(\n        iteration_gate(&ctx, &recovered, &recovered.iterations[0])\n            .await\n            .allowed\n    )",
+              "sha256": "f69b113802dd1d98c685dbdc885809f5fd4ad58b5fd39ab9f51730fd09f6b2ff"
+            }
+          ],
+          "implementation": "internal/skilleval/crash_runtime_test.go",
+          "evidence": "reports/local/skill-eval-actual-private-pipeline-crash-wal.log",
+          "scope": "Crash/WAL parent and actual admitted child passed; separate managed malformed-validator subcase in same receipt failed and is not certified."
+        },
+        {
+          "name": "promotion_waits_for_publication_and_rechecks_pending_score",
+          "line": 434,
+          "status": "mapped-private",
+          "go_test": "TestSourcePromotionWaitsForPublicationAndRechecksPendingScore",
+          "source_case_sha256": "70394e70aae62d4d967fdeaa8af49ea483955799ed27ec787971a3a87c75c57e",
+          "source_assertions": [
+            {
+              "line": 464,
+              "end_line": 469,
+              "expression": "assert!(\n        tokio::time::timeout(Duration::from_millis(100), &mut promote)\n            .await\n            .is_err(),\n        \"promotion escaped the in-flight score publication lock\"\n    )",
+              "sha256": "6aea3bab1994c75cbd514e4d68d5923eca17c9c7b39abc72ef9319fa6c43704d"
+            },
+            {
+              "line": 470,
+              "end_line": 473,
+              "expression": "assert!(ctx\n        .context_library\n        .get_skill(\"interrupted-promotion-fixture\")\n        .is_none())",
+              "sha256": "faa3f4c3066b74d2fb5475c108b7abdd0aa56fd8904b5e7667c8be9652254676"
+            },
+            {
+              "line": 492,
+              "end_line": 492,
+              "expression": "assert!(matches!(result, Err(ApiError(Error::Conflict(_)))))",
+              "sha256": "ba2e9a548e05b0335a16c5ee267632727129925a3819e74ec354003e7919d05d"
+            },
+            {
+              "line": 493,
+              "end_line": 496,
+              "expression": "assert!(ctx\n        .context_library\n        .get_skill(\"interrupted-promotion-fixture\")\n        .is_none())",
+              "sha256": "faa3f4c3066b74d2fb5475c108b7abdd0aa56fd8904b5e7667c8be9652254676"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "promotion_metadata_failure_reports_written_skill_and_can_retry",
+          "line": 512,
+          "status": "mapped-private",
+          "go_test": "TestSourcePromotionMetadataFailureReportsWrittenSkillAndCanRetry",
+          "source_case_sha256": "4363d4f6dd61be0ee583d8877ecf27da8b452b430d08be9a73e47132bd2c2ed4",
+          "source_assertions": [
+            {
+              "line": 524,
+              "end_line": 527,
+              "expression": "assert_eq!(\n        ctx.context_library.get_skill(name).unwrap().body,\n        \"previous body\"\n    )",
+              "sha256": "8b1538a53c4361fdeadb200b3461902881129eb4eb71b2cdd08990ad6285f139"
+            },
+            {
+              "line": 545,
+              "end_line": 548,
+              "expression": "assert!(\n        result.is_err(),\n        \"promotion returned success although its metadata write failed\"\n    )",
+              "sha256": "666a12e6aa38992e0eb66ec9d7da5f9653a7fb3a4ffaffcd60be78a4c366d67b"
+            },
+            {
+              "line": 550,
+              "end_line": 553,
+              "expression": "assert_eq!(\n        response.status(),\n        axum::http::StatusCode::INTERNAL_SERVER_ERROR\n    )",
+              "sha256": "5b76dc369793a165920830726a3038efdce895d2f0e39d903eabf4741f6cb91c"
+            },
+            {
+              "line": 559,
+              "end_line": 562,
+              "expression": "assert!(\n        message.contains(name) && message.contains(\"written\") && message.contains(\"retry\"),\n        \"partial publication must be actionable: {message}\"\n    )",
+              "sha256": "e2095f9411e55fe335ca09d5240b4ff9d42744e72e55267eab09048124cda741"
+            },
+            {
+              "line": 563,
+              "end_line": 566,
+              "expression": "assert_eq!(\n        ctx.context_library.get_skill(name).unwrap().body,\n        iter.skill_before\n    )",
+              "sha256": "bd36bc12f0c2540f253f2bf7b03ff6a794156532ced65a88543fe4ee631754f3"
+            },
+            {
+              "line": 568,
+              "end_line": 568,
+              "expression": "assert!(!saved.promoted)",
+              "sha256": "5b167d3de6290fce1f07491b2473a3a5cd9ae3207e9355bdbfa4d0c80184e3f3"
+            },
+            {
+              "line": 569,
+              "end_line": 569,
+              "expression": "assert!(saved.promoted_at.is_none() && saved.promoted_by.is_none())",
+              "sha256": "029b841e30dfd14b3ec437f98c0fcb3dc3b237d8c09efdffec58f4962b739863"
+            },
+            {
+              "line": 583,
+              "end_line": 583,
+              "expression": "assert_eq!(skill.body, iter.skill_before)",
+              "sha256": "2ca9d5691fd39007acae2dcdbeed26c89cc89d4c456c4da9e1c94111811c0663"
+            },
+            {
+              "line": 585,
+              "end_line": 585,
+              "expression": "assert!(saved.promoted && saved.promoted_at.is_some())",
+              "sha256": "06541dade25c4a0f903fec9ab9e5009e82a4f7c750feb835c7a9462313e3ab97"
+            },
+            {
+              "line": 586,
+              "end_line": 586,
+              "expression": "assert_eq!(saved.promoted_by.as_deref(), Some(user.id.as_str()))",
+              "sha256": "e7c6b381cd7fcc821300ea822fefa9eb74cd0af2a1bf7cc1ca037a1c2196a006"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "promotion_waiver_failure_preserves_library_and_can_retry",
+          "line": 589,
+          "status": "mapped-private",
+          "go_test": "TestSourcePromotionWaiverFailurePreservesLibraryAndCanRetry",
+          "source_case_sha256": "12074c0fb5f3f56de8322c6488c4e1c0c3f416bb269eaf0d1d520d332ef01c48",
+          "source_assertions": [
+            {
+              "line": 624,
+              "end_line": 627,
+              "expression": "assert!(\n        result.is_err(),\n        \"forced promotion returned success although its proof waiver failed\"\n    )",
+              "sha256": "4b9edbb6e5bf58b3cd7a8058850edd8d5e863f7526a0d97f83351b06d57bf584"
+            },
+            {
+              "line": 628,
+              "end_line": 631,
+              "expression": "assert_eq!(\n        ctx.context_library.get_skill(name).unwrap().body,\n        \"previous body\"\n    )",
+              "sha256": "8b1538a53c4361fdeadb200b3461902881129eb4eb71b2cdd08990ad6285f139"
+            },
+            {
+              "line": 633,
+              "end_line": 633,
+              "expression": "assert!(!saved.promoted)",
+              "sha256": "5b167d3de6290fce1f07491b2473a3a5cd9ae3207e9355bdbfa4d0c80184e3f3"
+            },
+            {
+              "line": 635,
+              "end_line": 641,
+              "expression": "assert!(ctx\n        .proof_repo\n        .get_pack(pack_id)\n        .await\n        .unwrap()\n        .waived_by\n        .is_none())",
+              "sha256": "f75e88aacdbb7ea0b5b6073f68696504dbd580ac88462e8ccd9b73a72fd448fd"
+            },
+            {
+              "line": 655,
+              "end_line": 655,
+              "expression": "assert_eq!(skill.body, iter.skill_before)",
+              "sha256": "2ca9d5691fd39007acae2dcdbeed26c89cc89d4c456c4da9e1c94111811c0663"
+            },
+            {
+              "line": 656,
+              "end_line": 662,
+              "expression": "assert!(\n        ctx.skill_evals_store\n            .get_eval(&eval.id)\n            .await\n            .unwrap()\n            .promoted\n    )",
+              "sha256": "de63054f251195ad67cd84a78bdd0db02b5a80f3dac417be17b377c199544be4"
+            },
+            {
+              "line": 663,
+              "end_line": 671,
+              "expression": "assert_eq!(\n        ctx.proof_repo\n            .get_pack(pack_id)\n            .await\n            .unwrap()\n            .waived_by\n            .as_deref(),\n        Some(user.id.as_str())\n    )",
+              "sha256": "c82f92c1853ab9b7c1ecfe5c2c41c07a5ebefd4336488f1745675ff6681ee043"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "promotion_does_not_report_success_when_metadata_row_disappears",
+          "line": 674,
+          "status": "mapped-private",
+          "go_test": "TestSourcePromotionDoesNotReportSuccessWhenMetadataRowDisappears",
+          "source_case_sha256": "f21ccb6b3249d994b71974ce59222dea020aa55c7f3aa0ea5625e97678be80aa",
+          "source_assertions": [
+            {
+              "line": 696,
+              "end_line": 699,
+              "expression": "assert!(\n        result.is_err(),\n        \"promotion returned success when no metadata row was updated\"\n    )",
+              "sha256": "569307ca09536e805a2fe98577593bb97bd43f1f9d74647b536d2d589fda08be"
+            },
+            {
+              "line": 701,
+              "end_line": 701,
+              "expression": "assert!(message.contains(\"written\") && message.contains(\"no longer exists\"))",
+              "sha256": "4f79196ff96ba118e033c1b79b7c7e14c9e58bc2befdacd6b2cb8101392a71c6"
+            },
+            {
+              "line": 702,
+              "end_line": 705,
+              "expression": "assert!(\n        !message.contains(\"retry\"),\n        \"a removed evaluation cannot be retried\"\n    )",
+              "sha256": "53261e1638b7bb9ca5f5da3e023a8fb000e45505f0206997780f9aa0912298b1"
+            },
+            {
+              "line": 706,
+              "end_line": 712,
+              "expression": "assert_eq!(\n        ctx.context_library\n            .get_skill(\"promotion-deleted-fixture\")\n            .unwrap()\n            .body,\n        iter.skill_before\n    )",
+              "sha256": "a6ae6c7aac368054c44f73eb1458d1cbd8a3a40b445b7a61f192d0b7152b608d"
+            },
+            {
+              "line": 713,
+              "end_line": 716,
+              "expression": "assert!(matches!(\n        ctx.skill_evals_store.get_eval(&eval.id).await,\n        Err(Error::NotFound(_))\n    ))",
+              "sha256": "e5d9f5e7f7f2226b8821de992761a5be87e7ff61185ec4b1183ea451b0038c95"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "forced_promotion_requires_root_human_before_any_library_write",
+          "line": 719,
+          "status": "mapped-private",
+          "go_test": "TestSourceForcedPromotionRequiresRootHumanBeforeAnyLibraryWrite",
+          "source_case_sha256": "a0e8dedd019f33da0f44dfb0e74bd5168841ad5889ca57481275438d79af8224",
+          "source_assertions": [
+            {
+              "line": 740,
+              "end_line": 740,
+              "expression": "assert!(matches!(denied, Err(ApiError(Error::Forbidden(_)))))",
+              "sha256": "bf925c771650569cb235cea03d1d98a328650bf2b586d4b7a2859592b0596297"
+            },
+            {
+              "line": 752,
+              "end_line": 752,
+              "expression": "assert!(matches!(denied, Err(ApiError(Error::Forbidden(_)))))",
+              "sha256": "bf925c771650569cb235cea03d1d98a328650bf2b586d4b7a2859592b0596297"
+            },
+            {
+              "line": 753,
+              "end_line": 756,
+              "expression": "assert!(ctx\n        .context_library\n        .get_skill(\"promotion-auth-fixture\")\n        .is_none())",
+              "sha256": "d4169c8fcfecfc733103892a86e706d0a462d4451d2769fa4a08c2dfbab101ca"
+            },
+            {
+              "line": 757,
+              "end_line": 763,
+              "expression": "assert!(\n        !ctx.skill_evals_store\n            .get_eval(&eval.id)\n            .await\n            .unwrap()\n            .promoted\n    )",
+              "sha256": "9386918677200933b30ddf82f95fc4d50e343be9d3e31330e9356a3d58058c1d"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "retry_result_storage_failure_stays_pending_and_recovers",
+          "line": 766,
+          "status": "mapped-private",
+          "go_test": "TestSourceRetryResultStorageFailureStaysPendingAndRecovers",
+          "source_case_sha256": "f844835223694a78a54477bf7b320bed1c72e4a23539b7d20dd97424ad88b234",
+          "source_assertions": [
+            {
+              "line": 779,
+              "end_line": 783,
+              "expression": "assert!(ctx\n        .skill_evals_store\n        .begin_validation_retry(&eval.id, &iter.id, 0, &pending)\n        .await\n        .unwrap())",
+              "sha256": "d5ade22c55e0a1c1a43a7f53b43e3a8642d278f63d8e2517c9edabe01d184c3f"
+            },
+            {
+              "line": 797,
+              "end_line": 801,
+              "expression": "assert_eq!(\n        saved.status,\n        SkillEvalStatus::Error,\n        \"a lost validator result must not publish a completed run\"\n    )",
+              "sha256": "633d7477839d2167c97f82a709ef39cfd308c091b9b7de2f883eca5cf8e39eb2"
+            },
+            {
+              "line": 802,
+              "end_line": 806,
+              "expression": "assert!(saved\n        .error\n        .as_deref()\n        .unwrap()\n        .contains(\"validator result unavailable\"))",
+              "sha256": "8efb3f69aaabe5d4c79757c83d833d6b751536f272542a2f01bda985d63291ae"
+            },
+            {
+              "line": 807,
+              "end_line": 807,
+              "expression": "assert_eq!(saved.iterations[0].agents[0].status, \"pending\")",
+              "sha256": "14e3899826f403441e161deaa6ce7725c45f07255ffb8b7ec6d539c7b1efacab"
+            },
+            {
+              "line": 808,
+              "end_line": 811,
+              "expression": "assert_eq!(\n        saved.iterations[0].scoring.as_ref().unwrap().proof_status,\n        \"pending\"\n    )",
+              "sha256": "906c44b8b482abdf5fc9431160991c3a5d58c282a95efbf4496d868238be3c91"
+            },
+            {
+              "line": 813,
+              "end_line": 813,
+              "expression": "assert!(saved.composite_score.is_none())",
+              "sha256": "8e9bcfd2d7b780941bd909222566aec7e4741ddd35b3f33249dcb65e39accb8f"
+            },
+            {
+              "line": 814,
+              "end_line": 818,
+              "expression": "assert!(\n        !iteration_gate(&ctx, &saved, &saved.iterations[0])\n            .await\n            .allowed\n    )",
+              "sha256": "7bc5edba56f2a9e9b0ec7ec898f4f3c615516fbb1b87aaf444da76f8237d8d92"
+            },
+            {
+              "line": 823,
+              "end_line": 827,
+              "expression": "assert!(ctx\n        .skill_evals_store\n        .begin_validation_retry(&eval.id, &iter.id, 0, &pending)\n        .await\n        .unwrap())",
+              "sha256": "d5ade22c55e0a1c1a43a7f53b43e3a8642d278f63d8e2517c9edabe01d184c3f"
+            },
+            {
+              "line": 840,
+              "end_line": 840,
+              "expression": "assert_eq!(recovered.status, SkillEvalStatus::Done)",
+              "sha256": "3d7a2c0b0e18d5c184e0211b961b74f0d6518eb6910599dd9b338852fc31c34f"
+            },
+            {
+              "line": 841,
+              "end_line": 841,
+              "expression": "assert_eq!(recovered.iterations[0].agents[0].status, \"done\")",
+              "sha256": "17efda659568ac98ffe1140be64fe6a8c15c7b284d39a349209993490ff42054"
+            },
+            {
+              "line": 842,
+              "end_line": 849,
+              "expression": "assert_ne!(\n        recovered.iterations[0]\n            .scoring\n            .as_ref()\n            .unwrap()\n            .proof_status,\n        \"pending\"\n    )",
+              "sha256": "f4eeea65ff9eac29ef9cfbba906948bb13e4c1aefb8398c3868162cab8f11fb3"
+            },
+            {
+              "line": 851,
+              "end_line": 851,
+              "expression": "assert!(recovered.composite_score.is_some())",
+              "sha256": "bda25307095532f88a5c4ed98e30a5fef562d5689ad8cca1f3982c11f7960e1e"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        }
+      ],
+      "helpers": [
+        {
+          "name": "assert_commands",
+          "line": 114,
+          "source_helper_sha256": "67e6195c6bd5963d322c0c266cfb2e06aae7e373a5d12d3f61d51e907d7142aa",
+          "source_assertions": [
+            {
+              "line": 115,
+              "end_line": 115,
+              "expression": "assert!(score.tests.ran)",
+              "sha256": "5affc0c858543c24a180a9ef09b7c72fc15040911566f4d6d14131520d8151f7"
+            },
+            {
+              "line": 116,
+              "end_line": 116,
+              "expression": "assert_eq!(score.tests.score, 0.0)",
+              "sha256": "a8c31391610019b2713380f9f2ce910f3ec27ba553a547b3cf00e9c488b4f2cf"
+            },
+            {
+              "line": 117,
+              "end_line": 117,
+              "expression": "assert_eq!(score.tests.detail, \"original failed tests\")",
+              "sha256": "f34a087c5ff1ae60310880ab49163806c6342e359adfe028ae5c44cd3cd5ff08"
+            },
+            {
+              "line": 118,
+              "end_line": 118,
+              "expression": "assert!(score.lint.ran)",
+              "sha256": "fb72f3e61d70c0b94d864112a7611a9d033dc697e647a02f010f2618a82154cb"
+            },
+            {
+              "line": 119,
+              "end_line": 119,
+              "expression": "assert_eq!(score.lint.score, 100.0)",
+              "sha256": "8d8522a62debf8e3b9f9075592792bdafa5647d0de1713f1c98d845a50406b82"
+            },
+            {
+              "line": 120,
+              "end_line": 120,
+              "expression": "assert_eq!(score.lint.detail, \"original passing lint\")",
+              "sha256": "06e5edb4acfab968fd4d71c87142deffd7587081c8a35fc7fcbe88ec6d3340f6"
+            }
+          ],
+          "called_by": [
+            "human_rating_preserves_explicit_zero_signal_weights",
+            "dropped_rating_handler_recovers_pending_evidence_and_approval",
+            "killed_retry_process_preserves_commands_across_disk_reopen",
+            "retry_result_storage_failure_stays_pending_and_recovers"
+          ],
+          "go_helper": "internal/skilleval/rating_recovery_test.go:assertRatingCommands",
+          "scope": "Six source predicates preserved in one real-score helper; named groups still retain individual mapping statuses."
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/skill_eval_output_tests.rs",
+      "sha256": "26f85a0da6ad93b8d8eb05302d4283643517909fb17ec15f23644eca4ee035d2",
+      "cases": [
+        {
+          "name": "completion_order_preserves_validator_dimension_in_improver_prompt",
+          "line": 3,
+          "status": "mapped-private",
+          "go_test": "TestSourceCompletionOrderPreservesValidatorDimensionInImproverPrompt",
+          "test_file": "internal/skilleval/completion_test.go",
+          "source_case_sha256": "4ce5ee57c56154d54ccd222a490ba66ed6487b21d9acb32374c28f2ec863ff12",
+          "source_assertions": [
+            {
+              "line": 36,
+              "end_line": 40,
+              "expression": "assert!(\n        tokio::time::timeout(Duration::from_millis(10), &mut collection)\n            .await\n            .is_err()\n    )",
+              "sha256": "e18e6e40d2001e232fb4cc4be8ee0938cd9a6eb292b8c2f840be98be5ac4ec8c"
+            },
+            {
+              "line": 44,
+              "end_line": 47,
+              "expression": "assert!(\n        prompt.contains(\"[performance] (warn) quadratic scan\"),\n        \"{prompt}\"\n    )",
+              "sha256": "413589bda9b7ce22c7f859106405b088ed7ff70827fd6256d2343c8152f8a496"
+            },
+            {
+              "line": 48,
+              "end_line": 51,
+              "expression": "assert!(\n        prompt.contains(\"[security] (fail) missing permission check\"),\n        \"{prompt}\"\n    )",
+              "sha256": "62af315205e531d80c2c4eb2bdad8430a25a5761f51a3c105072c8b49e161302"
+            }
+          ]
+        },
+        {
+          "name": "partial_validator_file_is_preserved_until_a_complete_verdict",
+          "line": 54,
+          "status": "mapped-private",
+          "go_test": "TestSourcePartialValidatorFilePreservedUntilCompleteVerdict",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "85a7a9761141f9b0d1129ab0c0a2827ce48b748276ea960e5e2247723b68a65b",
+          "source_assertions": [
+            {
+              "line": 60,
+              "end_line": 60,
+              "expression": "assert!(read_capture_output(&path, true).is_none())",
+              "sha256": "b99277d68f28a90a09deabc0291eb9b576410be646dcecee81a08818d82fbdea"
+            },
+            {
+              "line": 61,
+              "end_line": 61,
+              "expression": "assert_eq!(std::fs::read_to_string(&path).unwrap(), partial)",
+              "sha256": "a9ca247eb14533a8e832e0c4998e6fdc9603906fba1ebb277b8c93ebb59a7fbb"
+            },
+            {
+              "line": 64,
+              "end_line": 64,
+              "expression": "assert_eq!(read_capture_output(&path, true).as_deref(), Some(\"[]\"))",
+              "sha256": "551fae7f04fb25ae854764629669180d51cdb075718e7833bfbd460ede01cce3"
+            },
+            {
+              "line": 65,
+              "end_line": 65,
+              "expression": "assert!(!path.exists())",
+              "sha256": "6578307619ec32834072e32c71460111acd0872e7bfedf6d02cd534ff5f15d2e"
+            }
+          ]
+        },
+        {
+          "name": "valid_clean_transcript_is_a_verdict_and_invalid_passes_do_not_score",
+          "line": 68,
+          "status": "mapped-private",
+          "go_test": "TestSourceCleanTranscriptVerdictInvalidPassesDoNotScore",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "f4f6d4a1bacd1fb7f4c768a112db8abfcbdcd3ae0388e5ae6eaa44ed965ceb7d",
+          "source_assertions": [
+            {
+              "line": 71,
+              "end_line": 71,
+              "expression": "assert!(capture_output_ready(text, true))",
+              "sha256": "6e933dfb1fc61a6e9c7d4fe40fe193fed2ab5f27636c0d1e2257057ccce8009b"
+            },
+            {
+              "line": 74,
+              "end_line": 82,
+              "expression": "assert!(record_validation_pass(\n            &AgentOutcome {\n                session_id: None,\n                text: text.into(),\n                errored: false\n            },\n            &mut scores,\n            &mut findings\n        ))",
+              "sha256": "4691cc1b62d2039c3a8fa0dc68d621544a14cdc339aa4f051fffcf113c47f010"
+            },
+            {
+              "line": 83,
+              "end_line": 83,
+              "expression": "assert_eq!(scores, vec![100.0])",
+              "sha256": "da68cb33d49e91a34cc821f90829ab23f3c716862a0dda2d9285862ceafd9075"
+            },
+            {
+              "line": 84,
+              "end_line": 84,
+              "expression": "assert!(findings.is_empty())",
+              "sha256": "d57432a997262e82c1ea639f2d66fd80e5a8ba8c0b5c4d06e032772b7aca0221"
+            },
+            {
+              "line": 93,
+              "end_line": 93,
+              "expression": "assert!(!capture_output_ready(text, true))",
+              "sha256": "ea5e3b3152c08b0e62fed148b6c12392d7f7f13d479afe918d7999ba0a631fc5"
+            },
+            {
+              "line": 96,
+              "end_line": 104,
+              "expression": "assert!(!record_validation_pass(\n            &AgentOutcome {\n                session_id: None,\n                text: text.into(),\n                errored: false\n            },\n            &mut scores,\n            &mut findings\n        ))",
+              "sha256": "b1a79ef7ffa21ff8d2360ea203a40aaca09dc1d970d8702288b61fb07f0a1ec0"
+            },
+            {
+              "line": 105,
+              "end_line": 105,
+              "expression": "assert!(scores.is_empty())",
+              "sha256": "e6c37b18afbb0606ecbb058671545341797307a2a3a4d3cf09cff6cf92128413"
+            }
+          ]
+        },
+        {
+          "name": "malformed_validation_cannot_publish_passed_review_evidence",
+          "line": 109,
+          "status": "mapped-private",
+          "go_test": "TestSourceMalformedValidationCannotPublishPassedReviewEvidence",
+          "test_file": "internal/skilleval/evidence_test.go",
+          "source_case_sha256": "ac2be1d82125ced66e02078e970a0898d9c43976550f4720e510f4ee0abb4da3",
+          "source_assertions": [
+            {
+              "line": 187,
+              "end_line": 187,
+              "expression": "assert_eq!(state.status, expected_status)",
+              "sha256": "ae8032e0742170de65f2e34aed555cd30a2411f2b7942ebab3393fb9aaec27e1"
+            },
+            {
+              "line": 188,
+              "end_line": 188,
+              "expression": "assert_eq!(state.score, expected_score)",
+              "sha256": "a799c27280245eede9ca26c7d37257fc569e7ac646657a0c82817f9000e03434"
+            },
+            {
+              "line": 202,
+              "end_line": 202,
+              "expression": "assert_eq!(score.review.score, expected_score)",
+              "sha256": "62c69fe0d7cccf16970fe7fd7d4292fe2409774921cc83692635dc9056da3c1e"
+            },
+            {
+              "line": 208,
+              "end_line": 215,
+              "expression": "assert_eq!(\n            review.status,\n            if expected_status == \"done\" {\n                ProofArtifactStatus::Passed\n            } else {\n                ProofArtifactStatus::Failed\n            }\n        )",
+              "sha256": "d2da7f9305ce20e0bd2b2a3cd77560790979bac70d23a15ad0358cc522efb1bd"
+            },
+            {
+              "line": 228,
+              "end_line": 232,
+              "expression": "assert_eq!(\n            published.score,\n            (100.0 + expected_score) / 2.0,\n            \"iteration badge must include the failed validator in its denominator\"\n        )",
+              "sha256": "94c7a3a924b2c7646214ce297917494768cc8f1948d27dc5fa8f447c7c2b9af0"
+            },
+            {
+              "line": 233,
+              "end_line": 233,
+              "expression": "assert_eq!(published.scoring.unwrap().review.score, expected_score)",
+              "sha256": "4cd52e6e9020029023565b952b62f6e03fcfe2f9190dd80bbedd710c66e8d724"
+            }
+          ]
+        },
+        {
+          "name": "rating_waits_for_retry_publication_and_keeps_the_final_score_consistent",
+          "line": 237,
+          "status": "pending",
+          "go_test": null,
+          "source_case_sha256": "ede32d8bc94d7e363da2e56e997bc98a9ff832317f439bf7fcf6a4453be5c290",
+          "source_assertions": [
+            {
+              "line": 345,
+              "end_line": 347,
+              "expression": "assert!(tokio::time::timeout(Duration::from_millis(20), &mut rating)\n        .await\n        .is_err())",
+              "sha256": "0b2c92819f13af64f25d2254f745b7be3b697f56c67cca970e3e06283cf4776e"
+            },
+            {
+              "line": 348,
+              "end_line": 356,
+              "expression": "assert_eq!(\n        ctx.skill_evals_store\n            .get_iteration(&iter.id)\n            .await\n            .unwrap()\n            .human_rating,\n        Some(5),\n        \"rating must wait before persisting while retry owns publication\"\n    )",
+              "sha256": "63ea042c3e36ef727360c99eb49130703439dbb537502012cb42a20b2d795f97"
+            },
+            {
+              "line": 361,
+              "end_line": 361,
+              "expression": "assert_eq!(stored.human_rating, Some(1))",
+              "sha256": "452132e35a4da16fc9a51411bb4eec777e2ec95415df07cb23ff167a620fa80b"
+            },
+            {
+              "line": 363,
+              "end_line": 363,
+              "expression": "assert_eq!(scoring.human.rating, Some(1))",
+              "sha256": "30a668b7847059f47ce224f02068b3e909b32535c8180f59115c9f707812a9f8"
+            },
+            {
+              "line": 364,
+              "end_line": 364,
+              "expression": "assert_eq!(scoring.human.note, \"new\")",
+              "sha256": "e6b6f780a496abade7be2adee53f451bf181952aacc98b6e4134091f9e6fac59"
+            },
+            {
+              "line": 365,
+              "end_line": 365,
+              "expression": "assert!((scoring.composite - 70.0).abs() < 1e-6)",
+              "sha256": "e233aec3ed79333b6110400f09b23fb0dfb54585a32523f4276e5680cc44d8a9"
+            },
+            {
+              "line": 366,
+              "end_line": 373,
+              "expression": "assert_eq!(\n        ctx.skill_evals_store\n            .get_eval(&eval.id)\n            .await\n            .unwrap()\n            .composite_score,\n        Some(scoring.composite)\n    )",
+              "sha256": "9c9817852f9603dc859e141aa290b706f687884e3c03b616416cce1ca05f1ae6"
+            }
+          ]
+        },
+        {
+          "name": "initial_scoring_publishes_rating_saved_while_commands_run",
+          "line": 376,
+          "status": "pending",
+          "go_test": null,
+          "source_case_sha256": "2342f51ef94859c0fe152bec71d34f8c73668ac14da81ff13e5d6df8ef34528c",
+          "source_assertions": [
+            {
+              "line": 450,
+              "end_line": 450,
+              "expression": "assert_eq!(iter.human_rating, Some(1))",
+              "sha256": "0ba31ada4a717f6bd6b371740188069c7ba044893dab6fe921c05cb9df19d0c7"
+            },
+            {
+              "line": 452,
+              "end_line": 456,
+              "expression": "assert_eq!(\n        score.human.rating,\n        Some(1),\n        \"initial scoring overwrote the concurrent rating signal\"\n    )",
+              "sha256": "cfaad18fd1ec993c06e9e9b80546983ea45135694afb05b7d1fedc0dd0539e17"
+            },
+            {
+              "line": 457,
+              "end_line": 457,
+              "expression": "assert_eq!(score.human.note, \"during command\")",
+              "sha256": "5188809da319b86548be303e8c750878b8d52a791d151943ff4f3b1f2d87182d"
+            },
+            {
+              "line": 458,
+              "end_line": 458,
+              "expression": "assert_eq!(stored.composite_score, Some(score.composite))",
+              "sha256": "532b73006564cd8f6fc0fef25844bb45f39b7fd19980fb6187eb2288b5e065db"
+            },
+            {
+              "line": 459,
+              "end_line": 459,
+              "expression": "assert_eq!(stored.best_score, Some(score.composite))",
+              "sha256": "b44cb89ec457adb728ba57c0ad69bf889fcfa26920ce305b0a28684930dd4c3b"
+            },
+            {
+              "line": 469,
+              "end_line": 469,
+              "expression": "assert_eq!(approval.metadata[\"rating\"], serde_json::json!(1))",
+              "sha256": "7b18926beeb26fb6e849881dba969c87e0fa32c30372aa098dabb64eae267b02"
+            }
+          ]
+        },
+        {
+          "name": "rating_reselects_best_iteration_from_current_scores",
+          "line": 472,
+          "status": "mapped-private",
+          "go_test": "TestSourceRatingReselectsBestIterationFromCurrentScores",
+          "source_case_sha256": "e50eeeff16534dd9e6be35797c478cbe9776507d873a5ac0c5f3ba8ad4afa5bd",
+          "source_assertions": [
+            {
+              "line": 521,
+              "end_line": 521,
+              "expression": "assert_eq!(initial.best_iteration, Some(1))",
+              "sha256": "67ddae1c7ff22e09e8a7dc549780b9af0f16cc3463a679212df2be78ed341971"
+            },
+            {
+              "line": 522,
+              "end_line": 522,
+              "expression": "assert_eq!(initial.best_score, Some(100.0))",
+              "sha256": "58d7748950bfe3c60832ff9a7e30890d170411558e3827ac0f08878b6ffdef05"
+            },
+            {
+              "line": 539,
+              "end_line": 539,
+              "expression": "assert_eq!(stored.best_iteration, Some(2))",
+              "sha256": "88c91af4db53062c2c00083b6a696cf986c85e0f7df484a4ca0214fb5f53d78a"
+            },
+            {
+              "line": 540,
+              "end_line": 540,
+              "expression": "assert_eq!(stored.best_score, Some(80.0))",
+              "sha256": "7e9a311834a5bca517c17d472e482d6c7dda6b78b611a4ca0374ecb4356ca3f0"
+            },
+            {
+              "line": 541,
+              "end_line": 541,
+              "expression": "assert_eq!(stored.composite_score, Some(80.0))",
+              "sha256": "4786ac05b30b255c9f05c01e32d9596c746f6399d57b4ed55ca541381fb8f218"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "rating_storage_failure_does_not_keep_a_stale_publishable_score",
+          "line": 544,
+          "status": "mapped-private",
+          "go_test": "TestSourceRatingStorageFailureDoesNotKeepStalePublishableScore",
+          "source_case_sha256": "5ab401d37749cc68fcb4b280053e38113178127f6a9d8c12d79e97bc6efa2ec0",
+          "source_assertions": [
+            {
+              "line": 626,
+              "end_line": 626,
+              "expression": "assert!(result.is_err(), \"rating falsely reported success after storage failure: {trigger}\")",
+              "sha256": "945b895e85dc2ccf1a3ee1437754c7bbdce877e84df5c0093c44afd09d579e53"
+            },
+            {
+              "line": 628,
+              "end_line": 628,
+              "expression": "assert_eq!(stored.iterations[0].human_rating, Some(1))",
+              "sha256": "9e52a4a739a269235bfa6ae27e1fefd748e195e7169d6b5e6ea32a1c26d01fbf"
+            },
+            {
+              "line": 630,
+              "end_line": 630,
+              "expression": "assert_eq!(pending.proof_status, \"pending\")",
+              "sha256": "b7db5d5ac2f3ac1b92e0e1e8e3f48d0258cc5cc981bd300862847f9891066c08"
+            },
+            {
+              "line": 631,
+              "end_line": 631,
+              "expression": "assert_eq!(pending.human.rating, Some(1))",
+              "sha256": "81847b2dce209f75bbd61327b47d2a89bfafbe1018f77403834e35518dfbffd0"
+            },
+            {
+              "line": 632,
+              "end_line": 632,
+              "expression": "assert_eq!(serde_json::to_value(&pending.tests).unwrap(), serde_json::to_value(&previous.tests).unwrap())",
+              "sha256": "fa3352b5272ce17874250cf266e4923213774399aac08e514fb17b64d7f3c21b"
+            },
+            {
+              "line": 633,
+              "end_line": 633,
+              "expression": "assert!(stored.best_score.is_none())",
+              "sha256": "8814e56d9bbabb4108a207662fc2bc5f82a5f6d1d3e0f21d16de57e5307da4a5"
+            },
+            {
+              "line": 634,
+              "end_line": 634,
+              "expression": "assert!(stored.best_iteration.is_none())",
+              "sha256": "f7428fbad2c9a7cb0c829efe60eb867a588d3223b6579291d031ddac343abbe3"
+            },
+            {
+              "line": 635,
+              "end_line": 635,
+              "expression": "assert!(stored.composite_score.is_none())",
+              "sha256": "3da6f9692c4816608ac650abd8f2475e41abb4b8e4cab820e1acc5b30308958a"
+            },
+            {
+              "line": 637,
+              "end_line": 637,
+              "expression": "assert!(!gate.allowed, \"pending evidence must block even without proof required\")",
+              "sha256": "61f3fa5aa2e55e681964ab5109d2a28e0966d46cffe1dea0d45e0e983b0697fa"
+            },
+            {
+              "line": 638,
+              "end_line": 638,
+              "expression": "assert!(!gate.require_proof)",
+              "sha256": "a453d32fcf6a88dd0bc5052c4e8d01a4b9ada59289c78945f06e9463ad8e68d6"
+            },
+            {
+              "line": 646,
+              "end_line": 646,
+              "expression": "assert_ne!(score.proof_status, \"pending\")",
+              "sha256": "34509a601b35e7082ea41f98544f259475a93f2ef22f9dc24c390eced069c896"
+            },
+            {
+              "line": 647,
+              "end_line": 647,
+              "expression": "assert_eq!(serde_json::to_value(&score.tests).unwrap(), serde_json::to_value(&previous.tests).unwrap())",
+              "sha256": "870fae13eddb574e7d654e2a9b8c8c9e308cfae271a001c4ec4ba71669b9c518"
+            },
+            {
+              "line": 648,
+              "end_line": 648,
+              "expression": "assert_eq!(score.human.note, \"recovered\")",
+              "sha256": "0926477a56217160f992fda4b9e0f6bc183af44c2c5c49e5ad51e91884b44179"
+            },
+            {
+              "line": 649,
+              "end_line": 649,
+              "expression": "assert_eq!(recovered.best_score, Some(score.composite))",
+              "sha256": "cb25aa66cd655c15e48ce938cee36cd9d02cb99a7de974b88352444bcd2b5471"
+            },
+            {
+              "line": 650,
+              "end_line": 650,
+              "expression": "assert_eq!(recovered.composite_score, Some(score.composite))",
+              "sha256": "7169f80ec61a0b916c1cbfff3cf4ed14bb3cde2e40fd391124608e031b7b639c"
+            },
+            {
+              "line": 651,
+              "end_line": 651,
+              "expression": "assert!(iteration_gate(&ctx, &recovered, &recovered.iterations[0]).await.allowed)",
+              "sha256": "64036957033ab23dae9d4579af1b412bb5b27fa5ab691097d475c383bf35ab3e"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "skill_eval_attempt_paths_are_unique",
+          "line": 655,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillEvalAttemptPathsAreUnique",
+          "source_case_sha256": "14e23c1574406e2f0c20a8efce61de458cae964a779b656e0f139aa6a773f793",
+          "source_assertions": [
+            {
+              "line": 657,
+              "end_line": 660,
+              "expression": "assert_ne!(\n        output_path(&\"eval\".into(), 1, \"validator-retry\"),\n        output_path(&\"eval\".into(), 1, \"validator-retry\")\n    )",
+              "sha256": "58def27e07e333704c74f8d2779d0472ff5af1d4f388a763bd3336231e7ccfdb"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "failed_implementation_cannot_produce_a_validation_summary",
+          "line": 663,
+          "status": "mapped-private",
+          "go_test": "TestSourceFailedImplementationCannotProduceValidationSummary",
+          "delegate_ledger": "internal/skillevalcore/source-cases.json",
+          "test_file": "internal/skillevalcore/core_test.go",
+          "source_case_sha256": "5cc3c485be3be766976e1ece747afafb8b98d4d4145164e8ed125be755c883d0",
+          "source_assertions": [
+            {
+              "line": 670,
+              "end_line": 670,
+              "expression": "assert!(implementation_summary(&failed).is_err())",
+              "sha256": "bf7bae98e32246b919918aa182656f0cc6a5a6b85842fe793a8c52c0921da9de"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/eval_lab_routes.rs",
+      "sha256": "0d98f4b0f3c335af5c921d48e8e5d38536baf9a38f2031c2ea3f27a076795f6a",
+      "cases": [
+        {
+          "name": "golden_task_tags_are_deduped_in_order",
+          "line": 468,
+          "status": "mapped-private",
+          "go_test": "TestSourceGoldenTags",
+          "test_file": "internal/skillshttp/contract_test.go",
+          "delegate_ledger": "internal/skillshttp/source-cases.json",
+          "source_case_sha256": "93e0ace0834e9884a09f881eaf1fadad822b3e54a02eca3d9974395721f42c94",
+          "source_assertions": [
+            {
+              "line": 471,
+              "end_line": 471,
+              "expression": "assert_eq!(dedupe_tags(&tags), [\"go\", \"auth\", \"db\"])",
+              "sha256": "3820266c1fd62ecfd2d2a89429428998d85ab12beaecea8b40933935bb5cd2a6"
+            }
+          ]
+        },
+        {
+          "name": "matrix_shape_bounds_and_unique_labels",
+          "line": 474,
+          "status": "mapped-private",
+          "go_test": "TestSourceMatrixShapeBoundsAndUniqueLabels",
+          "source_case_sha256": "20686abf88f1a28777b354b81506ee1a485c02ef6a3ae09104475830276aad71",
+          "source_assertions": [
+            {
+              "line": 476,
+              "end_line": 476,
+              "expression": "assert_eq!(validate_matrix_shape(&request(64)).unwrap(), 64)",
+              "sha256": "c66987848cb4db3e10c7a74bf124bce02a1a015b71e05a24cacdf644e552fc62"
+            },
+            {
+              "line": 477,
+              "end_line": 477,
+              "expression": "assert!(validate_matrix_shape(&request(65)).is_err())",
+              "sha256": "c440ceac12a4260b0524bef042ee4113032d6256c3a2f8ed6026daa88ef39ea7"
+            },
+            {
+              "line": 478,
+              "end_line": 478,
+              "expression": "assert!(validate_matrix_shape(&request(0)).is_err())",
+              "sha256": "76481b39da0b8faecc3682d942e2fba27b16cc8c231b929043e699feefc683c9"
+            },
+            {
+              "line": 481,
+              "end_line": 481,
+              "expression": "assert!(validate_matrix_shape(&req).is_err())",
+              "sha256": "b0d98c410ad33dc49c867a743df1e96e128fdf388cfe47ae5ac92658d5008154"
+            },
+            {
+              "line": 484,
+              "end_line": 484,
+              "expression": "assert!(validate_matrix_shape(&req).is_err())",
+              "sha256": "b0d98c410ad33dc49c867a743df1e96e128fdf388cfe47ae5ac92658d5008154"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        },
+        {
+          "name": "matrix_cancel_does_not_hide_cell_read_or_cancellation_failure",
+          "line": 492,
+          "status": "mapped-private",
+          "go_test": "TestSourceMatrixCancelDoesNotHideCellReadOrCancellationFailure",
+          "source_case_sha256": "be54c6d5018e5b0f492a257c753ae3cab7030e02715eedfab58ec146cdb8c8d2",
+          "source_assertions": [
+            {
+              "line": 546,
+              "end_line": 552,
+              "expression": "assert!(cancel_matrix(\n            AxPath(matrix.id.clone()),\n            State(ctx.clone()),\n            CurrentUser(user.clone())\n        )\n        .await\n        .is_err())",
+              "sha256": "48a1bb86f78f9abcc047d7aa4f5dd23a373ced06dc095ce1238318213a7e0082"
+            },
+            {
+              "line": 553,
+              "end_line": 560,
+              "expression": "assert_eq!(\n            ctx.eval_matrices_store\n                .get(&matrix.id)\n                .await\n                .unwrap()\n                .status,\n            \"running\"\n        )",
+              "sha256": "942c4444855c89acfd9a6eac214e6858c34ef81dd674389912ae3a4fd20951c0"
+            },
+            {
+              "line": 561,
+              "end_line": 561,
+              "expression": "assert!(!lease.flag.load(std::sync::atomic::Ordering::SeqCst))",
+              "sha256": "fe92ad879cbb32d95af1494edf7bc133683a9f9ea80b167c2e16e47ba3f590ca"
+            },
+            {
+              "line": 568,
+              "end_line": 574,
+              "expression": "assert!(cancel_matrix(\n            AxPath(matrix.id.clone()),\n            State(ctx.clone()),\n            CurrentUser(user.clone())\n        )\n        .await\n        .is_err())",
+              "sha256": "48a1bb86f78f9abcc047d7aa4f5dd23a373ced06dc095ce1238318213a7e0082"
+            },
+            {
+              "line": 575,
+              "end_line": 582,
+              "expression": "assert_eq!(\n            ctx.eval_matrices_store\n                .get(&matrix.id)\n                .await\n                .unwrap()\n                .status,\n            \"running\"\n        )",
+              "sha256": "942c4444855c89acfd9a6eac214e6858c34ef81dd674389912ae3a4fd20951c0"
+            },
+            {
+              "line": 583,
+              "end_line": 583,
+              "expression": "assert!(!lease.flag.load(std::sync::atomic::Ordering::SeqCst))",
+              "sha256": "fe92ad879cbb32d95af1494edf7bc133683a9f9ea80b167c2e16e47ba3f590ca"
+            },
+            {
+              "line": 595,
+              "end_line": 602,
+              "expression": "assert_eq!(\n            ctx.eval_matrices_store\n                .get(&matrix.id)\n                .await\n                .unwrap()\n                .status,\n            \"cancelled\"\n        )",
+              "sha256": "9e589b1bb76703a6b2a89210bea12b941a4b487396d56a2657be3cd018878e4e"
+            },
+            {
+              "line": 603,
+              "end_line": 603,
+              "expression": "assert!(lease.flag.load(std::sync::atomic::Ordering::SeqCst))",
+              "sha256": "7cbb61e85bb8dc158c29b197af296b423b5c3f0266dffbd3cfc079c17d96b59f"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/tests/unit/skill_eval_retry_latency.rs",
+      "sha256": "5a03e6ebd3049e9aacdeacb08b68e346ba412de1cf12a64a475ecd4c5bdee675",
+      "cases": [
+        {
+          "name": "cancellation_does_not_wait_for_retry_diff_and_retry_rechecks_status",
+          "line": 23,
+          "status": "pending",
+          "go_test": null,
+          "source_case_sha256": "2236f65d29915cf09f5b305b88f56ef519bd27a659f3e8d19ff4052871979dda",
+          "source_assertions": [
+            {
+              "line": 117,
+              "end_line": 120,
+              "expression": "assert!(\n        matches!(result, Err(ApiError(Error::Conflict(_)))),\n        \"retry must recheck cancellation after diff preparation\"\n    )",
+              "sha256": "58137d47e3a87b6664c97617a82184a2899a72a5b9c4417db6dd102bfa70a5b4"
+            },
+            {
+              "line": 122,
+              "end_line": 122,
+              "expression": "assert_eq!(saved.status, SkillEvalStatus::Cancelled)",
+              "sha256": "d7856cdd3de939673c043fe0cba6a0b9f977fea565c13fd2dcd0cdacfa623191"
+            },
+            {
+              "line": 123,
+              "end_line": 123,
+              "expression": "assert_eq!(saved.iterations[0].agents[0].status, \"done\")",
+              "sha256": "c9deb7dc2dbd1d3e3618a2853227e04dbb0a6b53129d3037541f08cbcafdb574"
+            },
+            {
+              "line": 124,
+              "end_line": 127,
+              "expression": "assert!(\n        ctx.skill_eval_cancels.lock().unwrap().is_empty(),\n        \"rejected retry must release its lease\"\n    )",
+              "sha256": "92b6b9a94ee30d192c155d0b2866e38aa07ca9ce09f95dd51216059950c3da08"
+            }
+          ]
+        },
+        {
+          "name": "a_late_stop_keeps_a_finished_eval",
+          "line": 132,
+          "status": "mapped-private",
+          "go_test": "TestSourceLateStopKeepsFinishedEvaluation",
+          "source_case_sha256": "6c702293598b2c44b00f8d28fbfeee7c3323d79103375cdd491e9f47a5fc8a3d",
+          "source_assertions": [
+            {
+              "line": 161,
+              "end_line": 161,
+              "expression": "assert_eq!(saved.status, SkillEvalStatus::Done)",
+              "sha256": "7a902e50234816db9909490dde14e1de99bbcaf9fa19e7efa7901b8282fce984"
+            }
+          ],
+          "implementation": "internal/skilleval",
+          "evidence": "/tmp/otto-skilleval-full-methods-race.log; /tmp/otto-skilleval-source-serialization.log"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/tests/unit/skill_review_recovery.rs",
+      "sha256": "724b3425d0a659eaa1ffa1714414e422f11171d390f2c3dfc11013ef7c2fdbcf",
+      "cases": [
+        {
+          "name": "partial_skill_findings_are_preserved_until_clean_result_is_complete",
+          "line": 3,
+          "status": "mapped-private",
+          "go_test": "TestSourcePartialSkillFindingsPreservedUntilCleanResultComplete",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/parse_test.go",
+          "source_case_sha256": "8a9625ef0af52c2de9d75f602225753adab77c23c333c6d49c4c856207ebdb70",
+          "source_assertions": [
+            {
+              "line": 8,
+              "end_line": 8,
+              "expression": "assert!(read_skill_findings(&path).is_none())",
+              "sha256": "e1c26074fad3cb8c3e36b5fbf61d05bfdc1b876bc65feaeeff3897a1c88e5004"
+            },
+            {
+              "line": 9,
+              "end_line": 9,
+              "expression": "assert!(path.exists())",
+              "sha256": "b47c180d27e93cbd504f6a52f31494006fc6064f580cceaef448082979cd9d90"
+            },
+            {
+              "line": 11,
+              "end_line": 11,
+              "expression": "assert!(read_skill_findings(&path).unwrap().is_empty())",
+              "sha256": "51e01ff073e2c064fc0662ba27b84f92d2b99f45fa05d2132ba0e040fa90e74e"
+            },
+            {
+              "line": 12,
+              "end_line": 12,
+              "expression": "assert!(!path.exists())",
+              "sha256": "6578307619ec32834072e32c71460111acd0872e7bfedf6d02cd534ff5f15d2e"
+            }
+          ]
+        },
+        {
+          "name": "clean_skill_transcript_is_a_complete_verdict",
+          "line": 15,
+          "status": "mapped-private",
+          "go_test": "TestSourceCleanSkillTranscriptIsCompleteVerdict",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/parse_test.go",
+          "source_case_sha256": "1e8a0b96e2609a149b4ef1232acfd6e998fe99fe40afbd8d5816c28f0d38f9f6",
+          "source_assertions": [
+            {
+              "line": 17,
+              "end_line": 17,
+              "expression": "assert!(completed_skill_findings(\"[]\").unwrap().is_empty())",
+              "sha256": "d1e6805c9af90e95162f4a93c94a36a73ddefc3c6cc6a11834ea08a9d6922101"
+            },
+            {
+              "line": 18,
+              "end_line": 18,
+              "expression": "assert!(completed_skill_findings(\"[broken]\").is_none())",
+              "sha256": "544596024d99b8d90cbf6b69079202473d3b89d2bd3b2fdc0489c087a8fdabaa"
+            }
+          ]
+        },
+        {
+          "name": "skill_review_attempt_paths_are_unique",
+          "line": 21,
+          "status": "mapped-private",
+          "go_test": "TestSourceSkillReviewAttemptPathsUnique",
+          "test_file": "internal/skillreview/parse_test.go",
+          "source_case_sha256": "bda977f5d45d758f7ce5483256f8765194a51069b93db53725bb12b8bc609ed5",
+          "source_assertions": [
+            {
+              "line": 23,
+              "end_line": 23,
+              "expression": "assert_ne!(findings_path(\"review\", 1), findings_path(\"review\", 1))",
+              "sha256": "3d1bb0947633de4d9ab6594618d316e799c75023125de091e90bcbd79d6847bf"
+            }
+          ]
+        },
+        {
+          "name": "incomplete_fixer_output_is_not_consumed_as_success",
+          "line": 26,
+          "status": "mapped-private",
+          "go_test": "TestSourceIncompleteFixerOutputNotConsumedAsSuccess",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/parse_test.go",
+          "source_case_sha256": "42076bbbf5b349c5cdc41122d20054f434a49ed92e0f4bec390e6ff1ef09d8b2",
+          "source_assertions": [
+            {
+              "line": 32,
+              "end_line": 32,
+              "expression": "assert!(read_fix_note(&path).is_none())",
+              "sha256": "7c37dd17e5eaa8b41367d52621cf9295ad8727b52644ac10f94e9791468d0c62"
+            },
+            {
+              "line": 33,
+              "end_line": 33,
+              "expression": "assert!(path.exists())",
+              "sha256": "b47c180d27e93cbd504f6a52f31494006fc6064f580cceaef448082979cd9d90"
+            },
+            {
+              "line": 40,
+              "end_line": 40,
+              "expression": "assert!(read_fix_note(&path).unwrap().contains(\"nothing needed\"))",
+              "sha256": "7e1647dd2f1f8e28c64bbe5fa0de909c1fe337dd4f0c382a1c2c5af084f57992"
+            }
+          ]
+        },
+        {
+          "name": "retried_findings_replace_the_summary_used_by_apply",
+          "line": 43,
+          "status": "mapped-private",
+          "go_test": "TestSourceRetriedFindingsReplaceSummaryUsedByApply",
+          "implementation": "internal/skillreview",
+          "test_file": "internal/skillreview/retry_test.go",
+          "source_case_sha256": "23d662a04b9b35e0a8eee9a9fe06cc894acbd5745cfe4dd0759dd92c5f9684fb",
+          "source_assertions": [
+            {
+              "line": 105,
+              "end_line": 105,
+              "expression": "assert_eq!(summary.findings.len(), 1)",
+              "sha256": "a4adfa15e96cb15e446e3a413055b483de1ae5baa9738d718da82fc349a771f6"
+            },
+            {
+              "line": 106,
+              "end_line": 106,
+              "expression": "assert_eq!(summary.findings[0].title, \"new finding\")",
+              "sha256": "0730dc8ffc2096006b6a1f95b9af2869afcef7e5a77acbcef7e4c0d1aa02444f"
+            },
+            {
+              "line": 107,
+              "end_line": 107,
+              "expression": "assert_eq!(summary.patch_plan, vec![\"new finding\"])",
+              "sha256": "3f83ede1e7be4883c64072a03eec89724025ca1d9f06679b7fd4e6fb9a42f19c"
+            },
+            {
+              "line": 108,
+              "end_line": 108,
+              "expression": "assert_eq!(after.status, \"done\")",
+              "sha256": "69d89e5825d401a3d3436beb55342542b0e08dd6629ddce2746322dc303f481e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-core/src/eval_score.rs",
+      "sha256": "88954f2c26f86c44458a2560b2604ca02d3078d02be288fa882beca73c53f1eb",
+      "cases": [
+        {
+          "name": "composite_renormalizes_over_present_signals",
+          "line": 151,
+          "status": "mapped-private",
+          "go_test": "TestSourceCompositeRenormalizesOverPresentSignals",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "2ad66f9a93c39171f32d95e07cac445c72e0670af5541dc6771eb69367fbeda7",
+          "source_assertions": [
+            {
+              "line": 162,
+              "end_line": 162,
+              "expression": "assert!((s.composite - 100.0).abs() < 1e-9, \"got {}\", s.composite)",
+              "sha256": "e393613247a7fd9c16324b6f08d20ded397073ee5a0e2eab9396a3c93bc261a5"
+            }
+          ]
+        },
+        {
+          "name": "composite_blends_pass_and_fail",
+          "line": 165,
+          "status": "mapped-private",
+          "go_test": "TestSourceCompositeBlendsPassAndFail",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "0b5691bc2b9eadb2d30337f1e6aeaaf8abb1561f4f4c83b3f1f6028c223eee45",
+          "source_assertions": [
+            {
+              "line": 176,
+              "end_line": 176,
+              "expression": "assert!((s.composite - expected).abs() < 1e-9, \"got {}\", s.composite)",
+              "sha256": "13f118a899bb81b38ef0805f2881948881e6c42d02b6560d4396a07808bc6c59"
+            }
+          ]
+        },
+        {
+          "name": "composite_zero_when_nothing_ran",
+          "line": 179,
+          "status": "mapped-private",
+          "go_test": "TestSourceCompositeZeroWhenNothingRan",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "08391ea6e408af376e490e75b5e687821c03e73d6344a1df7993fc69a16ce1de",
+          "source_assertions": [
+            {
+              "line": 188,
+              "end_line": 188,
+              "expression": "assert_eq!(s.composite, 0.0)",
+              "sha256": "c99e1851f7fbb472236336d3bedce7bd13305b6d1dfaf7176c81b361aa97bae5"
+            }
+          ]
+        },
+        {
+          "name": "human_rating_maps_to_percent",
+          "line": 191,
+          "status": "mapped-private",
+          "go_test": "TestSourceHumanRatingMapsToPercent",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "88c3c5807f19702678155509fcb6c4d9fd8ff37905097ff100437d4c83d8d94a",
+          "source_assertions": [
+            {
+              "line": 193,
+              "end_line": 193,
+              "expression": "assert_eq!(human_score(Some(5), \"\", \"\").score, 100.0)",
+              "sha256": "0ca9dd87cd66159bc853005088acf647cc032c70f6b73460fb04941ec8fe1d6a"
+            },
+            {
+              "line": 194,
+              "end_line": 194,
+              "expression": "assert_eq!(human_score(Some(0), \"\", \"\").score, 0.0)",
+              "sha256": "497fb0686d917bec617b51eef8a6dbe92f150ef5fc91900ece6ab54b2c712dde"
+            },
+            {
+              "line": 195,
+              "end_line": 195,
+              "expression": "assert!((human_score(Some(3), \"\", \"\").score - 60.0).abs() < 1e-9)",
+              "sha256": "ee6888da77cdada121408711f11b36424ae3bddd409f91f46df32b4d071b199b"
+            }
+          ]
+        },
+        {
+          "name": "diff_score_penalizes_risk",
+          "line": 198,
+          "status": "mapped-private",
+          "go_test": "TestSourceDiffScorePenalizesRisk",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "8df137b6ede1faec2718becdb428ec844d56faf790be37585220e60ce3fdc780",
+          "source_assertions": [
+            {
+              "line": 200,
+              "end_line": 200,
+              "expression": "assert_eq!(diff_score(1, 10, 0, 0, 0).score, 100.0)",
+              "sha256": "adb1824148eafd8d4b617622da38465fc6eb39e9237278bf7c90532a70a44cb7"
+            },
+            {
+              "line": 201,
+              "end_line": 201,
+              "expression": "assert_eq!(diff_score(1, 10, 0, 1, 50).score, 50.0)",
+              "sha256": "eff48290dc25d3ce2d9bc4ded6418a13cc27fe6333e6aa03bf8380e8a6072089"
+            },
+            {
+              "line": 202,
+              "end_line": 202,
+              "expression": "assert_eq!(diff_score(1, 10, 0, 5, 90).score, 20.0)",
+              "sha256": "051441d483bf5e55c0942ea12c7462c2a7400c277e87f89a7f57e6bc6b394849"
+            }
+          ]
+        },
+        {
+          "name": "gate_blocks_low_score",
+          "line": 205,
+          "status": "mapped-private",
+          "go_test": "TestSourceGateBlocksLowScore",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "7cd7dc18ddd6050a6c500f3640b180a1a4767a5d6c45ae1853a68711abd2721d",
+          "source_assertions": [
+            {
+              "line": 208,
+              "end_line": 208,
+              "expression": "assert!(!g.allowed && !g.score_ok && g.proof_ok)",
+              "sha256": "5f610b858e1a060a5df6ab70e91ea35c15c5046a8ff0052f75b999b05a5e024f"
+            },
+            {
+              "line": 209,
+              "end_line": 209,
+              "expression": "assert!(g.reasons.iter().any(|r| r.contains(\"below\")))",
+              "sha256": "1bff3921d96532dd128fb5dac94b5e5d23b3a7f9addb7ad502217f0ec54e1524"
+            }
+          ]
+        },
+        {
+          "name": "gate_blocks_unpassed_proof",
+          "line": 212,
+          "status": "mapped-private",
+          "go_test": "TestSourceGateBlocksUnpassedProof",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "352fff3f91ac5d7640e3f6e720e481afe7d15b696dcd946148203341c3e31d3a",
+          "source_assertions": [
+            {
+              "line": 215,
+              "end_line": 215,
+              "expression": "assert!(!g.allowed && g.score_ok && !g.proof_ok)",
+              "sha256": "aa809eacd33ac1d3345b5a5826dd4bcfd40144aeb4e003f3767f584c1541211e"
+            },
+            {
+              "line": 216,
+              "end_line": 216,
+              "expression": "assert!(g.reasons.iter().any(|r| r.contains(\"proof pack\")))",
+              "sha256": "e7c1684289bd47e250cf9eff96e3febcc783d5c18b7264efe3b7cf5f5ed3f441"
+            }
+          ]
+        },
+        {
+          "name": "gate_allows_when_both_pass",
+          "line": 219,
+          "status": "mapped-private",
+          "go_test": "TestSourceGateAllowsWhenBothPass",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "1a8084278615d44ebba7f3f716661962cdd9f50d9e88c2daab5793ab58858cdf",
+          "source_assertions": [
+            {
+              "line": 222,
+              "end_line": 222,
+              "expression": "assert!(g.allowed && g.reasons.is_empty())",
+              "sha256": "1d87610cec89c7e8b3c017a8ed89595e34fef2683531ccb18e8f6e3724e0b3d3"
+            }
+          ]
+        },
+        {
+          "name": "gate_waived_proof_counts_as_ok",
+          "line": 225,
+          "status": "mapped-private",
+          "go_test": "TestSourceGateWaivedProofCountsAsOK",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "87444b0ce1670543ced3d0fe86a9ad76cff44a76311bcdc9b277240223a7a04c",
+          "source_assertions": [
+            {
+              "line": 228,
+              "end_line": 228,
+              "expression": "assert!(g.proof_ok && g.allowed)",
+              "sha256": "3c2d9ddb226c742531ccd994726c1c238a57ff10a1603bc14e7223ccec622573"
+            }
+          ]
+        },
+        {
+          "name": "gate_ignores_proof_when_not_required",
+          "line": 231,
+          "status": "mapped-private",
+          "go_test": "TestSourceGateIgnoresProofWhenNotRequired",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "b680a16a8099105fd47a7069120be7ba66e4acd95af02571e864ddf191979108",
+          "source_assertions": [
+            {
+              "line": 234,
+              "end_line": 234,
+              "expression": "assert!(g.allowed)",
+              "sha256": "dce326332f07036ebb1d8fa8dbaf996bbb5a512c28cc679754148088c20a9008"
+            }
+          ]
+        },
+        {
+          "name": "gate_none_score_blocks",
+          "line": 237,
+          "status": "mapped-private",
+          "go_test": "TestSourceGateNoneScoreBlocks",
+          "delegate_ledger": "internal/skillscore/source-provenance.json",
+          "test_file": "internal/skillscore/score_test.go",
+          "source_case_sha256": "aedfb5487732e2380ddbf95e38edb137d8964d6742b9cf9986564864ebbbce6f",
+          "source_assertions": [
+            {
+              "line": 240,
+              "end_line": 240,
+              "expression": "assert!(!g.allowed && !g.score_ok)",
+              "sha256": "a0fe32e03ca7ebdeb7b5059b9522a8a3a921ee6d13b8e8911871a7a8dabbc64f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/eval_score.rs",
+      "sha256": "bdb2f7e0f08c0a91102f18b6490115c72a59e9dd865bb3ce52fa939dbdad986f",
+      "cases": [
+        {
+          "name": "cancelled_scoring_kills_command_and_never_starts_lint",
+          "line": 476,
+          "status": "mapped-root",
+          "go_test": "TestSourceCanceledScoringKillsCommandAndNeverStartsLint",
+          "source_case_sha256": "ca822c83ceac2e222d598ebe33f7f77e761351692fa21f6fea40e1a0152a9d79",
+          "source_assertions": [
+            {
+              "line": 503,
+              "end_line": 503,
+              "expression": "assert!(task.await.unwrap().is_err())",
+              "sha256": "3d01872cfa35f55b4c009007ebb4e53123270a7a871afaae9203bfb5662f4f39"
+            },
+            {
+              "line": 505,
+              "end_line": 505,
+              "expression": "assert!(!dir.path().join(\"late\").exists())",
+              "sha256": "6d5c2cb71c1cf0bfaea1c7eda3130057ffcc2aa7a7a59e52696c5c003cc3c71f"
+            },
+            {
+              "line": 506,
+              "end_line": 506,
+              "expression": "assert!(!dir.path().join(\"lint\").exists())",
+              "sha256": "dffade8e4f788a4b22aad41e10417201f4af9e5e65e4ab9b9a1cd624adeac016"
+            }
+          ],
+          "implementation": "internal/skillevalscore/service.go",
+          "evidence": "reports/local/skill-score-runtime-inherited-provenance.json"
+        },
+        {
+          "name": "validation_retry_keeps_the_latest_persisted_human_rating",
+          "line": 509,
+          "status": "mapped-private",
+          "go_test": "TestSourceValidationRetryKeepsLatestPersistedHumanRating",
+          "test_file": "internal/skillevalscore/service_test.go",
+          "delegate_ledger": "internal/skillevalscore/source-provenance.json",
+          "source_case_sha256": "3562f51601e69850703d19c1846b164da600a90a51853371e47bbdcd157a296c",
+          "source_assertions": [
+            {
+              "line": 547,
+              "end_line": 547,
+              "expression": "assert_eq!(stored.human_rating, Some(1))",
+              "sha256": "452132e35a4da16fc9a51411bb4eec777e2ec95415df07cb23ff167a620fa80b"
+            },
+            {
+              "line": 549,
+              "end_line": 549,
+              "expression": "assert_eq!(score.human.rating, Some(1))",
+              "sha256": "6481e3c315bda2dc082da1c1521b3b2d0f36492d78b3bee1f3a9cb3cbecb33ff"
+            },
+            {
+              "line": 550,
+              "end_line": 550,
+              "expression": "assert_eq!(score.human.note, \"latest rating\")",
+              "sha256": "9f39b30be2470d95e6b61f026bc0611c7b3282eeae8fb94b2ec30f5e7b73505c"
+            },
+            {
+              "line": 551,
+              "end_line": 551,
+              "expression": "assert_eq!(score.composite, 20.0)",
+              "sha256": "c6b3eb256acab2a55515f4081a1dc961f557e25dc90691f80c2971d19040311a"
+            }
+          ]
+        },
+        {
+          "name": "errored_or_failed_retry_replaces_previously_passed_review_evidence",
+          "line": 554,
+          "status": "mapped-private",
+          "go_test": "TestSourceErroredFailedRetryReplacesPassedReviewEvidence",
+          "test_file": "internal/skillevalscore/service_test.go",
+          "delegate_ledger": "internal/skillevalscore/source-provenance.json",
+          "source_case_sha256": "01d8cfc40d91d769b6aadedc51751abce57b15cbe65d312679f1095c62801f18",
+          "source_assertions": [
+            {
+              "line": 585,
+              "end_line": 588,
+              "expression": "assert_eq!(\n            review_signal(&ctx, &pack, &iter).await.unwrap().score,\n            100.0\n        )",
+              "sha256": "e7cb5acaa996f05d7590da48b2424e7e17301d6323e7c81754d2f998ce7d5c28"
+            },
+            {
+              "line": 610,
+              "end_line": 610,
+              "expression": "assert!(score.review.score < 100.0)",
+              "sha256": "9e56d71b42df08ebbb3b326c22084784c60bdd1766d87fd184122257a8ac61a7"
+            },
+            {
+              "line": 612,
+              "end_line": 615,
+              "expression": "assert!(artifacts\n                .iter()\n                .any(|a| a.kind == ProofArtifactKind::Review\n                    && a.status == ProofArtifactStatus::Failed))",
+              "sha256": "9579f6d8636b4e630ea2fa25f8f2b5c936b7ab5b45cf5cd3d23c077ee3a0e04a"
+            },
+            {
+              "line": 616,
+              "end_line": 616,
+              "expression": "assert_ne!(score.proof_status, \"passed\")",
+              "sha256": "0ea6dba68b1f47e11d24d8241f4ab0cf361d2ec6e3618f30adaa25ff2c6e2bd7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "delegated_ledgers": [
+    "internal/skillrepo/testdata/evals-source.json",
+    "internal/skillstatic/source-cases.json",
+    "internal/skillevalcore/source-cases.json",
+    "internal/skillscore/source-provenance.json",
+    "internal/skillevalscore/source-provenance.json"
+  ],
+  "source_assertion_macro_sites": 413,
+  "source_case_count": 96,
+  "source_helper_assertion_macro_sites": 6,
+  "source_named_plus_helper_assertion_macro_sites": 419
+}

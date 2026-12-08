@@ -1,0 +1,27 @@
+# Usage maintenance and installer progress
+
+The source one-time compaction now starts asynchronously after availability, applies configured retention and optimizes usage_events with a30minute cap. Metrics optimization remains nonfatal. The owned .usage_compacted_v2 marker is written only after the primary optimization succeeds; failures leave it absent for retry. Reinit cancels/joins its old maintenance job before retiring the old child; Close cancels/joins it before final durable/metrics/writer drains. Normal journal adoption never calls the explicit legacy purge/rebuild primitive. Its public helper preserves source ASCII date-shape validation, exact Claude/no-workref scope, synchronous mutation setting and generation invalidation. Worker fixtures only inspect its SQL against private HTTP peers.
+
+Explicit InstallClickHouse preserves the source official command and owned bin directory, accepts a produced binary even when the installer exit is nonzero, adopts the explicit owned path, enables tracking and reinitializes. Production command execution is an explicit caller action, never discovery/start/status/background behavior. Private fixtures inject an installer; the worker ran no installer, download, real shell pipeline or user-home mutation. Command cancellation kills/reaps its process group and bounds inherited-pipe draining. Hosts must drain HTTP/request actions before closing the engine.
+
+Approved safety deviation: source removes ~/.local/bin/clickhouse before creating its link. The Go port preserves any unrelated preexisting file/link and emits a real warning while adopting the installed binary by explicit path. A matching owned link stays unchanged; creation uses the OS no-overwrite symlink operation. This correction follows the user's instruction never to overwrite unrelated user work; it is not claimed as identical source side-effect behavior.
+
+Observed private gates:
+
+- /tmp/otto-usage-maintenance-red.log: compaction/purge APIs undefined; focused race PASS1.296s tests primary-failure marker refusal/retry/no-repeat and purge date/scope/generation.
+- /tmp/otto-usage-install-red.log: installer APIs undefined; injected runner focused race PASS1.302s tests produced-binary adoption after nonzero exit, failure without a binary and unrelated PATH preservation plus warning.
+- /tmp/otto-usage-maintenance-install-full.log initially failed two older forced-park fixtures: startup compaction held a legitimate lease, so MaybePark correctly refused. The fixture now joins maintenance before its explicit forced-park step, preserving the original park/lease assertions. The corrected full gate passed usage2.125s/journal1.211s/ccusage1.804s.
+- /tmp/otto-usage-sampler-adapter-red.log: parent metric adapter undefined; final wrapper maps every field and exact interval seconds. The separate sampler native/pure evidence is in sampler/PARITY.md.
+- /tmp/otto-usage-event-float-visitor-red.log: a malformed cost_usd map incorrectly reported a nested syntax error before the source f64 visitor rejection. The event now uses the shared source Float64 visitor and the unchanged precedence assertion passes.
+
+Latest frozen worker command uses OTTO_USAGE_TEST_CLICKHOUSE= and usage_sampler_fixture, so no native/real-engine tests execute:
+
+```
+OTTO_USAGE_TEST_CLICKHOUSE= GOMAXPROCS=2 dev/go test -p 2 -race -tags usage_sampler_fixture ./internal/usage ./internal/usage/model ./internal/usage/journal ./internal/usage/reportmodel ./internal/usage/ccusage ./internal/usage/budgetdedup ./internal/usage/sampler
+```
+
+/tmp/otto-usage-core-float-visitor-final.log: usage2.154s, model1.240s, journal1.300s, ccusage1.807s, other leaves cached, exit0. Tailer full orchestration is owned and verified separately; this command is not its gate. Coordinator phase-one/two/three real ClickHouse and actual Darwin sampler proofs are separate evidence. The newly automatic compaction path has not yet been claimed as coordinator real-engine revalidated in this record. No full source93-test or daemon-composition certification is claimed.
+
+Final source sort correction: /tmp/otto-usage-feature-signedzero-red.log reproduced a feature bucket with rounded -0 preceding +0, while source f64::total_cmp puts +0 first in descending cost order. A bit-total-order comparator preserves that distinction and NaN bit ordering; the unchanged256 fresh-bucket iterations now pass. Latest frozen complete owned command is the same as above; /tmp/otto-usage-core-signedzero-final.log reports usage2.327s, journal1.218s, ccusage2.414s and other leaves cached, exit0. This supersedes the previous owned-worker checkpoint. Root's fresh-store three-engine recheck after automatic compaction is queued separately; no result is inferred here.
+
+Coordinator maintenance recheck completed: all three real ClickHouse tests passed after automatic compaction was added—PhaseOne2.29s, DurableReplay2.17s, Reports1.52s, package race7.272s, exit0. reports/local/usage-real-engine-maintenance-recheck.log records successful actual compaction (initial rows0) in each fresh owned store. Canonical private HOME/TMP and an explicit existing official binary were used; no user profile or downloads were involved. This supersedes the earlier queued status. Native sampler actual0.40s/package1.633s and native FSEvents actual0.52s/package1.780s are separate leaf proofs, not daemon runtime/HTTP integration evidence. Parent runtime and usagehttp composition are the next reviewed stage in HOST_PLAN.md.

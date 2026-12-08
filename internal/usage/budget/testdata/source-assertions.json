@@ -1,0 +1,294 @@
+{
+  "status": "service assertions verified; external caller integration pending parent",
+  "reference": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "files": [
+    {
+      "path": "crates/otto-server/src/budget/mod.rs",
+      "sha256": "2122621618ae523d1fff4d745015d2ed0cf4761f7d2a8c0fb628f9b473f8e313"
+    },
+    {
+      "path": "crates/otto-server/src/routes/goal_loops.rs",
+      "sha256": "91f2adee5a69e52fb9b853c225bd72a69362bf2b252b0302d8bf520f451e25ef"
+    }
+  ],
+  "source_test_count": 8,
+  "source_assertion_count": 30,
+  "tests": [
+    {
+      "source_path": "crates/otto-server/src/budget/mod.rs",
+      "source_test": "unavailable_spend_respects_only_explicit_relevant_blocking_caps",
+      "source_line": 351,
+      "scope": "budget-service",
+      "planned_go_test": "TestSourceUnavailableSpendRespectsOnlyExplicitRelevantBlockingCaps",
+      "assertions": [
+        {
+          "line": 372,
+          "expression": "assert!(\n            verdict.blocked,\n            \"unreadable spend cannot satisfy an explicit blocking cap\"\n        )",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 376,
+          "expression": "assert!(\n            !verdict.exceeded,\n            \"unknown spend is not proof that the cap was exceeded\"\n        )",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 380,
+          "expression": "assert!(verdict.reason.as_deref().unwrap().contains(\"unavailable\"))",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 381,
+          "expression": "assert!(!check_budget(&ctx, \"other-ws\", \"codex\").await.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 388,
+          "expression": "assert!(!check_budget(&ctx, \"budget-ws\", \"codex\").await.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 395,
+          "expression": "assert!(!check_budget(&ctx, \"budget-ws\", \"codex\").await.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 403,
+          "expression": "assert!(!check_budget(&ctx, \"budget-ws\", \"codex\").await.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 412,
+          "expression": "assert!(check_budget(&ctx, \"other-ws\", \"codex\").await.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 413,
+          "expression": "assert!(!check_budget(&ctx, \"other-ws\", \"grok\").await.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        }
+      ],
+      "go_verification": {
+        "path": "internal/usage/budget/service_test.go",
+        "line": 82,
+        "test": "TestSourceUnavailableSpendRespectsOnlyExplicitRelevantBlockingCaps"
+      },
+      "real_engine_verification": {
+        "path": "internal/usage/budget/service_engine_test.go",
+        "test": "TestActualUnavailableEngineAdmissionSourceBranches"
+      }
+    },
+    {
+      "source_path": "crates/otto-server/src/budget/mod.rs",
+      "source_test": "spend_exactly_at_the_cap_is_exceeded_and_blocks_only_when_asked",
+      "source_line": 439,
+      "scope": "budget-service",
+      "planned_go_test": "TestSourceSpendExactlyAtTheCapIsExceededAndBlocksOnlyWhenAsked",
+      "assertions": [
+        {
+          "line": 442,
+          "expression": "assert!(v.exceeded && v.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 443,
+          "expression": "assert_eq!(\n            v.reason.as_deref(),\n            Some(\"workspace budget exceeded: $10.00 spent of $10.00 cap over 30d\")\n        )",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 448,
+          "expression": "assert!(warn_only.exceeded && !warn_only.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 450,
+          "expression": "assert!(!under.exceeded && !under.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        }
+      ],
+      "go_verification": {
+        "path": "internal/usage/budget/rows_test.go",
+        "line": 14,
+        "test": "TestSourceSpendExactlyAtTheCapIsExceededAndBlocksOnlyWhenAsked"
+      }
+    },
+    {
+      "source_path": "crates/otto-server/src/budget/mod.rs",
+      "source_test": "the_warning_line_is_eighty_percent",
+      "source_line": 454,
+      "scope": "budget-service",
+      "planned_go_test": "TestSourceTheWarningLineIsEightyPercent",
+      "assertions": [
+        {
+          "line": 457,
+          "expression": "assert!(!at(79.0).warning)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 458,
+          "expression": "assert!(at(80.0).warning && !at(80.0).exceeded)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        }
+      ],
+      "go_verification": {
+        "path": "internal/usage/budget/rows_test.go",
+        "line": 32,
+        "test": "TestSourceTheWarningLineIsEightyPercent"
+      }
+    },
+    {
+      "source_path": "crates/otto-server/src/budget/mod.rs",
+      "source_test": "another_workspaces_overspend_leaves_this_one_unblocked",
+      "source_line": 462,
+      "scope": "budget-service",
+      "planned_go_test": "TestSourceAnotherWorkspacesOverspendLeavesThisOneUnblocked",
+      "assertions": [
+        {
+          "line": 469,
+          "expression": "assert!(verdict_from(&cfg, &totals, \"a\", \"codex\").blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 471,
+          "expression": "assert!(!b.blocked && !b.exceeded)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        }
+      ],
+      "go_verification": {
+        "path": "internal/usage/budget/rows_test.go",
+        "line": 42,
+        "test": "TestSourceAnotherWorkspacesOverspendLeavesThisOneUnblocked"
+      }
+    },
+    {
+      "source_path": "crates/otto-server/src/budget/mod.rs",
+      "source_test": "a_provider_cap_blocks_that_provider_only",
+      "source_line": 475,
+      "scope": "budget-service",
+      "planned_go_test": "TestSourceAProviderCapBlocksThatProviderOnly",
+      "assertions": [
+        {
+          "line": 488,
+          "expression": "assert!(codex.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 489,
+          "expression": "assert!(codex\n            .reason\n            .unwrap()\n            .starts_with(\"provider budget exceeded\"))",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 493,
+          "expression": "assert!(!verdict_from(&cfg, &totals, \"a\", \"grok\").blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        }
+      ],
+      "go_verification": {
+        "path": "internal/usage/budget/rows_test.go",
+        "line": 54,
+        "test": "TestSourceAProviderCapBlocksThatProviderOnly"
+      }
+    },
+    {
+      "source_path": "crates/otto-server/src/budget/mod.rs",
+      "source_test": "enforcement_off_never_blocks",
+      "source_line": 497,
+      "scope": "budget-service",
+      "planned_go_test": "TestSourceEnforcementOffNeverBlocks",
+      "assertions": [
+        {
+          "line": 501,
+          "expression": "assert!(!v.blocked && !v.exceeded && v.reason.is_none())",
+          "status": "verified by retained source-equivalent Go test assertions"
+        }
+      ],
+      "go_verification": {
+        "path": "internal/usage/budget/rows_test.go",
+        "line": 68,
+        "test": "TestSourceEnforcementOffNeverBlocks"
+      }
+    },
+    {
+      "source_path": "crates/otto-server/src/budget/mod.rs",
+      "source_test": "an_unparsable_config_is_an_error_and_admission_fails_closed",
+      "source_line": 508,
+      "scope": "budget-service",
+      "planned_go_test": "TestSourceAnUnparsableConfigIsAnErrorAndAdmissionFailsClosed",
+      "assertions": [
+        {
+          "line": 515,
+          "expression": "assert!(gate.read_config().await.unwrap().is_none(), \"never saved\")",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 516,
+          "expression": "assert!(!check_budget(&ctx, \"budget-ws\", \"codex\").await.blocked)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 521,
+          "expression": "assert!(gate.try_config().await.is_err())",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 523,
+          "expression": "assert!(verdict.blocked && !verdict.exceeded)",
+          "status": "verified by retained source-equivalent Go test assertions"
+        },
+        {
+          "line": 524,
+          "expression": "assert!(verdict\n            .reason\n            .unwrap()\n            .contains(\"Budget settings unavailable\"))",
+          "status": "verified by retained source-equivalent Go test assertions"
+        }
+      ],
+      "go_verification": {
+        "path": "internal/usage/budget/service_test.go",
+        "line": 130,
+        "test": "TestSourceAnUnparsableConfigIsAnErrorAndAdmissionFailsClosed"
+      }
+    },
+    {
+      "source_path": "crates/otto-server/src/routes/goal_loops.rs",
+      "source_test": "a_blocked_budget_refuses_to_start_a_loop_and_leaves_it_a_draft",
+      "source_line": 755,
+      "scope": "external-caller-integration",
+      "planned_go_test": "TestSourceABlockedBudgetRefusesToStartALoopAndLeavesItADraft",
+      "assertions": [
+        {
+          "line": 804,
+          "expression": "assert_eq!(resp.status(), StatusCode::BAD_REQUEST)",
+          "status": "planned"
+        },
+        {
+          "line": 809,
+          "expression": "assert!(text.contains(\"Budget exceeded\"), \"{text}\")",
+          "status": "planned"
+        },
+        {
+          "line": 810,
+          "expression": "assert!(text.contains(\"Budget settings unavailable\"), \"{text}\")",
+          "status": "planned"
+        },
+        {
+          "line": 811,
+          "expression": "assert_eq!(\n            ctx.goal_loops_repo.get(&loop_.id).await.unwrap().status,\n            GoalLoopStatus::Draft\n        )",
+          "status": "planned"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/usage/budget ./internal/usage/budgetdedup ./internal/usage/reportmodel",
+    "results": {
+      "budget": "PASS 1.743s",
+      "budgetdedup": "PASS 1.226s",
+      "reportmodel": "PASS 1.251s"
+    },
+    "scope": "private SQLite/real unavailable Engine/pure rows; no CH/provider/profile/native",
+    "numeric_follow_up": {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/usage/budget ./internal/usage/budgetdedup ./internal/usage/reportmodel",
+      "budget": "PASS1.922s",
+      "dependencies": "cached",
+      "regression": "TestConfigF64MaterializationUsesSourceBitsOnce, actual one-ULP RED then GREEN0.682s"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "kind": "source constant translation, not executed Rust oracle",
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "output_sha256": "04067b3f3f577878767f441f5627db77c04a5cddbbe6df5ba8dc4adeb489c100",
+  "extractions": [
+    {
+      "name": "NATIVE_DIRECTORY_TOOLS",
+      "file": "crates/ottod/src/mcp_tools/native_refs.rs",
+      "source_sha256": "6753df8476db2a5b18cca8d1aba7b5c3ca04a1e4dab8a192bb244f02659639c3",
+      "byte_start": 700,
+      "byte_end_exclusive": 1068,
+      "line_start": 14,
+      "line_end": 23,
+      "slice_sha256": "632bb762a5fc8b90fa35fab079ff4ea97177f5fb15dc7d10495e18663c87fb0e"
+    },
+    {
+      "name": "NATIVE_REF_ARGS",
+      "file": "crates/ottod/src/mcp_tools/native_refs.rs",
+      "source_sha256": "6753df8476db2a5b18cca8d1aba7b5c3ca04a1e4dab8a192bb244f02659639c3",
+      "byte_start": 1415,
+      "byte_end_exclusive": 4161,
+      "line_start": 29,
+      "line_end": 81,
+      "slice_sha256": "8b797dc11b66d23f8980e513e9254b6d437a56a0f412b219d8389da2875cf69c"
+    },
+    {
+      "name": "NATIVE_REPO_REF_TOOLS",
+      "file": "crates/ottod/src/mcp_tools/native_refs.rs",
+      "source_sha256": "6753df8476db2a5b18cca8d1aba7b5c3ca04a1e4dab8a192bb244f02659639c3",
+      "byte_start": 8096,
+      "byte_end_exclusive": 8190,
+      "line_start": 181,
+      "line_end": 186,
+      "slice_sha256": "119c67d2f5164077575596c32ea96c4f3e1ef719e1865e831f39350fd3db15ac"
+    },
+    {
+      "name": "FEATURE_READ_TOOLS",
+      "file": "crates/ottod/src/mcp_tools/dispatch.rs",
+      "source_sha256": "581ebbf56ec69b83032512087a6e4464398f43aceaba39b0b256142c5b00e7a1",
+      "byte_start": 573,
+      "byte_end_exclusive": 2231,
+      "line_start": 11,
+      "line_end": 67,
+      "slice_sha256": "093fea5838ef5ed3a51c9d0cbaf61274d70b0e6cf0d7886e5b92e3358fdfe1d1"
+    },
+    {
+      "name": "ROUTED_TWINS",
+      "file": "crates/ottod/src/mcp_tools/dispatch.rs",
+      "source_sha256": "581ebbf56ec69b83032512087a6e4464398f43aceaba39b0b256142c5b00e7a1",
+      "byte_start": 5040,
+      "byte_end_exclusive": 7741,
+      "line_start": 122,
+      "line_end": 195,
+      "slice_sha256": "920cafd3aa593c3d64077d926beddbbc7a21ef921439bdeb6bd8897c45384b0c"
+    },
+    {
+      "name": "NARROW_SOURCES",
+      "file": "crates/ottod/src/mcp_tools/catalog.rs",
+      "source_sha256": "5da2cb6d5fd03b96d2af61e86e8d2412063e132eb6e13536c1d76a2388176105",
+      "byte_start": 48714,
+      "byte_end_exclusive": 48830,
+      "line_start": 606,
+      "line_end": 613,
+      "slice_sha256": "7e2910c38a27f92ee89b12f81c72b6859a3fc9c8c35dd3d83c4fa13f9c196682"
+    },
+    {
+      "name": "NARROW_HIDDEN_PREFIXES",
+      "file": "crates/ottod/src/mcp_tools/catalog.rs",
+      "source_sha256": "5da2cb6d5fd03b96d2af61e86e8d2412063e132eb6e13536c1d76a2388176105",
+      "byte_start": 48949,
+      "byte_end_exclusive": 49165,
+      "line_start": 616,
+      "line_end": 627,
+      "slice_sha256": "485fe60fb57a8a8b91f2d117ae04f505bf36d230cf00a4f16aad7982396ca09b"
+    },
+    {
+      "name": "GOVERNED_ALIASED_BY_NATIVE",
+      "file": "crates/ottod/src/mcp_tools/catalog.rs",
+      "source_sha256": "5da2cb6d5fd03b96d2af61e86e8d2412063e132eb6e13536c1d76a2388176105",
+      "byte_start": 52140,
+      "byte_end_exclusive": 54242,
+      "line_start": 695,
+      "line_end": 739,
+      "slice_sha256": "1628d67375c1bc4c4f2811ad99d77cc461a3181780f9a172f018b0b6147704b0"
+    },
+    {
+      "name": "ASSISTANT_TOOLS",
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 953,
+      "byte_end_exclusive": 1289,
+      "line_start": 17,
+      "line_end": 26,
+      "slice_sha256": "9eea75c74b4f6b9f07fb39e466d86ef80d55c260f1328f8c0c9188a7f3da6551"
+    }
+  ],
+  "counts": {
+    "directories": 8,
+    "refs": 51,
+    "repo_tools": 4,
+    "feature_reads": 50,
+    "routed_twins": 30,
+    "narrow_sources": 6,
+    "narrow_hidden_prefixes": 10,
+    "aliases": 38,
+    "assistant_routes": 8
+  }
+}

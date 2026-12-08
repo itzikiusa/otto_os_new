@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "feature": "browser_host_phase12",
+  "status": "authored_pending_independent_review_and_actual_parser_http_replay",
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "implemented_method_bindings": 15,
+  "pending_reader_method_bindings": [
+    "send",
+    "ask",
+    "summarize",
+    "vault-save",
+    "login"
+  ],
+  "new_source_certifications": 0,
+  "production_snapshot": {
+    "internal/browser/credentials_service.go": "43993fba5fc7ed763f13be7485cca08942e96d85421389b6e568c170933728cd",
+    "internal/browser/login_throttle.go": "963203557e683a86f9346fe24b1f40f78ce2fd1b9daae85d53d3a919b3ce44ee",
+    "internal/browser/validation.go": "d996e2e0a67b2b396f06a1818a9c7dfae53e538cb2f77d4ba4c4152cb06ba97a",
+    "internal/browser/prompts.go": "08683a5a482708905914f7d5879493160f170f6b8f8d6b7c87738d88a86da8ad",
+    "internal/browserhttp/http.go": "91ce1eb9d075ed4fa290d4790aab0921301ff2d8fd7c86fe0d9818c6589fed96"
+  },
+  "test_snapshot": {
+    "internal/browser/credentials_service_test.go": "0f9429d1678ccc97c39c779bc4c1eb3ef0f05d4ccc1a3b59d1b118438f178b98",
+    "internal/browser/validation_test.go": "80b814afcec878762d69fdeea09ea8407ce9256c4429b02e80baa7d299e42b44",
+    "internal/browser/prompts_test.go": "ef6debbeb75c9c91df634672853fb3c1d373ec26043be7958bf3c7b6ea6bac3e",
+    "internal/browserhttp/http_test.go": "9bb74b4c7ace70c0f38144e1587a2a5645dffa9deba6f3888b04f780da8484b7",
+    "internal/browserhttp/actual_reader_test.go": "3abf42f265ab12b137f1c7ff795d1deacf60854f6f2ed87b9db27c88b52ae2c6",
+    "internal/browserhttp/review_regressions_test.go": "26073d41f8a2bb0aca9d97725a39c357e91da497e220961a31b16e26d7fd86a6",
+    "internal/browserhttp/head_policy_test.go": "baa72bc63d1b6c13a7ff1e58ff85f9e47740d778b7d9a18dd65305eda5846c2a"
+  },
+  "actual_evidence": [
+    {
+      "command": "OTTO_SQL_AST_TEST_BINARY= GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 -race ./internal/browser ./internal/browserhttp -count=1",
+      "exit_code": 0,
+      "packages": {
+        "otto/internal/browser": "15.143s",
+        "otto/internal/browserhttp": "2.732s"
+      },
+      "log": "/tmp/otto-browser-host-phase12-final-race.log",
+      "log_sha256": "cb8027c1c585e456a2d8bcdcd3cd8cf22d4a91f187ff9e77cff72f28da3bff84",
+      "actual_html_parser": false,
+      "parser": "test-only protocol fixture; actual execution skipped without root explicit binary",
+      "private_http_peer": true,
+      "private_state": true
+    },
+    {
+      "command": "OTTO_SQL_AST_TEST_BINARY= GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 -race ./internal/browser ./internal/browserhttp -count=1",
+      "exit_code": 0,
+      "packages": {
+        "otto/internal/browser": "15.377s",
+        "otto/internal/browserhttp": "3.438s"
+      },
+      "log": "/tmp/otto-browser-host-postreview-race.log",
+      "log_sha256": "09652f6c9dbb90351b9023c015148c61232c253d0d53078069e5e1de39550389",
+      "notes": "Post independent-review metadata/ordering/config fixes; before additive Phase3 files."
+    }
+  ],
+  "pending_actual_gate": {
+    "test": "TestActualBrowserHTTPReaderRoutes",
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 -race ./internal/browserhttp -run ^TestActualBrowserHTTPReaderRoutes$ -count=1",
+    "requires": "root supplied OTTO_SQL_AST_TEST_BINARY existing prebuilt parser",
+    "worker_execution": "not_run"
+  },
+  "limitations": [
+    "no daemon mount",
+    "no Lightpanda/CDP primary",
+    "no login binding",
+    "no real session/summary/vault bindings",
+    "no native/live/proxy certification",
+    "all309case/assertion obligations remain individually reconciled only"
+  ],
+  "source_inventory_sha256": "e8dfc30dbfc1b34fe885c13ea6f01b1c8663d311c9f1e62e74c9ed7a2df8bfcc",
+  "independent_review": {
+    "findings": [
+      "source-defaulted positional Option fields",
+      "Secret/managed policy before share scope; human includesScope",
+      "typednil actual dependency and zeroRepo config"
+    ],
+    "permanent_regressions": "internal/browserhttp/review_regressions_test.go",
+    "original_assertion_recheck": "/tmp/otto-browser-host-review-recheck.log",
+    "reported_exit_code": 0,
+    "reported_duration": "2.156s",
+    "reported_by": "backend_inventory",
+    "scope": "three reproduced groups closed; no whole Browser certification"
+  },
+  "prior_root_actual_gate": {
+    "log": "reports/local/browser-http-actual-helper.log",
+    "reported_duration": "1.571s",
+    "reported_exit_code": 0,
+    "reported_by": "root",
+    "scope": "pre-review-fix actual prebuilt parser HTTP gate; no Rust compilation by worker",
+    "latest_after_review_replay": "pending_root"
+  },
+  "head_policy_followup": {
+    "source": "crates/otto-server/src/policy.rs:1272",
+    "behavior": "Only literal GET lists use Browser View; derived HEAD requires Edit but keeps Viewer role and read-safe axis",
+    "red_log": "/tmp/otto-browser-head-policy-red.log",
+    "green_log": "/tmp/otto-browser-head-policy-green.log",
+    "duration": "2.806s",
+    "independent_recheck": "pending"
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_files": {
+    "crates/otto-server/src/skill_eval.rs": "8780730dd296bf8214fc023daab411f2630c4a99b45291911cd195f4cf114a6a",
+    "crates/otto-server/src/skill_eval_output_tests.rs": "26f85a0da6ad93b8d8eb05302d4283643517909fb17ec15f23644eca4ee035d2"
+  },
+  "scope": "Pure core helpers only. Source11cases39macros; no actual runtime/provider/proof/HTTP or async completion-order certification.",
+  "case_count": 11,
+  "assertion_macro_count": 39,
+  "cases": [
+    {
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_test": "sanitize_makes_safe_names",
+      "source_line": 3592,
+      "source_assertions": [
+        {
+          "line": 3593,
+          "end_line": 3596,
+          "expression": "assert_eq!(\n            sanitize_name(\"golang-feature-implementation\"),\n            \"golang-feature-implementation\"\n        )",
+          "sha256": "3d85d86508bbb71425d6099effed4dda715ac9b798cd4b0021f7ded7d4228972"
+        },
+        {
+          "line": 3597,
+          "end_line": 3597,
+          "expression": "assert_eq!(sanitize_name(\"a/b c.d\"), \"a-b-c-d\")",
+          "sha256": "68483577f78786a02971cb9cbb9648cdef96464cea77feef8d073609e457c55b"
+        },
+        {
+          "line": 3598,
+          "end_line": 3598,
+          "expression": "assert_eq!(sanitize_name(\"///\"), \"skill\")",
+          "sha256": "9f5f89b32404b75b43501d72922432a5d2fa6f3998acf74f89b3a94bfe96dee1"
+        }
+      ],
+      "go_test": "TestSourceSanitizeMakesSafeNames",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 14
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_test": "score_subtracts_by_severity",
+      "source_line": 3602,
+      "source_assertions": [
+        {
+          "line": 3604,
+          "end_line": 3604,
+          "expression": "assert_eq!(score_findings(&none), (true, 100.0))",
+          "sha256": "6680dcf60da62c4a7a52da3fbf7f179e3ad3597b4e4e56366b68ea8c55a4be97"
+        },
+        {
+          "line": 3620,
+          "end_line": 3620,
+          "expression": "assert!(!passed)",
+          "sha256": "7ca99ed473af4e2d7eea188004f209805bebe9b62394397447733f22bb362758"
+        },
+        {
+          "line": 3621,
+          "end_line": 3621,
+          "expression": "assert_eq!(score, 67.0)",
+          "sha256": "d3918602ebd962b67b34aa1094fe7c6ac06e5406387298bb6f77df7763798af0"
+        }
+      ],
+      "go_test": "TestSourceScoreSubtractsBySeverity",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 21
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_test": "invalid_validator_output_is_distinct_from_a_clean_verdict",
+      "source_line": 3625,
+      "source_assertions": [
+        {
+          "line": 3626,
+          "end_line": 3626,
+          "expression": "assert!(parse_findings(\"[]\").unwrap().is_empty())",
+          "sha256": "c5544ff0a80d18de73daf55dd0b405190473848348ae412e0e47e97858744855"
+        },
+        {
+          "line": 3636,
+          "end_line": 3639,
+          "expression": "assert!(\n                parse_findings(text).is_none(),\n                \"invalid output became a clean verdict: {text:?}\"\n            )",
+          "sha256": "160b359382b0e2cfe91a7de031f1c415c1a78a49bece1b9f1841f821ceade240"
+        }
+      ],
+      "go_test": "TestSourceInvalidOutputDistinctFromCleanVerdict",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 33
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_test": "parse_findings_tolerant",
+      "source_line": 3644,
+      "source_assertions": [
+        {
+          "line": 3647,
+          "end_line": 3647,
+          "expression": "assert_eq!(f.len(), 1)",
+          "sha256": "0594a2d6ec6887810388804c15010fcd8fb048bc10b19389eae15a031c20582b"
+        },
+        {
+          "line": 3648,
+          "end_line": 3648,
+          "expression": "assert_eq!(f[0].issue, \"no ctx\")",
+          "sha256": "771f089afb1acb225bbeda99d001412290b34daecf56374665edb6d5727636a0"
+        },
+        {
+          "line": 3649,
+          "end_line": 3649,
+          "expression": "assert_eq!(f[0].suggestion, \"add ctx\")",
+          "sha256": "9296a9c927d360d6b0f608203139f8b926adf05be01e5673f4f16e65f5955613"
+        },
+        {
+          "line": 3652,
+          "end_line": 3652,
+          "expression": "assert_eq!(f2[0].issue, \"b\")",
+          "sha256": "160c83028790e30754ea48fe19f483ff1ab2e163d4628af3e886679f637c9206"
+        },
+        {
+          "line": 3653,
+          "end_line": 3653,
+          "expression": "assert_eq!(f2[0].suggestion, \"do x\")",
+          "sha256": "ca60db106dd6200064a973be697a97e49348110122439f51afa3477d92b7543d"
+        },
+        {
+          "line": 3654,
+          "end_line": 3654,
+          "expression": "assert!(parse_findings(\"not json\").is_none())",
+          "sha256": "a1bf963c603331ade95f7c0be2b65b43a56199661f79e2806fdb01c071cf43e1"
+        }
+      ],
+      "go_test": "TestSourceParseFindingsTolerant",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 43
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_test": "parse_improvement_object",
+      "source_line": 3658,
+      "source_assertions": [
+        {
+          "line": 3661,
+          "end_line": 3661,
+          "expression": "assert_eq!(imp.base_iter, Some(1))",
+          "sha256": "20b83c1e25ad4c0a9af07c10c7d81cdb75f69ccb54bdb17f71ce41a599edf4f4"
+        },
+        {
+          "line": 3662,
+          "end_line": 3662,
+          "expression": "assert!(imp.skill.contains(\"name: x\"))",
+          "sha256": "90fe9291e64965b501e6eeb4af4caed0c51e624ed65c5632f6937131168534b3"
+        },
+        {
+          "line": 3663,
+          "end_line": 3663,
+          "expression": "assert_eq!(imp.summary, \"tightened\")",
+          "sha256": "8119cad535cf03213cfab070410b967b5cccaa55dbc524e417283b72e8140755"
+        }
+      ],
+      "go_test": "TestSourceParseImprovementObject",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 65
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_test": "diff_marks_changes",
+      "source_line": 3667,
+      "source_assertions": [
+        {
+          "line": 3671,
+          "end_line": 3671,
+          "expression": "assert!(d.contains(\"-b\"), \"removed line marked: {d}\")",
+          "sha256": "0c535f5241568ab53303e58afca18c7da4f03ca7bede0d631c4b1b0adfa7bdcf"
+        },
+        {
+          "line": 3672,
+          "end_line": 3672,
+          "expression": "assert!(d.contains(\"+B\"), \"added line marked: {d}\")",
+          "sha256": "a4f717965e8adcdc291dfc761f273c7db06a63fcf6acd04b662de957ff785a6c"
+        },
+        {
+          "line": 3673,
+          "end_line": 3673,
+          "expression": "assert!(d.contains(\" a\"), \"context line preserved: {d}\")",
+          "sha256": "547259886b8eb7575683e02646da3e5e7371ad13a2d4cd169776af7bd0c60110"
+        },
+        {
+          "line": 3674,
+          "end_line": 3674,
+          "expression": "assert!(d.contains(\"@@\"), \"unified-diff hunk header present: {d}\")",
+          "sha256": "60458ae88605975431efb4dd63ce1009fc12bd15ecee827195bbda5e1041b132"
+        }
+      ],
+      "go_test": "TestSourceDiffMarksChanges",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 77
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_test": "diff_trims_common_ends_and_caps_the_lcs",
+      "source_line": 3678,
+      "source_assertions": [
+        {
+          "line": 3683,
+          "end_line": 3683,
+          "expression": "assert!(d.contains(\"-l25\") && d.contains(\"+L25\"), \"{d}\")",
+          "sha256": "537e6f9d77fd1c92d7ad5f62ad549b2f01115cde8977151d851e49880db22824"
+        },
+        {
+          "line": 3684,
+          "end_line": 3684,
+          "expression": "assert!(d.contains(\"@@ -23,7 +23,7 @@\"), \"{d}\")",
+          "sha256": "c05c62853d84e858ff3a72da5995ea95db695303d14313772307afd1880f4338"
+        },
+        {
+          "line": 3689,
+          "end_line": 3689,
+          "expression": "assert_eq!(d.lines().filter(|l| l.starts_with(\"-a\")).count(), 3000)",
+          "sha256": "bba83dbd687efb444aae81165fdc80d8ba265ca3be1215f21a251a24794197eb"
+        },
+        {
+          "line": 3690,
+          "end_line": 3690,
+          "expression": "assert_eq!(d.lines().filter(|l| l.starts_with(\"+b\")).count(), 3000)",
+          "sha256": "ac84e39593bec8e49383c707fbaf32c5abb27768dda20a64a4858d98e44a686b"
+        },
+        {
+          "line": 3691,
+          "end_line": 3691,
+          "expression": "assert_eq!(simple_diff(\"same\\n\", \"same\\n\"), \"\")",
+          "sha256": "48957d1c514602d3da29a39d54a34f9734c83b5560a4d8284ee29e834286011a"
+        }
+      ],
+      "go_test": "TestSourceDiffTrimsCommonEndsAndCapsLCS",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 85
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_test": "best_iter_prefers_high_score_then_latest",
+      "source_line": 3695,
+      "source_assertions": [
+        {
+          "line": 3701,
+          "end_line": 3701,
+          "expression": "assert_eq!(best_iter(&h), 2)",
+          "sha256": "e6efbf4fa3189d3c14fd0f778f90d16f1254255a8b048ece15b05a59b397db47"
+        }
+      ],
+      "go_test": "TestSourceBestIterPrefersHighScoreThenLatest",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 122
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval_output_tests.rs",
+      "source_test": "partial_validator_file_is_preserved_until_a_complete_verdict",
+      "source_line": 55,
+      "source_assertions": [
+        {
+          "line": 60,
+          "end_line": 60,
+          "expression": "assert!(read_capture_output(&path, true).is_none())",
+          "sha256": "b99277d68f28a90a09deabc0291eb9b576410be646dcecee81a08818d82fbdea"
+        },
+        {
+          "line": 61,
+          "end_line": 61,
+          "expression": "assert_eq!(std::fs::read_to_string(&path).unwrap(), partial)",
+          "sha256": "a9ca247eb14533a8e832e0c4998e6fdc9603906fba1ebb277b8c93ebb59a7fbb"
+        },
+        {
+          "line": 64,
+          "end_line": 64,
+          "expression": "assert_eq!(read_capture_output(&path, true).as_deref(), Some(\"[]\"))",
+          "sha256": "551fae7f04fb25ae854764629669180d51cdb075718e7833bfbd460ede01cce3"
+        },
+        {
+          "line": 65,
+          "end_line": 65,
+          "expression": "assert!(!path.exists())",
+          "sha256": "6578307619ec32834072e32c71460111acd0872e7bfedf6d02cd534ff5f15d2e"
+        }
+      ],
+      "go_test": "TestSourcePartialValidatorFilePreservedUntilCompleteVerdict",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 127
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval_output_tests.rs",
+      "source_test": "valid_clean_transcript_is_a_verdict_and_invalid_passes_do_not_score",
+      "source_line": 69,
+      "source_assertions": [
+        {
+          "line": 71,
+          "end_line": 71,
+          "expression": "assert!(capture_output_ready(text, true))",
+          "sha256": "6e933dfb1fc61a6e9c7d4fe40fe193fed2ab5f27636c0d1e2257057ccce8009b"
+        },
+        {
+          "line": 74,
+          "end_line": 82,
+          "expression": "assert!(record_validation_pass(\n            &AgentOutcome {\n                session_id: None,\n                text: text.into(),\n                errored: false\n            },\n            &mut scores,\n            &mut findings\n        ))",
+          "sha256": "4691cc1b62d2039c3a8fa0dc68d621544a14cdc339aa4f051fffcf113c47f010"
+        },
+        {
+          "line": 83,
+          "end_line": 83,
+          "expression": "assert_eq!(scores, vec![100.0])",
+          "sha256": "da68cb33d49e91a34cc821f90829ab23f3c716862a0dda2d9285862ceafd9075"
+        },
+        {
+          "line": 84,
+          "end_line": 84,
+          "expression": "assert!(findings.is_empty())",
+          "sha256": "d57432a997262e82c1ea639f2d66fd80e5a8ba8c0b5c4d06e032772b7aca0221"
+        },
+        {
+          "line": 93,
+          "end_line": 93,
+          "expression": "assert!(!capture_output_ready(text, true))",
+          "sha256": "ea5e3b3152c08b0e62fed148b6c12392d7f7f13d479afe918d7999ba0a631fc5"
+        },
+        {
+          "line": 96,
+          "end_line": 104,
+          "expression": "assert!(!record_validation_pass(\n            &AgentOutcome {\n                session_id: None,\n                text: text.into(),\n                errored: false\n            },\n            &mut scores,\n            &mut findings\n        ))",
+          "sha256": "b1a79ef7ffa21ff8d2360ea203a40aaca09dc1d970d8702288b61fb07f0a1ec0"
+        },
+        {
+          "line": 105,
+          "end_line": 105,
+          "expression": "assert!(scores.is_empty())",
+          "sha256": "e6c37b18afbb0606ecbb058671545341797307a2a3a4d3cf09cff6cf92128413"
+        }
+      ],
+      "go_test": "TestSourceCleanTranscriptVerdictInvalidPassesDoNotScore",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 149
+    },
+    {
+      "source_file": "crates/otto-server/src/skill_eval_output_tests.rs",
+      "source_test": "failed_implementation_cannot_produce_a_validation_summary",
+      "source_line": 664,
+      "source_assertions": [
+        {
+          "line": 670,
+          "end_line": 670,
+          "expression": "assert!(implementation_summary(&failed).is_err())",
+          "sha256": "bf7bae98e32246b919918aa182656f0cc6a5a6b85842fe793a8c52c0921da9de"
+        }
+      ],
+      "go_test": "TestSourceFailedImplementationCannotProduceValidationSummary",
+      "go_file": "internal/skillevalcore/core_test.go",
+      "go_line": 180
+    }
+  ],
+  "partial_source_cases": [
+    {
+      "source_file": "crates/otto-server/src/skill_eval_output_tests.rs",
+      "source_test": "malformed_validation_cannot_publish_passed_review_evidence",
+      "go_test": "TestFinishValidationPurePortionOfSourceEvidenceCase",
+      "retained": "Only state.status/state.score outcomes from source seven transcript combinations; actual repository/proof/rescore/publication assertions remain runtime owner obligations."
+    }
+  ],
+  "supplemental_cases": [
+    "TestSourceBoundaryControls",
+    "TestMergeKeepsFirstLocationAndUpgradesSeverityAndMissingSuggestion",
+    "TestPromptsPreserveLabelsCapsAndDefaultConfig",
+    "TestBestEffortInstallAndSummaryExactOutput",
+    "TestExactSourcePromptFixtures"
+  ],
+  "fixtures": [
+    {
+      "path": "internal/skillevalcore/testdata/impl-prompt.txt",
+      "sha256": "f2131c95a44cc587b5b16fdc6cc13da919bb027ea8a9f75dc8f893e71db4ca22",
+      "origin": "Static source literal + explicit fixture bindings, no Rust executable/oracle run"
+    },
+    {
+      "path": "internal/skillevalcore/testdata/validation-prompt.txt",
+      "sha256": "3e18994f9b6a2b83090f1ce55ffbae4a12efc4acafb05b57882367bac1c48a09",
+      "origin": "Static source literal + explicit fixture bindings, no Rust executable/oracle run"
+    },
+    {
+      "path": "internal/skillevalcore/testdata/improver-prompt.txt",
+      "sha256": "c83a4545a6324b2b006931f14c6aaf3ebd81e1057d84e4f55fc51ab95f43ee4e",
+      "origin": "Static source literal + explicit fixture bindings, no Rust executable/oracle run"
+    }
+  ],
+  "go_files": {
+    "internal/skillevalcore/config.go": "bbeb6456003d6734155c0c729fd70aba0cc60b93e6969952711a07b5b9f1445f",
+    "internal/skillevalcore/controls_test.go": "28c9ac465cd11959792d570be8b3825e94980e3230532b33fdc491a241a75962",
+    "internal/skillevalcore/core_test.go": "01dac92987d4c4a002757ae5ba48dc48e26053bef054d084cc4e3a17acd40331",
+    "internal/skillevalcore/diff.go": "f19b3567a2605212c1ecb0af3c12057b8acce9109f8f07b4e2af7375dadc6d52",
+    "internal/skillevalcore/doc.go": "4c72eb79368acfec22b2d59c460516600a0fba7f336f7917da629dfb4a0189ca",
+    "internal/skillevalcore/history.go": "13f0478a6f6eb3dff13b7852869dc5308b7a744699af342ed86d4ce52ce30545",
+    "internal/skillevalcore/ledger_test.go": "f17c489ceccad500252724ffbdcb7d21743eb8d9889acb3436cb667f81ae2c46",
+    "internal/skillevalcore/names.go": "95daa0de7e13d0c290edb060325d18b4411c612eeaa0f8e43ff61b7dc402b883",
+    "internal/skillevalcore/parsing.go": "3686ec54889baf7c131fca6509f20dd8692e914e432d84ee36f3c4c9c8bb6c18",
+    "internal/skillevalcore/prompts.go": "ae84a1d888a427203aeea51ba9ff62873bc455bd1105c7291a6f33730a59324d",
+    "internal/skillevalcore/validation.go": "27802dace562c8cfcbb24af75cbdabc58ae35230ecb8d7cf94dcbf1cce8e7fdd"
+  }
+}

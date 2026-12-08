@@ -1,0 +1,43 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_sha256": "0d98f4b0f3c335af5c921d48e8e5d38536baf9a38f2031c2ea3f27a076795f6a",
+  "cases": [
+    {
+      "source_test": "golden_task_tags_are_deduped_in_order",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 469,
+      "status": "complete-pure-helper",
+      "go_test": "TestSourceGoldenTags"
+    },
+    {
+      "source_test": "matrix_shape_bounds_and_unique_labels",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 475,
+      "status": "implemented-runtime-owner-ledger",
+      "go_test": "TestSourceMatrixShapeBoundsAndUniqueLabels",
+      "go_file": "internal/skilleval/lab_test.go"
+    },
+    {
+      "source_test": "matrix_cancel_does_not_hide_cell_read_or_cancellation_failure",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 493,
+      "status": "implemented-runtime-owner-ledger",
+      "go_test": "TestSourceMatrixCancelDoesNotHideCellReadOrCancellationFailure",
+      "go_file": "internal/skilleval/lab_test.go"
+    }
+  ],
+  "go_snapshot": {
+    "contract_test.go": "8b9089f1730a71f3c9108e3b9b75383697cc295dcba743611498a1570f654d22",
+    "controls_test.go": "4f1fc350b4ab3972f34141ad0205a8d5938543195ac3155e3544b51dcc4054cc",
+    "doc.go": "aec48129928310fa1e2c83e8c31fc46d30ebff6fa34677e81bf53c821d96666c",
+    "eval.go": "6c7ea90ccee4670fe50bce998ff91ce43a2fb2bb80dc6f1b1f61cfb51f726a22",
+    "eval_runtime_test.go": "a9fc52b340ba4026f3d52f70765520954090999461bd5fdcd1d338239467ae1b",
+    "http.go": "f053d655c8aabe6ba709087835af821e7068660f5f4fc10ccc41771e8975a7fa",
+    "inventory_test.go": "d618e81ad66691b1d7eef99a94e9c482eeaea102be6b37bb57cb5bfcc33f0bcb",
+    "lab.go": "fce10b1a30f2fef66ff34b412057ca27de549b8f7893427b161493de1591b832",
+    "review_test.go": "37ccd9e5e152d18235b9679eaa10b5e3e34a3c094103ae002c3bb23091dc02d9",
+    "routes.go": "3656f9cda14c5f680a13ebc6c9d7cc62f48ae000515912e68db890bd1302062a"
+  },
+  "note": "Original runtime assertions remain in their owner ledger; these links identify actual implementations without duplicating certification. HTTP private controls exercise all configured route cohorts, not provider/Git success paths or whole Skills parity.",
+  "supplemental_http_test_file": "internal/skillshttp/eval_runtime_test.go"
+}

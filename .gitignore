@@ -1,0 +1,28 @@
+# Local dependencies and build output
+node_modules/
+dist/
+target/
+.cache/
+.vite/
+.svelte-kit/
+coverage/
+*.test
+
+# Local runtime and credentials
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.har
+*.p12
+*.pfx
+*.key

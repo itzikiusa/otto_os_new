@@ -1,0 +1,25 @@
+{
+  "id": "uuid-1",
+  "identifier": "ENG-12",
+  "title": "Fix login",
+  "url": "https://linear.app/acme/issue/ENG-12/fix-login",
+  "priority": 2.0,
+  "priorityLabel": "High",
+  "updatedAt": "2026-10-01T10:00:00.000Z",
+  "state": {
+    "name": "In Progress",
+    "type": "started"
+  },
+  "team": {
+    "key": "ENG",
+    "name": "Engineering"
+  },
+  "assignee": {
+    "name": "Dana",
+    "displayName": "dana"
+  },
+  "parent": {
+    "identifier": "ENG-1",
+    "title": "Auth epic"
+  }
+}

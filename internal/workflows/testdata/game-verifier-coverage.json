@@ -1,0 +1,22 @@
+{
+  "status": "exact source scaffold artifacts and actual file-verifier driver privately verified; no real game engine or certifier claim",
+  "sources": [
+    {
+      "source": "crates/otto-server/src/workflow_engine/nodes/game_engine.rs",
+      "sha256": "d5182a03d78801e634f77681105c86a335f47e7fda00a65dd07c435f7cf77874"
+    },
+    {
+      "source": "crates/otto-server/src/workflow_engine/nodes/verifier.rs",
+      "sha256": "611e49a5651d734697a615c4e75cdb7a27fb698b55998b676d2a20c33ad861d0"
+    }
+  ],
+  "pending": [
+    "full immutable source assertion mapping",
+    "actual mounted private-file node gate"
+  ],
+  "gate": {
+    "race_seconds": 1.933,
+    "red": "undefined workflowGameScaffold/workflowVerifyGame",
+    "scope": "source slots/crash/scratch/unknown selection and literal scaffold strings; present-null assets/build and uint64 preserved; actual private file0/1500/1501 boundaries and successful real service driver with agent self-test false"
+  }
+}

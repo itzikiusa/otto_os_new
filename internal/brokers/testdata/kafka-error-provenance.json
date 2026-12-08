@@ -1,0 +1,11 @@
+{
+  "source_crate": "rdkafka-sys4.10.0+2.12.1",
+  "scope": "Read-only static extraction of error description table and Rust variant spellings; no source execution/native build",
+  "files": {
+    "librdkafka/src/rdkafka.c": "d45f963be05351489efc649caef306150920cc43c92dc70a2c80892b7c15da4f",
+    "librdkafka/src/rdkafka.h": "7762a701d238960b4b1d7369463eb014e0ff777a45add5eebd20440a1d546447",
+    "src/types.rs": "61cf87cdc3445b411fd7a16000645cd77b290da15e30d38b0eea76cbcce34455"
+  },
+  "descriptions": 170,
+  "license": "Upstream librdkafka BSD-2-Clause; rdkafka-sys MIT; attribution retained in source dependency inventory"
+}

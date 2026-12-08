@@ -1,0 +1,702 @@
+{"id":"state0000","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0001","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0002","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0003","schema":"NodeRunState:plain","result":{"category":"data","error":"missing field `node_id` at line 1 column 20","path":"","line":1,"column":20}}
+{"id":"state0004","schema":"NodeRunState:value","result":{"category":"data","error":"missing field `node_id`","path":"","line":0,"column":0}}
+{"id":"state0005","schema":"NodeRunState:path","result":{"category":"data","error":"missing field `node_id` at line 1 column 20","path":".","line":1,"column":20}}
+{"id":"state0006","schema":"NodeRunState:plain","result":{"category":"data","error":"missing field `status` at line 1 column 15","path":"","line":1,"column":15}}
+{"id":"state0007","schema":"NodeRunState:value","result":{"category":"data","error":"missing field `status`","path":"","line":0,"column":0}}
+{"id":"state0008","schema":"NodeRunState:path","result":{"category":"data","error":"missing field `status` at line 1 column 15","path":".","line":1,"column":15}}
+{"id":"state0009","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: null, expected struct NodeRunState at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0010","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: null, expected struct NodeRunState","path":"","line":0,"column":0}}
+{"id":"state0011","schema":"NodeRunState:path","result":{"category":"data","error":"invalid type: null, expected struct NodeRunState at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0012","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid length 0, expected struct NodeRunState with 11 elements at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0013","schema":"NodeRunState:value","result":{"category":"data","error":"invalid length 0, expected struct NodeRunState with 11 elements","path":"","line":0,"column":0}}
+{"id":"state0014","schema":"NodeRunState:path","result":{"category":"data","error":"invalid length 0, expected struct NodeRunState with 11 elements at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0015","schema":"NodeRunState:plain","result":{"category":"data","error":"missing field `node_id` at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0016","schema":"NodeRunState:value","result":{"category":"data","error":"missing field `node_id`","path":"","line":0,"column":0}}
+{"id":"state0017","schema":"NodeRunState:path","result":{"category":"data","error":"missing field `node_id` at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0018","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: null, expected a string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0019","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: null, expected a string","path":"","line":0,"column":0}}
+{"id":"state0020","schema":"NodeRunState:path","result":{"category":"data","error":"[0]: invalid type: null, expected a string at line 1 column 5","path":"[0]","line":1,"column":5}}
+{"id":"state0021","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected struct NodeRunState at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0022","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: boolean `true`, expected struct NodeRunState","path":"","line":0,"column":0}}
+{"id":"state0023","schema":"NodeRunState:path","result":{"category":"data","error":"invalid type: boolean `true`, expected struct NodeRunState at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0024","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: integer `1`, expected struct NodeRunState at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0025","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: integer `1`, expected struct NodeRunState","path":"","line":0,"column":0}}
+{"id":"state0026","schema":"NodeRunState:path","result":{"category":"data","error":"invalid type: integer `1`, expected struct NodeRunState at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0027","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: string \"x\", expected struct NodeRunState at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0028","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: string \"x\", expected struct NodeRunState","path":"","line":0,"column":0}}
+{"id":"state0029","schema":"NodeRunState:path","result":{"category":"data","error":"invalid type: string \"x\", expected struct NodeRunState at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0030","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0031","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0032","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0033","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `node_id` at line 1 column 151","path":"","line":1,"column":151}}
+{"id":"state0034","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `node_id`","path":"","line":0,"column":0}}
+{"id":"state0035","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `node_id` at line 1 column 151","path":".","line":1,"column":151}}
+{"id":"state0036","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `loop_id` at line 1 column 151","path":"","line":1,"column":151}}
+{"id":"state0037","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `loop_id`","path":"","line":0,"column":0}}
+{"id":"state0038","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `loop_id` at line 1 column 151","path":".","line":1,"column":151}}
+{"id":"state0039","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `iteration` at line 1 column 151","path":"","line":1,"column":151}}
+{"id":"state0040","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `iteration`","path":"","line":0,"column":0}}
+{"id":"state0041","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `iteration` at line 1 column 151","path":".","line":1,"column":151}}
+{"id":"state0042","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `step_index` at line 1 column 150","path":"","line":1,"column":150}}
+{"id":"state0043","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `step_index`","path":"","line":0,"column":0}}
+{"id":"state0044","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `step_index` at line 1 column 150","path":".","line":1,"column":150}}
+{"id":"state0045","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `kind` at line 1 column 152","path":"","line":1,"column":152}}
+{"id":"state0046","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `kind`","path":"","line":0,"column":0}}
+{"id":"state0047","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `kind` at line 1 column 152","path":".","line":1,"column":152}}
+{"id":"state0048","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `name` at line 1 column 152","path":"","line":1,"column":152}}
+{"id":"state0049","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `name`","path":"","line":0,"column":0}}
+{"id":"state0050","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `name` at line 1 column 152","path":".","line":1,"column":152}}
+{"id":"state0051","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `status` at line 1 column 146","path":"","line":1,"column":146}}
+{"id":"state0052","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `status`","path":"","line":0,"column":0}}
+{"id":"state0053","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `status` at line 1 column 146","path":".","line":1,"column":146}}
+{"id":"state0054","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `attempts` at line 1 column 152","path":"","line":1,"column":152}}
+{"id":"state0055","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `attempts`","path":"","line":0,"column":0}}
+{"id":"state0056","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `attempts` at line 1 column 152","path":".","line":1,"column":152}}
+{"id":"state0057","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `input` at line 1 column 152","path":"","line":1,"column":152}}
+{"id":"state0058","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `input`","path":"","line":0,"column":0}}
+{"id":"state0059","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `input` at line 1 column 152","path":".","line":1,"column":152}}
+{"id":"state0060","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `updated_at` at line 1 column 129","path":"","line":1,"column":129}}
+{"id":"state0061","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `updated_at`","path":"","line":0,"column":0}}
+{"id":"state0062","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `updated_at` at line 1 column 129","path":".","line":1,"column":129}}
+{"id":"state0063","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: null, expected struct WorkflowCheckpoint at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0064","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: null, expected struct WorkflowCheckpoint","path":"","line":0,"column":0}}
+{"id":"state0065","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"invalid type: null, expected struct WorkflowCheckpoint at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0066","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid length 0, expected struct WorkflowCheckpoint with 13 elements at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0067","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid length 0, expected struct WorkflowCheckpoint with 13 elements","path":"","line":0,"column":0}}
+{"id":"state0068","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"invalid length 0, expected struct WorkflowCheckpoint with 13 elements at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0069","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"missing field `node_id` at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0070","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"missing field `node_id`","path":"","line":0,"column":0}}
+{"id":"state0071","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"missing field `node_id` at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0072","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: null, expected a string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0073","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: null, expected a string","path":"","line":0,"column":0}}
+{"id":"state0074","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"[0]: invalid type: null, expected a string at line 1 column 5","path":"[0]","line":1,"column":5}}
+{"id":"state0075","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowCheckpoint at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0076","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowCheckpoint","path":"","line":0,"column":0}}
+{"id":"state0077","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowCheckpoint at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0078","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowCheckpoint at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0079","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowCheckpoint","path":"","line":0,"column":0}}
+{"id":"state0080","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowCheckpoint at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0081","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowCheckpoint at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0082","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowCheckpoint","path":"","line":0,"column":0}}
+{"id":"state0083","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowCheckpoint at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0084","schema":"NodeActivity:plain","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0085","schema":"NodeActivity:value","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0086","schema":"NodeActivity:path","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0087","schema":"NodeActivity:plain","result":{"category":"data","error":"missing field `phase` at line 1 column 55","path":"","line":1,"column":55}}
+{"id":"state0088","schema":"NodeActivity:value","result":{"category":"data","error":"missing field `phase`","path":"","line":0,"column":0}}
+{"id":"state0089","schema":"NodeActivity:path","result":{"category":"data","error":"missing field `phase` at line 1 column 55","path":".","line":1,"column":55}}
+{"id":"state0090","schema":"NodeActivity:plain","result":{"category":"data","error":"missing field `updated_at` at line 1 column 37","path":"","line":1,"column":37}}
+{"id":"state0091","schema":"NodeActivity:value","result":{"category":"data","error":"missing field `updated_at`","path":"","line":0,"column":0}}
+{"id":"state0092","schema":"NodeActivity:path","result":{"category":"data","error":"missing field `updated_at` at line 1 column 37","path":".","line":1,"column":37}}
+{"id":"state0093","schema":"NodeActivity:plain","result":{"category":"data","error":"missing field `pending_tasks` at line 1 column 55","path":"","line":1,"column":55}}
+{"id":"state0094","schema":"NodeActivity:value","result":{"category":"data","error":"missing field `pending_tasks`","path":"","line":0,"column":0}}
+{"id":"state0095","schema":"NodeActivity:path","result":{"category":"data","error":"missing field `pending_tasks` at line 1 column 55","path":".","line":1,"column":55}}
+{"id":"state0096","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: null, expected struct NodeActivity at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0097","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: null, expected struct NodeActivity","path":"","line":0,"column":0}}
+{"id":"state0098","schema":"NodeActivity:path","result":{"category":"data","error":"invalid type: null, expected struct NodeActivity at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0099","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid length 0, expected struct NodeActivity with 6 elements at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0100","schema":"NodeActivity:value","result":{"category":"data","error":"invalid length 0, expected struct NodeActivity with 6 elements","path":"","line":0,"column":0}}
+{"id":"state0101","schema":"NodeActivity:path","result":{"category":"data","error":"invalid length 0, expected struct NodeActivity with 6 elements at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0102","schema":"NodeActivity:plain","result":{"category":"data","error":"missing field `phase` at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0103","schema":"NodeActivity:value","result":{"category":"data","error":"missing field `phase`","path":"","line":0,"column":0}}
+{"id":"state0104","schema":"NodeActivity:path","result":{"category":"data","error":"missing field `phase` at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0105","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: null, expected a string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0106","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: null, expected a string","path":"","line":0,"column":0}}
+{"id":"state0107","schema":"NodeActivity:path","result":{"category":"data","error":"[0]: invalid type: null, expected a string at line 1 column 5","path":"[0]","line":1,"column":5}}
+{"id":"state0108","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected struct NodeActivity at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0109","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: boolean `true`, expected struct NodeActivity","path":"","line":0,"column":0}}
+{"id":"state0110","schema":"NodeActivity:path","result":{"category":"data","error":"invalid type: boolean `true`, expected struct NodeActivity at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0111","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: integer `1`, expected struct NodeActivity at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0112","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: integer `1`, expected struct NodeActivity","path":"","line":0,"column":0}}
+{"id":"state0113","schema":"NodeActivity:path","result":{"category":"data","error":"invalid type: integer `1`, expected struct NodeActivity at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0114","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: string \"x\", expected struct NodeActivity at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0115","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: string \"x\", expected struct NodeActivity","path":"","line":0,"column":0}}
+{"id":"state0116","schema":"NodeActivity:path","result":{"category":"data","error":"invalid type: string \"x\", expected struct NodeActivity at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0117","schema":"SubagentActivity:plain","result":{"category":"ok","value":{"id":"s","description":"d","status":"done"}}}
+{"id":"state0118","schema":"SubagentActivity:value","result":{"category":"ok","value":{"id":"s","description":"d","status":"done"}}}
+{"id":"state0119","schema":"SubagentActivity:path","result":{"category":"ok","value":{"id":"s","description":"d","status":"done"}}}
+{"id":"state0120","schema":"SubagentActivity:plain","result":{"category":"data","error":"missing field `id` at line 1 column 35","path":"","line":1,"column":35}}
+{"id":"state0121","schema":"SubagentActivity:value","result":{"category":"data","error":"missing field `id`","path":"","line":0,"column":0}}
+{"id":"state0122","schema":"SubagentActivity:path","result":{"category":"data","error":"missing field `id` at line 1 column 35","path":".","line":1,"column":35}}
+{"id":"state0123","schema":"SubagentActivity:plain","result":{"category":"data","error":"missing field `description` at line 1 column 26","path":"","line":1,"column":26}}
+{"id":"state0124","schema":"SubagentActivity:value","result":{"category":"data","error":"missing field `description`","path":"","line":0,"column":0}}
+{"id":"state0125","schema":"SubagentActivity:path","result":{"category":"data","error":"missing field `description` at line 1 column 26","path":".","line":1,"column":26}}
+{"id":"state0126","schema":"SubagentActivity:plain","result":{"category":"data","error":"missing field `status` at line 1 column 28","path":"","line":1,"column":28}}
+{"id":"state0127","schema":"SubagentActivity:value","result":{"category":"data","error":"missing field `status`","path":"","line":0,"column":0}}
+{"id":"state0128","schema":"SubagentActivity:path","result":{"category":"data","error":"missing field `status` at line 1 column 28","path":".","line":1,"column":28}}
+{"id":"state0129","schema":"SubagentActivity:plain","result":{"category":"data","error":"invalid type: null, expected struct SubagentActivity at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0130","schema":"SubagentActivity:value","result":{"category":"data","error":"invalid type: null, expected struct SubagentActivity","path":"","line":0,"column":0}}
+{"id":"state0131","schema":"SubagentActivity:path","result":{"category":"data","error":"invalid type: null, expected struct SubagentActivity at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0132","schema":"SubagentActivity:plain","result":{"category":"data","error":"invalid length 0, expected struct SubagentActivity with 5 elements at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0133","schema":"SubagentActivity:value","result":{"category":"data","error":"invalid length 0, expected struct SubagentActivity with 5 elements","path":"","line":0,"column":0}}
+{"id":"state0134","schema":"SubagentActivity:path","result":{"category":"data","error":"invalid length 0, expected struct SubagentActivity with 5 elements at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0135","schema":"SubagentActivity:plain","result":{"category":"data","error":"missing field `id` at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0136","schema":"SubagentActivity:value","result":{"category":"data","error":"missing field `id`","path":"","line":0,"column":0}}
+{"id":"state0137","schema":"SubagentActivity:path","result":{"category":"data","error":"missing field `id` at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0138","schema":"SubagentActivity:plain","result":{"category":"data","error":"invalid type: null, expected a string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0139","schema":"SubagentActivity:value","result":{"category":"data","error":"invalid type: null, expected a string","path":"","line":0,"column":0}}
+{"id":"state0140","schema":"SubagentActivity:path","result":{"category":"data","error":"[0]: invalid type: null, expected a string at line 1 column 5","path":"[0]","line":1,"column":5}}
+{"id":"state0141","schema":"SubagentActivity:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected struct SubagentActivity at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0142","schema":"SubagentActivity:value","result":{"category":"data","error":"invalid type: boolean `true`, expected struct SubagentActivity","path":"","line":0,"column":0}}
+{"id":"state0143","schema":"SubagentActivity:path","result":{"category":"data","error":"invalid type: boolean `true`, expected struct SubagentActivity at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0144","schema":"SubagentActivity:plain","result":{"category":"data","error":"invalid type: integer `1`, expected struct SubagentActivity at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0145","schema":"SubagentActivity:value","result":{"category":"data","error":"invalid type: integer `1`, expected struct SubagentActivity","path":"","line":0,"column":0}}
+{"id":"state0146","schema":"SubagentActivity:path","result":{"category":"data","error":"invalid type: integer `1`, expected struct SubagentActivity at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0147","schema":"SubagentActivity:plain","result":{"category":"data","error":"invalid type: string \"x\", expected struct SubagentActivity at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0148","schema":"SubagentActivity:value","result":{"category":"data","error":"invalid type: string \"x\", expected struct SubagentActivity","path":"","line":0,"column":0}}
+{"id":"state0149","schema":"SubagentActivity:path","result":{"category":"data","error":"invalid type: string \"x\", expected struct SubagentActivity at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0150","schema":"Workflow:plain","result":{"category":"ok","value":{"id":"w","workspace_id":"ws","name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"created_by":"u","created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","version":1,"on_restart":"resume"}}}
+{"id":"state0151","schema":"Workflow:value","result":{"category":"ok","value":{"id":"w","workspace_id":"ws","name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"created_by":"u","created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","version":1,"on_restart":"resume"}}}
+{"id":"state0152","schema":"Workflow:path","result":{"category":"ok","value":{"id":"w","workspace_id":"ws","name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"created_by":"u","created_at":"2026-01-01T00:00:00Z","updated_at":"2026-01-01T00:00:00Z","version":1,"on_restart":"resume"}}}
+{"id":"state0153","schema":"Workflow:plain","result":{"category":"data","error":"missing field `id` at line 1 column 171","path":"","line":1,"column":171}}
+{"id":"state0154","schema":"Workflow:value","result":{"category":"data","error":"missing field `id`","path":"","line":0,"column":0}}
+{"id":"state0155","schema":"Workflow:path","result":{"category":"data","error":"missing field `id` at line 1 column 171","path":".","line":1,"column":171}}
+{"id":"state0156","schema":"Workflow:plain","result":{"category":"data","error":"missing field `workspace_id` at line 1 column 160","path":"","line":1,"column":160}}
+{"id":"state0157","schema":"Workflow:value","result":{"category":"data","error":"missing field `workspace_id`","path":"","line":0,"column":0}}
+{"id":"state0158","schema":"Workflow:path","result":{"category":"data","error":"missing field `workspace_id` at line 1 column 160","path":".","line":1,"column":160}}
+{"id":"state0159","schema":"Workflow:plain","result":{"category":"data","error":"missing field `name` at line 1 column 169","path":"","line":1,"column":169}}
+{"id":"state0160","schema":"Workflow:value","result":{"category":"data","error":"missing field `name`","path":"","line":0,"column":0}}
+{"id":"state0161","schema":"Workflow:path","result":{"category":"data","error":"missing field `name` at line 1 column 169","path":".","line":1,"column":169}}
+{"id":"state0162","schema":"Workflow:plain","result":{"category":"data","error":"missing field `description` at line 1 column 162","path":"","line":1,"column":162}}
+{"id":"state0163","schema":"Workflow:value","result":{"category":"data","error":"missing field `description`","path":"","line":0,"column":0}}
+{"id":"state0164","schema":"Workflow:path","result":{"category":"data","error":"missing field `description` at line 1 column 162","path":".","line":1,"column":162}}
+{"id":"state0165","schema":"Workflow:plain","result":{"category":"data","error":"missing field `graph` at line 1 column 148","path":"","line":1,"column":148}}
+{"id":"state0166","schema":"Workflow:value","result":{"category":"data","error":"missing field `graph`","path":"","line":0,"column":0}}
+{"id":"state0167","schema":"Workflow:path","result":{"category":"data","error":"missing field `graph` at line 1 column 148","path":".","line":1,"column":148}}
+{"id":"state0168","schema":"Workflow:plain","result":{"category":"data","error":"missing field `created_by` at line 1 column 163","path":"","line":1,"column":163}}
+{"id":"state0169","schema":"Workflow:value","result":{"category":"data","error":"missing field `created_by`","path":"","line":0,"column":0}}
+{"id":"state0170","schema":"Workflow:path","result":{"category":"data","error":"missing field `created_by` at line 1 column 163","path":".","line":1,"column":163}}
+{"id":"state0171","schema":"Workflow:plain","result":{"category":"data","error":"missing field `created_at` at line 1 column 144","path":"","line":1,"column":144}}
+{"id":"state0172","schema":"Workflow:value","result":{"category":"data","error":"missing field `created_at`","path":"","line":0,"column":0}}
+{"id":"state0173","schema":"Workflow:path","result":{"category":"data","error":"missing field `created_at` at line 1 column 144","path":".","line":1,"column":144}}
+{"id":"state0174","schema":"Workflow:plain","result":{"category":"data","error":"missing field `updated_at` at line 1 column 144","path":"","line":1,"column":144}}
+{"id":"state0175","schema":"Workflow:value","result":{"category":"data","error":"missing field `updated_at`","path":"","line":0,"column":0}}
+{"id":"state0176","schema":"Workflow:path","result":{"category":"data","error":"missing field `updated_at` at line 1 column 144","path":".","line":1,"column":144}}
+{"id":"state0177","schema":"Workflow:plain","result":{"category":"data","error":"invalid type: null, expected struct Workflow at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0178","schema":"Workflow:value","result":{"category":"data","error":"invalid type: null, expected struct Workflow","path":"","line":0,"column":0}}
+{"id":"state0179","schema":"Workflow:path","result":{"category":"data","error":"invalid type: null, expected struct Workflow at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0180","schema":"Workflow:plain","result":{"category":"data","error":"invalid length 0, expected struct Workflow with 11 elements at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0181","schema":"Workflow:value","result":{"category":"data","error":"invalid length 0, expected struct Workflow with 11 elements","path":"","line":0,"column":0}}
+{"id":"state0182","schema":"Workflow:path","result":{"category":"data","error":"invalid length 0, expected struct Workflow with 11 elements at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0183","schema":"Workflow:plain","result":{"category":"data","error":"missing field `id` at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0184","schema":"Workflow:value","result":{"category":"data","error":"missing field `id`","path":"","line":0,"column":0}}
+{"id":"state0185","schema":"Workflow:path","result":{"category":"data","error":"missing field `id` at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0186","schema":"Workflow:plain","result":{"category":"data","error":"invalid type: null, expected a string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0187","schema":"Workflow:value","result":{"category":"data","error":"invalid type: null, expected a string","path":"","line":0,"column":0}}
+{"id":"state0188","schema":"Workflow:path","result":{"category":"data","error":"[0]: invalid type: null, expected a string at line 1 column 5","path":"[0]","line":1,"column":5}}
+{"id":"state0189","schema":"Workflow:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected struct Workflow at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0190","schema":"Workflow:value","result":{"category":"data","error":"invalid type: boolean `true`, expected struct Workflow","path":"","line":0,"column":0}}
+{"id":"state0191","schema":"Workflow:path","result":{"category":"data","error":"invalid type: boolean `true`, expected struct Workflow at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0192","schema":"Workflow:plain","result":{"category":"data","error":"invalid type: integer `1`, expected struct Workflow at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0193","schema":"Workflow:value","result":{"category":"data","error":"invalid type: integer `1`, expected struct Workflow","path":"","line":0,"column":0}}
+{"id":"state0194","schema":"Workflow:path","result":{"category":"data","error":"invalid type: integer `1`, expected struct Workflow at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0195","schema":"Workflow:plain","result":{"category":"data","error":"invalid type: string \"x\", expected struct Workflow at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0196","schema":"Workflow:value","result":{"category":"data","error":"invalid type: string \"x\", expected struct Workflow","path":"","line":0,"column":0}}
+{"id":"state0197","schema":"Workflow:path","result":{"category":"data","error":"invalid type: string \"x\", expected struct Workflow at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0198","schema":"WorkflowRun:plain","result":{"category":"ok","value":{"id":"r","workflow_id":"w","workspace_id":"ws","status":"pending","input":null,"nodes":[],"error":null,"started_at":"2026-01-01T00:00:00Z","finished_at":null,"rev":0,"waiting_approval":false,"approval_node_id":null,"approved_by":null,"created_by":null,"approval_note":null,"approved_at":null,"workflow_version":null,"proof_pack_id":null,"resume_attempts":0}}}
+{"id":"state0199","schema":"WorkflowRun:value","result":{"category":"ok","value":{"id":"r","workflow_id":"w","workspace_id":"ws","status":"pending","input":null,"nodes":[],"error":null,"started_at":"2026-01-01T00:00:00Z","finished_at":null,"rev":0,"waiting_approval":false,"approval_node_id":null,"approved_by":null,"created_by":null,"approval_note":null,"approved_at":null,"workflow_version":null,"proof_pack_id":null,"resume_attempts":0}}}
+{"id":"state0200","schema":"WorkflowRun:path","result":{"category":"ok","value":{"id":"r","workflow_id":"w","workspace_id":"ws","status":"pending","input":null,"nodes":[],"error":null,"started_at":"2026-01-01T00:00:00Z","finished_at":null,"rev":0,"waiting_approval":false,"approval_node_id":null,"approved_by":null,"created_by":null,"approval_note":null,"approved_at":null,"workflow_version":null,"proof_pack_id":null,"resume_attempts":0}}}
+{"id":"state0201","schema":"WorkflowRun:plain","result":{"category":"data","error":"missing field `id` at line 1 column 94","path":"","line":1,"column":94}}
+{"id":"state0202","schema":"WorkflowRun:value","result":{"category":"data","error":"missing field `id`","path":"","line":0,"column":0}}
+{"id":"state0203","schema":"WorkflowRun:path","result":{"category":"data","error":"missing field `id` at line 1 column 94","path":".","line":1,"column":94}}
+{"id":"state0204","schema":"WorkflowRun:plain","result":{"category":"data","error":"missing field `workflow_id` at line 1 column 85","path":"","line":1,"column":85}}
+{"id":"state0205","schema":"WorkflowRun:value","result":{"category":"data","error":"missing field `workflow_id`","path":"","line":0,"column":0}}
+{"id":"state0206","schema":"WorkflowRun:path","result":{"category":"data","error":"missing field `workflow_id` at line 1 column 85","path":".","line":1,"column":85}}
+{"id":"state0207","schema":"WorkflowRun:plain","result":{"category":"data","error":"missing field `workspace_id` at line 1 column 83","path":"","line":1,"column":83}}
+{"id":"state0208","schema":"WorkflowRun:value","result":{"category":"data","error":"missing field `workspace_id`","path":"","line":0,"column":0}}
+{"id":"state0209","schema":"WorkflowRun:path","result":{"category":"data","error":"missing field `workspace_id` at line 1 column 83","path":".","line":1,"column":83}}
+{"id":"state0210","schema":"WorkflowRun:plain","result":{"category":"data","error":"missing field `status` at line 1 column 84","path":"","line":1,"column":84}}
+{"id":"state0211","schema":"WorkflowRun:value","result":{"category":"data","error":"missing field `status`","path":"","line":0,"column":0}}
+{"id":"state0212","schema":"WorkflowRun:path","result":{"category":"data","error":"missing field `status` at line 1 column 84","path":".","line":1,"column":84}}
+{"id":"state0213","schema":"WorkflowRun:plain","result":{"category":"data","error":"missing field `started_at` at line 1 column 67","path":"","line":1,"column":67}}
+{"id":"state0214","schema":"WorkflowRun:value","result":{"category":"data","error":"missing field `started_at`","path":"","line":0,"column":0}}
+{"id":"state0215","schema":"WorkflowRun:path","result":{"category":"data","error":"missing field `started_at` at line 1 column 67","path":".","line":1,"column":67}}
+{"id":"state0216","schema":"WorkflowRun:plain","result":{"category":"data","error":"invalid type: null, expected struct WorkflowRun at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0217","schema":"WorkflowRun:value","result":{"category":"data","error":"invalid type: null, expected struct WorkflowRun","path":"","line":0,"column":0}}
+{"id":"state0218","schema":"WorkflowRun:path","result":{"category":"data","error":"invalid type: null, expected struct WorkflowRun at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0219","schema":"WorkflowRun:plain","result":{"category":"data","error":"invalid length 0, expected struct WorkflowRun with 21 elements at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0220","schema":"WorkflowRun:value","result":{"category":"data","error":"invalid length 0, expected struct WorkflowRun with 21 elements","path":"","line":0,"column":0}}
+{"id":"state0221","schema":"WorkflowRun:path","result":{"category":"data","error":"invalid length 0, expected struct WorkflowRun with 21 elements at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0222","schema":"WorkflowRun:plain","result":{"category":"data","error":"missing field `id` at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0223","schema":"WorkflowRun:value","result":{"category":"data","error":"missing field `id`","path":"","line":0,"column":0}}
+{"id":"state0224","schema":"WorkflowRun:path","result":{"category":"data","error":"missing field `id` at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0225","schema":"WorkflowRun:plain","result":{"category":"data","error":"invalid type: null, expected a string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0226","schema":"WorkflowRun:value","result":{"category":"data","error":"invalid type: null, expected a string","path":"","line":0,"column":0}}
+{"id":"state0227","schema":"WorkflowRun:path","result":{"category":"data","error":"[0]: invalid type: null, expected a string at line 1 column 5","path":"[0]","line":1,"column":5}}
+{"id":"state0228","schema":"WorkflowRun:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowRun at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0229","schema":"WorkflowRun:value","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowRun","path":"","line":0,"column":0}}
+{"id":"state0230","schema":"WorkflowRun:path","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowRun at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0231","schema":"WorkflowRun:plain","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowRun at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0232","schema":"WorkflowRun:value","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowRun","path":"","line":0,"column":0}}
+{"id":"state0233","schema":"WorkflowRun:path","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowRun at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0234","schema":"WorkflowRun:plain","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowRun at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0235","schema":"WorkflowRun:value","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowRun","path":"","line":0,"column":0}}
+{"id":"state0236","schema":"WorkflowRun:path","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowRun at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0237","schema":"ActiveWorkflowRun:plain","result":{"category":"ok","value":{"run_id":"r","workflow_id":"w","workspace_id":"ws","workflow_name":"n","status":"running","started_at":"2026-01-01T00:00:00Z","nodes_total":1,"nodes_done":0,"waiting_approval":false}}}
+{"id":"state0238","schema":"ActiveWorkflowRun:value","result":{"category":"ok","value":{"run_id":"r","workflow_id":"w","workspace_id":"ws","workflow_name":"n","status":"running","started_at":"2026-01-01T00:00:00Z","nodes_total":1,"nodes_done":0,"waiting_approval":false}}}
+{"id":"state0239","schema":"ActiveWorkflowRun:path","result":{"category":"ok","value":{"run_id":"r","workflow_id":"w","workspace_id":"ws","workflow_name":"n","status":"running","started_at":"2026-01-01T00:00:00Z","nodes_total":1,"nodes_done":0,"waiting_approval":false}}}
+{"id":"state0240","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `run_id` at line 1 column 145","path":"","line":1,"column":145}}
+{"id":"state0241","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `run_id`","path":"","line":0,"column":0}}
+{"id":"state0242","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `run_id` at line 1 column 145","path":".","line":1,"column":145}}
+{"id":"state0243","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `workflow_id` at line 1 column 140","path":"","line":1,"column":140}}
+{"id":"state0244","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `workflow_id`","path":"","line":0,"column":0}}
+{"id":"state0245","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `workflow_id` at line 1 column 140","path":".","line":1,"column":140}}
+{"id":"state0246","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `workspace_id` at line 1 column 138","path":"","line":1,"column":138}}
+{"id":"state0247","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `workspace_id`","path":"","line":0,"column":0}}
+{"id":"state0248","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `workspace_id` at line 1 column 138","path":".","line":1,"column":138}}
+{"id":"state0249","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `workflow_name` at line 1 column 138","path":"","line":1,"column":138}}
+{"id":"state0250","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `workflow_name`","path":"","line":0,"column":0}}
+{"id":"state0251","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `workflow_name` at line 1 column 138","path":".","line":1,"column":138}}
+{"id":"state0252","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `status` at line 1 column 139","path":"","line":1,"column":139}}
+{"id":"state0253","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `status`","path":"","line":0,"column":0}}
+{"id":"state0254","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `status` at line 1 column 139","path":".","line":1,"column":139}}
+{"id":"state0255","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `started_at` at line 1 column 122","path":"","line":1,"column":122}}
+{"id":"state0256","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `started_at`","path":"","line":0,"column":0}}
+{"id":"state0257","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `started_at` at line 1 column 122","path":".","line":1,"column":122}}
+{"id":"state0258","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `nodes_total` at line 1 column 142","path":"","line":1,"column":142}}
+{"id":"state0259","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `nodes_total`","path":"","line":0,"column":0}}
+{"id":"state0260","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `nodes_total` at line 1 column 142","path":".","line":1,"column":142}}
+{"id":"state0261","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `nodes_done` at line 1 column 143","path":"","line":1,"column":143}}
+{"id":"state0262","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `nodes_done`","path":"","line":0,"column":0}}
+{"id":"state0263","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `nodes_done` at line 1 column 143","path":".","line":1,"column":143}}
+{"id":"state0264","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"invalid type: null, expected struct ActiveWorkflowRun at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0265","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"invalid type: null, expected struct ActiveWorkflowRun","path":"","line":0,"column":0}}
+{"id":"state0266","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"invalid type: null, expected struct ActiveWorkflowRun at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0267","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"invalid length 0, expected struct ActiveWorkflowRun with 9 elements at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0268","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"invalid length 0, expected struct ActiveWorkflowRun with 9 elements","path":"","line":0,"column":0}}
+{"id":"state0269","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"invalid length 0, expected struct ActiveWorkflowRun with 9 elements at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0270","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"missing field `run_id` at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0271","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"missing field `run_id`","path":"","line":0,"column":0}}
+{"id":"state0272","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"missing field `run_id` at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0273","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"invalid type: null, expected a string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0274","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"invalid type: null, expected a string","path":"","line":0,"column":0}}
+{"id":"state0275","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"[0]: invalid type: null, expected a string at line 1 column 5","path":"[0]","line":1,"column":5}}
+{"id":"state0276","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected struct ActiveWorkflowRun at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0277","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"invalid type: boolean `true`, expected struct ActiveWorkflowRun","path":"","line":0,"column":0}}
+{"id":"state0278","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"invalid type: boolean `true`, expected struct ActiveWorkflowRun at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0279","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"invalid type: integer `1`, expected struct ActiveWorkflowRun at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0280","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"invalid type: integer `1`, expected struct ActiveWorkflowRun","path":"","line":0,"column":0}}
+{"id":"state0281","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"invalid type: integer `1`, expected struct ActiveWorkflowRun at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0282","schema":"ActiveWorkflowRun:plain","result":{"category":"data","error":"invalid type: string \"x\", expected struct ActiveWorkflowRun at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0283","schema":"ActiveWorkflowRun:value","result":{"category":"data","error":"invalid type: string \"x\", expected struct ActiveWorkflowRun","path":"","line":0,"column":0}}
+{"id":"state0284","schema":"ActiveWorkflowRun:path","result":{"category":"data","error":"invalid type: string \"x\", expected struct ActiveWorkflowRun at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0285","schema":"WorkflowVersion:plain","result":{"category":"ok","value":{"id":"v","workflow_id":"w","version":1,"name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"note":"initial","on_restart":"resume","created_by":"u","created_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0286","schema":"WorkflowVersion:value","result":{"category":"ok","value":{"id":"v","workflow_id":"w","version":1,"name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"note":"initial","on_restart":"resume","created_by":"u","created_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0287","schema":"WorkflowVersion:path","result":{"category":"ok","value":{"id":"v","workflow_id":"w","version":1,"name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"note":"initial","on_restart":"resume","created_by":"u","created_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0288","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `id` at line 1 column 162","path":"","line":1,"column":162}}
+{"id":"state0289","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `id`","path":"","line":0,"column":0}}
+{"id":"state0290","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `id` at line 1 column 162","path":".","line":1,"column":162}}
+{"id":"state0291","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `workflow_id` at line 1 column 153","path":"","line":1,"column":153}}
+{"id":"state0292","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `workflow_id`","path":"","line":0,"column":0}}
+{"id":"state0293","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `workflow_id` at line 1 column 153","path":".","line":1,"column":153}}
+{"id":"state0294","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `version` at line 1 column 159","path":"","line":1,"column":159}}
+{"id":"state0295","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `version`","path":"","line":0,"column":0}}
+{"id":"state0296","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `version` at line 1 column 159","path":".","line":1,"column":159}}
+{"id":"state0297","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `name` at line 1 column 160","path":"","line":1,"column":160}}
+{"id":"state0298","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `name`","path":"","line":0,"column":0}}
+{"id":"state0299","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `name` at line 1 column 160","path":".","line":1,"column":160}}
+{"id":"state0300","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `description` at line 1 column 153","path":"","line":1,"column":153}}
+{"id":"state0301","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `description`","path":"","line":0,"column":0}}
+{"id":"state0302","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `description` at line 1 column 153","path":".","line":1,"column":153}}
+{"id":"state0303","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `graph` at line 1 column 139","path":"","line":1,"column":139}}
+{"id":"state0304","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `graph`","path":"","line":0,"column":0}}
+{"id":"state0305","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `graph` at line 1 column 139","path":".","line":1,"column":139}}
+{"id":"state0306","schema":"WorkflowVersion:plain","result":{"category":"ok","value":{"id":"v","workflow_id":"w","version":1,"name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"note":"","on_restart":"resume","created_by":"u","created_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0307","schema":"WorkflowVersion:value","result":{"category":"ok","value":{"id":"v","workflow_id":"w","version":1,"name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"note":"","on_restart":"resume","created_by":"u","created_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0308","schema":"WorkflowVersion:path","result":{"category":"ok","value":{"id":"v","workflow_id":"w","version":1,"name":"n","description":"d","instructions":"","graph":{"nodes":[],"edges":[]},"note":"","on_restart":"resume","created_by":"u","created_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0309","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `created_by` at line 1 column 154","path":"","line":1,"column":154}}
+{"id":"state0310","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `created_by`","path":"","line":0,"column":0}}
+{"id":"state0311","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `created_by` at line 1 column 154","path":".","line":1,"column":154}}
+{"id":"state0312","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `created_at` at line 1 column 135","path":"","line":1,"column":135}}
+{"id":"state0313","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `created_at`","path":"","line":0,"column":0}}
+{"id":"state0314","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `created_at` at line 1 column 135","path":".","line":1,"column":135}}
+{"id":"state0315","schema":"WorkflowVersion:plain","result":{"category":"data","error":"invalid type: null, expected struct WorkflowVersion at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0316","schema":"WorkflowVersion:value","result":{"category":"data","error":"invalid type: null, expected struct WorkflowVersion","path":"","line":0,"column":0}}
+{"id":"state0317","schema":"WorkflowVersion:path","result":{"category":"data","error":"invalid type: null, expected struct WorkflowVersion at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0318","schema":"WorkflowVersion:plain","result":{"category":"data","error":"invalid length 0, expected struct WorkflowVersion with 11 elements at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0319","schema":"WorkflowVersion:value","result":{"category":"data","error":"invalid length 0, expected struct WorkflowVersion with 11 elements","path":"","line":0,"column":0}}
+{"id":"state0320","schema":"WorkflowVersion:path","result":{"category":"data","error":"invalid length 0, expected struct WorkflowVersion with 11 elements at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0321","schema":"WorkflowVersion:plain","result":{"category":"data","error":"missing field `id` at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0322","schema":"WorkflowVersion:value","result":{"category":"data","error":"missing field `id`","path":"","line":0,"column":0}}
+{"id":"state0323","schema":"WorkflowVersion:path","result":{"category":"data","error":"missing field `id` at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0324","schema":"WorkflowVersion:plain","result":{"category":"data","error":"invalid type: null, expected a string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0325","schema":"WorkflowVersion:value","result":{"category":"data","error":"invalid type: null, expected a string","path":"","line":0,"column":0}}
+{"id":"state0326","schema":"WorkflowVersion:path","result":{"category":"data","error":"[0]: invalid type: null, expected a string at line 1 column 5","path":"[0]","line":1,"column":5}}
+{"id":"state0327","schema":"WorkflowVersion:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowVersion at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0328","schema":"WorkflowVersion:value","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowVersion","path":"","line":0,"column":0}}
+{"id":"state0329","schema":"WorkflowVersion:path","result":{"category":"data","error":"invalid type: boolean `true`, expected struct WorkflowVersion at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0330","schema":"WorkflowVersion:plain","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowVersion at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0331","schema":"WorkflowVersion:value","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowVersion","path":"","line":0,"column":0}}
+{"id":"state0332","schema":"WorkflowVersion:path","result":{"category":"data","error":"invalid type: integer `1`, expected struct WorkflowVersion at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0333","schema":"WorkflowVersion:plain","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowVersion at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0334","schema":"WorkflowVersion:value","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowVersion","path":"","line":0,"column":0}}
+{"id":"state0335","schema":"WorkflowVersion:path","result":{"category":"data","error":"invalid type: string \"x\", expected struct WorkflowVersion at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0336","schema":"DateTime:plain","result":{"category":"data","error":"invalid type: null, expected an RFC 3339 formatted date and time string at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0337","schema":"DateTime:value","result":{"category":"data","error":"invalid type: null, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0338","schema":"DateTime:path","result":{"category":"data","error":"invalid type: null, expected an RFC 3339 formatted date and time string at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0339","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0340","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0341","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0342","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: null, expected an RFC 3339 formatted date and time string at line 1 column 146","path":"","line":1,"column":146}}
+{"id":"state0343","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: null, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0344","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: invalid type: null, expected an RFC 3339 formatted date and time string at line 1 column 146","path":"updated_at","line":1,"column":146}}
+{"id":"state0345","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: null, expected an RFC 3339 formatted date and time string at line 1 column 36","path":"","line":1,"column":36}}
+{"id":"state0346","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: null, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0347","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: invalid type: null, expected an RFC 3339 formatted date and time string at line 1 column 36","path":"updated_at","line":1,"column":36}}
+{"id":"state0348","schema":"DateTime:plain","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0349","schema":"DateTime:value","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0350","schema":"DateTime:path","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string at line 1 column 5","path":".","line":1,"column":5}}
+{"id":"state0351","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string at line 1 column 52","path":"","line":1,"column":52}}
+{"id":"state0352","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0353","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: invalid type: boolean `false`, expected an RFC 3339 formatted date and time string at line 1 column 52","path":"started_at","line":1,"column":52}}
+{"id":"state0354","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string at line 1 column 147","path":"","line":1,"column":147}}
+{"id":"state0355","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0356","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: invalid type: boolean `false`, expected an RFC 3339 formatted date and time string at line 1 column 147","path":"updated_at","line":1,"column":147}}
+{"id":"state0357","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string at line 1 column 37","path":"","line":1,"column":37}}
+{"id":"state0358","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: boolean `false`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0359","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: invalid type: boolean `false`, expected an RFC 3339 formatted date and time string at line 1 column 37","path":"updated_at","line":1,"column":37}}
+{"id":"state0360","schema":"DateTime:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 4","path":"","line":1,"column":4}}
+{"id":"state0361","schema":"DateTime:value","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0362","schema":"DateTime:path","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 4","path":".","line":1,"column":4}}
+{"id":"state0363","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 51","path":"","line":1,"column":51}}
+{"id":"state0364","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0365","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 51","path":"started_at","line":1,"column":51}}
+{"id":"state0366","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 146","path":"","line":1,"column":146}}
+{"id":"state0367","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0368","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 146","path":"updated_at","line":1,"column":146}}
+{"id":"state0369","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 36","path":"","line":1,"column":36}}
+{"id":"state0370","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0371","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 36","path":"updated_at","line":1,"column":36}}
+{"id":"state0372","schema":"DateTime:plain","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0373","schema":"DateTime:value","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0374","schema":"DateTime:path","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0375","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string at line 1 column 48","path":"","line":1,"column":48}}
+{"id":"state0376","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0377","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: invalid type: integer `0`, expected an RFC 3339 formatted date and time string at line 1 column 48","path":"started_at","line":1,"column":48}}
+{"id":"state0378","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string at line 1 column 143","path":"","line":1,"column":143}}
+{"id":"state0379","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0380","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: invalid type: integer `0`, expected an RFC 3339 formatted date and time string at line 1 column 143","path":"updated_at","line":1,"column":143}}
+{"id":"state0381","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string at line 1 column 33","path":"","line":1,"column":33}}
+{"id":"state0382","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: integer `0`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0383","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: invalid type: integer `0`, expected an RFC 3339 formatted date and time string at line 1 column 33","path":"updated_at","line":1,"column":33}}
+{"id":"state0384","schema":"DateTime:plain","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string at line 1 column 1","path":"","line":1,"column":1}}
+{"id":"state0385","schema":"DateTime:value","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0386","schema":"DateTime:path","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string at line 1 column 1","path":".","line":1,"column":1}}
+{"id":"state0387","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string at line 1 column 48","path":"","line":1,"column":48}}
+{"id":"state0388","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0389","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: invalid type: integer `1`, expected an RFC 3339 formatted date and time string at line 1 column 48","path":"started_at","line":1,"column":48}}
+{"id":"state0390","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string at line 1 column 143","path":"","line":1,"column":143}}
+{"id":"state0391","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0392","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: invalid type: integer `1`, expected an RFC 3339 formatted date and time string at line 1 column 143","path":"updated_at","line":1,"column":143}}
+{"id":"state0393","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string at line 1 column 33","path":"","line":1,"column":33}}
+{"id":"state0394","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: integer `1`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0395","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: invalid type: integer `1`, expected an RFC 3339 formatted date and time string at line 1 column 33","path":"updated_at","line":1,"column":33}}
+{"id":"state0396","schema":"DateTime:plain","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string at line 1 column 3","path":"","line":1,"column":3}}
+{"id":"state0397","schema":"DateTime:value","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0398","schema":"DateTime:path","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string at line 1 column 3","path":".","line":1,"column":3}}
+{"id":"state0399","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string at line 1 column 50","path":"","line":1,"column":50}}
+{"id":"state0400","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0401","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string at line 1 column 50","path":"started_at","line":1,"column":50}}
+{"id":"state0402","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string at line 1 column 145","path":"","line":1,"column":145}}
+{"id":"state0403","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0404","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string at line 1 column 145","path":"updated_at","line":1,"column":145}}
+{"id":"state0405","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string at line 1 column 35","path":"","line":1,"column":35}}
+{"id":"state0406","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0407","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: invalid type: floating point `1.5`, expected an RFC 3339 formatted date and time string at line 1 column 35","path":"updated_at","line":1,"column":35}}
+{"id":"state0408","schema":"DateTime:plain","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string at line 1 column 0","path":"","line":1,"column":0}}
+{"id":"state0409","schema":"DateTime:value","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0410","schema":"DateTime:path","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string at line 1 column 0","path":".","line":1,"column":0}}
+{"id":"state0411","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string at line 1 column 47","path":"","line":1,"column":47}}
+{"id":"state0412","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0413","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: invalid type: sequence, expected an RFC 3339 formatted date and time string at line 1 column 47","path":"started_at","line":1,"column":47}}
+{"id":"state0414","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string at line 1 column 142","path":"","line":1,"column":142}}
+{"id":"state0415","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0416","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: invalid type: sequence, expected an RFC 3339 formatted date and time string at line 1 column 142","path":"updated_at","line":1,"column":142}}
+{"id":"state0417","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string at line 1 column 32","path":"","line":1,"column":32}}
+{"id":"state0418","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: sequence, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0419","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: invalid type: sequence, expected an RFC 3339 formatted date and time string at line 1 column 32","path":"updated_at","line":1,"column":32}}
+{"id":"state0420","schema":"DateTime:plain","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string at line 1 column 0","path":"","line":1,"column":0}}
+{"id":"state0421","schema":"DateTime:value","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0422","schema":"DateTime:path","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string at line 1 column 0","path":".","line":1,"column":0}}
+{"id":"state0423","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string at line 1 column 47","path":"","line":1,"column":47}}
+{"id":"state0424","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0425","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: invalid type: map, expected an RFC 3339 formatted date and time string at line 1 column 47","path":"started_at","line":1,"column":47}}
+{"id":"state0426","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string at line 1 column 142","path":"","line":1,"column":142}}
+{"id":"state0427","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0428","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: invalid type: map, expected an RFC 3339 formatted date and time string at line 1 column 142","path":"updated_at","line":1,"column":142}}
+{"id":"state0429","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string at line 1 column 32","path":"","line":1,"column":32}}
+{"id":"state0430","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: map, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0431","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: invalid type: map, expected an RFC 3339 formatted date and time string at line 1 column 32","path":"updated_at","line":1,"column":32}}
+{"id":"state0432","schema":"DateTime:plain","result":{"category":"data","error":"premature end of input at line 1 column 2","path":"","line":1,"column":2}}
+{"id":"state0433","schema":"DateTime:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0434","schema":"DateTime:path","result":{"category":"data","error":"premature end of input at line 1 column 2","path":".","line":1,"column":2}}
+{"id":"state0435","schema":"NodeRunState:plain","result":{"category":"data","error":"premature end of input at line 1 column 49","path":"","line":1,"column":49}}
+{"id":"state0436","schema":"NodeRunState:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0437","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: premature end of input at line 1 column 49","path":"started_at","line":1,"column":49}}
+{"id":"state0438","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"premature end of input at line 1 column 144","path":"","line":1,"column":144}}
+{"id":"state0439","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0440","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: premature end of input at line 1 column 144","path":"updated_at","line":1,"column":144}}
+{"id":"state0441","schema":"NodeActivity:plain","result":{"category":"data","error":"premature end of input at line 1 column 34","path":"","line":1,"column":34}}
+{"id":"state0442","schema":"NodeActivity:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0443","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: premature end of input at line 1 column 34","path":"updated_at","line":1,"column":34}}
+{"id":"state0444","schema":"DateTime:plain","result":{"category":"data","error":"input contains invalid characters at line 1 column 5","path":"","line":1,"column":5}}
+{"id":"state0445","schema":"DateTime:value","result":{"category":"data","error":"input contains invalid characters","path":"","line":0,"column":0}}
+{"id":"state0446","schema":"DateTime:path","result":{"category":"data","error":"input contains invalid characters at line 1 column 5","path":".","line":1,"column":5}}
+{"id":"state0447","schema":"NodeRunState:plain","result":{"category":"data","error":"input contains invalid characters at line 1 column 52","path":"","line":1,"column":52}}
+{"id":"state0448","schema":"NodeRunState:value","result":{"category":"data","error":"input contains invalid characters","path":"","line":0,"column":0}}
+{"id":"state0449","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: input contains invalid characters at line 1 column 52","path":"started_at","line":1,"column":52}}
+{"id":"state0450","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"input contains invalid characters at line 1 column 147","path":"","line":1,"column":147}}
+{"id":"state0451","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"input contains invalid characters","path":"","line":0,"column":0}}
+{"id":"state0452","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: input contains invalid characters at line 1 column 147","path":"updated_at","line":1,"column":147}}
+{"id":"state0453","schema":"NodeActivity:plain","result":{"category":"data","error":"input contains invalid characters at line 1 column 37","path":"","line":1,"column":37}}
+{"id":"state0454","schema":"NodeActivity:value","result":{"category":"data","error":"input contains invalid characters","path":"","line":0,"column":0}}
+{"id":"state0455","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: input contains invalid characters at line 1 column 37","path":"updated_at","line":1,"column":37}}
+{"id":"state0456","schema":"DateTime:plain","result":{"category":"data","error":"input is out of range at line 1 column 22","path":"","line":1,"column":22}}
+{"id":"state0457","schema":"DateTime:value","result":{"category":"data","error":"input is out of range","path":"","line":0,"column":0}}
+{"id":"state0458","schema":"DateTime:path","result":{"category":"data","error":"input is out of range at line 1 column 22","path":".","line":1,"column":22}}
+{"id":"state0459","schema":"NodeRunState:plain","result":{"category":"data","error":"input is out of range at line 1 column 69","path":"","line":1,"column":69}}
+{"id":"state0460","schema":"NodeRunState:value","result":{"category":"data","error":"input is out of range","path":"","line":0,"column":0}}
+{"id":"state0461","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: input is out of range at line 1 column 69","path":"started_at","line":1,"column":69}}
+{"id":"state0462","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"input is out of range at line 1 column 164","path":"","line":1,"column":164}}
+{"id":"state0463","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"input is out of range","path":"","line":0,"column":0}}
+{"id":"state0464","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: input is out of range at line 1 column 164","path":"updated_at","line":1,"column":164}}
+{"id":"state0465","schema":"NodeActivity:plain","result":{"category":"data","error":"input is out of range at line 1 column 54","path":"","line":1,"column":54}}
+{"id":"state0466","schema":"NodeActivity:value","result":{"category":"data","error":"input is out of range","path":"","line":0,"column":0}}
+{"id":"state0467","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: input is out of range at line 1 column 54","path":"updated_at","line":1,"column":54}}
+{"id":"state0468","schema":"DateTime:plain","result":{"category":"data","error":"premature end of input at line 1 column 12","path":"","line":1,"column":12}}
+{"id":"state0469","schema":"DateTime:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0470","schema":"DateTime:path","result":{"category":"data","error":"premature end of input at line 1 column 12","path":".","line":1,"column":12}}
+{"id":"state0471","schema":"NodeRunState:plain","result":{"category":"data","error":"premature end of input at line 1 column 59","path":"","line":1,"column":59}}
+{"id":"state0472","schema":"NodeRunState:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0473","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: premature end of input at line 1 column 59","path":"started_at","line":1,"column":59}}
+{"id":"state0474","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"premature end of input at line 1 column 154","path":"","line":1,"column":154}}
+{"id":"state0475","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0476","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: premature end of input at line 1 column 154","path":"updated_at","line":1,"column":154}}
+{"id":"state0477","schema":"NodeActivity:plain","result":{"category":"data","error":"premature end of input at line 1 column 44","path":"","line":1,"column":44}}
+{"id":"state0478","schema":"NodeActivity:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0479","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: premature end of input at line 1 column 44","path":"updated_at","line":1,"column":44}}
+{"id":"state0480","schema":"DateTime:plain","result":{"category":"data","error":"premature end of input at line 1 column 21","path":"","line":1,"column":21}}
+{"id":"state0481","schema":"DateTime:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0482","schema":"DateTime:path","result":{"category":"data","error":"premature end of input at line 1 column 21","path":".","line":1,"column":21}}
+{"id":"state0483","schema":"NodeRunState:plain","result":{"category":"data","error":"premature end of input at line 1 column 68","path":"","line":1,"column":68}}
+{"id":"state0484","schema":"NodeRunState:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0485","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: premature end of input at line 1 column 68","path":"started_at","line":1,"column":68}}
+{"id":"state0486","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"premature end of input at line 1 column 163","path":"","line":1,"column":163}}
+{"id":"state0487","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0488","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: premature end of input at line 1 column 163","path":"updated_at","line":1,"column":163}}
+{"id":"state0489","schema":"NodeActivity:plain","result":{"category":"data","error":"premature end of input at line 1 column 53","path":"","line":1,"column":53}}
+{"id":"state0490","schema":"NodeActivity:value","result":{"category":"data","error":"premature end of input","path":"","line":0,"column":0}}
+{"id":"state0491","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: premature end of input at line 1 column 53","path":"updated_at","line":1,"column":53}}
+{"id":"state0492","schema":"DateTime:plain","result":{"category":"data","error":"input is out of range at line 1 column 27","path":"","line":1,"column":27}}
+{"id":"state0493","schema":"DateTime:value","result":{"category":"data","error":"input is out of range","path":"","line":0,"column":0}}
+{"id":"state0494","schema":"DateTime:path","result":{"category":"data","error":"input is out of range at line 1 column 27","path":".","line":1,"column":27}}
+{"id":"state0495","schema":"NodeRunState:plain","result":{"category":"data","error":"input is out of range at line 1 column 74","path":"","line":1,"column":74}}
+{"id":"state0496","schema":"NodeRunState:value","result":{"category":"data","error":"input is out of range","path":"","line":0,"column":0}}
+{"id":"state0497","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: input is out of range at line 1 column 74","path":"started_at","line":1,"column":74}}
+{"id":"state0498","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"input is out of range at line 1 column 169","path":"","line":1,"column":169}}
+{"id":"state0499","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"input is out of range","path":"","line":0,"column":0}}
+{"id":"state0500","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"updated_at: input is out of range at line 1 column 169","path":"updated_at","line":1,"column":169}}
+{"id":"state0501","schema":"NodeActivity:plain","result":{"category":"data","error":"input is out of range at line 1 column 59","path":"","line":1,"column":59}}
+{"id":"state0502","schema":"NodeActivity:value","result":{"category":"data","error":"input is out of range","path":"","line":0,"column":0}}
+{"id":"state0503","schema":"NodeActivity:path","result":{"category":"data","error":"updated_at: input is out of range at line 1 column 59","path":"updated_at","line":1,"column":59}}
+{"id":"state0504","schema":"DateTime:plain","result":{"category":"ok","value":"2016-12-31T23:59:60Z"}}
+{"id":"state0505","schema":"DateTime:value","result":{"category":"ok","value":"2016-12-31T23:59:60Z"}}
+{"id":"state0506","schema":"DateTime:path","result":{"category":"ok","value":"2016-12-31T23:59:60Z"}}
+{"id":"state0507","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2016-12-31T23:59:60Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0508","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2016-12-31T23:59:60Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0509","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2016-12-31T23:59:60Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0510","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2016-12-31T23:59:60Z"}}}
+{"id":"state0511","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2016-12-31T23:59:60Z"}}}
+{"id":"state0512","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2016-12-31T23:59:60Z"}}}
+{"id":"state0513","schema":"NodeActivity:plain","result":{"category":"ok","value":{"phase":"working","updated_at":"2016-12-31T23:59:60Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0514","schema":"NodeActivity:value","result":{"category":"ok","value":{"phase":"working","updated_at":"2016-12-31T23:59:60Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0515","schema":"NodeActivity:path","result":{"category":"ok","value":{"phase":"working","updated_at":"2016-12-31T23:59:60Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0516","schema":"DateTime:plain","result":{"category":"ok","value":"+262142-12-31T23:59:59Z"}}
+{"id":"state0517","schema":"DateTime:value","result":{"category":"ok","value":"+262142-12-31T23:59:59Z"}}
+{"id":"state0518","schema":"DateTime:path","result":{"category":"ok","value":"+262142-12-31T23:59:59Z"}}
+{"id":"state0519","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"+262142-12-31T23:59:59Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0520","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"+262142-12-31T23:59:59Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0521","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"+262142-12-31T23:59:59Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0522","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"+262142-12-31T23:59:59Z"}}}
+{"id":"state0523","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"+262142-12-31T23:59:59Z"}}}
+{"id":"state0524","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"+262142-12-31T23:59:59Z"}}}
+{"id":"state0525","schema":"NodeActivity:plain","result":{"category":"ok","value":{"phase":"working","updated_at":"+262142-12-31T23:59:59Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0526","schema":"NodeActivity:value","result":{"category":"ok","value":{"phase":"working","updated_at":"+262142-12-31T23:59:59Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0527","schema":"NodeActivity:path","result":{"category":"ok","value":{"phase":"working","updated_at":"+262142-12-31T23:59:59Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0528","schema":"DateTime:plain","result":{"category":"ok","value":"2026-01-01T00:00:00Z"}}
+{"id":"state0529","schema":"DateTime:value","result":{"category":"ok","value":"2026-01-01T00:00:00Z"}}
+{"id":"state0530","schema":"DateTime:path","result":{"category":"ok","value":"2026-01-01T00:00:00Z"}}
+{"id":"state0531","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2026-01-01T00:00:00Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0532","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2026-01-01T00:00:00Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0533","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2026-01-01T00:00:00Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0534","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0535","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0536","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0537","schema":"NodeActivity:plain","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0538","schema":"NodeActivity:value","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0539","schema":"NodeActivity:path","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0540","schema":"DateTime:plain","result":{"category":"ok","value":"2026-01-01T00:00:00Z"}}
+{"id":"state0541","schema":"DateTime:value","result":{"category":"ok","value":"2026-01-01T00:00:00Z"}}
+{"id":"state0542","schema":"DateTime:path","result":{"category":"ok","value":"2026-01-01T00:00:00Z"}}
+{"id":"state0543","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2026-01-01T00:00:00Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0544","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2026-01-01T00:00:00Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0545","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"started_at":"2026-01-01T00:00:00Z","duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0546","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0547","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0548","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0549","schema":"NodeActivity:plain","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0550","schema":"NodeActivity:value","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0551","schema":"NodeActivity:path","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":0,"subagents":[]}}}
+{"id":"state0552","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid value: integer `-1`, expected u32 at line 1 column 47","path":"","line":1,"column":47}}
+{"id":"state0553","schema":"NodeRunState:value","result":{"category":"data","error":"invalid value: integer `-1`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0554","schema":"NodeRunState:path","result":{"category":"data","error":"attempts: invalid value: integer `-1`, expected u32 at line 1 column 47","path":"attempts","line":1,"column":47}}
+{"id":"state0555","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: floating point `1.5`, expected u32 at line 1 column 48","path":"","line":1,"column":48}}
+{"id":"state0556","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: floating point `1.5`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0557","schema":"NodeRunState:path","result":{"category":"data","error":"attempts: invalid type: floating point `1.5`, expected u32 at line 1 column 48","path":"attempts","line":1,"column":48}}
+{"id":"state0558","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":4294967295,"sessions":[],"review_ids":[]}}}
+{"id":"state0559","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":4294967295,"sessions":[],"review_ids":[]}}}
+{"id":"state0560","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":4294967295,"sessions":[],"review_ids":[]}}}
+{"id":"state0561","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid value: integer `4294967296`, expected u32 at line 1 column 55","path":"","line":1,"column":55}}
+{"id":"state0562","schema":"NodeRunState:value","result":{"category":"data","error":"invalid value: integer `4294967296`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0563","schema":"NodeRunState:path","result":{"category":"data","error":"attempts: invalid value: integer `4294967296`, expected u32 at line 1 column 55","path":"attempts","line":1,"column":55}}
+{"id":"state0564","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid value: integer `18446744073709551615`, expected u32 at line 1 column 65","path":"","line":1,"column":65}}
+{"id":"state0565","schema":"NodeRunState:value","result":{"category":"data","error":"invalid value: integer `18446744073709551615`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0566","schema":"NodeRunState:path","result":{"category":"data","error":"attempts: invalid value: integer `18446744073709551615`, expected u32 at line 1 column 65","path":"attempts","line":1,"column":65}}
+{"id":"state0567","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: floating point `1.8446744073709552e+19`, expected u32 at line 1 column 65","path":"","line":1,"column":65}}
+{"id":"state0568","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: floating point `1.8446744073709552e+19`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0569","schema":"NodeRunState:path","result":{"category":"data","error":"attempts: invalid type: floating point `1.8446744073709552e+19`, expected u32 at line 1 column 65","path":"attempts","line":1,"column":65}}
+{"id":"state0570","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0571","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0572","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"pending","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0573","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: string \"1\", expected u32 at line 1 column 48","path":"","line":1,"column":48}}
+{"id":"state0574","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: string \"1\", expected u32","path":"","line":0,"column":0}}
+{"id":"state0575","schema":"NodeRunState:path","result":{"category":"data","error":"attempts: invalid type: string \"1\", expected u32 at line 1 column 48","path":"attempts","line":1,"column":48}}
+{"id":"state0576","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: sequence, expected u32 at line 1 column 45","path":"","line":1,"column":45}}
+{"id":"state0577","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: sequence, expected u32","path":"","line":0,"column":0}}
+{"id":"state0578","schema":"NodeRunState:path","result":{"category":"data","error":"attempts: invalid type: sequence, expected u32 at line 1 column 45","path":"attempts","line":1,"column":45}}
+{"id":"state0579","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: map, expected u32 at line 1 column 45","path":"","line":1,"column":45}}
+{"id":"state0580","schema":"NodeRunState:value","result":{"category":"data","error":"invalid type: map, expected u32","path":"","line":0,"column":0}}
+{"id":"state0581","schema":"NodeRunState:path","result":{"category":"data","error":"attempts: invalid type: map, expected u32 at line 1 column 45","path":"attempts","line":1,"column":45}}
+{"id":"state0582","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid value: integer `-1`, expected u64 at line 1 column 43","path":"","line":1,"column":43}}
+{"id":"state0583","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid value: integer `-1`, expected u64","path":"","line":0,"column":0}}
+{"id":"state0584","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"iteration: invalid value: integer `-1`, expected u64 at line 1 column 43","path":"iteration","line":1,"column":43}}
+{"id":"state0585","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: floating point `1.5`, expected u64 at line 1 column 44","path":"","line":1,"column":44}}
+{"id":"state0586","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: floating point `1.5`, expected u64","path":"","line":0,"column":0}}
+{"id":"state0587","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"iteration: invalid type: floating point `1.5`, expected u64 at line 1 column 44","path":"iteration","line":1,"column":44}}
+{"id":"state0588","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":4294967295,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0589","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":4294967295,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0590","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":4294967295,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0591","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":4294967296,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0592","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":4294967296,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0593","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":4294967296,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0594","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":18446744073709551615,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0595","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":18446744073709551615,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0596","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":18446744073709551615,"step_index":0,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0597","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: floating point `1.8446744073709552e+19`, expected u64 at line 1 column 61","path":"","line":1,"column":61}}
+{"id":"state0598","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: floating point `1.8446744073709552e+19`, expected u64","path":"","line":0,"column":0}}
+{"id":"state0599","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"iteration: invalid type: floating point `1.8446744073709552e+19`, expected u64 at line 1 column 61","path":"iteration","line":1,"column":61}}
+{"id":"state0600","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: null, expected u64 at line 1 column 45","path":"","line":1,"column":45}}
+{"id":"state0601","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: null, expected u64","path":"","line":0,"column":0}}
+{"id":"state0602","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"iteration: invalid type: null, expected u64 at line 1 column 45","path":"iteration","line":1,"column":45}}
+{"id":"state0603","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: string \"1\", expected u64 at line 1 column 44","path":"","line":1,"column":44}}
+{"id":"state0604","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: string \"1\", expected u64","path":"","line":0,"column":0}}
+{"id":"state0605","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"iteration: invalid type: string \"1\", expected u64 at line 1 column 44","path":"iteration","line":1,"column":44}}
+{"id":"state0606","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: sequence, expected u64 at line 1 column 41","path":"","line":1,"column":41}}
+{"id":"state0607","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: sequence, expected u64","path":"","line":0,"column":0}}
+{"id":"state0608","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"iteration: invalid type: sequence, expected u64 at line 1 column 41","path":"iteration","line":1,"column":41}}
+{"id":"state0609","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: map, expected u64 at line 1 column 41","path":"","line":1,"column":41}}
+{"id":"state0610","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: map, expected u64","path":"","line":0,"column":0}}
+{"id":"state0611","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"iteration: invalid type: map, expected u64 at line 1 column 41","path":"iteration","line":1,"column":41}}
+{"id":"state0612","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid value: integer `-1`, expected usize at line 1 column 58","path":"","line":1,"column":58}}
+{"id":"state0613","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid value: integer `-1`, expected usize","path":"","line":0,"column":0}}
+{"id":"state0614","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"step_index: invalid value: integer `-1`, expected usize at line 1 column 58","path":"step_index","line":1,"column":58}}
+{"id":"state0615","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: floating point `1.5`, expected usize at line 1 column 59","path":"","line":1,"column":59}}
+{"id":"state0616","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: floating point `1.5`, expected usize","path":"","line":0,"column":0}}
+{"id":"state0617","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"step_index: invalid type: floating point `1.5`, expected usize at line 1 column 59","path":"step_index","line":1,"column":59}}
+{"id":"state0618","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":4294967295,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0619","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":4294967295,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0620","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":4294967295,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0621","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":4294967296,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0622","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":4294967296,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0623","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":4294967296,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0624","schema":"WorkflowCheckpoint:plain","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":18446744073709551615,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0625","schema":"WorkflowCheckpoint:value","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":18446744073709551615,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0626","schema":"WorkflowCheckpoint:path","result":{"category":"ok","value":{"node_id":"n","loop_id":"l","iteration":1,"step_index":18446744073709551615,"kind":"log","name":"Log","status":"pending","attempts":0,"input":null,"output":null,"error":null,"logs":[],"updated_at":"2026-01-01T00:00:00Z"}}}
+{"id":"state0627","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: floating point `1.8446744073709552e+19`, expected usize at line 1 column 76","path":"","line":1,"column":76}}
+{"id":"state0628","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: floating point `1.8446744073709552e+19`, expected usize","path":"","line":0,"column":0}}
+{"id":"state0629","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"step_index: invalid type: floating point `1.8446744073709552e+19`, expected usize at line 1 column 76","path":"step_index","line":1,"column":76}}
+{"id":"state0630","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: null, expected usize at line 1 column 60","path":"","line":1,"column":60}}
+{"id":"state0631","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: null, expected usize","path":"","line":0,"column":0}}
+{"id":"state0632","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"step_index: invalid type: null, expected usize at line 1 column 60","path":"step_index","line":1,"column":60}}
+{"id":"state0633","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: string \"1\", expected usize at line 1 column 59","path":"","line":1,"column":59}}
+{"id":"state0634","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: string \"1\", expected usize","path":"","line":0,"column":0}}
+{"id":"state0635","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"step_index: invalid type: string \"1\", expected usize at line 1 column 59","path":"step_index","line":1,"column":59}}
+{"id":"state0636","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: sequence, expected usize at line 1 column 56","path":"","line":1,"column":56}}
+{"id":"state0637","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: sequence, expected usize","path":"","line":0,"column":0}}
+{"id":"state0638","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"step_index: invalid type: sequence, expected usize at line 1 column 56","path":"step_index","line":1,"column":56}}
+{"id":"state0639","schema":"WorkflowCheckpoint:plain","result":{"category":"data","error":"invalid type: map, expected usize at line 1 column 56","path":"","line":1,"column":56}}
+{"id":"state0640","schema":"WorkflowCheckpoint:value","result":{"category":"data","error":"invalid type: map, expected usize","path":"","line":0,"column":0}}
+{"id":"state0641","schema":"WorkflowCheckpoint:path","result":{"category":"data","error":"step_index: invalid type: map, expected usize at line 1 column 56","path":"step_index","line":1,"column":56}}
+{"id":"state0642","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid value: integer `-1`, expected u32 at line 1 column 73","path":"","line":1,"column":73}}
+{"id":"state0643","schema":"NodeActivity:value","result":{"category":"data","error":"invalid value: integer `-1`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0644","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid value: integer `-1`, expected u32 at line 1 column 73","path":"pending_tasks","line":1,"column":73}}
+{"id":"state0645","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: floating point `1.5`, expected u32 at line 1 column 74","path":"","line":1,"column":74}}
+{"id":"state0646","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: floating point `1.5`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0647","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid type: floating point `1.5`, expected u32 at line 1 column 74","path":"pending_tasks","line":1,"column":74}}
+{"id":"state0648","schema":"NodeActivity:plain","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":4294967295,"subagents":[]}}}
+{"id":"state0649","schema":"NodeActivity:value","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":4294967295,"subagents":[]}}}
+{"id":"state0650","schema":"NodeActivity:path","result":{"category":"ok","value":{"phase":"working","updated_at":"2026-01-01T00:00:00Z","pending_tasks":4294967295,"subagents":[]}}}
+{"id":"state0651","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid value: integer `4294967296`, expected u32 at line 1 column 81","path":"","line":1,"column":81}}
+{"id":"state0652","schema":"NodeActivity:value","result":{"category":"data","error":"invalid value: integer `4294967296`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0653","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid value: integer `4294967296`, expected u32 at line 1 column 81","path":"pending_tasks","line":1,"column":81}}
+{"id":"state0654","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid value: integer `18446744073709551615`, expected u32 at line 1 column 91","path":"","line":1,"column":91}}
+{"id":"state0655","schema":"NodeActivity:value","result":{"category":"data","error":"invalid value: integer `18446744073709551615`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0656","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid value: integer `18446744073709551615`, expected u32 at line 1 column 91","path":"pending_tasks","line":1,"column":91}}
+{"id":"state0657","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: floating point `1.8446744073709552e+19`, expected u32 at line 1 column 91","path":"","line":1,"column":91}}
+{"id":"state0658","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: floating point `1.8446744073709552e+19`, expected u32","path":"","line":0,"column":0}}
+{"id":"state0659","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid type: floating point `1.8446744073709552e+19`, expected u32 at line 1 column 91","path":"pending_tasks","line":1,"column":91}}
+{"id":"state0660","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: null, expected u32 at line 1 column 75","path":"","line":1,"column":75}}
+{"id":"state0661","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: null, expected u32","path":"","line":0,"column":0}}
+{"id":"state0662","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid type: null, expected u32 at line 1 column 75","path":"pending_tasks","line":1,"column":75}}
+{"id":"state0663","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: string \"1\", expected u32 at line 1 column 74","path":"","line":1,"column":74}}
+{"id":"state0664","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: string \"1\", expected u32","path":"","line":0,"column":0}}
+{"id":"state0665","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid type: string \"1\", expected u32 at line 1 column 74","path":"pending_tasks","line":1,"column":74}}
+{"id":"state0666","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: sequence, expected u32 at line 1 column 71","path":"","line":1,"column":71}}
+{"id":"state0667","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: sequence, expected u32","path":"","line":0,"column":0}}
+{"id":"state0668","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid type: sequence, expected u32 at line 1 column 71","path":"pending_tasks","line":1,"column":71}}
+{"id":"state0669","schema":"NodeActivity:plain","result":{"category":"data","error":"invalid type: map, expected u32 at line 1 column 71","path":"","line":1,"column":71}}
+{"id":"state0670","schema":"NodeActivity:value","result":{"category":"data","error":"invalid type: map, expected u32","path":"","line":0,"column":0}}
+{"id":"state0671","schema":"NodeActivity:path","result":{"category":"data","error":"pending_tasks: invalid type: map, expected u32 at line 1 column 71","path":"pending_tasks","line":1,"column":71}}
+{"id":"state0672","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: integer `3`, expected a string at line 1 column 12","path":"","line":1,"column":12}}
+{"id":"state0673","schema":"NodeRunState:value","result":{"category":"eof","error":"EOF while parsing a value at line 1 column 21","path":"","line":1,"column":21}}
+{"id":"state0674","schema":"NodeRunState:path","result":{"category":"data","error":"node_id: invalid type: integer `3`, expected a string at line 1 column 12","path":"node_id","line":1,"column":12}}
+{"id":"state0675","schema":"NodeRunState:plain","result":{"category":"data","error":"unknown variant `bogus`, expected one of `pending`, `running`, `success`, `error`, `skipped` at line 1 column 31","path":"","line":1,"column":31}}
+{"id":"state0676","schema":"NodeRunState:value","result":{"category":"eof","error":"EOF while parsing a value at line 1 column 40","path":"","line":1,"column":40}}
+{"id":"state0677","schema":"NodeRunState:path","result":{"category":"data","error":"status: unknown variant `bogus`, expected one of `pending`, `running`, `success`, `error`, `skipped` at line 1 column 31","path":"status","line":1,"column":31}}
+{"id":"state0678","schema":"NodeRunState:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 51","path":"","line":1,"column":51}}
+{"id":"state0679","schema":"NodeRunState:value","result":{"category":"eof","error":"EOF while parsing a value at line 1 column 60","path":"","line":1,"column":60}}
+{"id":"state0680","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 51","path":"started_at","line":1,"column":51}}
+{"id":"state0681","schema":"NodeRunState:plain","result":{"category":"data","error":"input contains invalid characters at line 1 column 52","path":"","line":1,"column":52}}
+{"id":"state0682","schema":"NodeRunState:value","result":{"category":"eof","error":"EOF while parsing a value at line 1 column 61","path":"","line":1,"column":61}}
+{"id":"state0683","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: input contains invalid characters at line 1 column 52","path":"started_at","line":1,"column":52}}
+{"id":"state0684","schema":"NodeRunState:plain","result":{"category":"data","error":"input contains invalid characters at line 1 column 52","path":"","line":1,"column":52}}
+{"id":"state0685","schema":"NodeRunState:value","result":{"category":"syntax","error":"trailing characters at line 1 column 55","path":"","line":1,"column":55}}
+{"id":"state0686","schema":"NodeRunState:path","result":{"category":"data","error":"started_at: input contains invalid characters at line 1 column 52","path":"started_at","line":1,"column":52}}
+{"id":"state0687","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0688","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0689","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0690","schema":"NodeRunState:plain","result":{"category":"ok","value":{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0691","schema":"NodeRunState:value","result":{"category":"ok","value":{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0692","schema":"NodeRunState:path","result":{"category":"ok","value":{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}}}
+{"id":"state0693","schema":"NodeStates:plain","result":{"category":"ok","value":[{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}]}}
+{"id":"state0694","schema":"NodeStates:value","result":{"category":"ok","value":[{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}]}}
+{"id":"state0695","schema":"NodeStates:path","result":{"category":"ok","value":[{"node_id":"n","status":"running","output":null,"error":null,"logs":[],"duration_ms":null,"attempts":null,"sessions":[],"review_ids":[]}]}}
+{"id":"state0696","schema":"NodeStates:plain","result":{"category":"data","error":"missing field `status` at line 1 column 16","path":"","line":1,"column":16}}
+{"id":"state0697","schema":"NodeStates:value","result":{"category":"data","error":"missing field `status`","path":"","line":0,"column":0}}
+{"id":"state0698","schema":"NodeStates:path","result":{"category":"data","error":"[0]: missing field `status` at line 1 column 16","path":"[0]","line":1,"column":16}}
+{"id":"state0699","schema":"NodeStates:plain","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 52","path":"","line":1,"column":52}}
+{"id":"state0700","schema":"NodeStates:value","result":{"category":"data","error":"invalid type: boolean `true`, expected an RFC 3339 formatted date and time string","path":"","line":0,"column":0}}
+{"id":"state0701","schema":"NodeStates:path","result":{"category":"data","error":"[0].started_at: invalid type: boolean `true`, expected an RFC 3339 formatted date and time string at line 1 column 52","path":"[0].started_at","line":1,"column":52}}

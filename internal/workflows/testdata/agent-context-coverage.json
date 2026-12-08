@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "Actual agent/context leaf execution checkpoint; source full assertion inventory remains pending",
+  "immutable_inventory_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "source_plan_packet": {
+    "path": "internal/workflows/testdata/agent-plan-source.json",
+    "sha256": "fdec60c0702236962d26426a5fb408979ca9f9754631cdccfddedbc7e88fa3dd",
+    "original_case_statuses_unchanged": true
+  },
+  "leaf_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/workflows ./internal/workflowhttp ./internal/providerresolve -count=1",
+    "path": "internal/workflows/testdata/agent-context-race.jsonl",
+    "sha256": "a9e5f9a923af52c21601883718f85c6b09013176106c089f4a5fc84f60d28d18",
+    "exit_code": 0,
+    "passing_test_events": 148,
+    "packages": [
+      {
+        "package": "otto/internal/workflowhttp",
+        "seconds": 7.857
+      },
+      {
+        "package": "otto/internal/providerresolve",
+        "seconds": 1.5110000000000001
+      },
+      {
+        "package": "otto/internal/workflows",
+        "seconds": 27.16
+      }
+    ],
+    "native_process_tests_skipped": true
+  },
+  "coordinator_actual_private_native": [
+    {
+      "path": "reports/local/workflow-actual-private-managed-agent.log",
+      "sha256": "a5e9204d52b78664ac9ec49888b33e9a52c337ac19a5570036f6d2542acec831",
+      "scope": "Actual private test-binary PTY handoff/association/model/suspend and Close join/kill",
+      "reported_package_seconds": 3.453
+    },
+    {
+      "path": "reports/local/workflow-actual-loop-claude-child.log",
+      "sha256": "2be9a13371139a1bc22dd9a589f51e2bc0a879f71934af6adebada53b2b9023d",
+      "scope": "Loop actual success3.12; Claude initial test assertion failure retained (guessed Subagents annotation disagreed with source priority)",
+      "reported_package_seconds": null
+    },
+    {
+      "path": "reports/local/workflow-actual-claude-child-source-phase-order.log",
+      "sha256": "f96e686d5d3a26b443e8dd31c2e01756db8c2a160946f20636cabc337311e769",
+      "scope": "Actual Claude parent/child transcript + handoff pending +20s idle + completion source phase order",
+      "reported_package_seconds": 26.425
+    },
+    {
+      "path": "reports/local/workflow-prepare-actual-private-agent.log",
+      "sha256": "cb6c1c305fb8b933e600a0007ecf3412cf636cf9d12ed68495854516267d48c1",
+      "scope": "Actual optional prepare-context real PTY through same managed agent host, trimmed prompt/context/refs/session",
+      "reported_package_seconds": 3.235
+    },
+    {
+      "path": "reports/local/workflow-context-design-helper-mcp-tools-wiring.log",
+      "sha256": "8b7a53d428712d442cba9a357fd684b5f6b2e2f6fad70dcb57e9d48994e48bed",
+      "scope": "Coordinator selected shared Context/Design/helper/MCP wiring gate, not full app or individual source assertion certification",
+      "reported_package_seconds": 3.629
+    }
+  ],
+  "implementation_files": [
+    {
+      "path": "internal/agentrun/owned_session.go",
+      "sha256": "1bec2fcbb3fb51277a2c1a4b79dac9a1e16d89be4a7fb54a652539b811fc5dac"
+    },
+    {
+      "path": "internal/agentrun/owned_session_test.go",
+      "sha256": "a09f6dc0f1a4de846c47eacfd7955dcd346cb7fcee51fec1857006b4690bd939"
+    },
+    {
+      "path": "internal/agentrun/phase_export.go",
+      "sha256": "3ed081adfa67e14d0cb23033f636ec362fca87924831fe925b831a1e56aa1c47"
+    },
+    {
+      "path": "internal/workflows/agent_pure.go",
+      "sha256": "bdf0d18e1961daa039fb44fbecb1a6b9ce85dea7ba90c9b2ac44a1c36ca69a86"
+    },
+    {
+      "path": "internal/workflows/agent_phase.go",
+      "sha256": "b6ea1206dc13f25e2e55928ed39f6ab90b85ecc7f837de3acf7b4db970fbff99"
+    },
+    {
+      "path": "internal/workflows/agent_probe.go",
+      "sha256": "e9cee3cea05491785541a5c366bfd1824c71dd240d7e0443e94432b099f301c3"
+    },
+    {
+      "path": "internal/workflows/nodes_agent.go",
+      "sha256": "04d87af4ff69e73dab3e3e258afff59b492c01a59c9531b8f28fb0d3bda6ab5d"
+    },
+    {
+      "path": "internal/workflows/prepare.go",
+      "sha256": "ea970e031b7eb68eb2013ea382aa7d553a93b8da4c38afe2a6a33914891c3342"
+    },
+    {
+      "path": "internal/workflows/driver.go",
+      "sha256": "c4b8deef06d6b064c4d025848da92156f5c1a2fdb06ff26847dfa85825f788ce"
+    },
+    {
+      "path": "internal/workflows/loop.go",
+      "sha256": "db0a8d344ba66656a345539bcd91a7ef3af39f18f56492427e37c85caaf7432a"
+    },
+    {
+      "path": "internal/workflows/service.go",
+      "sha256": "a02756fa69e9a0395b76f2b2b106987fafc91e4828b11ff84a7b8e83da9bcc57"
+    },
+    {
+      "path": "internal/workflows/agent_native_test.go",
+      "sha256": "f5ab799e87bb1d44a5db4b8b573b3a9c336796c5cfaa0acd510679d64f1a00e9"
+    },
+    {
+      "path": "internal/workflows/agent_native_scope_test.go",
+      "sha256": "3d30f0a2243ceebd99394de50c817c32d6c966e45dce40e815adefabbba4fc7f"
+    },
+    {
+      "path": "internal/workflows/prepare_native_test.go",
+      "sha256": "25b83d8a3dcd3f91919c721f138f5e70b500553dd88ff44e0e701cfe5560b614"
+    },
+    {
+      "path": "internal/workflows/prepare_test.go",
+      "sha256": "cb9bb082cbb4cca869c1f462869e4e7ab8b1506d52ac1c080f6715ae0bbf316a"
+    },
+    {
+      "path": "internal/workflows/prepare_authority_test.go",
+      "sha256": "c38cd3f3643bdde51476e9ca23bc18ef1bdbe8ea391bde2c00ed52ad3f9ed0cd"
+    }
+  ],
+  "pending": [
+    "Full297Rust/92TS/1268assertion exact mapping",
+    "Remaining14 runtime kinds",
+    "Generator and scheduled-task conversion routes",
+    "Automatic copied-run recovery/trigger startup",
+    "Multi-repository run admission and Git PR host",
+    "Human approval publication preview product host",
+    "Whole-app/native/resources/UI obligations"
+  ],
+  "integration": "Coordinator reports same actual AgentHost and Context wired into application; selected host gates passed; complete daemon integration gate pending separately"
+}

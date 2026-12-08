@@ -1,0 +1,112 @@
+{
+  "kind": "source-literal translation, not executed Rust oracle",
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "output_sha256": "87940ba08908ef096dcec9c9b3c97a0c0625e20d15737565ddf26670d69a4e86",
+  "extractions": [
+    {
+      "file": "crates/ottod/src/mcp_tools/catalog.rs",
+      "source_sha256": "5da2cb6d5fd03b96d2af61e86e8d2412063e132eb6e13536c1d76a2388176105",
+      "byte_start": 5313,
+      "byte_end_exclusive": 27974,
+      "line_start": 151,
+      "line_end": 450,
+      "slice_sha256": "dc6fedbdcae7575e20a1059c666f24c549bd19fe7610520c9f737d011db4c1b2"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/catalog.rs",
+      "source_sha256": "5da2cb6d5fd03b96d2af61e86e8d2412063e132eb6e13536c1d76a2388176105",
+      "byte_start": 28175,
+      "byte_end_exclusive": 48080,
+      "line_start": 456,
+      "line_end": 593,
+      "slice_sha256": "eec24d7a392ab3060d1ecc4dfe5e07905739f2a967176bc3f9a9d080ba0c34a1"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 1473,
+      "byte_end_exclusive": 2108,
+      "line_start": 33,
+      "line_end": 41,
+      "slice_sha256": "271211efe04913f429d106062d0c3cce807188d2939b01c8107cbdf3a59b5e12"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 2118,
+      "byte_end_exclusive": 2471,
+      "line_start": 42,
+      "line_end": 46,
+      "slice_sha256": "8c056008e9b4a903094e55be5145051f21997fa8824881db89f341ec25c48979"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 2481,
+      "byte_end_exclusive": 2912,
+      "line_start": 47,
+      "line_end": 54,
+      "slice_sha256": "07fbfa6ff0568eb9081d689c67c6421837ddd5580f959939a92f3866e86f3457"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 2922,
+      "byte_end_exclusive": 3489,
+      "line_start": 55,
+      "line_end": 63,
+      "slice_sha256": "637e944af06afd957c1718ed8ab728983fd52ce0f9dbe517a956013336e984fa"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 3499,
+      "byte_end_exclusive": 3905,
+      "line_start": 64,
+      "line_end": 71,
+      "slice_sha256": "40a65635c0ace58fd91ffba759da8176550c7a461d056ffe0896937142eb3879"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 3915,
+      "byte_end_exclusive": 4599,
+      "line_start": 72,
+      "line_end": 82,
+      "slice_sha256": "32fc2d6807ba3ab902f5e68b66e12d5eb5e7b2ae7caccbb550f2d4815881d046"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 4609,
+      "byte_end_exclusive": 5116,
+      "line_start": 83,
+      "line_end": 90,
+      "slice_sha256": "f4b6e54a9aa48faedf9671f9f8c2561118d059e3d4da60e70bc559c21f2611f9"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/assistant.rs",
+      "source_sha256": "44b81f75bb5c122544d6c3a584ed182114840cdf495d70cf8af4f646399d31da",
+      "byte_start": 5126,
+      "byte_end_exclusive": 6234,
+      "line_start": 91,
+      "line_end": 104,
+      "slice_sha256": "b65a88478896e5879adb5123e2f9a5e03467fcf160479d4c7fd174afb1fd9efd"
+    },
+    {
+      "file": "crates/ottod/src/mcp_tools/catalog.rs",
+      "source_sha256": "5da2cb6d5fd03b96d2af61e86e8d2412063e132eb6e13536c1d76a2388176105",
+      "byte_start": 3202,
+      "byte_end_exclusive": 5115,
+      "line_start": 84,
+      "line_end": 145,
+      "slice_sha256": "a45a72e80c900b1f53ece87e7b919564bd5b2ff682b9978047fba33d68a6bb70"
+    }
+  ],
+  "counts": {
+    "base": 32,
+    "console": 25,
+    "assistant": 8,
+    "twins": 46
+  }
+}

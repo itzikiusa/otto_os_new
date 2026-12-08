@@ -1,0 +1,578 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "files": [
+    {
+      "source": "crates/otto-core/src/proof.rs",
+      "sha256": "5f8d7e0112d3865855791e5fe595ecc53322998e5529c6f4a556d2ede9c05387",
+      "tests": [
+        {
+          "name": "enum_roundtrips",
+          "line": 1548,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceEnumRoundtrips"
+        },
+        {
+          "name": "looks_like_test_command_pos_neg",
+          "line": 1585,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceLooksLikeTestCommandPositiveAndNegative"
+        },
+        {
+          "name": "status_missing_when_no_artifacts",
+          "line": 1596,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/domain_test.go:TestSourceStatusRequiredEvidenceAndNoopCannotPass"
+        },
+        {
+          "name": "status_waived_overrides",
+          "line": 1602,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/domain_test.go:TestSourceStatusRequiredEvidenceAndNoopCannotPass"
+        },
+        {
+          "name": "status_failed_on_any_failure",
+          "line": 1616,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/domain_test.go:TestSourceStatusRequiredEvidenceAndNoopCannotPass"
+        },
+        {
+          "name": "refreshed_diff_does_not_reuse_stale_command_proof",
+          "line": 1636,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/domain_test.go:TestSourceRefreshedDiffDoesNotReuseStaleCommandProof"
+        },
+        {
+          "name": "code_change_passed_requires_diff_and_passing_test",
+          "line": 1666,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/domain_test.go:TestSourceStatusRequiredEvidenceAndNoopCannotPass"
+        },
+        {
+          "name": "passed_is_not_gameable_by_noop_command",
+          "line": 1695,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/domain_test.go:TestSourceStatusRequiredEvidenceAndNoopCannotPass"
+        },
+        {
+          "name": "review_passed_with_review_artifact",
+          "line": 1716,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/domain_test.go:TestSourceStatusRequiredEvidenceAndNoopCannotPass"
+        },
+        {
+          "name": "workflow_passed_requires_approval_passed_if_present",
+          "line": 1735,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/domain_test.go:TestSourceStatusRequiredEvidenceAndNoopCannotPass"
+        },
+        {
+          "name": "risk_clamps_and_responds_to_size_and_risky_files",
+          "line": 1771,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceRiskClampsAndAllBadgeStates"
+        },
+        {
+          "name": "badges_cover_all_states",
+          "line": 1802,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceRiskClampsAndAllBadgeStates"
+        },
+        {
+          "name": "preview_caps",
+          "line": 1888,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceDoneContractScoresAndRequiredItems"
+        },
+        {
+          "name": "evidence_status_mappers",
+          "line": 1900,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/pure_evidence_test.go:TestSourceEvidenceStatusMappers"
+        },
+        {
+          "name": "new_badges",
+          "line": 1922,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceRiskClampsAndAllBadgeStates"
+        },
+        {
+          "name": "policy_default_equals_legacy",
+          "line": 1982,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceDefaultPolicyEqualsLegacyAcrossEveryKindAndFixture"
+        },
+        {
+          "name": "policy_require_ci_caps_passed_to_partial",
+          "line": 2061,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceDefaultPolicyEqualsLegacyAcrossEveryKindAndFixture"
+        },
+        {
+          "name": "policy_never_relaxes_failed_or_missing",
+          "line": 2103,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceDefaultPolicyEqualsLegacyAcrossEveryKindAndFixture"
+        },
+        {
+          "name": "done_contract_scoring",
+          "line": 2129,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceDoneContractScoresAndRequiredItems"
+        },
+        {
+          "name": "done_contract_extra_requirements_count",
+          "line": 2173,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_core_cases_test.go:TestSourceDoneContractScoresAndRequiredItems"
+        },
+        {
+          "name": "pr_consistency_good_and_false_claim",
+          "line": 2190,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/pure_evidence_test.go:TestSourcePRConsistencyAndHonestThinDescription"
+        },
+        {
+          "name": "pr_consistency_unmentioned_change_lowers_score",
+          "line": 2221,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/pure_evidence_test.go:TestSourcePRConsistencyAndHonestThinDescription"
+        },
+        {
+          "name": "pr_check_status_maps_honestly",
+          "line": 2239,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/pure_evidence_test.go:TestSourcePRConsistencyAndHonestThinDescription"
+        },
+        {
+          "name": "hashing_is_stable_and_order_independent",
+          "line": 2285,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/pure_evidence_test.go:TestSourceStableBundleHashAndEscapedReports"
+        },
+        {
+          "name": "reports_render_key_sections",
+          "line": 2296,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/pure_evidence_test.go:TestSourceStableBundleHashAndEscapedReports"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/proof.rs",
+      "sha256": "3b527b7eab07aeca99d4d6bd52414d209c2fd2c27c2330ae708b73b19bead556",
+      "tests": [
+        {
+          "name": "proof_list_packs_pages_by_keyset",
+          "line": 1214,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_repository_cases_test.go:TestSourceSevenPackKeysetWalk"
+        },
+        {
+          "name": "proof_5k_packs_page_and_scoped_summary_within_budget",
+          "line": 1243,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/scoped_test.go:TestSourceFiveThousandPacksIndexedPageAndScopedSummaryWithinBudget"
+        },
+        {
+          "name": "proof_archive_stale_session_packs_is_opt_in_and_self_heals",
+          "line": 1326,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_repository_cases_test.go:TestSourceArchiveOnlyStaleEmptySessionAndSelfHealingTriggers"
+        },
+        {
+          "name": "proof_meta_and_preview_projections_trim_content",
+          "line": 1463,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_repository_cases_test.go:TestSourceMetadataPreviewTwentyThousandBytes"
+        },
+        {
+          "name": "proof_snapshot_listing_is_meta_only",
+          "line": 1484,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_repository_cases_test.go:TestSourceSnapshotListingIsMetadataOnly"
+        },
+        {
+          "name": "proof_media_file_store_dedupes_and_gcs",
+          "line": 1511,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/media_test.go:TestSourceMediaFileStoreDedupesAndGCs"
+        },
+        {
+          "name": "proof_legacy_inline_media_migrates_safely",
+          "line": 1574,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/media_test.go:TestSourceLegacyInlineMediaMigratesWithoutDroppingCorruptBytes"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/proof.rs",
+      "sha256": "e099db573708244e394c825861cde3a9b95be5b3a096d02c7cefb6afefe8ceea",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-server/src/routes/proof.rs",
+      "sha256": "190068c3f255427deb06b5df1f7af8588b08e39d4003dbb60230e4e19bf567d1",
+      "tests": [
+        {
+          "name": "proof_artifact_view_flags_sql_trimmed_content_as_truncated",
+          "line": 1207,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proofhttp/query_test.go:TestSourceArtifactViewFlagsSQLTrimmedContent",
+          "verification": "reports/local/proof-http-legacy-pr-private-final-race.jsonl"
+        },
+        {
+          "name": "proof_cursor_roundtrips",
+          "line": 1223,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proofhttp/query_test.go:TestSourceCursorRoundtripAndSummaryItems",
+          "verification": "reports/local/proof-http-legacy-pr-private-final-race.jsonl"
+        },
+        {
+          "name": "summary_work_items_parse_and_validate",
+          "line": 1230,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proofhttp/query_test.go:TestSourceCursorRoundtripAndSummaryItems",
+          "verification": "reports/local/proof-http-legacy-pr-private-final-race.jsonl"
+        },
+        {
+          "name": "assemble_commands_need_a_person",
+          "line": 1276,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proofhttp/query_test.go:TestSourceAssembleCommandsRequirePerson",
+          "verification": "reports/local/proof-http-legacy-pr-private-final-race.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/src/routes/proof_pack.rs",
+      "sha256": "1e2e5d9468a7daf200e787e17052db8f47fcd22b877a164304fc8e33276a63d7",
+      "tests": [
+        {
+          "name": "summary_counts_and_markdown",
+          "line": 401,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proof/legacy_service_test.go:TestSourceLegacySummaryMarkdownAndMemoryLinks",
+          "verification": "reports/local/proof-memory-legacy-private-race.jsonl"
+        },
+        {
+          "name": "memory_record_links_commit_and_test",
+          "line": 420,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proof/legacy_service_test.go:TestSourceLegacySummaryMarkdownAndMemoryLinks",
+          "verification": "reports/local/proof-memory-legacy-private-race.jsonl"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-core/src/api/proof.rs",
+      "sha256": "12dd18cbc7fc5454958ef1a569dddc73b8da96bffb09f8d8102722dc3f82e500",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-state/tests/proof_repo.rs",
+      "sha256": "502046afea88ea51ca5778d6ccfc94ea681992809372d64da8418482115ebcab",
+      "tests": [
+        {
+          "name": "proof_tables_exist",
+          "line": 25,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_storage_roundtrip_test.go:TestSourceStorageTablesAndPackCRUDEnsureStatusWaiver"
+        },
+        {
+          "name": "pack_crud_and_ensure_idempotent",
+          "line": 37,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_storage_roundtrip_test.go:TestSourceStorageTablesAndPackCRUDEnsureStatusWaiver"
+        },
+        {
+          "name": "artifacts_crud_upsert_and_cascade",
+          "line": 79,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_storage_roundtrip_test.go:TestSourceArtifactCRUDUpsertAndCascades"
+        },
+        {
+          "name": "list_filters_and_children",
+          "line": 146,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_storage_roundtrip_test.go:TestSourceStorageFiltersChildrenAndV2IntegrityColumns"
+        },
+        {
+          "name": "v2_columns_persist_repo_link_done_sha_waived_at",
+          "line": 180,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_storage_roundtrip_test.go:TestSourceStorageFiltersChildrenAndV2IntegrityColumns"
+        },
+        {
+          "name": "snapshots_are_monotonic_and_roundtrip",
+          "line": 250,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_storage_roundtrip_test.go:TestSourceStorageSnapshotAndBlobRoundtripsCascade"
+        },
+        {
+          "name": "blob_roundtrip_and_cascade",
+          "line": 287,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_storage_roundtrip_test.go:TestSourceStorageSnapshotAndBlobRoundtripsCascade"
+        },
+        {
+          "name": "badge_artifacts_match_list_artifacts_without_content",
+          "line": 327,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/source_storage_roundtrip_test.go:TestSourceBadgeProjectionMatchesFullArtifactsWithoutContentOrWorkspaceLeak"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/tests/unit/proof_assembly.rs",
+      "sha256": "300ca2bb109860918fe432e895a0f3a5e73b57ade959f57554d61d287dfc9aa1",
+      "tests": [
+        {
+          "name": "command_proof_tracks_commits_and_dirty_binary_content",
+          "line": 19,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proof/git_runtime_optin_test.go:TestSourceProofActualCommandTracksCommitAndDirtyBinaryContent",
+          "verification": "reports/local/proof-actual-private-git-command-assembly.log"
+        },
+        {
+          "name": "proof_locks_prune_unheld_entries",
+          "line": 111,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/assembly_pure_test.go:TestSourceProofLocksPruneUnheldEntries"
+        },
+        {
+          "name": "assemble_diff_reports_what_it_did",
+          "line": 125,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proof/git_runtime_optin_test.go:TestSourceProofActualAssembleDiffReportsOutcome",
+          "verification": "reports/local/proof-actual-private-git-command-assembly.log"
+        },
+        {
+          "name": "risky_file_segments_not_substrings",
+          "line": 166,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/assembly_pure_test.go:TestSourceRiskyFileSegmentsNotSubstrings"
+        },
+        {
+          "name": "classify_kinds",
+          "line": 180,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/assembly_pure_test.go:TestSourceClassifyCommandKinds"
+        },
+        {
+          "name": "run_command_captures_success_and_failure",
+          "line": 188,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/commandrun/runtime_optin_test.go:TestVerificationSourceActualSuccessAndFailure",
+          "verification": "reports/local/commandrun-verification-actual-private-runtime.log",
+          "note": "Coordinator prior equivalent success/failure/stream gate passed; added exact original true/exit3/echohello assertions awaiting focused coordinator rerun."
+        },
+        {
+          "name": "run_command_timeout_kills_descendants",
+          "line": 199,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/commandrun/runtime_optin_test.go:TestVerificationSourceActualTimeoutKillsDescendants",
+          "verification": "reports/local/commandrun-verification-actual-private-runtime.log"
+        },
+        {
+          "name": "prepare_content_caps_and_reports",
+          "line": 214,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/assembly_pure_test.go:TestSourcePrepareContentCapsAndRedacts"
+        },
+        {
+          "name": "pr_gate_decision",
+          "line": 225,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/assembly_pure_test.go:TestSourcePRGateDecision"
+        },
+        {
+          "name": "prepare_content_redacts_secrets",
+          "line": 238,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "verification": "reports/local/proof-shared-service-race.jsonl",
+          "go_test": "internal/proof/assembly_pure_test.go:TestSourcePrepareContentCapsAndRedacts"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/tests/unit/run_pr_proof.rs",
+      "sha256": "6ba99f043571335ebc33609caec8755aab77e9cf0772fb94909df95a021fb8e2",
+      "tests": [
+        {
+          "name": "open_pr_rechecks_live_proof_instead_of_cached_run_status",
+          "line": 70,
+          "status": "mapped_actual_private_behavior_pending_independent_review",
+          "go_test": "internal/runwithotto/repository_test.go:TestSourceRunOpenPRRechecksLiveProofInsteadOfCachedRunStatus",
+          "verification": "reports/local/run-with-otto-actual-private-git-publication.log",
+          "verification_sha256": "5ab44e3cab1eaf6594fee8bd609adc5a60047a299b6285948de176c976479906"
+        },
+        {
+          "name": "open_pr_rejects_changed_worktree_and_changed_commit_without_mutating_either",
+          "line": 125,
+          "status": "mapped_actual_private_behavior_pending_independent_review",
+          "go_test": "internal/runwithotto/git_runtime_optin_test.go:TestSourceOpenPRRejectsChangedWorktreeAndCommitWithoutMutatingEither",
+          "verification": "reports/local/run-with-otto-actual-private-git-publication.log",
+          "verification_sha256": "5ab44e3cab1eaf6594fee8bd609adc5a60047a299b6285948de176c976479906"
+        },
+        {
+          "name": "provisioning_replay_preserves_base_before_worktree_side_effects",
+          "line": 245,
+          "status": "mapped_actual_private_behavior_pending_independent_review",
+          "go_test": "internal/runwithotto/git_runtime_optin_test.go:TestSourceProvisioningReplayPreservesBaseBeforeWorktreeSideEffects",
+          "verification": "reports/local/run-with-otto-actual-private-git-publication.log",
+          "verification_sha256": "5ab44e3cab1eaf6594fee8bd609adc5a60047a299b6285948de176c976479906"
+        },
+        {
+          "name": "opening_old_run_pack_applies_its_repositories_configured_policy",
+          "line": 314,
+          "status": "mapped_actual_private_behavior_pending_independent_review",
+          "go_test": "internal/runwithotto/repository_test.go:TestSourceOpeningOldRunPackAppliesRepositoriesConfiguredPolicy",
+          "verification": "reports/local/run-with-otto-actual-private-git-publication.log",
+          "verification_sha256": "5ab44e3cab1eaf6594fee8bd609adc5a60047a299b6285948de176c976479906"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/tests/proof_assemble_scope.rs",
+      "sha256": "6465d86c2cf0403579221f668ad59387e0e2853f187e61412654c8c95ff2280b",
+      "tests": [
+        {
+          "name": "a_member_cannot_assemble_a_diff_from_outside_the_workspace",
+          "line": 27,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proofhttp/runtime_optin_test.go:TestProofHTTPSourceActualWorkspaceScopeAndAssembledEvidence",
+          "verification": "reports/local/proof-http-actual-git-command.log"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/review_proof_packs.rs",
+      "sha256": "9bd1e56f4d9ca27315600d86009cf29616c6efa8056488c9a04267227603cdc3",
+      "tests": [
+        {
+          "name": "create_and_list_snapshots",
+          "line": 128,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proof/legacy_repository_test.go:TestSourceLegacyReviewCreateListAndOptInPruning",
+          "verification": "reports/local/proof-memory-legacy-private-race.jsonl"
+        },
+        {
+          "name": "proof_exports_keep_everything_unless_pruned_on_request",
+          "line": 149,
+          "status": "mapped_private_behavior_pending_independent_review",
+          "go_test": "internal/proof/legacy_repository_test.go:TestSourceLegacyReviewCreateListAndOptInPruning",
+          "verification": "reports/local/proof-memory-legacy-private-race.jsonl"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "command": "./dev/go test -race -p 2 -json ./internal/proof",
+    "exit_code": 0,
+    "report": "reports/local/proof-shared-service-race.jsonl",
+    "sha256": "751946c68db0cc464c84a236fc64e4a843a52676d9636c1a1825a1218a6d422b",
+    "pass_test_events": 46,
+    "fail": 0,
+    "skip": 0,
+    "package_elapsed_seconds": 6.073,
+    "scope": "Private behavioral mappings, not assertion fingerprint equivalence or full route/host parity; independent review pending."
+  },
+  "additional_verification": {
+    "private_sqlite": "reports/local/proof-memory-legacy-private-race.jsonl",
+    "private_sqlite_sha256": "519b01a62b3afad3f3458bfb11986d76bdf1fd3e79e8c63c3f070dc90496b2d5",
+    "proof_pass_events": 51,
+    "commandrun_pass_events": 3,
+    "memory_pass_events": 3,
+    "reporules_pass_events": 1,
+    "fail": 0,
+    "skip": 0,
+    "root_git": "reports/local/proof-actual-private-git-command-assembly.log",
+    "root_git_sha256": "ec1e7c2d68185f5556e7a30f6d758a14b8ef3e1e3104568eaeadb9a5de3bae2c",
+    "root_commands": "reports/local/commandrun-verification-actual-private-runtime.log",
+    "root_commands_sha256": "7e46c6eb071afc7cca71ff9670bf369c71d498a423d1afe1279e08b6613aa16e"
+  },
+  "latest_verification": {
+    "command": "./dev/go test -race -p 2 -tags sqlite_fts5 -json ./internal/proof ./internal/proofhttp ./internal/memory ./internal/reporules ./internal/commandrun",
+    "exit_code": 0,
+    "report": "reports/local/proof-http-legacy-pr-private-final-race.jsonl",
+    "sha256": "954a412f924cb0038321f46b929c4825fdd32bfbada870b6298347db8e4a64bd",
+    "pass_test_events": 84,
+    "by_package": {
+      "proof": 55,
+      "proofhttp": 22,
+      "memory": 3,
+      "reporules": 1,
+      "commandrun": 3
+    },
+    "fail": 0,
+    "skip": 0,
+    "scope": "Private SQLite/FTS/filesystem and HTTP handler behavior. External Git/shell root reports are separate. Historical checkpoint before RunWithOtto mapping; see run_with_otto_verification for current four-case evidence. Independent review pending."
+  },
+  "run_with_otto_verification": {
+    "manifest": "internal/runwithotto/source-tests.json",
+    "source_cases": 4,
+    "static_source_assertions": 27,
+    "source_cases_passed": 4,
+    "report": "reports/local/run-with-otto-actual-private-git-publication.log",
+    "report_exit_code": 1,
+    "limit": "Additional publication fixture failed setup before provider; all four mapped original source cases passed. Independent review and full Run engine/HTTP remain pending."
+  },
+  "corrected_actual_publication": {
+    "report": "reports/local/run-with-otto-actual-private-publication-corrected.log",
+    "sha256": "5bf7545182a5c2f6fde6d84e2985557618fa314294354cc507e1490ef6e469dc",
+    "exit_code": 0,
+    "test": "TestSourceRunPublishesProvenObjectOnceThroughActualBoundProvider",
+    "pass": 1,
+    "fail": 0,
+    "skip": 0,
+    "package_elapsed": 2.06,
+    "test_elapsed": 0.61,
+    "scope": "Coordinator actual private bare Git push and owned GitLab HTTP through shipped provider; all publication assertions retained; no real remote/profile."
+  }
+}

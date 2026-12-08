@@ -1,0 +1,32 @@
+{
+  "upstream": "github.com/twmb/franz-go",
+  "version": "v1.22.2",
+  "license": "BSD-3-Clause LICENSE unchanged",
+  "license_sha256": "9ed9133de92870659a93ee70f11102dac696c23a65d68161fa292f1a23831be6",
+  "pristine_manifest": "reports/local/franz-go-pristine-source.json",
+  "historical_zero_idle_checkpoint": "franz-zero-idle-patch.json",
+  "scope": [
+    "Existing approved zero idle extension",
+    "Approved opt-in positive ProducerBatchMaxRecords; default0 unchanged, exact partition-batch cap, reject StreamingCompression combination; introspection"
+  ],
+  "files": {
+    "pkg/kgo/config.go": {
+      "official_sha256": "c6704b2b0637c0a595b46cf4f5d01a30d5f528629a2d71b69e2562b7977d75b0",
+      "patched_sha256": "61baa25ec84f7a0760c039094eabcdd89ebc462f203a0577702a731bfb7bad17"
+    },
+    "pkg/kgo/client.go": {
+      "official_sha256": "ad4c97c6d8fb765fbe15ce551e71366ad208506c3f8082ce8172f1bb0ae66302",
+      "patched_sha256": "aed16505fe2a44529191744b5900a6ad92ede30607b3fe843d92e0d9b968bbf0"
+    },
+    "pkg/kgo/sink.go": {
+      "official_sha256": "2311d61dc7a31ce79ef4ff7eb717dfa8f8100c2d1cd7024da430e36fb86839b4",
+      "patched_sha256": "fdf78562f13cd544c12778fe5f2b369210a7c253b9926ba9c4a1a4d33e90fc85"
+    },
+    "pkg/kgo/broker.go": {
+      "official_sha256": "ff5d5898782a57cdda8511e7d94fdcddf61908d53716eb8bb695d3d0b2b98d7b",
+      "patched_sha256": "2c26771b4661a5becfb764c7bdcc183c6a8c425f64c58b775fe8be64d3622a7a"
+    }
+  },
+  "test_red": "Observed undefined kgo.ProducerBatchMaxRecords in actual encoded boundary tests before production edits",
+  "evidence": "Actual encoded partition-batch/default/validation/source-role race GREEN1.470s; upstream config/introspection targeted gate GREEN0.269s. Unfiltered final checkpoint recorded in PARITY.md."
+}

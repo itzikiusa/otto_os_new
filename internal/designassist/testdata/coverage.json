@@ -1,0 +1,432 @@
+{
+  "inventory_sha256": "cbce70296be89fa146970d50ac9a9ff5df5cafb466d2d1ee960a5adf16cd035d",
+  "whole_family_certified": false,
+  "scope": "All 23 original Rust cases have authored private test links. Concrete graph/context, owned main/parallel AssistJobs, real Improve learning, source assist HTTP and actual root app same-authority binding are physical. Root executed four managed generic-provider PTY cases. Source browser/device/exhaustive agent formats and independent assertion-expression equivalence remain pending.",
+  "cases": [
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:failed_turn_restore_preserves_a_newer_human_save",
+      "source_body_sha256": "6c2ab7bd9dc0804c798b48e08144267dfdc7a832ddec5188d0acbfeff54fe843",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:failed_turn_restore_preserves_a_newer_human_save:2370",
+        "crates/otto-design-assist/src/lib.rs:failed_turn_restore_preserves_a_newer_human_save:2371"
+      ],
+      "destination": "internal/designassist/files_test.go:TestSourceFailedTurnRestorePreservesNewHumanSave",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits",
+      "source_body_sha256": "d885ee6d4822f541e81384fe6cd6a7e0237f97793ccaf5b117f4a7c272a8df6d",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2395",
+        "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2396",
+        "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2397",
+        "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2398",
+        "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2399",
+        "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2400",
+        "crates/otto-design-assist/src/lib.rs:modes_parse_and_critique_never_edits:2401"
+      ],
+      "destination": "internal/designassist/pure_test.go:TestSourceModesParseAndCritiqueNeverEdits",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format",
+      "source_body_sha256": "8260804ae550309b5ac519e3627e0c0d95cf1523fd583a9348030b0a5f5486f4",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2407",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2408",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2412",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2413",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2414",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2420",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2421",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2423",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2424",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2425",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2428",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2429",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2434",
+        "crates/otto-design-assist/src/lib.rs:adapters_pick_the_agent_file_per_format:2435"
+      ],
+      "destination": "internal/designassist/pure_test.go:TestSourceAdaptersPickAgentFile",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format",
+      "source_body_sha256": "39cf5722737db28f6c7e841c246b0388c3279fcd0dcf6e6b2cb8f50405669f24",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format:2444",
+        "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format:2445",
+        "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format:2446",
+        "crates/otto-design-assist/src/lib.rs:documents_are_validated_per_format:2452"
+      ],
+      "destination": "internal/designassist/validation_test.go:TestSourceDocumentValidationCheapBeforeDeep",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs",
+      "source_body_sha256": "f07335978e02c0bd1d8c5735160ad9f69b2a61e9aa26884b4af952d588f4c3c0",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2462",
+        "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2466",
+        "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2467",
+        "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2471",
+        "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2472",
+        "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2476",
+        "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2477",
+        "crates/otto-design-assist/src/lib.rs:fences_summaries_terms_and_refs:2481"
+      ],
+      "destination": "internal/designassist/validation_test.go:TestSourceFenceSharedFirstLanguage; internal/designassist/pure_test.go:TestSourceSummariesTermsAndRefs",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:findings_are_bounded_objects",
+      "source_body_sha256": "dfa7b8fc9cc3a5fcaece6e4eb361c1a10c4880111960f8124b531b26227621c1",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:findings_are_bounded_objects:2487",
+        "crates/otto-design-assist/src/lib.rs:findings_are_bounded_objects:2491",
+        "crates/otto-design-assist/src/lib.rs:findings_are_bounded_objects:2492"
+      ],
+      "destination": "internal/designassist/pure_test.go:TestSourceFindingsBoundedObjects",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session",
+      "source_body_sha256": "39ead48c9b5b58a3c63d1c1896101b49038ce3118a3754848fd8b1e742deedce",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2497",
+        "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2498",
+        "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2500",
+        "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2501",
+        "crates/otto-design-assist/src/lib.rs:learning_mode_and_stored_session:2502"
+      ],
+      "destination": "internal/designassist/pure_test.go:TestSourceLearningModeAndStoredSession",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered",
+      "source_body_sha256": "bb58e9c221061ce283c05c6d8fe58fbff1f966c166f6f8afcb18eaf11d7c969c",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2527",
+        "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2528",
+        "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2529",
+        "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2530",
+        "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2531",
+        "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2532",
+        "crates/otto-design-assist/src/lib.rs:brief_is_deterministic_bounded_and_numbered:2539"
+      ],
+      "destination": "internal/designassist/prompt_test.go:TestSourceBriefDeterministicBoundedNumbered",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction",
+      "source_body_sha256": "5e4e15caae331fc0a686fd7ecff3b4a9a07dd49926ff1a230cd5eb1f49d94703",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2559",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2560",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2561",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2562",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2563",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2564",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2565",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2577",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2578",
+        "crates/otto-design-assist/src/lib.rs:prompt_carries_sentinel_file_refs_rules_and_direction:2579"
+      ],
+      "destination": "internal/designassist/prompt_test.go:TestSourcePromptSentinelFileRefsRulesDirection",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded",
+      "source_body_sha256": "385de01c8e11ff9a38fd14fa48a2d32e626fb0f13e07e283ed2969908c98853e",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2600",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2601",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2602",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2603",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2604",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2605",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2606",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2625",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2626",
+        "crates/otto-design-assist/src/lib.rs:provenance_records_offered_cited_and_stays_bounded:2627"
+      ],
+      "destination": "internal/designassist/prompt_test.go:TestSourceProvenanceOfferedCitedBounded",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:only_png_thumbnails_are_handed_to_agents",
+      "source_body_sha256": "11d8a507bb63921f5df8281a6f009bd6e2086b3bd67405376e1a61938ae418c0",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:only_png_thumbnails_are_handed_to_agents:2642",
+        "crates/otto-design-assist/src/lib.rs:only_png_thumbnails_are_handed_to_agents:2643",
+        "crates/otto-design-assist/src/lib.rs:only_png_thumbnails_are_handed_to_agents:2644"
+      ],
+      "destination": "internal/designassist/files_test.go:TestSourceOnlyPNGThumbnailsHandedToAgent",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop",
+      "source_body_sha256": "c92b9bb613f57abe77f739f38ea535e2edb1425df6d22394c368517e954caa5f",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2651",
+        "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2655",
+        "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2657",
+        "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2703",
+        "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2704",
+        "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2706",
+        "crates/otto-design-assist/src/lib.rs:registry_holds_one_run_per_artifact_and_releases_on_drop:2707"
+      ],
+      "destination": "internal/designassist/registry_test.go:TestSourceRegistrySingleRunReleaseAndRecentTurns",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive",
+      "source_body_sha256": "22cc5e3d13c90a8f0df9dc1fe9f409ba9c0c0bddd086e90571fa0edd07f28ed6",
+      "assertion_ids": [
+        "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive:2738",
+        "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive:2739",
+        "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive:2740",
+        "crates/otto-design-assist/src/lib.rs:histories_are_bounded_and_active_turns_survive:2741"
+      ],
+      "destination": "internal/designassist/registry_test.go:TestSourceRegistryHistoryBoundPreservesActive",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/cite.rs:markers_need_a_pure_bracket_group",
+      "source_body_sha256": "44fe001c9aec167b46dedbdf9112009c8ae0e08a2909ee3bb3eaba6cf5d891e1",
+      "assertion_ids": [
+        "crates/otto-design/src/cite.rs:markers_need_a_pure_bracket_group:195",
+        "crates/otto-design/src/cite.rs:markers_need_a_pure_bracket_group:199",
+        "crates/otto-design/src/cite.rs:markers_need_a_pure_bracket_group:200"
+      ],
+      "destination": "internal/designhall/assist_cite_test.go:TestDesignCitationSourceMarkersNeedPureBracketGroup",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest",
+      "source_body_sha256": "24fefd273391d9d9c63a2730e53e8cedf3a09f7c14a4d35abca44798738a0a1d",
+      "assertion_ids": [
+        "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:214",
+        "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:215",
+        "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:218",
+        "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:219",
+        "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:220",
+        "crates/otto-design/src/cite.rs:verify_keeps_offered_drops_the_rest:221"
+      ],
+      "destination": "internal/designhall/assist_cite_test.go:TestDesignCitationSourceVerifyOfferedAndDropRest",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/cite.rs:nothing_offered_means_nothing_verifies",
+      "source_body_sha256": "fdfc4ef58c51049dbac760857edbe33f0908f3269bd93cc4ac319fa6b13259a5",
+      "assertion_ids": [
+        "crates/otto-design/src/cite.rs:nothing_offered_means_nothing_verifies:227",
+        "crates/otto-design/src/cite.rs:nothing_offered_means_nothing_verifies:228",
+        "crates/otto-design/src/cite.rs:nothing_offered_means_nothing_verifies:229"
+      ],
+      "destination": "internal/designhall/assist_cite_test.go:TestDesignCitationSourceNothingOfferedNothingVerifies",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/learn.rs:slugs_and_properties_normalize",
+      "source_body_sha256": "0ff2fdb983abc8bde98205574ffc4b6decb804168d5b5cb3e64da8470ba3b7b1",
+      "assertion_ids": [
+        "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:342",
+        "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:343",
+        "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:344",
+        "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:345",
+        "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:349",
+        "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:353",
+        "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:354",
+        "crates/otto-design/src/learn.rs:slugs_and_properties_normalize:355"
+      ],
+      "destination": "internal/designhall/assist_learn_test.go:TestDesignLearningSourceSlugsAndProperties",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference",
+      "source_body_sha256": "04e080b982d430ae965c8747fa3fe3c112fccf6e23d7ec42075fa3c29e685291",
+      "assertion_ids": [
+        "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:402",
+        "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:403",
+        "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:404",
+        "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:405",
+        "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:406",
+        "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:411",
+        "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:413",
+        "crates/otto-design/src/learn.rs:repeated_variant_choices_become_a_ready_preference:415"
+      ],
+      "destination": "internal/designhall/assist_learn_test.go:TestDesignLearningSourceRepeatedChoicesBecomeReady",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/learn.rs:one_artifact_or_a_losing_direction_is_not_a_team_rule",
+      "source_body_sha256": "032a869d5781ea408e54b27743231c584312779d86ad057b6e45b02fea56cebd",
+      "assertion_ids": [
+        "crates/otto-design/src/learn.rs:one_artifact_or_a_losing_direction_is_not_a_team_rule:431",
+        "crates/otto-design/src/learn.rs:one_artifact_or_a_losing_direction_is_not_a_team_rule:465"
+      ],
+      "destination": "internal/designhall/assist_learn_test.go:TestDesignLearningSourceOneArtifactOrLosingDirectionNotTeamRule",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate",
+      "source_body_sha256": "a59843292cf827e524df58e2955ac21deaab993f65f8ff2ad477b30767dd5677",
+      "assertion_ids": [
+        "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:522",
+        "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:523",
+        "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:524",
+        "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:525",
+        "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:528",
+        "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:529",
+        "crates/otto-design/src/learn.rs:edits_reject_reasons_and_a11y_fixes_aggregate:530"
+      ],
+      "destination": "internal/designhall/assist_learn_test.go:TestDesignLearningSourceEditsRejectionsAndA11yAggregate",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main",
+      "source_body_sha256": "3134297d38ab8099bac18a2f57ec48e90a2c11433c7bfbc7a7d427af62ac9db9",
+      "assertion_ids": [
+        "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:305",
+        "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:306",
+        "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:307",
+        "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:308",
+        "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:309",
+        "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:310",
+        "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:311",
+        "crates/otto-design/src/variants.rs:branch_names_round_trip_and_reject_main:312"
+      ],
+      "destination": "internal/designhall/assist_variants_test.go:TestDesignVariantSourceBranchNames",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main",
+      "source_body_sha256": "63fc50efc881d13e3cda0e22ff163dd581ff4f822192e1a1f6ccf5e0365d3a21",
+      "assertion_ids": [
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:377",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:378",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:383",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:384",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:385",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:387",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:406",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:407",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:408",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:409",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:411",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:412",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:413",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:425",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:426",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:438",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:441",
+        "crates/otto-design/src/variants.rs:variants_never_move_head_and_accept_fast_forwards_main:447"
+      ],
+      "destination": "internal/designhall/assist_variants_test.go:TestDesignVariantSourceHeadUntouchedAndAccept",
+      "status": "authored-case-link-private-green"
+    },
+    {
+      "id": "crates/otto-design/src/variants.rs:accept_refuses_a_moved_head_unless_forced",
+      "source_body_sha256": "33da2cb1d15f052105484f4f2b6a81bf3cf726a4bd514046beab6be2b28e5fb8",
+      "assertion_ids": [
+        "crates/otto-design/src/variants.rs:accept_refuses_a_moved_head_unless_forced:493",
+        "crates/otto-design/src/variants.rs:accept_refuses_a_moved_head_unless_forced:503"
+      ],
+      "destination": "internal/designhall/assist_variants_test.go:TestDesignVariantSourceMovedHeadRequiresForce",
+      "status": "authored-case-link-private-green"
+    }
+  ],
+  "verification": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -overlay <owned-test-overlay> ./internal/designhall -run '^TestDesign(Variant|Citation|Learning)Source' -count=1",
+    "result": "PASS",
+    "package_seconds": 1.75,
+    "red": "Undefined VariantBranchName/VariantRunPrefix/ParseVariantBranch/CommitVariant/VariantVersions/AcceptVariant; prior cite/learn missingAPI RED retained in tool output."
+  },
+  "additional_private_gates": [
+    {
+      "scope": "pure",
+      "race_package_seconds": 1.266
+    },
+    {
+      "scope": "brief/prompt/provenance",
+      "race_package_seconds": 1.276
+    },
+    {
+      "scope": "latesthead/files/PNG",
+      "race_package_seconds": 1.516
+    },
+    {
+      "scope": "graph/role/privacy plus prior assist tests",
+      "race_package_seconds": 1.755
+    },
+    {
+      "scope": "all normal DesignAssist private tests including actual-signal learning, no tagged processes",
+      "race_package_seconds": 4.618
+    },
+    {
+      "scope": "root-only three managed generic-provider PTY cases (main/resume, human-conflict, Close/join)",
+      "race_package_seconds": 7.18,
+      "receipt": "reports/local/design-assist-actual-managed-b.log",
+      "prior_failure": "reports/local/design-assist-actual-managed-a.log",
+      "correction": "fixture-only paste acknowledgment and same-result-path dedup; production unchanged"
+    },
+    {
+      "scope": "normal full three packages, tagged actual processes excluded",
+      "package_seconds": {
+        "designassist": 4.826,
+        "designhallhttp": 7.472,
+        "designhall": 15.069
+      }
+    },
+    {
+      "scope": "root-only actual three-child parallel variants and acceptance",
+      "race_package_seconds": 3.302,
+      "receipt": "reports/local/design-assist-actual-variants-a.log"
+    },
+    {
+      "scope": "daemon helper/source host controls",
+      "race_package_seconds": 2.821
+    },
+    {
+      "scope": "root mounted app same shared Turn authority, no provider process",
+      "race_package_seconds": 2.758,
+      "receipt": "reports/local/design-assist-actual-app-mount-green.log",
+      "red_receipt": "reports/local/design-assist-actual-app-mount-red.log"
+    },
+    {
+      "scope": "original writer shutdown joins standalone and existing Design owners",
+      "race_package_seconds": 2.637,
+      "red_package_seconds": 3.335,
+      "receipt": ".tools/go-cohorts/cohort-sge7r7pb/receipt.json"
+    },
+    {
+      "scope": "independent source hash/predicate correspondence review",
+      "pinned_files_verified": 21,
+      "rust_cases_reviewed": 23,
+      "macro_links_reviewed": 149,
+      "missing_original_predicates_found": 0,
+      "whole_family_certified": false
+    },
+    {
+      "scope": "independent full private leaf replay",
+      "package_seconds": {
+        "designassist": 5.783,
+        "designhallhttp": 8.769,
+        "designhall": 17.599
+      }
+    },
+    {
+      "scope": "variant accepted/rejected/fallback source object order",
+      "race_package_seconds": 2.204,
+      "original_immutable_signal_red_seconds": 0.573,
+      "own_fallback_and_signal_red_seconds": 0.719,
+      "receipt": ".tools/go-cohorts/cohort-w7k86a5q/receipt.json",
+      "independent_normal_replay": {
+        "result": "PASS",
+        "race_package_seconds": 2.182,
+        "report": "docs/reviews/design-assist-independent-review.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "source_ref": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_file": "crates/otto-server/src/workgraph_projector.rs",
+  "source_file_sha256": "14d0117d545d578923c825b023d0d581558563773365978412362b94ae13f5e7",
+  "source_cases": [
+    {
+      "name": "workflow_events_project_only_status_changes",
+      "source_line": 945,
+      "byte_start": 36255,
+      "byte_end": 37271,
+      "slice_sha256": "14f59f4b55901ad47b63e1432e272a3400e0980de5db2a875c6b815a01e658e4",
+      "slice_definition": "contiguous annotated test region ending before next test annotation or file end; includes intervening comments, not claimed AST extraction",
+      "source_assertions": [
+        {
+          "line": 949,
+          "macro": "assert"
+        },
+        {
+          "line": 951,
+          "macro": "assert"
+        },
+        {
+          "line": 956,
+          "macro": "assert"
+        },
+        {
+          "line": 957,
+          "macro": "assert"
+        },
+        {
+          "line": 958,
+          "macro": "assert"
+        },
+        {
+          "line": 960,
+          "macro": "assert"
+        },
+        {
+          "line": 961,
+          "macro": "assert"
+        },
+        {
+          "line": 962,
+          "macro": "assert"
+        }
+      ],
+      "go_tests": [
+        "TestSourceWorkflowStatusChangesAndBoundedLiveRetention",
+        "TestSourceLiveWorkflowProgressIsSQLiteOnlyAndUsesRealHead"
+      ],
+      "mapping_status": "author mapped; independent per-assertion verification pending"
+    },
+    {
+      "name": "reconcile_secs_honours_the_env_override",
+      "source_line": 967,
+      "byte_start": 37271,
+      "byte_end": 38237,
+      "slice_sha256": "7c2678a43317b585b2c0dd55c005d51c849c1265e8aa064c0703f926ae2fe471",
+      "slice_definition": "contiguous annotated test region ending before next test annotation or file end; includes intervening comments, not claimed AST extraction",
+      "source_assertions": [
+        {
+          "line": 972,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 974,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 976,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 979,
+          "macro": "assert_eq"
+        }
+      ],
+      "go_tests": [
+        "TestSourceSessionClassificationAndCadence"
+      ],
+      "mapping_status": "author mapped; independent per-assertion verification pending"
+    },
+    {
+      "name": "reconcile_runs_on_lag_or_the_safety_net",
+      "source_line": 989,
+      "byte_start": 38237,
+      "byte_end": 38826,
+      "slice_sha256": "a804b25147bd20dbd9e9cbafada917c82c56d0135445f1259ccdb3c20b2e8ab1",
+      "slice_definition": "contiguous annotated test region ending before next test annotation or file end; includes intervening comments, not claimed AST extraction",
+      "source_assertions": [
+        {
+          "line": 992,
+          "macro": "assert"
+        },
+        {
+          "line": 993,
+          "macro": "assert"
+        },
+        {
+          "line": 994,
+          "macro": "assert"
+        },
+        {
+          "line": 999,
+          "macro": "assert"
+        }
+      ],
+      "go_tests": [
+        "TestSourceSessionClassificationAndCadence",
+        "TestActualEventRingLagTriggersSessionReconcileBeforeSafetyNet"
+      ],
+      "mapping_status": "author mapped; independent per-assertion verification pending"
+    },
+    {
+      "name": "pr_source_key_skips_pr_less_reviews",
+      "source_line": 1004,
+      "byte_start": 38826,
+      "byte_end": 39246,
+      "slice_sha256": "b5ed6b0ed5b24e751b1df15a8e17b786866e9a4f9500d5965b5cfcb8eea79d2a",
+      "slice_definition": "contiguous annotated test region ending before next test annotation or file end; includes intervening comments, not claimed AST extraction",
+      "source_assertions": [
+        {
+          "line": 1006,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1007,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1008,
+          "macro": "assert_eq"
+        }
+      ],
+      "go_tests": [
+        "TestSourcePRIdentityAndSettledStatusAssertions"
+      ],
+      "mapping_status": "author mapped; independent per-assertion verification pending"
+    },
+    {
+      "name": "pr_item_follows_its_review",
+      "source_line": 1013,
+      "byte_start": 39246,
+      "byte_end": 39988,
+      "slice_sha256": "1b7bba556c155702f65a3604dd0bf3266c712e02168c639ab21c741d9affd277",
+      "slice_definition": "contiguous annotated test region ending before next test annotation or file end; includes intervening comments, not claimed AST extraction",
+      "source_assertions": [
+        {
+          "line": 1015,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1016,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1022,
+          "macro": "assert_eq"
+        }
+      ],
+      "go_tests": [
+        "TestSourcePRIdentityAndSettledStatusAssertions",
+        "TestWholeProjectorValidatesActualAuthorityAndOwnsPublishedEventLifecycle"
+      ],
+      "mapping_status": "author mapped; independent per-assertion verification pending"
+    },
+    {
+      "name": "reconcile_sessions_statement_budget",
+      "source_line": 1030,
+      "byte_start": 39988,
+      "byte_end": 43841,
+      "slice_sha256": "e7c4238e083adec5a8a7f141ae970ed8add8912027cba13733539197ef6f0eee",
+      "slice_definition": "contiguous annotated test region ending before next test annotation or file end; includes intervening comments, not claimed AST extraction",
+      "source_assertions": [
+        {
+          "line": 1099,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1102,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1110,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1111,
+          "macro": "assert"
+        },
+        {
+          "line": 1126,
+          "macro": "assert"
+        },
+        {
+          "line": 1132,
+          "macro": "assert"
+        }
+      ],
+      "go_tests": [
+        "TestSourceSessionReconcileBudgetAndArtifactRepair"
+      ],
+      "mapping_status": "author mapped; independent per-assertion verification pending"
+    }
+  ],
+  "go_files": [
+    {
+      "path": "internal/workgraph/approvals.go",
+      "sha256": "e323cb5307ef26b6f2109e43b4b921638b3e130652a3bb10fcb667494734c7a5"
+    },
+    {
+      "path": "internal/workgraph/artifacts.go",
+      "sha256": "e8542aa12e9b65a74bcc574c90b9b0bddb98b96180ddf393fcb243b0d7d7dabf"
+    },
+    {
+      "path": "internal/workgraph/budgets_test.go",
+      "sha256": "d66a31f68f6b6fd7230679619635f7b57c684279633c9314b1e577561587a915"
+    },
+    {
+      "path": "internal/workgraph/edges.go",
+      "sha256": "5bbf5c87d2de68ed84bc50ba0662382c8fae4a6ed987d2c55f56c3820c73a7a4"
+    },
+    {
+      "path": "internal/workgraph/enums.go",
+      "sha256": "4f723830a9306363cdcd0bb1ee283657eb4f2de56a597a43ae39a5eece37ba3f"
+    },
+    {
+      "path": "internal/workgraph/events.go",
+      "sha256": "89b284dc761b8834b0a38778433654fd1737a60dcb65c91e8cef028a9ec0808b"
+    },
+    {
+      "path": "internal/workgraph/items.go",
+      "sha256": "3e94c4a2560798224627edec853706d6bed21f268b1b41d1983135eed1c74db2"
+    },
+    {
+      "path": "internal/workgraph/json.go",
+      "sha256": "c1c859f2c3979bd12484dec99678d5174e21c5d9e41e233b4ef664b90bdfde03"
+    },
+    {
+      "path": "internal/workgraph/json_test.go",
+      "sha256": "6742d32f397e490e65887b4f7744257c236ffdf656f50918c7b3758fe6e504da"
+    },
+    {
+      "path": "internal/workgraph/migration_test.go",
+      "sha256": "ec066a09326713fc2f08199920344c8a383642ba6f5a2e20b27d12188cf5e070"
+    },
+    {
+      "path": "internal/workgraph/models.go",
+      "sha256": "83ccd207cc646270822f8739d47f3800ee99191c8b177c88ad9579a16d6e9a93"
+    },
+    {
+      "path": "internal/workgraph/normalize.go",
+      "sha256": "bd340d52040ea92165f4935c9ca60e9613c68f5dce6d4e866f756f3e0f49e700"
+    },
+    {
+      "path": "internal/workgraph/ownership.go",
+      "sha256": "3531c71113a78ca76e6643b8552a188e5dbbf6bf1601f7ec74c003fb40bba605"
+    },
+    {
+      "path": "internal/workgraph/queries.go",
+      "sha256": "9bf60abd783e9d899d79fd0d1b61ca568f4d6fddb7a6bbac9eed2657405f69a0"
+    },
+    {
+      "path": "internal/workgraph/repository.go",
+      "sha256": "b9153d7ca4c3f852017163fb8b80c157c5d50efcf3340120dad639d315a87692"
+    },
+    {
+      "path": "internal/workgraph/scan.go",
+      "sha256": "af2ff48c846305f23aacf6bec7dbfc298861c93697c17055bb971cf2354a2bdf"
+    },
+    {
+      "path": "internal/workgraph/service.go",
+      "sha256": "cfbfd151bfc3b510a510bac7ad5d909690857de571fcd8c619d8e3c7b887a345"
+    },
+    {
+      "path": "internal/workgraph/service_more_test.go",
+      "sha256": "9814f98bc656125f471bb9de2bfa22b3ab493ebb5a65f3576a1999d383d6c9cc"
+    },
+    {
+      "path": "internal/workgraph/value_order_test.go",
+      "sha256": "646e0f5ed749a0ef0976bd42815f0565373b6d248527f7683c80d5fa11b90ccb"
+    },
+    {
+      "path": "internal/workgraph/workgraph_test.go",
+      "sha256": "3644698815c150650a8d5b6ee0563c9763da9564854901fef40f059cf6bdb793"
+    },
+    {
+      "path": "internal/workgraph/projector/full.go",
+      "sha256": "d771fe28f2693c7be0b684d1ce9bcb7652c6e772f9355bded7b913752a7af17c"
+    },
+    {
+      "path": "internal/workgraph/projector/full_test.go",
+      "sha256": "ec36951a6f5d154df785e58b09c72b4702699ec8c954f5d746a6890b5f62eb9f"
+    },
+    {
+      "path": "internal/workgraph/projector/runtime.go",
+      "sha256": "d146cd20a7bb6336d302078469e34dd3b8299c0011f73df52c6577189aa75698"
+    },
+    {
+      "path": "internal/workgraph/projector/sessions.go",
+      "sha256": "291d3dabd2a4997004e4a73e57a697883c535da3ea9f2fdc61f3a6cf41ca00fe"
+    },
+    {
+      "path": "internal/workgraph/projector/sessions_test.go",
+      "sha256": "63c1407fb57742dc071797ec6ab13dc77816cd3bd90a1ee816c18190449aed1e"
+    },
+    {
+      "path": "internal/workgraph/projector/source_mappings.go",
+      "sha256": "543bf750671eeb0384563ca5959f6744013dbf1407eac45011d92776d9a4e559"
+    },
+    {
+      "path": "internal/workgraph/projector/source_mappings_test.go",
+      "sha256": "b608d8ac083be04770361961d69ef726969124894e9116e9a67f87f7849d4e4f"
+    },
+    {
+      "path": "internal/workgraph/projector/usage_native_test.go",
+      "sha256": "2bffcfcde23b28122ece370d99ab91d52c9f7cce4024a640cf15fd37432db8ae"
+    },
+    {
+      "path": "internal/workgraphhttp/form.go",
+      "sha256": "1404927a06c1d79e0e87ce34d9da100c1ac2c1282734d4b2ffd25dd482de65df"
+    },
+    {
+      "path": "internal/workgraphhttp/host_test.go",
+      "sha256": "0dda7fd52e8eb54a58de778096f963d67a212fdd62d0132132712b15b368d6c8"
+    },
+    {
+      "path": "internal/workgraphhttp/http.go",
+      "sha256": "42d95c5c50a7d56907bc55a942ef50ddf4dd93fc8d5d421df3e2d13886c767fb"
+    },
+    {
+      "path": "internal/workgraphhttp/http_test.go",
+      "sha256": "4982b56c24eb3ec91923b6efed5be60fe396d7eaf2ade5a433a700e291b5a3cc"
+    },
+    {
+      "path": "internal/workgraphhttp/policy.go",
+      "sha256": "7b86824c6552db4a34b3f86b09972f45949fcb99ca9c763032a59873ce3f4ee2"
+    },
+    {
+      "path": "internal/workgraphhttp/policy_source_test.go",
+      "sha256": "d214937232f62cfa45901e05bf10131d08be8242d2e26c59c4a134f17ac3f6c5"
+    },
+    {
+      "path": "internal/workgraphhttp/query.go",
+      "sha256": "88d30bfc7934a6ebc5cd31798f9396b8e51839c580115fb05ae3bc55cc4024e6"
+    },
+    {
+      "path": "internal/daemon/workgraph.go",
+      "sha256": "7efa3d0ee93a52a5a1ffea724dfbbc7fe934abd1e090a91880368e2129d1e27c"
+    },
+    {
+      "path": "internal/daemon/workgraph_test.go",
+      "sha256": "67a0dc9f8fbcd256d635e42027f7e611f8335c7e890fb74c5a12b9f1f624f996"
+    },
+    {
+      "path": "internal/workgraph/artifacts/binding.go",
+      "sha256": "21e38bcf7a617280e8cb074a8fa85881714f3327a97d64854fa065a24fbcba4e"
+    },
+    {
+      "path": "internal/workgraph/artifacts/binding_test.go",
+      "sha256": "c8763c7804ef24e43aef12a6a4b1471145d1669197c47a266dacc40985af6a33"
+    },
+    {
+      "path": "internal/workgraph/projector/binding.go",
+      "sha256": "c5b2d06bd17daa089415e42a1d4c58ebc294be70164cc4e74490cc4d2fced380"
+    },
+    {
+      "path": "internal/workgraph/projector/binding_test.go",
+      "sha256": "3c322006f5521708c975b0f7e65727d3f2ecafd8f38beba70099b70820e8a7c9"
+    },
+    {
+      "path": "internal/workgraphhttp/policy_order_test.go",
+      "sha256": "a58197fc7676a33e492e2aa32f23b4151ad9e3e2fa1f1bd74e82f4ab072d500e"
+    },
+    {
+      "path": "internal/workgraph/projector/independent_review_test.go",
+      "sha256": "74d0d2201a8734e353fa157fac3fb47c40905c852964a6dda24fab66cc350f1b"
+    }
+  ],
+  "scope": "Source projector original six annotated cases +actual parent/cost/lifecycle integration. No aggregate count is whole-feature certification. Swarm DAO ownership transferred to inventory_backend; Product DAO to inventory_tests.",
+  "observed_private_combined": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 -overlay /tmp/otto-workgraph-full-overlay.json ./internal/workgraph/... ./internal/workgraphhttp -count=1",
+    "exit_code": 0,
+    "seconds": {
+      "workgraph": 3.905,
+      "artifacts": 2.11,
+      "projector": 4.446,
+      "http": 3.209
+    },
+    "snapshot": "same staged source then published"
+  },
+  "native_compile_only": {
+    "exit_code": 0,
+    "seconds": 1.612,
+    "tests_executed": 0,
+    "tags": "sqlite_fts5,workgraph_native"
+  },
+  "pending": [
+    "source scale/performance",
+    "preserved UI/browser gates"
+  ],
+  "production_build": {
+    "command": "GOMAXPROCS=2 dev/go build -p 2 -tags sqlite_fts5 ./internal/workgraph/... ./internal/workgraphhttp",
+    "exit_code": 0
+  },
+  "root_actual_native": {
+    "reported_by": "root",
+    "exit_code": 0,
+    "package_seconds": 2.736,
+    "fixture_seconds": 1.16,
+    "log": "reports/local/workgraph-actual-clickhouse-cost-refresh.log",
+    "scope": "existing selected ClickHouse binary and fresh owned data; no whole-feature certification"
+  },
+  "helper_publication": {
+    "paths": [
+      "internal/daemon/workgraph.go",
+      "internal/daemon/workgraph_test.go"
+    ],
+    "focused_exit_code": 0,
+    "daemon_seconds": 3.831,
+    "actual_application_mount": "root reported PASS4.315s; independent review closed no findings"
+  },
+  "physical_full_replay": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/workgraph/... ./internal/workgraphhttp -count=1",
+    "exit_code": 0,
+    "seconds": {
+      "workgraph": 3.647,
+      "artifacts": 2.19,
+      "projector": 4.163,
+      "http": 3.287
+    }
+  },
+  "independent_review": {
+    "reviewer": "state_inventory",
+    "report": "docs/reviews/workgraph-independent-review.md",
+    "findings": "no actionable production findings",
+    "additive_assertions": "source1125\u20131137 changed session actual work_items UPDATE/no per-item artifact SELECT; real Writer+Reader instrumentation",
+    "full_leaf_race_seconds": {
+      "graph": 3.831,
+      "artifacts": 2.302,
+      "projector": 4.499,
+      "http": 3.263
+    },
+    "host_seconds": 3.657,
+    "exit_code": 0,
+    "certification": "bounded assertions only"
+  },
+  "root_app_mount": {
+    "reported_by": "root",
+    "exit_code": 0,
+    "seconds": 4.315,
+    "scope": "actual Mission mounted fixture; no whole-product certification"
+  }
+}

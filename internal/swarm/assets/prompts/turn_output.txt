@@ -1,0 +1,8 @@
+When finished, write your result as a SINGLE JSON object to this absolute path (overwrite it; write ONLY the JSON, no prose, no markdown fence):
+
+{out_file}
+
+Schema:
+{}
+
+Writing that file is the last thing you do.

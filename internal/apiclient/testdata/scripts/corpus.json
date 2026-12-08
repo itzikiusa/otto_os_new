@@ -1,0 +1,1589 @@
+{
+  "schema_version": 1,
+  "status": "exact inputs and source-derived obligations; source-runtime oracle has not yet been executed",
+  "source": {
+    "file": "/Users/otto-dev/claude_ade/crates/otto-apiclient/src/scripts.rs",
+    "sha256": "182febc8ca50d2fd5da420120b7a66ade56df1d4d38fb1ee282a597941fcc753",
+    "boa_engine": "0.22.0",
+    "wrappers": {
+      "PRELUDE": {
+        "path": "internal/apiclient/testdata/scripts/prelude.js",
+        "sha256": "e71c7cb088f8f290c16a70ea10f87824c6543e482e8c3279f118ef2048309354",
+        "source_line": 90
+      },
+      "PRE_PM": {
+        "path": "internal/apiclient/testdata/scripts/pre_pm.js",
+        "sha256": "81d8109c070ecf2cc733482a089a1e61c51264012a4c3c09ca53fcaebe4069ee",
+        "source_line": 127
+      },
+      "POST_PM": {
+        "path": "internal/apiclient/testdata/scripts/post_pm.js",
+        "sha256": "3318dee6a0429ce5239f959806154d46ae06a639cfa66f212118a167fe248356",
+        "source_line": 151
+      }
+    }
+  },
+  "comparison": {
+    "exact_fields": [
+      "logs",
+      "error",
+      "tests",
+      "vars",
+      "request"
+    ],
+    "array_order_matters": true,
+    "null_vs_missing_matters": true,
+    "never_normalize_engine_error_text": true,
+    "never_execute_against_remote_services": true,
+    "candidate_success_does_not_establish_source_oracle": true
+  },
+  "cases": [
+    {
+      "id": "source-pre-mutation",
+      "kind": "pre",
+      "code": "pm.environment.set('who', 'otto');\npm.request.headers.upsert({ key: 'X-Trace', value: 'on' });\npm.request.url = pm.request.url + '?page=2';\nconsole.log('ready', pm.environment.get('who'));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "vars": {
+          "who": "otto"
+        },
+        "logs": [
+          "ready otto"
+        ],
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users?page=2",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            },
+            {
+              "key": "X-Trace",
+              "value": "on",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_basis": "source scripts.rs::pre_mutates_request_and_vars:626; asserted results preserved",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "source-post-tests",
+      "kind": "post",
+      "code": "const b = pm.response.json();\npm.environment.set('auth', b.token);\npm.test('status ok', () => pm.expect(pm.response.code).toBe(200));\npm.test('n large', () => pm.expect(b.n).above(10));",
+      "ctx": {
+        "vars": {},
+        "resp": {
+          "code": 200,
+          "status": "OK",
+          "response_time": 12,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body_text": "{\"token\":\"abc\",\"n\":3}"
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "vars": {
+          "auth": "abc"
+        },
+        "tests": [
+          {
+            "name": "status ok",
+            "passed": true,
+            "error": null
+          },
+          {
+            "name": "n large",
+            "passed": false,
+            "error": "expected 3 to be above 10"
+          }
+        ]
+      },
+      "expected_basis": "source scripts.rs::post_tests_and_extraction:647; failure message from __expect above wrapper",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "source-syntax-error",
+      "kind": "pre",
+      "code": "this is not js {",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "source scripts.rs::syntax_error_is_captured_not_panicking:671 requires error.is_some; exact Boa message pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true,
+      "expected_predicates": [
+        {
+          "path": "error",
+          "op": "not_null"
+        }
+      ]
+    },
+    {
+      "id": "source-runaway-loop",
+      "kind": "pre",
+      "code": "while (true) {}",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "source scripts.rs::runaway_loop_hits_limit:677 requires error.is_some; loop1M exact message pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true,
+      "expected_predicates": [
+        {
+          "path": "error",
+          "op": "not_null"
+        }
+      ]
+    },
+    {
+      "id": "source-empty",
+      "kind": "pre",
+      "code": "   ",
+      "ctx": {
+        "vars": {
+          "a": "1"
+        },
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [],
+        "tests": [],
+        "vars": {
+          "a": "1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_basis": "source scripts.rs::empty_script_passes_through:683; no VM execution",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "aliases",
+      "kind": "pre",
+      "code": "pm.environment.set('n', 7); console.log(pm.variables.get('n'),pm.globals.get('n'));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "7 7"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "vars-unset",
+      "kind": "pre",
+      "code": "pm.variables.unset('old'); console.log(pm.environment.has('old'));",
+      "ctx": {
+        "vars": {
+          "old": "drop",
+          "a": "old"
+        },
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "false"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "vars-to-object-copy",
+      "kind": "pre",
+      "code": "const o=pm.variables.toObject(); o.a='new'; console.log(pm.variables.get('a'));",
+      "ctx": {
+        "vars": {
+          "old": "drop",
+          "a": "old"
+        },
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "old"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "undefined-log",
+      "kind": "pre",
+      "code": "console.log(undefined); console.info(undefined); console.error(undefined); console.warn(undefined);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "",
+          "undefined",
+          "ERROR: undefined",
+          "WARN: undefined"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "nan-infinity",
+      "kind": "pre",
+      "code": "console.log(NaN,Infinity,-Infinity,-0); pm.environment.set('n',NaN);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "null null null 0"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "object-array-json",
+      "kind": "pre",
+      "code": "console.log({x:'<&>'}, [undefined,NaN,null]);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "{\"x\":\"<&>\"} [null,null,null]"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "strict-equality",
+      "kind": "pre",
+      "code": "console.log(1===true,NaN===NaN,Object.is(-0,0));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "false false false"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "object-order",
+      "kind": "pre",
+      "code": "console.log(JSON.stringify({b:1,'10':2,'2':3,a:4}));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "{\"2\":3,\"10\":2,\"b\":1,\"a\":4}"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "unicode-utf16",
+      "kind": "pre",
+      "code": "console.log('\ud83d\ude00'.length,Array.from('\ud83d\ude00').length,'\ud83d\ude00'.charCodeAt(0).toString(16));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "2 1 d83d"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "json-lone-surrogate",
+      "kind": "pre",
+      "code": "console.log(JSON.parse('\"\\\\ud800\"').charCodeAt(0).toString(16));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "d800"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "json-negative-zero",
+      "kind": "pre",
+      "code": "console.log(JSON.stringify(-0),Object.is(JSON.parse('-0'),-0));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "0 true"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "json-number-rounding",
+      "kind": "pre",
+      "code": "console.log(JSON.parse('9007199254740993'));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "9007199254740992"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "template-destructure-spread",
+      "kind": "pre",
+      "code": "const {a,...rest}={a:1,b:2};console.log(`${a}:${[...new Set([2,2,3])].join(',')}:${rest.b}`);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "1:2,3:2"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "optional-nullish",
+      "kind": "pre",
+      "code": "const o={};console.log(o.missing?.x ?? 'fallback',0 ?? 3);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "fallback 0"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "bigint-arithmetic",
+      "kind": "pre",
+      "code": "console.log(String(9007199254740993n+2n),typeof 1n);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "9007199254740995 bigint"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "js-regex-word-is-ascii",
+      "kind": "pre",
+      "code": "console.log(/^\\w+$/u.test('\u65e5\u672c\u8a9e'));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "false"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "js-regex-lookahead-backref",
+      "kind": "pre",
+      "code": "console.log(/a(?=b)/.test('ab'),/(a)\\1/.test('aa'));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "true true"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "js-regex-unicode-property",
+      "kind": "pre",
+      "code": "console.log(/^\\p{Script=Greek}+$/u.test('\u0395\u03bb\u03bb\u03ac\u03b4\u03b1'));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "true"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "no-host-apis",
+      "kind": "pre",
+      "code": "console.log(typeof process,typeof require,typeof fetch,typeof setTimeout);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "undefined undefined undefined undefined"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "no-pm-send-request",
+      "kind": "pre",
+      "code": "console.log(typeof pm.sendRequest);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "undefined"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "header-case-first-match",
+      "kind": "pre",
+      "code": "pm.request.headers.add({key:'accept',value:'two'});pm.request.headers.upsert({key:'ACCEPT',value:'first'});console.log(pm.request.headers.get('accept'));pm.request.headers.remove('accept');console.log(pm.request.headers.get('Accept'));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "first",
+          ""
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "header-extra-fields",
+      "kind": "pre",
+      "code": "pm.request.headers.upsert({key:'Accept',value:'new'});console.log(pm.request.headers.get('accept'));",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "new"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "request-setters",
+      "kind": "pre",
+      "code": "pm.request.method='POST';pm.request.url='https://fixture.test/next';pm.request.body='new';console.log(pm.request.method,pm.request.url,pm.request.body);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "POST https://fixture.test/next new"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "undefined-variable-omits-returned-key",
+      "kind": "pre",
+      "code": "pm.variables.set('a',undefined);console.log(pm.variables.has('a'));",
+      "ctx": {
+        "vars": {
+          "a": "old"
+        },
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "true"
+        ],
+        "vars": {}
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "undefined-in-object-variable",
+      "kind": "pre",
+      "code": "pm.variables.set('x',{a:undefined,b:NaN});",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "vars": {
+          "x": "{\"b\":null}"
+        }
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "throw-error",
+      "kind": "pre",
+      "code": "throw new Error('marker');",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": "Error: marker"
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "throw-type-error",
+      "kind": "pre",
+      "code": "throw new TypeError('marker');",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": "TypeError: marker"
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "throw-number",
+      "kind": "pre",
+      "code": "throw 42;",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": "42"
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "throw-string",
+      "kind": "pre",
+      "code": "throw 'marker';",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": "marker"
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "throw-object",
+      "kind": "pre",
+      "code": "throw {name:'Custom',message:'marker'};",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {
+        "error": "Custom: marker"
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "bigint-json-error",
+      "kind": "pre",
+      "code": "console.log(1n);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "bigint-variable-error",
+      "kind": "pre",
+      "code": "pm.variables.set('big',1n);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "cyclic-json-error",
+      "kind": "pre",
+      "code": "const x={};x.self=x;console.log(x);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "throw-null-error",
+      "kind": "pre",
+      "code": "throw null;",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "throw-undefined-error",
+      "kind": "pre",
+      "code": "throw undefined;",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "request-type-corruption",
+      "kind": "pre",
+      "code": "pm.request.method=7;",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "vars-type-corruption",
+      "kind": "pre",
+      "code": "pm.variables.set('x',()=>{});",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "unicode-returned-string-surrogate",
+      "kind": "pre",
+      "code": "pm.variables.set('s','\\ud800');",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "post-invalid-json",
+      "kind": "post",
+      "code": "pm.response.json();",
+      "ctx": {
+        "vars": {},
+        "resp": {
+          "code": 200,
+          "status": "OK",
+          "response_time": 12,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body_text": "{\"token\":\"abc\",\"n\":3}"
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "post-catch-non-error",
+      "kind": "post",
+      "code": "pm.test('raw',()=>{throw 42});",
+      "ctx": {
+        "vars": {},
+        "resp": {
+          "code": 200,
+          "status": "OK",
+          "response_time": 12,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body_text": "{\"token\":\"abc\",\"n\":3}"
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "recursion-limit",
+      "kind": "pre",
+      "code": "function f(){return f()};f();",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "promise-job-behavior",
+      "kind": "pre",
+      "code": "Promise.resolve().then(()=>pm.variables.set('late','yes'));console.log('sync');",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "async-return-not-awaited",
+      "kind": "pre",
+      "code": "(async()=>{await 1;pm.variables.set('late','yes')})();",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "temporal-availability",
+      "kind": "pre",
+      "code": "console.log(typeof Temporal);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "intl-availability",
+      "kind": "pre",
+      "code": "console.log(typeof Intl);",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "syntax-parser-position",
+      "kind": "pre",
+      "code": "const = ;",
+      "ctx": {
+        "vars": {},
+        "req": {
+          "method": "GET",
+          "url": "https://api.test/users",
+          "headers": [
+            {
+              "key": "Accept",
+              "value": "application/json",
+              "enabled": true
+            }
+          ],
+          "body": ""
+        }
+      },
+      "expected_subset": {},
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": true
+    },
+    {
+      "id": "post-response-fields",
+      "kind": "post",
+      "code": "console.log(pm.response.code,pm.response.status,pm.response.responseTime,pm.response.headers['content-type'],pm.response.text());",
+      "ctx": {
+        "vars": {},
+        "resp": {
+          "code": 200,
+          "status": "OK",
+          "response_time": 12,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body_text": "{\"token\":\"abc\",\"n\":3}"
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "logs": [
+          "200 OK 12 application/json {\"token\":\"abc\",\"n\":3}"
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    },
+    {
+      "id": "post-expect-methods",
+      "kind": "post",
+      "code": "pm.test('methods',()=>{pm.expect([1,2]).toEqual([1,2]);pm.expect({a:1}).eql({a:1});pm.expect('abc').toContain('b');pm.expect([1,2]).toContain(2);pm.expect(1).toBeTruthy();pm.expect(0).toBeFalsy();pm.expect('3').above(2);pm.expect(1).below(2)});",
+      "ctx": {
+        "vars": {},
+        "resp": {
+          "code": 200,
+          "status": "OK",
+          "response_time": 12,
+          "headers": {
+            "content-type": "application/json"
+          },
+          "body_text": "{\"token\":\"abc\",\"n\":3}"
+        }
+      },
+      "expected_subset": {
+        "error": null,
+        "tests": [
+          {
+            "name": "methods",
+            "passed": true,
+            "error": null
+          }
+        ]
+      },
+      "expected_basis": "prelude-derived; source runtime observation pending",
+      "exact_source_outcome_required": true,
+      "source_oracle_pending": true,
+      "engine_dependent_details_pending": false
+    }
+  ]
+}

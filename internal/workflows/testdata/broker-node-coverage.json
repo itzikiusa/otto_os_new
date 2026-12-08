@@ -1,0 +1,38 @@
+{
+  "scope": "source workflow broker_peek actual runtime adapter; full 297 Rust/92 TS assertions remain unmapped globally",
+  "sources": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/broker_peek.rs",
+      "sha256": "d3624def1ccc82a6e3d68b3cde63ac1a680699c4a871950656e22f03a01e6d60"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/mod.rs",
+      "sha256": "6349c6d2223221897880d3e543f3b2d7d819ccfdf7822cf075b1b21b60b321b7"
+    },
+    {
+      "path": "crates/otto-brokers/src/service.rs",
+      "sha256": "8159ecbffd4ab273f771603964d2c520e55028f4bf826976508ebc502dec33e7"
+    }
+  ],
+  "implementation": [
+    "internal/workflows/nodes_broker.go",
+    "internal/workflows/driver.go::executePure broker_peek",
+    "internal/workflows/service.go::ServiceOptions.Brokers"
+  ],
+  "observed_red": "undefined ParseBrokerPeekRequest/brokerPeekReply/ServiceOptions.Brokers before implementation",
+  "observed_green": {
+    "focused_private_race_seconds": 2.838,
+    "tests": "^TestWorkflowBrokerPeek",
+    "actual_scope": "private migrated Store, actual Brokers.Service and real Kafka client, real length/correlation/CRC-encoded ApiVersions/Metadata/ListOffsets/Fetch packets through owned loopback peer, actual source Auto decode and persisted node output, blocked Fetch workflow Close joins and leaves borrowed broker usable",
+    "not_executed": "No Kafka installation/CLI/SSH/user profile or external server"
+  },
+  "mounted_fixture": {
+    "path": "internal/daemon/workflows_broker_mount_test.go",
+    "test": "TestWorkflowBrokerPeekMountedHTTPActualEncodedPeer",
+    "status": "coordinator actual mounted encoded wire PASS2.357s",
+    "report": "reports/local/workflow-broker-actual-mounted-wire.log"
+  },
+  "pending": [
+    "full broker/workflow case/assertion/UI/resource certification"
+  ]
+}

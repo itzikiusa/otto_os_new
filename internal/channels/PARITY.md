@@ -1,0 +1,13 @@
+# Channel outbound prerequisite checkpoint
+
+Authority is pinned reference `1f2ef5417569cd885d4768c34f10deca770c4b6d`, `otto-channels` adapter/gfm/email/http/improve_notify and actual integration/email sender DAO/domain. `source-provenance.json` records source file hashes and named source test obligations; it is author navigation, not independent certification.
+
+Implemented: shared typed channel/domain codecs (`channelmodel`), actual SQLite integration/email sender repositories (`channelsrepo`), GFM conversion, real Slack send/edit/upload-three-stage, Telegram send/HTML fallback/edit/upload/typing, guarded webhook send/error/file, Gmail mailbox/build/STARTTLS/AUTH/send/attachment/self-verify, and concrete immutable transport factory. Constructors send nothing. Report delivery shares actual Store and SecretStore directly. Fixed source bot key lookup intentionally ignores stored token reference/has-token/enabled flags when choosing a report adapter.
+
+The four original GFM cases are retained by the source-vector tests in `gfm_test.go`; five original email build/address/transport cases are covered by the first two email tests. Additional real owned HTTP/SMTP tests cover private TLS validation, authentication order, cancellation, response errors, source retry ranges, multipart content and bot-token scrubbing. Semantic REDs were observed for webhook host-versus-URL checking, quoted display-name tab preservation and LOGIN tenth-challenge rejection before fixes. Dependency transport/helper behavior is source-derived but not claimed exhaustively equivalent from these original cases alone.
+
+Email builds on Go `net/smtp` with direct source-shaped address/encoding policy. Exact raw MIME header folding/date/boundary bytes and the entire lettre/email_address dependency parser corpus have not been independently certified. GFM uses inspected Go/Rust Unicode17 properties but has no exhaustive scalar differential oracle. No new Rust build/oracle was performed; root prohibited cache regeneration. These gaps stay visible rather than being described as full parity.
+
+The third_party directory preserves licenses for the inspected source dependencies (lettre0.11.23, email_address0.2.9, email-encoding0.4.2). No dependency source was executed. No Go module or schema migration was added for this slice.
+
+Pending whole-family surfaces: source inbound Bridge/WebSocket Slack events, Telegram polling, directory/membership sync, admission/seed/transcript mirroring, session tasks/triggers, channel HTTP/auth/lifetime composition, and whole UI/browser behavior. Those have no placeholder successful implementation here. No user credential or external provider endpoint was used by worker tests.

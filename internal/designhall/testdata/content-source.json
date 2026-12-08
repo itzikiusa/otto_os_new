@@ -1,0 +1,3210 @@
+{
+  "source_pin": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Content read/create/save, metadata/approval/thumbnail/delete/signals, explicit retention/planner/storage and full Scene3D validation; no HTTP/daemon/scheduler/import activation",
+  "source_files": [
+    {
+      "file": "crates/otto-design/src/brand/doc.rs",
+      "sha256": "74a68719a3cef996df673b97ad1402e586f7e70ffb0fb0b872f9aeed8c56889b"
+    },
+    {
+      "file": "crates/otto-design/src/brand/extract.rs",
+      "sha256": "287d62b85c936e149dc0c441d1341e923b7b7386135d8d5653ddebbe5a62f291"
+    },
+    {
+      "file": "crates/otto-design/src/diff.rs",
+      "sha256": "33d82243ece12bede075d40c1bfe34817a9cb451706d663db363969bdaa5c55b"
+    },
+    {
+      "file": "crates/otto-design/src/extract.rs",
+      "sha256": "981d3cc7b77afc29865ed1b58b3c6538eda66003c0b43c9df6b28d6e8f4296d8"
+    },
+    {
+      "file": "crates/otto-design/src/format/scene3d.rs",
+      "sha256": "941b4e2ecfd19eacdf0d1dc476f2140e3e0061f1529fa3aa30b9dbf8a7ea92ff"
+    },
+    {
+      "file": "crates/otto-design/src/format.rs",
+      "sha256": "dddf982f65c99c0a5901cce6126c4931062518e0b8db8fda6126b7a4d3f223c3"
+    },
+    {
+      "file": "crates/otto-design/src/retention.rs",
+      "sha256": "6b9c1ebd98446ddd477eaeeba047bc15ab25a9b0a370a154620086371d82bddd"
+    },
+    {
+      "file": "crates/otto-design/src/service.rs",
+      "sha256": "42e6397944a00fab65cd4817aadf41cc9ead127688968794252f7ff6f54c688e"
+    },
+    {
+      "file": "crates/otto-design/src/site/extract.rs",
+      "sha256": "6d4508872a3766e8078e91f1913c88bfa52a33a81b75e9dff33ce4a3501158d4"
+    },
+    {
+      "file": "crates/otto-design/src/site/validate.rs",
+      "sha256": "9fbf61e54a5a1cdcf9e7b79980b0f24b7074f7ca723f2aea97563fea48203506"
+    },
+    {
+      "file": "crates/otto-design/src/uri.rs",
+      "sha256": "d7207e0b1a19852169f8b3c0f9b117e4eeae5819c8638dcf9a95f524b6f120ff"
+    },
+    {
+      "file": "crates/otto-server/src/design_hall.rs",
+      "sha256": "aa71449ee502cd3ff54493455e0e2298d12e418d4892119248bb2d6592ad899b"
+    }
+  ],
+  "go_files": [
+    {
+      "file": "internal/designhall/artifact.go",
+      "sha256": "04570d60d8001ed887c3edd64d6670738da53f1ad14c95e7b78ff8a04952a2b2"
+    },
+    {
+      "file": "internal/designhall/artifact_meta.go",
+      "sha256": "82f5021823de77442a46b19ddf3ca60c22b0189b787ab42028c8ba64a93510d2"
+    },
+    {
+      "file": "internal/designhall/artifact_query.go",
+      "sha256": "fdb338b34fe3fd20b9b95313066440bae4ed7a244d445c23e04a004d3cc575d0"
+    },
+    {
+      "file": "internal/designhall/artifact_test.go",
+      "sha256": "817878d2ba38a82b78418fe927472cf72b7ba5309edb08d759a795a6266c2c5a"
+    },
+    {
+      "file": "internal/designhall/blob_fence.go",
+      "sha256": "678334e0ff31956cf08a34048aef0cf5fa40957fe0820f66f6ee480dd85edadc"
+    },
+    {
+      "file": "internal/designhall/blobs.go",
+      "sha256": "9af349cb9306858bd5b626622b0b62c3c63939f610114287b5cec58b253a8d0f"
+    },
+    {
+      "file": "internal/designhall/blobs_test.go",
+      "sha256": "92008eeb002aa60f0e28fd239f0292d926093060ab4b6023e5216ad774f6b01c"
+    },
+    {
+      "file": "internal/designhall/brand_validate.go",
+      "sha256": "a9a65107bfdf545787866d0fc7dba046ff35bfca050b09ccfecdbde006c9d130"
+    },
+    {
+      "file": "internal/designhall/content_helpers.go",
+      "sha256": "cbe001412b59f4f6f91b34d39c037edef9da6969621c2f3a9a8b0b7166e1c034"
+    },
+    {
+      "file": "internal/designhall/content_write.go",
+      "sha256": "55787664935243693653b6a9961c78e219d17fd9bbc666a8f6c8c2c1dc559556"
+    },
+    {
+      "file": "internal/designhall/dao_edges_test.go",
+      "sha256": "c39edef31aa5b5ad8ea71c82713dd2dac0a4e3a61c1e1c906986621a7c44ba51"
+    },
+    {
+      "file": "internal/designhall/dao_test.go",
+      "sha256": "590b24a94b18ae4fc263c9c37f0aab65a27a63cb8349008a91c46a40820c899f"
+    },
+    {
+      "file": "internal/designhall/diff.go",
+      "sha256": "98709d8f0fcc4f6ab7d7b055a14781f2bac926707bb327e3cefc2a5c0ed09b68"
+    },
+    {
+      "file": "internal/designhall/diff_test.go",
+      "sha256": "dc226fd4a5c801ea80d66481d82a7c364dd9fb6ce58233e3fec3ad7e3a40eb9d"
+    },
+    {
+      "file": "internal/designhall/extract.go",
+      "sha256": "afca3ee69d126e92590b23737de9b81afb12754e56e105a17c30aafd81952020"
+    },
+    {
+      "file": "internal/designhall/extract_test.go",
+      "sha256": "710baf7667f95d102196a16b824ea54b4bfbc4b827adf177d94a799a1ec1aae9"
+    },
+    {
+      "file": "internal/designhall/format.go",
+      "sha256": "c705cf9f8bac6636d63dd9666864925109a26f9826ec988f63feddda843335ae"
+    },
+    {
+      "file": "internal/designhall/format_test.go",
+      "sha256": "f475001ca641bc5b33419525a6bc641915acfad8b132f2cea242d8e9c832be6c"
+    },
+    {
+      "file": "internal/designhall/fts.go",
+      "sha256": "ebece85391a89c991b2446bb83360b3594d27b6b2b32d78feb56d33cbce04d8e"
+    },
+    {
+      "file": "internal/designhall/fts_test.go",
+      "sha256": "c4b8e2f504f1aae136b7c15ccee30e38d4ba5f2b284240bb41bad1e8226a9745"
+    },
+    {
+      "file": "internal/designhall/graph.go",
+      "sha256": "2d9510e354bd20c5916397414050a3518e2044c5965155c91cd1fe4aca56643d"
+    },
+    {
+      "file": "internal/designhall/graph_store_test.go",
+      "sha256": "c66e48396fdb8273fb4d0db6671d2e6a98ce8da7e46037e3492bffeb0f9516ee"
+    },
+    {
+      "file": "internal/designhall/links.go",
+      "sha256": "b4e07d12e2efa13c2b3d23fd9358b3830b950192d0f12b38e5ea62c05c536157"
+    },
+    {
+      "file": "internal/designhall/models.go",
+      "sha256": "888bc7490bc3ba7ccb23e8821c3d3bb077dff45bcb35b95fbb7fb1ba203b5528"
+    },
+    {
+      "file": "internal/designhall/optional_projection.go",
+      "sha256": "5b334c3dfc4f88a237de97ca0ef6b1b9cd51988263df31c400e3935d1f255fe9"
+    },
+    {
+      "file": "internal/designhall/optional_projection_test.go",
+      "sha256": "b5e6f7aa06ffaa48b2f1bc06234aeee6fd788f098bbc56474bb751a90d6ae6b1"
+    },
+    {
+      "file": "internal/designhall/project.go",
+      "sha256": "8844bf3df72ec7235e5ab807a6797a5de5b7fc6c24c4afa00a98efedc238d17f"
+    },
+    {
+      "file": "internal/designhall/protection.go",
+      "sha256": "1822fba9fffbcc9202d852775bddba5bd802164b63aee3ad2b3cb4d4d60a3332"
+    },
+    {
+      "file": "internal/designhall/publication.go",
+      "sha256": "b97126e688c0bf304d5f2c8549ee9d4bc25d87a29d122310248c787fa911f729"
+    },
+    {
+      "file": "internal/designhall/reference_counts_test.go",
+      "sha256": "9c613371052f69231d1adcfaaae44253b903bfe9b9c57311a4839ee1938c9320"
+    },
+    {
+      "file": "internal/designhall/references.go",
+      "sha256": "720518f85cc4249a30e2bd194819816ab593186b395f358ab8aba77d65b29adc"
+    },
+    {
+      "file": "internal/designhall/reindex.go",
+      "sha256": "74128f0afdb4e2e88df7c688121d3349e69debb1880b401fd7d26ce325b2a8bb"
+    },
+    {
+      "file": "internal/designhall/retention.go",
+      "sha256": "e49ad1f1f76d4f110a5e2474ac70803fceb84b716a82ebe4d97d39f1f05a621a"
+    },
+    {
+      "file": "internal/designhall/retention_test.go",
+      "sha256": "ef5b961090ef2599784f52577fd32366345bf464242ce98e982984198975d9a9"
+    },
+    {
+      "file": "internal/designhall/scene3d_models.go",
+      "sha256": "4bca9e38de8387dda713406faecb5ca3d6b76df83111ae2556cb67ba0c9ccc14"
+    },
+    {
+      "file": "internal/designhall/scene3d_parse.go",
+      "sha256": "3e8a825e15aa43453d8fab86ae3db076d96d604526980d49d0d54ceb230b034b"
+    },
+    {
+      "file": "internal/designhall/scene3d_schema.go",
+      "sha256": "9567edc12afe58c8d499c8ea96dfc0a24b772e6878836f41f7c4de6627ca9898"
+    },
+    {
+      "file": "internal/designhall/scene3d_test.go",
+      "sha256": "d12aeed58b747e45c5a6056d1156327081a59ea578948bc1f3e69c81bcbb2da0"
+    },
+    {
+      "file": "internal/designhall/scene3d_validate.go",
+      "sha256": "396ee7ab5ca2f35fa11263265ec5fd64c16b893a01b100e141c71191eff95340"
+    },
+    {
+      "file": "internal/designhall/search.go",
+      "sha256": "f39eb0246c5b0916d384f74bc03988607416bda2ddddabf9795582cc7fed6de0"
+    },
+    {
+      "file": "internal/designhall/search_test.go",
+      "sha256": "02ee08ed86a8e486af242a5c3e1f96e358751954e199f4a2b3a87560342a996e"
+    },
+    {
+      "file": "internal/designhall/service.go",
+      "sha256": "d142f1f2b626749c2e0b5052357d94e46d2b53013dfa7d5d8f47a36b2692224c"
+    },
+    {
+      "file": "internal/designhall/service_edges_test.go",
+      "sha256": "826abbfe6186fb950bf463c89e5ed8235de862fa743b97092ac3506373baa786"
+    },
+    {
+      "file": "internal/designhall/service_gc.go",
+      "sha256": "15ddec698fbb51ed1eba642a7a7888e8ca2597d3ec6883f478be083578b18a4e"
+    },
+    {
+      "file": "internal/designhall/service_gc_test.go",
+      "sha256": "63561aec291417017d2dacc979206b6d37e7a20bd989c837d1c60017b39e576e"
+    },
+    {
+      "file": "internal/designhall/service_links.go",
+      "sha256": "df96b7c8fb61f520d75888f5e3d1f65355e353f2e28ebde5524ddee04ed4fae7"
+    },
+    {
+      "file": "internal/designhall/service_metadata.go",
+      "sha256": "4342d7fc7e0e9954911500879687a9690a5aaee6b0fa1841de73a8be61a990c6"
+    },
+    {
+      "file": "internal/designhall/service_metadata_edges_test.go",
+      "sha256": "bbff5d3a83f08aa773a124dd8ca5591902188fa1c694e0f2832c45ce170be6bf"
+    },
+    {
+      "file": "internal/designhall/service_metadata_test.go",
+      "sha256": "fb5b3d78658384b1e450c325812492bd805c086daff1b0fc1b236d4dcd9de2df"
+    },
+    {
+      "file": "internal/designhall/service_search_test.go",
+      "sha256": "2d63fff131ccb57074aea1ce459e098a4362440ecf3909fe9a0e59b9af92521d"
+    },
+    {
+      "file": "internal/designhall/service_signals.go",
+      "sha256": "0d83c0d2ab463e44d5368255a82ea8df29ff1bc52941b38dd87591740189a480"
+    },
+    {
+      "file": "internal/designhall/service_test.go",
+      "sha256": "f9f9f03e2e21000a657debe20b9947f42b69997d68b4617fc382c80aae1caf4d"
+    },
+    {
+      "file": "internal/designhall/site_validate.go",
+      "sha256": "1c33fdd458c842249d2623445319c8854c99b5a6c47c1609cb66396d4ac34612"
+    },
+    {
+      "file": "internal/designhall/site_validate_test.go",
+      "sha256": "be7a78fdf379718d0e843e3db98051c557c19c11040ccde9bdce59b4a29ded74"
+    },
+    {
+      "file": "internal/designhall/store.go",
+      "sha256": "696e75f470f2baad783bf83880a22e33283fbe6a48e86fbe5c1c627152abcc4d"
+    },
+    {
+      "file": "internal/designhall/store_misc.go",
+      "sha256": "c5bd748399d1f01c788ef3e6f0022bdfe54c84983f23f49139c39b38acaa4a0a"
+    },
+    {
+      "file": "internal/designhall/store_misc_test.go",
+      "sha256": "b79d983a8543c9b0a6a1bd4f345218521dcbcfbad873d6570fb744a6d6d53c6e"
+    },
+    {
+      "file": "internal/designhall/uri.go",
+      "sha256": "c769026b1d63b7550aad33967a6ac8a9522ae28d7611c2670019d325ec180242"
+    },
+    {
+      "file": "internal/designhall/uri_test.go",
+      "sha256": "3fe49f3594a290a0cbe40becf8398c471e2135ab7d1787bb81817b9095a929b9"
+    },
+    {
+      "file": "internal/designhall/version.go",
+      "sha256": "68ebee42ad72727649929c8d74ae4692e600d01b65df9bc0ac25b5ac54808758"
+    }
+  ],
+  "source_case_count": 58,
+  "source_direct_assertion_inventory_sites": 309,
+  "count_caveat": "Macro sites inside loops/branches are not runtime counts. Case links are author provenance, not independent expression-by-expression certification. Unbound family cases and extra private controls are not counted here.",
+  "source_cases": [
+    {
+      "source_file": "crates/otto-design/src/uri.rs",
+      "source_test": "parses_every_selector_and_node",
+      "source_start": 197,
+      "source_end": 217,
+      "source_body_sha256": "c2aaa9b6abb84f0cc9d9315b3aa8664d8c1a0fcdaa243f8673ab9b05c9f030e0",
+      "source_assertions": [
+        {
+          "source_line": 199,
+          "expression": "assert_eq!(u.artifact_id, \"a_7f3c\")",
+          "sha256": "6459ea24934149d7e45b4a4e411349caeb23f4955f04bd903cf6a8ffa6696c86",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 200,
+          "expression": "assert_eq!(u.version, VersionSel::Approved)",
+          "sha256": "c293e5847dbddd4dea046852694fc4a6d667f39fcf4cade7bb7b1444b46a2191",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 201,
+          "expression": "assert_eq!(u.node.as_deref(), Some(\"view:hero\"))",
+          "sha256": "ea8f63a358c9bf3f309c218415d4c1ecc8008ecfd0ab65bee081bdcc866ba946",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 202,
+          "expression": "assert_eq!(u.to_uri_string(), \"otto://design/a_7f3c@approved#view:hero\")",
+          "sha256": "0bff7cff0eff066659652cbedc19ad24b5b8e12001407820306a2db1142027b9",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 205,
+          "expression": "assert_eq!(u.version, VersionSel::Seq(12))",
+          "sha256": "94e806226d34539f890a2c2b2594f50ddf096a7f8aba0348b69a033ad37baab3",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 206,
+          "expression": "assert_eq!(u.node, None)",
+          "sha256": "eb466fb382714ebb0a4aede9fd2663181257e1996fca490e2e69018a120dd355",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 207,
+          "expression": "assert_eq!(u.policy_for(\"embeds\"), \"pinned\")",
+          "sha256": "65b74ba663872e773853bb115d5b6394ce71f6653ef05798d0fa2e064500c4a5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 210,
+          "expression": "assert_eq!(u.policy_for(\"embeds\"), \"follow_latest\")",
+          "sha256": "fb4057baba2c64f673d095a25d71785ba51157d0ed7c1d4a7c5c6a54183494a1",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 213,
+          "expression": "assert_eq!(u.version, VersionSel::Default)",
+          "sha256": "52e8a433da43a7dc8ff171cb40ab31091bc0cfe55d95c7860895d1798d49051a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 214,
+          "expression": "assert_eq!(u.policy_for(\"embeds\"), \"follow_approved\")",
+          "sha256": "526bd5c6bfdc608b290e11a41ff878f1e7b5c3081a17094580c5e18862b5903b",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 215,
+          "expression": "assert_eq!(u.policy_for(\"derived_from\"), \"pinned\")",
+          "sha256": "3eaa1272f10f2f43ccfcac0c11546742c891f4138a0b6a6aabf13a3a8c0f36f2",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 216,
+          "expression": "assert_eq!(u.policy_for(\"describes\"), \"follow_latest\")",
+          "sha256": "9befb66c528f176e41076b344d86fae501773481593b52998c602ff2311d3428",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/uri_test.go",
+          "test": "TestURIParsesEverySelectorAndNode",
+          "line": 9,
+          "body_sha256": "5d51d1fc37fa2bf5b0bd4bcf516f84f1f8c4bcf314f545a1087ca865c2a7e45d"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/uri.rs",
+      "source_test": "rejects_malformed_references",
+      "source_start": 220,
+      "source_end": 235,
+      "source_body_sha256": "badee6985140718f56e2a504956372c08e949bd825ee373cb534da2ada798282",
+      "source_assertions": [
+        {
+          "source_line": 231,
+          "expression": "assert!(DesignUri::parse(bad).is_none(), \"{bad} should not parse\")",
+          "sha256": "e6c4ce58074b6cf0883f68e4241d00a911ecd446ad3eed0a72e6f3ce078d6467",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 234,
+          "expression": "assert!(DesignUri::parse(&long).is_none())",
+          "sha256": "49d74da78d46f7284fe9139500946ea39c21282439681dacdab25ae6c3b0979d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/uri_test.go",
+          "test": "TestURIRejectsMalformedReferences",
+          "line": 29,
+          "body_sha256": "88347866112682b76487a8cc0bf10f24c4ee55d49c05672e0f64d932dd937c5d"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/uri.rs",
+      "source_test": "scan_finds_references_in_free_text",
+      "source_start": 238,
+      "source_end": 257,
+      "source_body_sha256": "e39d50b6161b601f885dcfc6f446d1478e31c88b55b108acd4b7aae6438344cf",
+      "source_assertions": [
+        {
+          "source_line": 242,
+          "expression": "assert_eq!(hits.len(), 4)",
+          "sha256": "d356ad057f85d730af1c7a4145b601403aa235e20870f1c0f37f22c217aafd8d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 243,
+          "expression": "assert_eq!(hits[0].parsed.as_ref().unwrap().artifact_id, \"A1\")",
+          "sha256": "697bdf0ab2c1b10f4df8d88faebc13b8681e92ffd753a254c3cf8c346347ad87",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 244,
+          "expression": "assert_eq!(\n            hits[0].parsed.as_ref().unwrap().node.as_deref(),\n            Some(\"hero\")\n        )",
+          "sha256": "fdb76b6044a2b1d852d7d67e631974054030ee3c6731dff1901cd8a80b6a3d94",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 248,
+          "expression": "assert_eq!(hits[1].parsed.as_ref().unwrap().artifact_id, \"B2\")",
+          "sha256": "7402c870fd8a457405e55ddd59d49a2edd8d3948fe9e0e09a238426c0b569d41",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 250,
+          "expression": "assert_eq!(\n            hits[2].parsed.as_ref().unwrap().node.as_deref(),\n            Some(\"faq\")\n        )",
+          "sha256": "dd64826c69abcbeb7cb3cead60f3fc1f45fb59605f1b557e26bab20bbcf0cddc",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 254,
+          "expression": "assert!(hits[3].parsed.is_err())",
+          "sha256": "817e25d8a3fc180ddaa98e41b78785aae56a72b29b37f3abadc89fb58b7b1673",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 256,
+          "expression": "assert!(html[hits[0].offset..].starts_with(PREFIX))",
+          "sha256": "86a3a876ee2f1e5e9c3ec66e788c8e4e27d6c44d97cfa9fbb5afbd991ee4769f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/uri_test.go",
+          "test": "TestURIScanFindsReferencesInFreeText",
+          "line": 38,
+          "body_sha256": "656906e99be125447e77694a5b6a91b1cddbde91293f4a6f9a3eb91c432e0b4f"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/uri.rs",
+      "source_test": "scan_is_safe_on_multibyte_text_and_bounded",
+      "source_start": 260,
+      "source_end": 267,
+      "source_body_sha256": "5bc6f4d913dc07324ab2d5e140efbc6d0276546ba9c54acc7153a85cb7591b2e",
+      "source_assertions": [
+        {
+          "source_line": 263,
+          "expression": "assert_eq!(hits.len(), 1)",
+          "sha256": "7aca732cc6b777f1776c3f3ba5ee8ff8db37de0931afd604e47c2a12372ef720",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 264,
+          "expression": "assert!(hits[0].parsed.is_err())",
+          "sha256": "01c206ad56111543d3519b10c18bd5ffbee3b7e1d562eeb617663180dd049324",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 266,
+          "expression": "assert_eq!(scan(&many).len(), 2_000)",
+          "sha256": "c522352ea676f9527b4c4dbcbb0d063ff2e8f521b5b4526c9ffed409ac19b3a2",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/uri_test.go",
+          "test": "TestURIScanMultibyteAndBounded",
+          "line": 63,
+          "body_sha256": "a0b3663ba89a090b4abb153d7cde6fc6479d093b2b8aa88af4ec0d40efeeb9f8"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format.rs",
+      "source_test": "every_format_is_unique_and_homed_in_a_real_studio",
+      "source_start": 306,
+      "source_end": 316,
+      "source_body_sha256": "a1f6831213b959955809d59cef4230f5a94034f2ff03243367149e402badb6e5",
+      "source_assertions": [
+        {
+          "source_line": 310,
+          "expression": "assert!(names.insert(s.name), \"duplicate format {}\", s.name)",
+          "sha256": "2dfc902bd3073de7d17abe5dbb9533b86b4ce4215ff3acfe92cc25a38666346d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 311,
+          "expression": "assert!(mimes.insert(s.mime), \"duplicate mime {}\", s.mime)",
+          "sha256": "44b21f008a19840b627d9965bc91e14c0a8906d9dbc970e4f750b424d216ce90",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 312,
+          "expression": "assert!(valid_studio(s.studio), \"{} homed in unknown studio\", s.name)",
+          "sha256": "7c2c7d917cd99b22abf73d7002d38fdfcf7293ea3be56a90b6a1fe253c3a4299",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 314,
+          "expression": "assert_eq!(from_mime(\"model/gltf-binary\").unwrap().name, \"glb\")",
+          "sha256": "2069dad32d6eda162ca89be1fbfd0efbcbccff500df80001c018cd03c953a73b",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 315,
+          "expression": "assert_eq!(spec(\"scene3d\").unwrap().studio, \"3d\")",
+          "sha256": "620b5993fcba2514fb488e73b98ba7b73fa0ab7d04073af26b0e87ec9707a3f7",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/format_test.go",
+          "test": "TestFormatEveryFormatUniqueAndHomed",
+          "line": 13,
+          "body_sha256": "59a1fc3aa671444c9b966865e432cde633f9f1f493f6f43636f52aa2ca257093"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format.rs",
+      "source_test": "validate_checks_shape_per_encoding",
+      "source_start": 319,
+      "source_end": 342,
+      "source_body_sha256": "fe5e75d0abb2cacf9d544ee1f5953c14bad2e229a2b2b837b3763df60e507c4b",
+      "source_assertions": [
+        {
+          "source_line": 321,
+          "expression": "assert!(validate(html, b\"<p>hi</p>\").is_ok())",
+          "sha256": "38e2261abafa8539529ec8574490605965dd8364e88e23aa356cc97229ad489f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 322,
+          "expression": "assert!(validate(html, &[0xff, 0xfe]).is_err())",
+          "sha256": "296629ee2ffe7a406637a05100fe0de2af9b56eb2fb759fd3da80f77318707a7",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 325,
+          "expression": "assert!(validate(ex, br#\"{\"elements\":[]}\"#).is_ok())",
+          "sha256": "9b075e2d5e1347c6186ccc21f0f7335bcdaad8a80bbe3c1b60aa02bcfc0b3278",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 326,
+          "expression": "assert!(\n            validate(ex, b\"[1,2]\").is_err(),\n            \"top level must be an object\"\n        )",
+          "sha256": "7a27941c4189f5b2fbca044140417f2335f96e53aa18795e4f07909ad3929e75",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 330,
+          "expression": "assert!(validate(ex, b\"{nope\").is_err())",
+          "sha256": "1b3b416fe58e111ba1fd5f18680c9f7c64e223981570c9a0c42b609a405ee5f8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 333,
+          "expression": "assert!(validate(png, &[0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0]).is_ok())",
+          "sha256": "1dc08eb727397aa001ef3f852bb7183fe26cd744c0f9668fe6ab849e318590f5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 334,
+          "expression": "assert!(validate(png, b\"GIF89a\").is_err())",
+          "sha256": "ac1b656a0f4b28ae06613f4894dd92f1c0c217804e709e111d6b77df4b28e929",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 335,
+          "expression": "assert!(validate(png, b\"\").is_err())",
+          "sha256": "2e2950e07087c5e3bd96053ae9544ae75e8502ec765d2b6083bd96f2b53362ba",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 338,
+          "expression": "assert!(matches!(\n            validate(html, &big),\n            Err(Error::PayloadTooLarge(_))\n        ))",
+          "sha256": "01eb7b564d9fb9823c2a91cf8d744f9cfe2c15c2ac53e971e9b96a49c2b6211c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/format_test.go",
+          "test": "TestFormatValidateChecksShape",
+          "line": 26,
+          "body_sha256": "39344ca025f055552ea6d11e508c609c9103c58f5f6fde542d5e0920e663ce65"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format.rs",
+      "source_test": "default_content_is_valid_for_every_non_binary_format",
+      "source_start": 345,
+      "source_end": 356,
+      "source_body_sha256": "3679cb615cb5c7637e469c650ea5cb2023b5c297769a60d4edf392b5f2a015fc",
+      "source_assertions": [
+        {
+          "source_line": 348,
+          "expression": "assert!(validate(s, &bytes).is_ok(), \"{} default invalid\", s.name)",
+          "sha256": "747fdd5b10808fe8c264615b3fc6235c7afbbb78a61a5d949f232ba6f8ef752c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 349,
+          "expression": "assert!(\n                    s.encoding == Encoding::Binary || s.name == \"gltf\",\n                    \"{} has no default\",\n                    s.name\n                )",
+          "sha256": "00ff1446e5d904bc40e70133ab86fd221f217d3991278d264f27f88107c21dba",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/format_test.go",
+          "test": "TestFormatDefaultsValidate",
+          "line": 42,
+          "body_sha256": "7c08edbdc61789c3a78a975ff7d6837541aee5c94d4a3879ce9a76a4cb00b2ba"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format.rs",
+      "source_test": "event_content_skips_binaries_and_oversized_payloads",
+      "source_start": 359,
+      "source_end": 367,
+      "source_body_sha256": "6693e49cd12649778a75490c507c22d6579461c2b2747cc52e58a1bc01fea4be",
+      "source_assertions": [
+        {
+          "source_line": 360,
+          "expression": "assert_eq!(\n            event_content(spec(\"mermaid\").unwrap(), b\"graph TD\").as_deref(),\n            Some(\"graph TD\")\n        )",
+          "sha256": "74e9b758f06745159c1829dda21e95552903acda9e349697c8ac181be839b9fb",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 364,
+          "expression": "assert!(event_content(spec(\"png\").unwrap(), b\"x\").is_none())",
+          "sha256": "547e73ec7d6ae22f6ddadd24a343ea985d5a39f2634a77e9dbc55594744fc877",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 366,
+          "expression": "assert!(event_content(spec(\"html\").unwrap(), &big).is_none())",
+          "sha256": "3841f6300f050f5736afce6129b6117457414bbd515f17c346f456f6ae1a1a97",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/format_test.go",
+          "test": "TestFormatEventContentBound",
+          "line": 54,
+          "body_sha256": "1af5b14aa7be0f90b287162a744f521da1d46a28cdb5c01c82613804bad7098f"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/extract.rs",
+      "source_test": "html_src_embeds_href_references_and_text_is_visible_only",
+      "source_start": 494,
+      "source_end": 512,
+      "source_body_sha256": "8064f7f130f77447b7798bf3535646ebd3cb8bf842dec4fe313359ec7b0799dd",
+      "source_assertions": [
+        {
+          "source_line": 501,
+          "expression": "assert!(\n            refs.contains(&(\"CARD\".into(), \"embeds\", Some(\"card\".into()))),\n            \"{refs:?}\"\n        )",
+          "sha256": "6a5a28163a4e3517176e194149994017c00faa494722b7a84850fcd388d44f09",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 505,
+          "expression": "assert!(\n            refs.contains(&(\"FAQ\".into(), \"references\", None)),\n            \"{refs:?}\"\n        )",
+          "sha256": "b20d12a55ffbc64cd8009e27110a994fc8205e121857b3f848583a5d2e0dc4af",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 509,
+          "expression": "assert!(ex.text.contains(\"Rewards & more\"), \"{}\", ex.text)",
+          "sha256": "17b33dbd629bcbd65a05e85fcaff6526d9fca7ae773796bb63ea362bac5fbfcc",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 510,
+          "expression": "assert!(!ex.text.contains(\"color\"), \"style bodies are not text\")",
+          "sha256": "503aa1b5a3d5516d4d9eb613a23020fb716889ddc4a04ba4cea8003f114757fa",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 511,
+          "expression": "assert!(!ex.text.contains(\"var a\"), \"script bodies are not text\")",
+          "sha256": "a8b7ee3940a13244ee50a300103bcc5051082f3400e789dd8286eaabdb9bbf9a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractHTMLVisibleTextAndAttributeRelations",
+          "line": 16,
+          "body_sha256": "a59c2a266ee48009fff6726263b72904c00461d57de76beb2e0c6744d6112bfc"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/extract.rs",
+      "source_test": "mermaid_click_lines_describe_with_their_node",
+      "source_start": 515,
+      "source_end": 525,
+      "source_body_sha256": "711c170717acf71d1f19eda4925650786a6984910a253f286c31156316ea8e31",
+      "source_assertions": [
+        {
+          "source_line": 518,
+          "expression": "assert_eq!(\n            uri_ids(&ex),\n            vec![(\"SIGNUP\".to_string(), \"describes\", Some(\"Join\".to_string()))]\n        )",
+          "sha256": "c7a3aa19c9ae3f20198e213030fb686189cb565d044ef8297940b0ea6dd1f370",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 524,
+          "expression": "assert_eq!(uri_ids(&ex)[0].2.as_deref(), Some(\"join\"))",
+          "sha256": "f8042d2315ca3a10fa1bba677eeefc3a98a3a67ae6885d34589319c624e21f13",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractDiagramSourceNodes",
+          "line": 25,
+          "body_sha256": "f4fc5b0f4e3df5f8a8512e434af6ea53e52fdaf0615b3c48e93121a5e07b72d8"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/extract.rs",
+      "source_test": "scene3d_gltf_embeds_legacy_attachment_and_indexes_names",
+      "source_start": 528,
+      "source_end": 546,
+      "source_body_sha256": "f2ba4e9c99196a3f2f3af1643044bcdd71e9f28efd63147492a8b81265da6856",
+      "source_assertions": [
+        {
+          "source_line": 537,
+          "expression": "assert_eq!(\n            ex.refs,\n            vec![RawRef {\n                target: Target::LegacyId(\"01ATT\".into()),\n                rel: \"embeds\",\n                src_node: Some(\"hero\".into()),\n            }]\n        )",
+          "sha256": "014a541a1ad984d9aaad51931f7c1972b79006bdaac6607d414f828833f37438",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 545,
+          "expression": "assert!(ex.text.contains(\"Floor\") && ex.text.contains(\"gift box\"))",
+          "sha256": "70f9d271b1a833e37c3330d39b82f08bb5b1575dc18240b6c2077a3ba723dafb",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractSceneLegacyAndSearchNames",
+          "line": 35,
+          "body_sha256": "cc967d141f787df8ce3596656d079fa98d7840886c901ea6fffbb5198de673ad"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/extract.rs",
+      "source_test": "scene3d_v2_links_models_and_brand_and_indexes_tokens_and_views",
+      "source_start": 549,
+      "source_end": 577,
+      "source_body_sha256": "3d7433824c5ec70caf5d79dbc6cb65ad0944223bde51a7ae6043850c19162fb8",
+      "source_assertions": [
+        {
+          "source_line": 563,
+          "expression": "assert!(\n            refs.contains(&(\"BRAND\".into(), \"uses_tokens\", None)),\n            \"{refs:?}\"\n        )",
+          "sha256": "f0ed2fd68ec9a6f97174849eb94286283506cfc871306ab0a6f354de99a10d69",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 567,
+          "expression": "assert!(\n            refs.contains(&(\"GIFT\".into(), \"embeds\", Some(\"gift\".into()))),\n            \"{refs:?}\"\n        )",
+          "sha256": "1cdd4b90c85667af6ba81b5995e0c823f8078b933cd65bf0c4df86419ad8082e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 571,
+          "expression": "assert!(ex.text.contains(\"color.violet\"), \"{}\", ex.text)",
+          "sha256": "94e243bdb491e72b2157d12dc49f48bc1593eb4c3f9ce34d0649c3254757c6b6",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 572,
+          "expression": "assert!(ex.text.contains(\"Hero angle\") && ex.text.contains(\"Flipped\"))",
+          "sha256": "ed9ff4b45f4e717c86aa678c692d226d281a588c5fcd919f34869a808f0b4c32",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 575,
+          "expression": "assert!(ids.contains(\"view:hero\") && ids.contains(\"state:flipped\"))",
+          "sha256": "b204f2beee13dded550e3da4f292448617fc2bec87556ded0ad5395e37af0167",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 576,
+          "expression": "assert!(ids.contains(\"card\") && !ids.contains(\"view:card\"))",
+          "sha256": "c30119728a81d9b8e3f8f07e9f7e632f81655990f49359f41dbc7d34ae9052ab",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractSceneV2ModelsBrandTokensAndViews",
+          "line": 44,
+          "body_sha256": "603dc989a07c70acc26099d313edce163a78ac771b36e915f30917d4f26b4310"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/extract.rs",
+      "source_test": "site_blocks_use_key_based_rels_and_report_malformed",
+      "source_start": 580,
+      "source_end": 612,
+      "source_body_sha256": "70bc8f91e4a79176e468ef4f4e5e95a72794c7a7a569525f5865c85e63ef7d48",
+      "source_assertions": [
+        {
+          "source_line": 591,
+          "expression": "assert!(\n            refs.contains(&(\"BRAND\".into(), \"uses_tokens\", None)),\n            \"{refs:?}\"\n        )",
+          "sha256": "f0ed2fd68ec9a6f97174849eb94286283506cfc871306ab0a6f354de99a10d69",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 595,
+          "expression": "assert!(\n            refs.contains(&(\"CARD\".into(), \"embeds\", Some(\"s1\".into()))),\n            \"{refs:?}\"\n        )",
+          "sha256": "765ba9bfaae49b770dbdf608c4efeea1465c157b8ff072496e16b349f67fb557",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 607,
+          "expression": "assert_eq!(card.version, VersionSel::Seq(3))",
+          "sha256": "f388bb550a3481877936e1f0b016f72c1549d733d537ccef541320df2677ea16",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 608,
+          "expression": "assert!(ex.refs.iter().any(\n            |r| matches!(r.target, Target::Malformed(_)) && r.src_node.as_deref() == Some(\"s2\")\n        ))",
+          "sha256": "91cda1b031730a0317563ba39e1c3c00412a8fef2ec20752c52cacee178c5677",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 611,
+          "expression": "assert!(ex.text.contains(\"Win more\"))",
+          "sha256": "6fed436942dbb69d6872e7d885de244e0f9fd573113bff3cbc534bffeb3d3d41",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractSiteKeysAndMalformedRefs",
+          "line": 60,
+          "body_sha256": "f07cb0ece0f84d0316c49c30e7d7954001553c2087c90f3101420f6e48f96c3e"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/extract.rs",
+      "source_test": "otto_canvas_indexes_its_inner_source",
+      "source_start": 615,
+      "source_end": 626,
+      "source_body_sha256": "939e36e870f38e74aeab7ee852a475832e395c1f3a81779a2ed4ec0a45eb5c63",
+      "source_assertions": [
+        {
+          "source_line": 621,
+          "expression": "assert_eq!(\n            uri_ids(&ex),\n            vec![(\"FRAME\".to_string(), \"describes\", Some(\"A\".to_string()))]\n        )",
+          "sha256": "bfd7a9132288a3782f76ce2675451d944c7380d12dfaa0fc74664d481a62dcfd",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 625,
+          "expression": "assert!(ex.text.contains(\"Start\"))",
+          "sha256": "d89843bf387c886c9a86e65e61680f91dfa4c5c22165d106a8693203e66e7dff",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractCanvasInnerSource",
+          "line": 78,
+          "body_sha256": "cd8a73b0b12e5c4e4595f6c0f464cf4dee4ca5cf9415a08c441347f217666578"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/extract.rs",
+      "source_test": "binaries_and_garbage_never_panic",
+      "source_start": 629,
+      "source_end": 634,
+      "source_body_sha256": "952dca76b3e1f4d62c356b7ed0c413d47db5361a82467bf2b7576205071b25a3",
+      "source_assertions": [
+        {
+          "source_line": 630,
+          "expression": "assert_eq!(extract(\"png\", &[0x89, 0x50, 0xff]), Extraction::default())",
+          "sha256": "ad3655b3ab7dba13dd378e8876d8b3efd5bcbee35ca5f5a10fd092c60902bf3e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 632,
+          "expression": "assert_eq!(uri_ids(&ex).len(), 1)",
+          "sha256": "6bd3272d37af275d7a15f59c3e6fe78b975db35ab158005c5928991b00525626",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 633,
+          "expression": "assert!(node_ids(\"glb\", b\"glTF\").is_none())",
+          "sha256": "f4725dff5a9dfe4df22a2f92cf86a6177f2afb14370ab478af30d97bc30146b4",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractBinariesAndGarbage",
+          "line": 84,
+          "body_sha256": "3cc13c52b6a7f38c4c86855d6c443c8ce03753273eb1692e0de0c3b0e8fa0d42"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/extract.rs",
+      "source_test": "node_ids_cover_json_and_html",
+      "source_start": 637,
+      "source_end": 647,
+      "source_body_sha256": "9d630ace046d117cde1fd038e236db54ad3ce6ef23049cb9c016ecb0f4f12f6a",
+      "source_assertions": [
+        {
+          "source_line": 643,
+          "expression": "assert!(ids.contains(\"a\") && ids.contains(\"g\"))",
+          "sha256": "5a3e92420e638828e3264f53f436c650e36b015b82dbca74197ba309b9326eec",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 645,
+          "expression": "assert!(ids.contains(\"hero\") && ids.contains(\"faq\") && !ids.contains(\"x\"))",
+          "sha256": "25b24f87b93be83ded44a535f611f8389e9c6ad5926a3b51e16002bb29df8c2e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 646,
+          "expression": "assert!(node_ids(\"mermaid\", b\"graph TD\").is_none())",
+          "sha256": "1997e7653b5052cf1d8ca0e46eec0486a35e63d5c978d22bb46bc84abad9c184",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractNodeIDsJSONAndHTML",
+          "line": 96,
+          "body_sha256": "5ddb31c66d2fc5cf3307ecc1eca802642dd8baa76fe3532a882ce83d80ec721d"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/brand/doc.rs",
+      "source_test": "a_full_kit_and_the_default_doc_validate",
+      "source_start": 712,
+      "source_end": 718,
+      "source_body_sha256": "d221532ade7c404f53ff3b43957fee44e95899fe0b65f7c5cedbde1a91036ceb",
+      "source_assertions": [
+        {
+          "source_line": 713,
+          "expression": "assert_eq!(issues(&acme()), Vec::<String>::new())",
+          "sha256": "544cef2e34645c3a5943e05e1653f1af76698c6cbfb6bc9672b34df381e4595c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 714,
+          "expression": "assert!(validate(&default_doc(\"New kit\")).is_ok())",
+          "sha256": "67cca477c3ba90b18e1b0fa3600191c6268a5dc8bb809122ccece599c7086426",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 716,
+          "expression": "assert!(validate(&json!({ \"type\": \"otto-brand\", \"version\": 1 })).is_ok())",
+          "sha256": "1ebda81be8e21670bf41e5449741c56af177bb00542154b156abfd676f5305be",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 717,
+          "expression": "assert!(validate(&json!({})).is_ok(), \"every group is optional\")",
+          "sha256": "71bbf9a9a4465816a7b1eb2c7f88038e588ec3b70629c623052a22428f20e2f4",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/format_test.go",
+          "test": "TestBrandFullOriginalAcmeDocument",
+          "line": 125,
+          "body_sha256": "601cbbde68ae454aeaedbc9ae73390747c110f523cf4ee9b6acc5977227c2ff7"
+        },
+        {
+          "file": "internal/designhall/format_test.go",
+          "test": "TestBrandValidatorOptionalAndDefault",
+          "line": 71,
+          "body_sha256": "eb3240b866672ff76c2aa777be0e982bc10e8bc5372cf8ee88298f5b17a128d2"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/brand/doc.rs",
+      "source_test": "bad_tokens_are_reported_by_path",
+      "source_start": 721,
+      "source_end": 755,
+      "source_body_sha256": "317062cd344ebd20f7b2be46cd8290ed093c79bedef6328483f43ffdc10bf176",
+      "source_assertions": [
+        {
+          "source_line": 733,
+          "expression": "assert!(has(\"$schema\"), \"{msgs:?}\")",
+          "sha256": "fba87fb2024ba80c41a5fdaf2f60bf59296115e897b7c25c30bb3fa90cc38d63",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 734,
+          "expression": "assert!(has(\"color.primary.$value\"), \"{msgs:?}\")",
+          "sha256": "8a9354e174dcb57429b852c7c70fbb6589129b0b6e87b99878fa77b3b7e94645",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 735,
+          "expression": "assert!(has(\"color.bad name\"), \"{msgs:?}\")",
+          "sha256": "e786b1a2756183e14501dd823e6bbaf29b5390be736f0d62376f4c1e96c9db17",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 736,
+          "expression": "assert!(has(\"color.x: must be an object\"), \"{msgs:?}\")",
+          "sha256": "241fc1bbe85660b876cb9c8d149db2aab556e1748a906f890012c1074f6793b4",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 737,
+          "expression": "assert!(has(\"font.heading: font roles\"), \"{msgs:?}\")",
+          "sha256": "59877309f041855c190f952d9d9eb608b553c5accc67103fba6a3dac37942153",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 738,
+          "expression": "assert!(has(\"font.body.$value: may not contain\"), \"{msgs:?}\")",
+          "sha256": "f3f7a9a8349339a448c349990d58b033710127db08ff0baafe345baf28f4d0cc",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 739,
+          "expression": "assert!(has(\"type.display.size\"), \"{msgs:?}\")",
+          "sha256": "7830f1f8d7541771757b25cd658438bd01569132c58446f03ea65e0e59777628",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 740,
+          "expression": "assert!(has(\"type.display.weight\"), \"{msgs:?}\")",
+          "sha256": "777ee429b3da73a4ee60ad43d5883c43e1d1ad1d405cb6052c0ec9f58ce22c32",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 741,
+          "expression": "assert!(has(\"radius.card.$value\"), \"{msgs:?}\")",
+          "sha256": "f22b74b0b13c20de1b8541ace73b5f37678451195ff6ec9f3a8917c0979e893e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 742,
+          "expression": "assert!(\n            has(\"logos[0].name\") && has(\"logos[0].kind\") && has(\"logos[0].asset\"),\n            \"{msgs:?}\"\n        )",
+          "sha256": "cf31dd18d0b08b997a60fd77b2ca66eab7cb0f9c2939263984be5888d860acde",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 746,
+          "expression": "assert!(has(\"voice.do\"), \"{msgs:?}\")",
+          "sha256": "3e7b0944ea4a194c4ef71ebe2d805ebf568a4bbf8eafc045939a0fea3e2bb604",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 748,
+          "expression": "assert!(err.contains(\"invalid otto-brand document\"), \"{err}\")",
+          "sha256": "5586d5e1a478eeb70c3dbde5fd560f9c1e904ef97131b42f224f99487bfb5262",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 749,
+          "expression": "assert!(\n            err.contains(\"more\"),\n            \"long issue lists are summarized: {err}\"\n        )",
+          "sha256": "a010523889bc5396cfae45dd863d4cb70e938d47ab60963c159947b3639b3d62",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 753,
+          "expression": "assert!(validate(&json!([1])).is_err())",
+          "sha256": "a19a98116bc6debc9e260d8aa087447a3419a17c9f5acf6fa2b183ceeb334287",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 754,
+          "expression": "assert!(validate(&json!({ \"type\": 3 })).is_err())",
+          "sha256": "1f17817aff94c254566345defd3e491e8b96069869fe416465ec9fb4ba1f713d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/format_test.go",
+          "test": "TestBrandBadTokensReportedByPath",
+          "line": 78,
+          "body_sha256": "a9e9dced42e885a26618c1d34b8f05b137f638b43274f02462935ea73cc92370"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/brand/doc.rs",
+      "source_test": "too_many_tokens_are_refused",
+      "source_start": 758,
+      "source_end": 768,
+      "source_body_sha256": "e574c766029c77ed4aa7940af782888a5c5052d872e9da65a4563f46e5aaab95",
+      "source_assertions": [
+        {
+          "source_line": 764,
+          "expression": "assert!(\n            msgs.iter().any(|m| m.contains(\"at most 64 tokens\")),\n            \"{msgs:?}\"\n        )",
+          "sha256": "1821c62ed43a7c1c8348fc2eb50cdfb4615dfbaf8ab4d111bff9b950c56a30ae",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/format_test.go",
+          "test": "TestBrandTooManyTokens",
+          "line": 94,
+          "body_sha256": "96372bb3b3e041b3c0e46c446d7bf384c83bcd5a6efb4060da25e4979edae521"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/brand/extract.rs",
+      "source_test": "logos_embed_and_text_has_tokens_and_voice",
+      "source_start": 169,
+      "source_end": 211,
+      "source_body_sha256": "95d6d209829f77cdf814d89098ffdff603234a1c2d87061267cd8a8ffacaf9f6",
+      "source_assertions": [
+        {
+          "source_line": 184,
+          "expression": "assert!(\n            refs.contains(&(\"LOGO\".into(), \"embeds\", Some(\"logos.full\".into()))),\n            \"{refs:?}\"\n        )",
+          "sha256": "ec24f0bac3df61e74f50e007047f85c88c807891975ecb92fc643323d7bd8c3b",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 188,
+          "expression": "assert!(\n            refs.contains(&(\"MOOD\".into(), \"references\", None)),\n            \"{refs:?}\"\n        )",
+          "sha256": "a32eaa042f236462c57fbb3035276bcf85ec270c01f84c7f14f990e08e7841c8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 192,
+          "expression": "assert_eq!(refs.len(), 2, \"blob assets are not links: {refs:?}\")",
+          "sha256": "e9f088e2f3f32a923e919245707176ae1807f39f12745df887f1529012631c52",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 205,
+          "expression": "assert!(\n                ex.text.contains(needle),\n                \"{needle:?} missing from {:?}\",\n                ex.text\n            )",
+          "sha256": "6883dde864c8f2095a2393ed2c416a6ecf0fb9a3986739b44f8027c927a24579",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractBrandLogosTokensAndVoice",
+          "line": 128,
+          "body_sha256": "34f1ceb448676042a23a128226f216dad4d4edbb963bb97573ca3b14847bac6e"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/brand/extract.rs",
+      "source_test": "malformed_and_non_json_are_reported_not_fatal",
+      "source_start": 214,
+      "source_end": 225,
+      "source_body_sha256": "9b44fb9883219beebea6a79328ed7cb64ac9bbb9d268d45f58f1a2714f624d3e",
+      "source_assertions": [
+        {
+          "source_line": 218,
+          "expression": "assert!(ex\n            .refs\n            .iter()\n            .any(|r| matches!(r.target, Target::Malformed(_))))",
+          "sha256": "0209d8b406cc79639fd96332cd260e2f3a6f146975c91306c47c6217e1f36d87",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 223,
+          "expression": "assert_eq!(uris(&ex).len(), 1)",
+          "sha256": "3d48a75dae52ea53b73a20556207a7822cd5b66213b88520622ae079828380cf",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 224,
+          "expression": "assert_eq!(extract(\"[1,2]\"), Extraction::default())",
+          "sha256": "a240a39d698dd8d4736e7292cf45ddee72dbc3885abbf452c2a818693aff4d57",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractBrandMalformedAndNonJSON",
+          "line": 139,
+          "body_sha256": "fcb4dc1bac808436b98babc0475d4c8b5db542efe843e771c6aab68252d7d0da"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/site/validate.rs",
+      "source_test": "the_stored_default_and_a_real_page_are_valid",
+      "source_start": 568,
+      "source_end": 584,
+      "source_body_sha256": "a16457d973adb7fa03d4828df6fc99e9c91f6e9f3a84622fb620034febb5703c",
+      "source_assertions": [
+        {
+          "source_line": 569,
+          "expression": "assert!(validate(&json!({ \"type\": \"otto-site\", \"version\": 1 })).is_ok())",
+          "sha256": "c420ef1d9a8128c3bfd412a435fd73c97f54e03d396da883f5e887497c092548",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 583,
+          "expression": "assert_eq!(issues(&d), Vec::<String>::new())",
+          "sha256": "b713a6d723d85aa34bc7ebe407eaa992c4c24517d4cf1faa858590d9652d3057",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/site_validate_test.go",
+          "test": "TestSiteStoredDefaultAndRealPageValid",
+          "line": 11,
+          "body_sha256": "90ee2ebe4b44ed56b8dd144cb9864ccc6da6c060ee4aacf8b609afc049221f19"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/site/validate.rs",
+      "source_test": "loose_documents_other_tools_write_still_save",
+      "source_start": 587,
+      "source_end": 598,
+      "source_body_sha256": "155a2de75fb9cc5418fb5bdff89d8801c5ec0ae03b336d098ab82980deab72d2",
+      "source_assertions": [
+        {
+          "source_line": 596,
+          "expression": "assert_eq!(issues(&d), Vec::<String>::new())",
+          "sha256": "b713a6d723d85aa34bc7ebe407eaa992c4c24517d4cf1faa858590d9652d3057",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 597,
+          "expression": "assert!(!issues(&json!({ \"type\": \"otto-site\", \"version\": 2 })).is_empty())",
+          "sha256": "bc7e038d8edbee6131f5f3eb2390157f0e5dd11d349b936077419acde0ee01d2",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/site_validate_test.go",
+          "test": "TestSiteLooseDocumentsStillSave",
+          "line": 18,
+          "body_sha256": "621656e6b44dcadbccfceb17e78ac3be3dfc13a21a3cced5f663afaee32c14d6"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/site/validate.rs",
+      "source_test": "structure_ids_blocks_and_enums_are_checked",
+      "source_start": 601,
+      "source_end": 639,
+      "source_body_sha256": "585af599f95b47b9071bf7b91c9469efccdc486033b59a9e2399ade74eff9cd3",
+      "source_assertions": [
+        {
+          "source_line": 603,
+          "expression": "assert!(\n            bad[0].starts_with(\"type:\") && bad[1].starts_with(\"version:\"),\n            \"{bad:?}\"\n        )",
+          "sha256": "c925e3b95c0f60d02cc43adba7495903c505192c05ccdea97c06a8cd13aab22f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 612,
+          "expression": "assert!(got.contains(\"duplicate id \\\"a\\\"\"), \"{got}\")",
+          "sha256": "dc6bde2ad904d7411f9a79e7bfc30d1f3f591d41cf9b91ed4a69f8595e9bf64f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 613,
+          "expression": "assert!(\n            got.contains(\"sections[1].block: unknown section block \\\"hero/fancy\\\"\"),\n            \"{got}\"\n        )",
+          "sha256": "ca83d185a1e2b9a84e1130cf2265cf77273e7b1c7687e01b134ce51f1e95916e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 627,
+          "expression": "assert!(got.contains(p), \"{p} in {got}\")",
+          "sha256": "d5f08b9880f86bdb66789666a7601e602aa23f43d9e666cc3d2e5fe34c394f5a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 633,
+          "expression": "assert!(\n            got.contains(\"pages[1].slug\")\n                && got.contains(\"pages[2].slug\")\n                && got.contains(\"duplicate slug\"),\n            \"{got}\"\n        )",
+          "sha256": "108510c5855c28f86b220448262bf65d9d0a6873b12311800f3b5a309f9dca53",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/site_validate_test.go",
+          "test": "TestSiteStructureIDsBlocksEnums",
+          "line": 27,
+          "body_sha256": "72eb11d753d5ebd33c22d0d3e63e3c76e56817f8abad710b0e6514bbb844fcc2"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/site/validate.rs",
+      "source_test": "unsafe_urls_are_refused_with_their_path",
+      "source_start": 642,
+      "source_end": 670,
+      "source_body_sha256": "306d7b7e5a9d7fad49584ba98b31d952cb512edf8ec720b687cb67b35bee25ee",
+      "source_assertions": [
+        {
+          "source_line": 651,
+          "expression": "assert!(\n            got.contains(\"props.primary_href: the javascript: scheme\"),\n            \"{got}\"\n        )",
+          "sha256": "e29878923c034c4a87759c1c9b4071777333ff55a1b841da0eb6d4757b0cbab6",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 655,
+          "expression": "assert!(\n            got.contains(\"props.secondary_href: the protocol-relative\"),\n            \"{got}\"\n        )",
+          "sha256": "7901c4cdee1a658bc03b6b7a96a884d45e0eb38165f279d8664c2d4090993e6e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 659,
+          "expression": "assert!(got.contains(\"blocks[0].props.src\"), \"{got}\")",
+          "sha256": "73889032155f4e94d9141c800799ea1600fd4e67ceabafb99a7471b8cb0788d1",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 660,
+          "expression": "assert!(\n            got.contains(\"sections[1].props.src: the http: scheme\"),\n            \"{got}\"\n        )",
+          "sha256": "27a2d73e7dfbfe6d6efd06364d5c020ac97b23e970289ca6066da37ec6487dec",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 664,
+          "expression": "assert!(\n            !got.contains(\"props.poster\"),\n            \"a data:image poster is fine: {got}\"\n        )",
+          "sha256": "815a9e889e6b91df28913567573996449f015d161d6244c0d4c28fe46e38a72c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 668,
+          "expression": "assert!(got.contains(\"links[0].href\"), \"{got}\")",
+          "sha256": "d79660133755b5a8741d7375580341d57e768233c778b318f4c6babe82fec91d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 669,
+          "expression": "assert!(validate(&d).is_err())",
+          "sha256": "833fc992aaeba9547153e5585d28f5a69df00f5903b2ae2f402076180e20575b",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/site_validate_test.go",
+          "test": "TestSiteUnsafeURLsRefusedWithPath",
+          "line": 49,
+          "body_sha256": "e8523bf79b8e9383bb2bd060b92aeba0cb07087e498180b766f5ae3da8367ea7"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/site/validate.rs",
+      "source_test": "scheme_and_data_image_helpers",
+      "source_start": 673,
+      "source_end": 681,
+      "source_body_sha256": "85f30bfa8949fc5ce25f1b18ee56dfc692babbba7069d38f71b52c11d5d8ea41",
+      "source_assertions": [
+        {
+          "source_line": 674,
+          "expression": "assert_eq!(scheme(\"HTTPS://x\").as_deref(), Some(\"https\"))",
+          "sha256": "47be5349d59a9695265d967eecf33403ec7e475f714a79246b69b8bc82f281d8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 675,
+          "expression": "assert_eq!(scheme(\"/tiers\").as_deref(), None)",
+          "sha256": "23176328eb49263fad1bc0c13ce7e219f3590eb03dc599de5a42711c6f723a1b",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 676,
+          "expression": "assert_eq!(scheme(\"#faq\").as_deref(), None)",
+          "sha256": "c72c70cf7ae96a3ea8fd437d3bf7e625740d11e90660ce54d1dd1954f91feb75",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 677,
+          "expression": "assert_eq!(scheme(\"tiers.html\").as_deref(), None)",
+          "sha256": "06af6d691568f4851e4a6349de99847e06f930b436912d4c27c1be47469f97d5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 678,
+          "expression": "assert_eq!(scheme(\"//cdn\").as_deref(), Some(\"//\"))",
+          "sha256": "a52990d169196cf90795643213e17dfdc912d88379b6e4fb6d7944114153c299",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 679,
+          "expression": "assert!(is_data_image(\"data:image/webp;base64,UklGRg==\"))",
+          "sha256": "03959847c71646d0f7172ff8a857fa402a891f4d8815c029720b29b160a589f9",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 680,
+          "expression": "assert!(!is_data_image(\"data:image/svg+xml;base64,PHN2Zz4=\"))",
+          "sha256": "b780d9bc43b8ac449f194a91f724eb1a3257cb74ac486b39d27a5bb073e6d81a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/site_validate_test.go",
+          "test": "TestSiteSchemeAndDataImageHelpers",
+          "line": 61,
+          "body_sha256": "b11d5980879b188e061804904e2c2ce965261a283627e85bcfed8ac2c99c1b03"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/site/validate.rs",
+      "source_test": "rejects_colliding_page_routes_and_output_names",
+      "source_start": 683,
+      "source_end": 695,
+      "source_body_sha256": "fcd5bbc4542449d412846a451cd3346f22c0a0bf404c8225f5855ed948e98935",
+      "source_assertions": [
+        {
+          "source_line": 690,
+          "expression": "assert!(validate(&d).is_err(), \"ambiguous pages accepted: {d}\")",
+          "sha256": "183f47908f7ef6532a376c6166d39164b765b41eafc3b85eecf3474b5e7b9f4a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 692,
+          "expression": "assert!(validate(&json!({\"type\":\"otto-site\", \"version\":1,\n            \"pages\":[{\"id\":\"home\"},{\"id\":\"faq\", \"slug\":\"faq\"}]}))\n        .is_ok())",
+          "sha256": "10f42a393bd03ec7b78e0383a0e02bc5eb46ace44a150744ebffe3bedc4a5465",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/site_validate_test.go",
+          "test": "TestSiteRejectsCollidingPageRoutes",
+          "line": 71,
+          "body_sha256": "91d367debc5ec3687079da04a19ecf8e8e47513473c45f3db7daf76eb5475255"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/site/extract.rs",
+      "source_test": "embeds_brand_images_and_provenance_are_linked_to_their_section",
+      "source_start": 160,
+      "source_end": 219,
+      "source_body_sha256": "d968645c29b56dc737afb9d831e6b630519f0c34839ece9ba1482476eb4d3b43",
+      "source_assertions": [
+        {
+          "source_line": 176,
+          "expression": "assert!(\n            got.contains(&(\"KIT\".into(), \"uses_tokens\", None, VersionSel::Default)),\n            \"{got:?}\"\n        )",
+          "sha256": "21420da723b7df0abc36c1a264c4cedd1ef53bdcb3ff0a29a823f88f50f193aa",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 180,
+          "expression": "assert!(\n            got.contains(&(\n                \"CARD\".into(),\n                \"embeds\",\n                Some(\"card\".into()),\n                VersionSel::Approved\n            )),\n            \"{got:?}\"\n        )",
+          "sha256": "831d3ba88ce0d1d605200ba85a6f7ee63393d81cb42869e49dbb2e9f16cfadb0",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 189,
+          "expression": "assert!(\n            got.contains(&(\n                \"SPRING\".into(),\n                \"derived_from\",\n                Some(\"faq2\".into()),\n                VersionSel::Seq(12)\n            )),\n            \"{got:?}\"\n        )",
+          "sha256": "5ad45f815596793d4a277b73091ca1718d5d0338f42fcdcf51c186e333c0e9e9",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 198,
+          "expression": "assert!(\n            got.contains(&(\n                \"SHOT\".into(),\n                \"embeds\",\n                Some(\"f1\".into()),\n                VersionSel::Seq(3)\n            )),\n            \"{got:?}\"\n        )",
+          "sha256": "a765e42d8754770059770896b59bf41b0d640821cfaa795ce3e3672885f4b388",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 215,
+          "expression": "assert!(ex.text.contains(want), \"{want} missing in {}\", ex.text)",
+          "sha256": "6818198277fc283b1f94ae7843e8173660d194dad0db85f42de59677f9831a0a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 217,
+          "expression": "assert!(!ex.text.contains(\"page:tiers\"), \"links are not copy\")",
+          "sha256": "addaffd267b8fb569f5b77ef70e772a9280f4bd761d330a277e39035ba16f5f8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 218,
+          "expression": "assert!(!ex.text.contains(\"hero/split\"), \"block names are not copy\")",
+          "sha256": "2ce9f5fb3e11736e68bd859652bad76d8570731c8434a011cca0791a8548df0a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractSiteOriginalEmbedBrandImagesProvenanceAndCopy",
+          "line": 152,
+          "body_sha256": "3f6fdf9fe40c6d6da689edacc300e1dda402fedc2f24df30a229307ead65b1f9"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/site/extract.rs",
+      "source_test": "malformed_references_are_reported_and_garbage_never_panics",
+      "source_start": 222,
+      "source_end": 231,
+      "source_body_sha256": "4308a456b6bf6dc3f3edc34d03fe801e6dd5eb124bc3b7a265925139125d149d",
+      "source_assertions": [
+        {
+          "source_line": 226,
+          "expression": "assert!(ex.refs.iter().any(\n            |r| matches!(r.target, Target::Malformed(_)) && r.src_node.as_deref() == Some(\"s2\")\n        ))",
+          "sha256": "91cda1b031730a0317563ba39e1c3c00412a8fef2ec20752c52cacee178c5677",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 230,
+          "expression": "assert_eq!(uris(&ex).len(), 1)",
+          "sha256": "3d48a75dae52ea53b73a20556207a7822cd5b66213b88520622ae079828380cf",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/extract_test.go",
+          "test": "TestExtractSiteOriginalMalformedAndLegacy",
+          "line": 174,
+          "body_sha256": "0e56e65580a179342a41779a2d8a4cea140947925465bae6a9cbcf19e51a36ba"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/diff.rs",
+      "source_test": "json_diff_matches_objects_by_id_and_is_bounded",
+      "source_start": 175,
+      "source_end": 195,
+      "source_body_sha256": "6d3b82bc3657b1f98869fd9d74b8d51b2a97530cfa97eb386aadbce36a9aa40c",
+      "source_assertions": [
+        {
+          "source_line": 185,
+          "expression": "assert!(paths.contains(&\"objects[a].x\"), \"{paths:?}\")",
+          "sha256": "14b61078a77f0ddf61afff2a7339ddb32daf435450a6cdb31bf05727eefd9776",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 186,
+          "expression": "assert!(paths.contains(&\"+objects[c]\"), \"{paths:?}\")",
+          "sha256": "ef04a4ccb7e5502a6d637a15946c88161b3bc31f7ce2f53af3b6fe08cc1ebed5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 187,
+          "expression": "assert!(!paths.iter().any(|p| p.contains(\"[b]\")), \"b only moved\")",
+          "sha256": "80e2f97d7d08b1d54a98fce35dca1d77e5fcf2b13a450157ad27d1b4289de0a8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 193,
+          "expression": "assert_eq!(s[\"changed_paths\"].as_array().unwrap().len(), MAX_PATHS)",
+          "sha256": "d86bf78b7fd43a505db1ecbf798afc1bf2ebef282060dbd8bcf6569039534b9a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 194,
+          "expression": "assert_eq!(s[\"changed_total\"], 50)",
+          "sha256": "255453af83d9f3dc8e60e7eb517c88224530c7ba4a2917a9ef73ca2dafe7d709",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/diff_test.go",
+          "test": "TestDiffJSONMatchesObjectsByIDAndBounded",
+          "line": 10,
+          "body_sha256": "c7341b489d6414eb4876ed51c1f65adf21c133dd0c6e7f03331a54d7a223e701"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/diff.rs",
+      "source_test": "text_and_binary_summaries_carry_no_content",
+      "source_start": 198,
+      "source_end": 207,
+      "source_body_sha256": "4681dbf88f1f8e9cf01689d42c6d5fc5f26919560875a828bb69167ea8e0eb8b",
+      "source_assertions": [
+        {
+          "source_line": 200,
+          "expression": "assert_eq!(s[\"lines_added\"], 2)",
+          "sha256": "25628b808efe1cbcc036fe4ea15cd5573aef13156a4a8a1f8b38a8712718ca59",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 201,
+          "expression": "assert_eq!(s[\"lines_removed\"], 1)",
+          "sha256": "7aa8d8a660d8bfbb06d8e19e2745d42379c744b960491f48ca3b2d1d9a94b600",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 202,
+          "expression": "assert!(!s.to_string().contains(\"\\\"d\\\"\"))",
+          "sha256": "2088f4fab75eeda1e90be21c5b56371d0754a0fa0c034d411760fe30a8e0b9f2",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 204,
+          "expression": "assert_eq!(s[\"size\"][\"new_bytes\"], 3)",
+          "sha256": "a624a58e4d221db535c81b8b00f4b9d87d7552309089dbb7b605a3f334a89dc1",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 206,
+          "expression": "assert_eq!(s[\"unparsed\"], true)",
+          "sha256": "2e81ec9d31245c9547bf6be0ee8b8fe6f6861ef1ce3dddb36cbabd1e30835b58",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/diff_test.go",
+          "test": "TestDiffTextAndBinaryCarryNoContent",
+          "line": 42,
+          "body_sha256": "e6d85c20d294ce801fe4a4ac004ec76b78f387a1558e192f67d5acfce0ca59d9"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "opposing_explicit_links_cannot_both_pass_cycle_validation",
+      "source_start": 1983,
+      "source_end": 2006,
+      "source_body_sha256": "8e38c2eb7fe4b92c9143dbded2397f760dc26f213e06fa5d65cce12ea74e0018",
+      "source_assertions": [
+        {
+          "source_line": 2000,
+          "expression": "assert_eq!(\n            usize::from(ab.is_ok()) + usize::from(ba.is_ok()),\n            1,\n            \"opposing concurrent edges must not both be committed: {ab:?}, {ba:?}\"\n        )",
+          "sha256": "b52ac1bd58d60cfbcf0c63f17be85610a8aab418b4a85e33ee04fe49ddbc79e8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2005,
+          "expression": "assert!(matches!(ab, Err(Error::Conflict(_))) || matches!(ba, Err(Error::Conflict(_))))",
+          "sha256": "eb48339b42a07238dd9d76de05e88bdee952e0fee1057966ccf97bd4efd56971",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_edges_test.go",
+          "test": "TestServiceOpposingExplicitLinksCannotBothPassCycleValidation",
+          "line": 325,
+          "body_sha256": "b0964441b23622ffaca2e24478748751a877dd8f00ca0b9c19e7f325941c4231"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "extracted_and_explicit_links_share_cycle_validation_ownership",
+      "source_start": 2009,
+      "source_end": 2035,
+      "source_body_sha256": "60a664dd1773bdda592c7d08c651e9a3fc1056a560aa5186adc822952c7baac5",
+      "source_assertions": [
+        {
+          "source_line": 2028,
+          "expression": "assert!(\n            linked.is_err() || !saved.links.cycles.is_empty(),\n            \"one opposing mutation must report its cycle\"\n        )",
+          "sha256": "87b68a7660d21d0472d38c3b84900ce1cabfa47dfdd2aa711692eddb56472281",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2034,
+          "expression": "assert_eq!(ab.len() + ba.len(), 1)",
+          "sha256": "336ba002967458f2550718b01ce4ba9888607c97750ce160ee87f9641bd12b7a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_edges_test.go",
+          "test": "TestServiceOpposingExtractedAndExplicitLinksShareGraphOwnership",
+          "line": 125,
+          "body_sha256": "9b4f4da1e4b372212112a3b39801468cebb1a4ff594dd222f6a4f290dc174234"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "pure_helpers_bound_and_clean_inputs",
+      "source_start": 2081,
+      "source_end": 2125,
+      "source_body_sha256": "75fc23c690fadbd3b123bf244fbd8a3538b488efd0f82a61e3f38a81dcd85f8f",
+      "source_assertions": [
+        {
+          "source_line": 2082,
+          "expression": "assert!(clean_title(\"  \").is_err())",
+          "sha256": "f0de79a1d30c8f358f8a1c0cb4133a9d45ab4cdf4609c9c9f732ce0d8c8c3138",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2083,
+          "expression": "assert_eq!(\n            clean_title(&\"x\".repeat(400)).unwrap().len(),\n            MAX_TITLE_CHARS\n        )",
+          "sha256": "8f54913d821c5edf00c53a145868e98d6886bf396c638a54b34c0a14a14a6712",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2087,
+          "expression": "assert_eq!(\n            clean_tags(vec![\n                \" Hero \".into(),\n                \"hero\".into(),\n                \"\".into(),\n                \"cta\".into()\n            ]),\n            vec![\"Hero\".to_string(), \"cta\".to_string()]\n        )",
+          "sha256": "464720870049a0de4a51dd8c3dc764c753de4e391ebda52ddfd225602c64d29c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2096,
+          "expression": "assert!(bound_json(json!([1]), 100, \"x\").is_err())",
+          "sha256": "797168009d1b36965458387edfc1464f92c0ca057bd8662a34456bf40db76030",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2097,
+          "expression": "assert!(matches!(\n            bound_json(json!({\"k\": \"y\".repeat(200)}), 100, \"x\"),\n            Err(Error::PayloadTooLarge(_))\n        ))",
+          "sha256": "be8a27e2043858ea00079ee049fc7f9458b7c586c3d33bdbfe3c90f0b8a9db4e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2102,
+          "expression": "assert!(bound_json(deep, 10_000, \"x\").is_err())",
+          "sha256": "5e4058f2f625460f636d9e52492872ad956f2eec213c0b6e44278920589c1512",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2105,
+          "expression": "assert!(one_of(SIGNAL_KINDS, kind), \"{kind} is accepted\")",
+          "sha256": "f90bcf5851bd5ef231df555aea6f9d5aec913a5fe34c8f9d7a2fc5b067ef9842",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2106,
+          "expression": "assert!(check_signal_payload(kind, &json!({})).is_err(), \"{kind}\")",
+          "sha256": "fa9cc038ca5640d2dfa993ef20a7fd5da89dab302156a535eff2c5335d4f1541",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2107,
+          "expression": "assert!(check_signal_payload(kind, &json!({\"from_version_id\": \" \"})).is_err())",
+          "sha256": "8f7622e6ceaaf60d1f8f894b7d982e2edcdb3fcb5b9ab8d07456af435fe2c2a9",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2109,
+          "expression": "assert!(check_signal_payload(\"restored\", &json!({\"from_version_id\": \"v1\"})).is_ok())",
+          "sha256": "f9d78b65ff85ba8476fd7715714557a77ed8464eeebf6e9a9f2fa573cce723f0",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2110,
+          "expression": "assert!(\n            check_signal_payload(\"reference_added\", &json!({\"target_artifact_id\": \"A\"})).is_ok()\n        )",
+          "sha256": "854b2901a63f1c90f277b1867e9ae224b86fe31cf6acf99eed45e9186bf74e34",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2113,
+          "expression": "assert!(check_signal_payload(\"forked\", &json!({\"source_artifact_id\": \"A\"})).is_ok())",
+          "sha256": "16afde6a423bbe4ef090d09cfb69e72d9f0a2727af97f21311576e864574709f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2115,
+          "expression": "assert!(check_signal_payload(\"variant_chosen\", &json!({})).is_ok())",
+          "sha256": "1275eca75b5233c413219c1d2a7e0aa888aff565dab5162a0a3ced678610e6f6",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2116,
+          "expression": "assert_eq!(bound_json(Value::Null, 10, \"x\").unwrap(), json!({}))",
+          "sha256": "b0e66456635044ed857926c375c2fd38735dd12c76eadd231faf271a84c7d285",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2119,
+          "expression": "assert_eq!(m, json!({\"a\": 1, \"c\": 3}))",
+          "sha256": "162e9071fbcf4f14a124f67febb7948ee104ad9454d97c112f4cee7af7091b16",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2120,
+          "expression": "assert!(decode_content(Some(\"x\".into()), Some(\"eA==\".into())).is_err())",
+          "sha256": "5f089a60ab59065958e30eb458bafb78919bd9e02538bfa1c64edb6ef3a083af",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2121,
+          "expression": "assert_eq!(\n            decode_content(None, Some(\"aGk=\".into())).unwrap().unwrap(),\n            b\"hi\"\n        )",
+          "sha256": "bbe84cfa89eb953a9debfed91e3889220cebb82de34248967180040591c4a4a9",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/diff_test.go",
+          "test": "TestServicePureHelpersBoundAndClean",
+          "line": 56,
+          "body_sha256": "1e31767718e7659dea80c55567066ff5de955e978d4adaa8e68d94d6dd485078"
+        },
+        {
+          "file": "internal/designhall/diff_test.go",
+          "test": "TestServiceDecodeContentSourceSTANDARDAndPrecedence",
+          "line": 100,
+          "body_sha256": "e83004704b70149b63364934946c35ea2b15a1d88ffc18a52fe8f7a38619aca3"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "aliased_service_instances_serialize_commit_publication",
+      "source_start": 2279,
+      "source_end": 2361,
+      "source_body_sha256": "127aba0fe17a60abda02b05d74de4d6f2caeff74e35a7ad13b1202e4e17d92b9",
+      "source_assertions": [
+        {
+          "source_line": 2294,
+          "expression": "assert!(Arc::ptr_eq(&first_lock, &alias_lock))",
+          "sha256": "81be29045f7fc32b7aea0d534e38263bfe0b218919d2fe6d2ebef3d2b8dd95ca",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2319,
+          "expression": "assert_eq!(head.seq, 9)",
+          "sha256": "11010c400d9202914757b195190dc67d15c923e75e44206203b39fe6c7ef1bbe",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2320,
+          "expression": "assert_eq!(\n            tokio::fs::read(s.work_file(&artifact).unwrap())\n                .await\n                .unwrap(),\n            bytes\n        )",
+          "sha256": "75160ef942fa96963277b0e9eb9b38b3278e6bd951a972a7fa7701646a7a5b59",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2341,
+          "expression": "assert!(\n                version.seq > last_seq,\n                \"events must follow committed version order\"\n            )",
+          "sha256": "ff6a8963872dbd5faa0879766f41184af90fe6fb11c422bae7715f5597d3620c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2347,
+          "expression": "assert_eq!(updates.last().unwrap().0, head.id)",
+          "sha256": "5e8b7e5734917a1965ad86badcc59e56c05d0c7ed8c552c9f516c80e46cd6749",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2348,
+          "expression": "assert_eq!(updates.last().unwrap().1.as_bytes(), bytes)",
+          "sha256": "02b18a9234061f2dd033a0b437115595199e9899a32c4198ee10f495e4f762b8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2360,
+          "expression": "assert_eq!(s.version_bytes(&named.version).await.unwrap(), bytes)",
+          "sha256": "1cbd2bf120f6b85fe3c2f16a5c23f1b1df7f1019ac89aefafa3d9a6724fe22e8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_test.go",
+          "test": "TestServiceAliasesSerializeFullPublication",
+          "line": 120,
+          "body_sha256": "c74bace0b50ed756de7f8ccab24dd874222a2b1d951c6df0d6c3e0f98156db5f"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "stale_artifact_snapshot_cannot_deduplicate_over_a_new_head",
+      "source_start": 2364,
+      "source_end": 2403,
+      "source_body_sha256": "f18b1d9eea1aa58a21041bafe1d8032df52141cad5989cd7f23c6fe39d7cc59c",
+      "source_assertions": [
+        {
+          "source_line": 2385,
+          "expression": "assert!(\n            matches!(stale, Err(Error::Conflict(_))),\n            \"stale no-op must conflict: {stale:?}\"\n        )",
+          "sha256": "d085e09e84f1cab674f0b4446391cad9a2237b8233a7c78785026b4192e76895",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2397,
+          "expression": "assert!(restore.created)",
+          "sha256": "1429f32170335576943bd4f4b9e6656ba2d7c1b9e18851dd75a42fa36c48651e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2398,
+          "expression": "assert_eq!(restore.version.seq, second.version.seq + 1)",
+          "sha256": "75c23530f9f381979decb55eef3a1e41c2c349c56622bd621300ffaae3c6bfea",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2399,
+          "expression": "assert_eq!(\n            std::fs::read(s.work_file(&restore.artifact).unwrap()).unwrap(),\n            b\"<p>one</p>\"\n        )",
+          "sha256": "5d899880a3085d082370b3a1db11487c686b2ef60b950fc8d97de69b5da533f3",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_test.go",
+          "test": "TestServiceStaleSnapshotCannotDeduplicateNewHead",
+          "line": 100,
+          "body_sha256": "aa560b30f6be59727f9de39de2fa857b86c434bb686c5e3375decacdb10b0641"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "create_save_dedup_conflict_and_working_copy",
+      "source_start": 2406,
+      "source_end": 2469,
+      "source_body_sha256": "d432f03befda6e705e3ad47c73da66710c98a49d0fa67f5c700c380f0b43faaa",
+      "source_assertions": [
+        {
+          "source_line": 2412,
+          "expression": "assert!(created.created)",
+          "sha256": "88606e13a4052693cb36568df8487c2a6a7d1933af8c37c5f7ab704962004ec4",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2413,
+          "expression": "assert_eq!(created.version.seq, 1)",
+          "sha256": "ea600dfa52b3e046c4b4f86e25ac836c35334224c298721815199498d48c156d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2414,
+          "expression": "assert_eq!(created.artifact.studio, \"frames\")",
+          "sha256": "e74fa215b3bc3269e9c84672c044d2c2bc09b81f6f307a8a3f6619ab1132fdd7",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2416,
+          "expression": "assert_eq!(std::fs::read_to_string(&wf).unwrap(), \"<h1>Hi</h1>\")",
+          "sha256": "b3af94f727e88c59cf01a72da7e5995a62a0b73ce9c950d0e827cc720e64f1cb",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2418,
+          "expression": "assert!(evs.iter().any(|e| matches!(e,\n            Event::DesignArtifactUpdated { change, content: Some(c), .. } if change == \"created\" && c == \"<h1>Hi</h1>\")))",
+          "sha256": "5f36b86b8ee1cb3683f6556b44347f1aa522a4648d42d3e57ef15c8a00a4b7a1",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2431,
+          "expression": "assert!(!same.created)",
+          "sha256": "3412bd83c7a3fa8a4853e528376217f6859a581bdc189d863d591e39516db16d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2432,
+          "expression": "assert_eq!(same.version.id, created.version.id)",
+          "sha256": "30a2e711d1d5358b017f7ef5f5141fdee0e347eadcf158e83abcdca1e36a604c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2442,
+          "expression": "assert_eq!(v2.version.seq, 2)",
+          "sha256": "9bc0b33ae996a68c5a9a9f58219e3fdcba52e49cc65802622905e60f93dcb795",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2451,
+          "expression": "assert!(matches!(stale, Err(Error::Conflict(_))), \"{stale:?}\")",
+          "sha256": "2e16cebfefd9f9c6a1cf648b74fd1635c9180ed3c2a9b088d238ec640a65ec2f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2453,
+          "expression": "assert_eq!(head.id, v2.version.id)",
+          "sha256": "9aa7964f4e623b55afd850dbfc2001654b142aca00de86528cf057eca74ab359",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2454,
+          "expression": "assert_eq!(bytes, b\"<h1>Hello</h1>\")",
+          "sha256": "af41a0c4eb26005bb93511fc796582d11999f8cc2e52878a009ac1b48a9b6894",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2460,
+          "expression": "assert!(s\n            .commit_bytes(\n                &board.artifact,\n                b\"not json\".to_vec(),\n                opts(None, Author::user(\"u1\"))\n            )\n            .await\n            .is_err())",
+          "sha256": "bc7b3134ad170e7540f78b316114a7a871ad04cddaca838aade7574c947435b2",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2468,
+          "expression": "assert_eq!(s.resolve_version(&v2.artifact, \"v1\").await.unwrap().seq, 1)",
+          "sha256": "77c5ce639984a84563f15e71038b48dddaa6d4a08c50a27808e12c8da6995bde",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_test.go",
+          "test": "TestServiceCreateSaveDedupConflictAndWorkingCopy",
+          "line": 52,
+          "body_sha256": "fc0963df40e26bd8255f526203c6b599e4ab9e082b4bec38a043bcecd7fa319f"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "links_extract_on_save_report_broken_and_reject_cycles",
+      "source_start": 2472,
+      "source_end": 2545,
+      "source_body_sha256": "7f21acab2b93bc3cbbe13494eb19e610b9ddf0614cbc7c5b508250ef125b3192",
+      "source_assertions": [
+        {
+          "source_line": 2495,
+          "expression": "assert_eq!(site.links.extracted, 3)",
+          "sha256": "cf35219962946a44552f082c80187daa0e2161a63c6eec4d3558ee18ff5ab910",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2502,
+          "expression": "assert!(reasons.contains(&\"missing_artifact\"), \"{reasons:?}\")",
+          "sha256": "1c3477d3ee4dbd16d0b96098ec91ddb6c6a6a27ab90a25d2b1910c97d0a4b32a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2503,
+          "expression": "assert!(reasons.contains(&\"missing_version\"), \"{reasons:?}\")",
+          "sha256": "aac49a0bdd5ff93c084f8475172f49fe8ddec335e5236c7812edbcc3e1c6a475",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2506,
+          "expression": "assert_eq!(embed.dst_id, card.id)",
+          "sha256": "5491738f878b2721053888f29025aee89063791a68084c3147b34d73aaf3d047",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2507,
+          "expression": "assert_eq!(embed.policy, \"follow_approved\")",
+          "sha256": "ded624245d3630107e9b641ec0af738a6be65bcac9a2976d20e99491eca27d08",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2508,
+          "expression": "assert_eq!(embed.src_node.as_deref(), Some(\"hero\"))",
+          "sha256": "9fd1b0d28e6470ac096d7e937671deecce9d3d46ea7fc3c4e98af0f3d328897e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2509,
+          "expression": "assert!(out.iter().filter(|l| l.broken).count() == 2)",
+          "sha256": "3ad262ef5f0b952d49692031bbc8ba912e1afe4d4658db994cf4d7099abbbf39",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2510,
+          "expression": "assert!(drain(&mut rx).iter().any(\n            |e| matches!(e, Event::DesignLinkUpdated { reason, .. } if reason == \"extracted\")\n        ))",
+          "sha256": "ed35be6fd593622459eb7404868b8da84d72f7e92bfd221909639b8c792e03fd",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2525,
+          "expression": "assert_eq!(saved.links.cycles.len(), 1)",
+          "sha256": "d1c3ff3e845cc24d7fb746da69a8569465aecb8db26131c17cd1d5fdba9e1b9e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2526,
+          "expression": "assert!(s.store().links_out(&card.id).await.unwrap().is_empty())",
+          "sha256": "4c0d44ffc8737f91a1783e480304dcf74543fda4215eba381f274a1b0ba5571f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2544,
+          "expression": "assert!(matches!(err, Err(Error::Conflict(_))), \"{err:?}\")",
+          "sha256": "502b3c7830efa1db3a95c766ee964cf73fd64608db60323f69fa31b0d7849c85",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_test.go",
+          "test": "TestServiceLinksBrokenCyclesAndExplicitGate",
+          "line": 186,
+          "body_sha256": "03680e28190908bd4283098c4bb2c9df4c7b1dcdec2aa7ba7577720d06282c03"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "thumbnail_waits_for_metadata_publication_through_alias_root",
+      "source_start": 2128,
+      "source_end": 2152,
+      "source_body_sha256": "20f9ec732124bad0c103151e61534275e6a34d4659e4cc7290cf543fc7f422aa",
+      "source_assertions": [
+        {
+          "source_line": 2143,
+          "expression": "assert!(\n            tokio::time::timeout(std::time::Duration::from_millis(100), &mut pending)\n                .await\n                .is_err(),\n            \"thumbnail must not slip between metadata's read and write\"\n        )",
+          "sha256": "3f3407764e9f62ac6b88d6630cf0fb632876e688e1e83c33a876fd02afd7ed33",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2151,
+          "expression": "assert!(saved.thumb_blob.is_some())",
+          "sha256": "a1fd380b3089af08ed16f0ac40245649f26533775e1742182ae36ef795000947",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_metadata_test.go",
+          "test": "TestServiceThumbnailWaitsForAliasedMetadataPublication",
+          "line": 119,
+          "body_sha256": "42af0dbf6578fcc7694bfda6cc9483008c5d62366ac95a11080bb95c6fa53aea"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "thumbnail_stale_snapshot_does_not_skip_requested_restore_or_gc",
+      "source_start": 2155,
+      "source_end": 2183,
+      "source_body_sha256": "d2ef56422d1e6c091f01e2705cabecb2f1a479724f6de8ffa74098fc542a0675",
+      "source_assertions": [
+        {
+          "source_line": 2170,
+          "expression": "assert_eq!(saved.thumb_blob, stale_a.thumb_blob)",
+          "sha256": "f4011ee0198f715213444c549f53f83f1bea5cf7cafc093f4899da32578ec588",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2171,
+          "expression": "assert!(\n            service\n                .blobs\n                .exists(saved.thumb_blob.as_deref().unwrap())\n                .await\n        )",
+          "sha256": "8cfa5e838e25805a8cc434e1daea811dc56e16e85613c25e51b9d777a79711ae",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2177,
+          "expression": "assert!(\n            !service\n                .blobs\n                .exists(current_b.thumb_blob.as_deref().unwrap())\n                .await\n        )",
+          "sha256": "9d7da812bf249e355edac2cc55220e4ca351fd5b619c995fcbc867c3680abb47",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_metadata_test.go",
+          "test": "TestServiceThumbnailStaleSnapshotRestoresAndGCs",
+          "line": 146,
+          "body_sha256": "af3838f052937732ea5e6c7dfc4e0d0989d6fd6e799f4d8b4043a692375af445"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "aliased_metadata_patches_preserve_independent_acknowledged_edits",
+      "source_start": 2186,
+      "source_end": 2226,
+      "source_body_sha256": "61e2e36ad2fb7b3f3afdc78414dfcd26a9362bfcca24761a3dbaf142e2778ced",
+      "source_assertions": [
+        {
+          "source_line": 2223,
+          "expression": "assert_eq!(saved.title, \"Acknowledged title\")",
+          "sha256": "745886a1015d604bf72e4ef25b15ca4edfe4237dfa4e44cdf6ab21625171bdb5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2224,
+          "expression": "assert_eq!(saved.tags, vec![\"acknowledged-tag\"])",
+          "sha256": "e464d462820920a9df3c974c03fa89222d783776e23867271676961416c593e5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2225,
+          "expression": "assert_eq!(saved.meta, json!({\"title_owner\": true, \"tag_owner\": true}))",
+          "sha256": "0a244f62842b6796a6a00506166f9c37746ae1756a3a7fe3efa01eb427e332e3",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_metadata_test.go",
+          "test": "TestServiceAliasedMetadataPatchesPreserveAcknowledgedEdits",
+          "line": 81,
+          "body_sha256": "a3987cde943790f9450c53ca1cea141667926194d237622fdfabb275d85dbfda"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "metadata_and_approval_share_canonical_publication_boundary",
+      "source_start": 2229,
+      "source_end": 2276,
+      "source_body_sha256": "dfc06e55c675097efe7c048859eafa5197d7c55b6c23ef6b731fab2d6df11c21",
+      "source_assertions": [
+        {
+          "source_line": 2263,
+          "expression": "assert!(\n                tokio::time::timeout(std::time::Duration::from_millis(100), &mut pending)\n                    .await\n                    .is_err(),\n                \"{approve:?}: mutation bypassed the canonical publication boundary\"\n            )",
+          "sha256": "6850aad7d128d71a492964e23af26a9cbda5ef311e4e32400756a6fd7d92bf43",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2273,
+          "expression": "assert_eq!(saved.title, \"Acknowledged title\")",
+          "sha256": "745886a1015d604bf72e4ef25b15ca4edfe4237dfa4e44cdf6ab21625171bdb5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2274,
+          "expression": "assert_eq!(saved.status, \"approved\")",
+          "sha256": "59ab665829ca955fc1514d4e1f9b2903264a3912f5051aa09ab438d635cb4165",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2275,
+          "expression": "assert_eq!(saved.approved_version_id, artifact.head_version_id)",
+          "sha256": "bf861d0d0aba262bbe126415984939bd1042171d4cd1743a50abd7c6fb51f29a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_metadata_test.go",
+          "test": "TestServiceMetadataAndApprovalShareCanonicalPublicationBoundary",
+          "line": 43,
+          "body_sha256": "655691088288660d42eed86edf924aa77ba68f5c15a50790102b5c66d93863f4"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "approve_notifies_follow_approved_consumers_and_signals_flow",
+      "source_start": 2548,
+      "source_end": 2640,
+      "source_body_sha256": "450df07b112d6fba78637b84ea9c361423a6a522fee07a9f416aaf132f1f33ad",
+      "source_assertions": [
+        {
+          "source_line": 2566,
+          "expression": "assert_eq!(approved.status, \"approved\")",
+          "sha256": "c54043bddbcf668afbf947c78641f83e2299877c80972126febabe298ef0b8f5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2567,
+          "expression": "assert_eq!(approved.approved_version_id, approved.head_version_id)",
+          "sha256": "bc36a169e9732db8f167af275c321b13bb997ff6b5d9130b012b06b270be1e1c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2569,
+          "expression": "assert!(evs.iter().any(|e| matches!(e,\n            Event::DesignLinkUpdated { artifact_id, reason, .. } if artifact_id == &site.id && reason == \"target_approved\")))",
+          "sha256": "39cb90fcffd8800e25153fe2bfdb6fd1459b4cfb1352ca076260b75e8cb89d27",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2571,
+          "expression": "assert!(evs.iter().any(\n            |e| matches!(e, Event::DesignLearningUpdate { kind, .. } if kind == \"status_change\")\n        ))",
+          "sha256": "3b94d38012847bb5dc44982a235321ef1516e405c7392e951f5e2ad664506d59",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2603,
+          "expression": "assert_eq!(sigs.len(), 1)",
+          "sha256": "8e8f2cbe9ac2d5e1a797144158438636804257c234b948560beec4e7731bfba2",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2604,
+          "expression": "assert_eq!(sigs[0].payload[\"agent_session_id\"], \"sess1\")",
+          "sha256": "5918d6deaaf5f659e6890902b796dd0497acd6f1f23594696300b841e48c8ead",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2605,
+          "expression": "assert!(sigs[0].payload[\"summary\"][\"lines_added\"].as_u64().unwrap() >= 1)",
+          "sha256": "c7a582c01edf069e1b70feac2652e69f7564936a1690ddd94e1005edc9b22d0b",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2623,
+          "expression": "assert_eq!(shipped.len(), 1)",
+          "sha256": "90932863a8779a93af6d0f9a6d047745e0eab3313fc962dd451f55ad4c4dcb9c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2639,
+          "expression": "assert!(bad.is_err())",
+          "sha256": "22cddc53c9f8e832b55ca7af79c5273ba26cc82c325dc10e2d4505b0d90866a9",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_metadata_test.go",
+          "test": "TestServiceApproveNotifiesAndSignalsFlow",
+          "line": 185,
+          "body_sha256": "a61a726ca379d1fd3eba55386bdfb6c30d79e9b47794a7a398b1fe2256300f64"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "big_saves_index_and_meta_updates_reuse_the_indexed_body",
+      "source_start": 2646,
+      "source_end": 2689,
+      "source_body_sha256": "d00bc8ed3b26bac446cf41a252e4cbf2aa05f03191b5975dadbfe74aa38edef0",
+      "source_assertions": [
+        {
+          "source_line": 2652,
+          "expression": "assert!(body.len() >= OFF_RUNTIME_BYTES)",
+          "sha256": "81a0a5bbcbc8f15bff08b5fba1fb388ad8838483fd38a98f6c55382f679cc452",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2658,
+          "expression": "assert_eq!(s.store().search(\"zebracorn\", &f).await.unwrap().len(), 1)",
+          "sha256": "4df5ba30610bd63fb70051270c083b725bfe981b4a2ec5ee36959fafd89c3b9f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2660,
+          "expression": "assert_eq!(\n            head,\n            body.as_bytes(),\n            \"the blob was stored under its own sha\"\n        )",
+          "sha256": "c0aacea0a0effa8f3719ed56da090c6b6499f707b09af8c7022b719876e572cb",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2679,
+          "expression": "assert_eq!(\n            s.store().search(\"quokka\", &f).await.unwrap().len(),\n            1,\n            \"title re-indexed\"\n        )",
+          "sha256": "2cfa39848cca8977083a1f31b73dfeda673746f18e33c0e54d73c92110cdb07f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2684,
+          "expression": "assert_eq!(\n            s.store().search(\"zebracorn\", &f).await.unwrap().len(),\n            1,\n            \"body reused, not re-extracted from the (missing) blob\"\n        )",
+          "sha256": "ae486a950d9faf45b50ee2c38c2170a1eb84efa61be8e246bd84c6a4bfedb4fe",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_search_test.go",
+          "test": "TestServiceBigSaveMetadataReusesIndexedBodyAfterBlobStoreRemoval",
+          "line": 42,
+          "body_sha256": "95fc687e828e34feab4ef2bd8ccbe280beef0ed6fc37e1754b98d3eb9fa824c6"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "hard_delete_gcs_its_blobs_but_keeps_shared_ones",
+      "source_start": 2847,
+      "source_end": 2898,
+      "source_body_sha256": "972a3298899ac671f6dc761337307502ae1a7e61a1bae28be17b07c20f347cbc",
+      "source_assertions": [
+        {
+          "source_line": 2882,
+          "expression": "assert!(s.blobs().exists(&secret_sha).await)",
+          "sha256": "e85ae12591ffb698e201fd5d6b1e0c469cbabec159a4b6b09f27389955aeddbd",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2885,
+          "expression": "assert!(\n            !s.blobs().exists(&secret_sha).await,\n            \"deleted bytes are gone\"\n        )",
+          "sha256": "cf27ab53db0d53844c23c296b6e6e4667218c092005b72e633287a128e2cc436",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2889,
+          "expression": "assert!(!s.blobs().exists(&thumb_sha).await, \"thumbnail is gone\")",
+          "sha256": "36a38ad8d635e8890cab637835b51cf3320de26ff1a42eb57e7b95d7990e44e9",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2890,
+          "expression": "assert!(s.blobs().exists(&shared_sha).await, \"shared blob is kept\")",
+          "sha256": "6e228beed7fcfeeda5517b1aef377f0bb24a1465c074e84feb20443a50bc95c0",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2895,
+          "expression": "assert_eq!(swept, vec![orphan.clone()])",
+          "sha256": "36fcdf6e4d3979eb1a14ef293c96bc71fc15d567303f6ca1ce90277384dc9e56",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2896,
+          "expression": "assert!(!s.blobs().exists(&orphan).await)",
+          "sha256": "19e8546ac1cb562dcb41e2b72f747e99dbd26f2bf9e63a67bd8d6c2f823e059d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2897,
+          "expression": "assert!(s.blobs().exists(&shared_sha).await)",
+          "sha256": "27f6dfcbdb44e58d9384adf01d5cb207256c6b41049fa97e5cba8da1e37ce984",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_metadata_test.go",
+          "test": "TestServiceHardDeleteGCsPrivateBytesKeepsSharedAndSweepsOrphan",
+          "line": 240,
+          "body_sha256": "985117149feb6da677b0ef7e794461bf8ce2108595cba03ba0ac15a97c864dea"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "update_meta_thumbnail_replacement_gcs_the_old_blob",
+      "source_start": 2903,
+      "source_end": 2935,
+      "source_body_sha256": "f30f2cc1d10f07ab6eb2e4c7fd1e89ed218a8db7ba3a8a09ae47a7bdbab30b58",
+      "source_assertions": [
+        {
+          "source_line": 2928,
+          "expression": "assert_ne!(updated.thumb_blob.as_deref(), Some(old_sha.as_str()))",
+          "sha256": "a95aa8cd1563cb03c54ac280f93ce08f43b13918e1e4c63b954203bc42413193",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2929,
+          "expression": "assert!(!s.blobs().exists(&old_sha).await, \"old thumbnail GC'd\")",
+          "sha256": "c94afe7b85cb3824bcbc0918e5f8781915953676d1d419884b8f4980d83b047e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2930,
+          "expression": "assert!(\n            s.blobs()\n                .exists(updated.thumb_blob.as_deref().unwrap())\n                .await\n        )",
+          "sha256": "9a51d32ee547b488d0438edf0b5d5031c8a45f9a57d8b5642ad5bcbcc41e21fc",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/service_metadata_test.go",
+          "test": "TestServiceUpdateMetaThumbnailReplacementGCsOldBlob",
+          "line": 168,
+          "body_sha256": "1d06b6605669f5c82d0b97d39bf017a0fcdca55a137630a4ca7c46045e797c4e"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "fork_story_link_search_and_opt_in_prune",
+      "source_start": 2692,
+      "source_end": 2763,
+      "source_body_sha256": "5ba230161e2f20329d1e97edbdc30af5b2badfbaf0fcd1bf258a9a8d2979293e",
+      "source_assertions": [
+        {
+          "source_line": 2710,
+          "expression": "assert!(String::from_utf8(bytes).unwrap().contains(\"Pay --> Done\"))",
+          "sha256": "788555c164f75dddc7cfd30accf73600368a4528f549dbf2bcf822c1015d91b0",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2712,
+          "expression": "assert!(out.iter().any(|l| l.rel == \"derived_from\"\n            && l.policy == \"pinned\"\n            && l.pinned_version_id.is_some()))",
+          "sha256": "504efeb29d0d7dea9516067c3ae84a7c74eb6fb467def24fe179cbb3a36d5a53",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2718,
+          "expression": "assert_eq!(hits.len(), 2)",
+          "sha256": "8127c67840a5d8d484548493d441927639888b7f7693ce19b9a678e5a42b3fbe",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2735,
+          "expression": "assert!(!dry.applied)",
+          "sha256": "cadc2f9450c77b1ab867d63cbf5938b69f9268790d5f1fd72034e67a74c86528",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2737,
+          "expression": "assert_eq!(dry.versions.len(), 2, \"{dry:?}\")",
+          "sha256": "396cd033651414fd149e07991c2538d160c0d6be355e9c83c13b8a69c9136426",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2738,
+          "expression": "assert_eq!(\n            s.store()\n                .list_versions(&src.id, None, 0, 0)\n                .await\n                .unwrap()\n                .len(),\n            4\n        )",
+          "sha256": "3b7e9043e38740711f3943d164d44c37b1c98787ca0516818977e737000bc002",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2747,
+          "expression": "assert_eq!(done.versions, dry.versions)",
+          "sha256": "4af3f52bb327fa97b74a52c1ebab1dc72bc7c19ed7f1425564a2615b32eec568",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2748,
+          "expression": "assert_eq!(\n            s.store()\n                .list_versions(&src.id, None, 0, 0)\n                .await\n                .unwrap()\n                .len(),\n            2\n        )",
+          "sha256": "06f7807554e3f07939786b0da3555be44ffeaa88f1ca9b14247ef73a6c5bba12",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2757,
+          "expression": "assert!(s\n            .store()\n            .get_version_by_seq(&src.id, 1)\n            .await\n            .unwrap()\n            .is_some())",
+          "sha256": "5380f37df5f1f7bb1837aceb33a4b92cd5848740ce6783579fb4baf96c2b813c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/retention_test.go",
+          "test": "TestServiceForkStorySearchAndOptInPrune",
+          "line": 142,
+          "body_sha256": "434d0435371d1fcd1c149713969821abcd6af21f04c72f0be3ddfc2e76c4e8c1"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/service.rs",
+      "source_test": "scheduled_prune_skips_recent_history_and_gcs_old_autosaves",
+      "source_start": 2766,
+      "source_end": 2841,
+      "source_body_sha256": "315c5fb9b2fce6c59259383f8da002a54269aaa06ceab01ae0668a7c7ddba51f",
+      "source_assertions": [
+        {
+          "source_line": 2787,
+          "expression": "assert_eq!(\n            r.artifacts_scanned, 0,\n            \"no candidates → no per-artifact queries\"\n        )",
+          "sha256": "022760cc09437ba969e4b42c999f396a5c2363e5179eb55ee548e59f281761c3",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2791,
+          "expression": "assert!(r.versions.is_empty())",
+          "sha256": "6c511cafbd99e9d7f760871f887d905cb85677bcc31d37e952e29b26e4c3edcf",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2796,
+          "expression": "assert!(!preview.applied)",
+          "sha256": "c3e8155325bbf98a51dc1e2ef6792cd55d7451d72036ce2b33dc387b7a0fae35",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2797,
+          "expression": "assert!(!preview.versions.is_empty())",
+          "sha256": "a22d73844bbe9f5954bfdcc4c7cc5ce6842724c29d294a4e1d1a699c7e2ba959",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2798,
+          "expression": "assert!(preview.reclaimable_bytes > 0 && preview.reclaimable_blobs > 0)",
+          "sha256": "8f62d4d6e3c24133c2aba29a71c5948a10613424fdebb1415e8e43f2546a099d",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2799,
+          "expression": "assert_eq!(\n            s.blobs().usage().await.0,\n            blobs_before,\n            \"a preview never deletes\"\n        )",
+          "sha256": "3fcbcf100133fe5abcf0ce0e2cb091a7662e52e3b9cc715efb55c181b3e070f6",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2805,
+          "expression": "assert_eq!(r.versions, preview.versions, \"the preview matches the pass\")",
+          "sha256": "67fa4fe33ea046120209b08a44c89c9fed82c46286fc1c3b9b4ecca385d38355",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2806,
+          "expression": "assert_eq!(r.reclaimable_blobs, preview.reclaimable_blobs)",
+          "sha256": "49966725e02b3a3069a867aaa280f6292d93c2168a27795f09268560c46b9096",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2807,
+          "expression": "assert_eq!(r.reclaimable_bytes, preview.reclaimable_bytes)",
+          "sha256": "7c1a1a54c42d44adf87d6a2a58075312c7d26f545e513f087cd71e30d52a0729",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2808,
+          "expression": "assert_eq!(r.artifacts_scanned, 1)",
+          "sha256": "c776ea5344bf9bfbcd48b9da483217dd88f327e24a7942f2282866c8ac90dcc6",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2809,
+          "expression": "assert!(r.applied)",
+          "sha256": "ce46abb18eb0116d557da15d2ae4a882e1efc639118d62057a0e532b17ed4632",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2810,
+          "expression": "assert!(!r.versions.is_empty())",
+          "sha256": "df74d91618dbf33819aeb912df0a3e4f90c3b9670f48225833d013761a7538bd",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2811,
+          "expression": "assert_eq!(\n            s.blobs().usage().await.0,\n            blobs_before - r.blobs.len() as u64\n        )",
+          "sha256": "55af915306cf7a9c23117c2cb8b6189d2ebbbf3b4f400433507fed3ee4f1a92f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2815,
+          "expression": "assert!(!r.blobs.is_empty(), \"squashed autosaves free their blobs\")",
+          "sha256": "ba99760adfba88a006f0d6ddbc40ee3c43054bb59c4f90d21fd2a64e45ce5f27",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2818,
+          "expression": "assert_eq!(s.head_content(&a).await.unwrap().1, b\"<p>4</p>\")",
+          "sha256": "4381d58539a1deff8f08313d10fa037afa7b42b32af2df011e4f9aa8dcd2d3e2",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2829,
+          "expression": "assert!(report.versions.is_empty(), \"idempotent\")",
+          "sha256": "031830ff2614562ddbb2a5622038d9828032fec9b2291b25874d1af27daf68ac",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2830,
+          "expression": "assert!(retention::last_run().is_some())",
+          "sha256": "8f67e4be01eb09591d6ebbb8fc604708b024d71be4190c9ade57b1c27ab46672",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2832,
+          "expression": "assert_eq!(st.blob_count, s.blobs().usage().await.0)",
+          "sha256": "a07f7246c6bb108e801d83813a6ac41eef944aa757533e92d34cfe93cda2151a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2833,
+          "expression": "assert!(st.version_count >= 1)",
+          "sha256": "f50e3d530d75257b7005443b4ce0dab9d1e5d50c44abc505c12967580f3eef87",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2835,
+          "expression": "assert!(!st.auto_tidy)",
+          "sha256": "8c54b2044be1705e3c32be8ab67ef119ee3a6164db4811023e70b508f191a042",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2836,
+          "expression": "assert!(!s.auto_tidy_setting().await.unwrap())",
+          "sha256": "7d95ee02c4d1898ac4565183eb95b98e05acc140492fd29853ba59dd1f48ed1f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2838,
+          "expression": "assert!(s.storage().await.unwrap().auto_tidy)",
+          "sha256": "3ccd25ae99a77ef254812536a78b53abb653ea6bb7f825ec7e7641d89a96e86c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 2840,
+          "expression": "assert!(!s.auto_tidy_setting().await.unwrap())",
+          "sha256": "7d95ee02c4d1898ac4565183eb95b98e05acc140492fd29853ba59dd1f48ed1f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/retention_test.go",
+          "test": "TestServiceScheduledPreviewManualPassAndStorage",
+          "line": 75,
+          "body_sha256": "ed55f4073750ed3a1d295c4cd64f6080f3076af2e32360aa86fefbfcaf0942eb"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/retention.rs",
+      "source_test": "squashes_autosaves_per_window_and_keeps_everything_else",
+      "source_start": 229,
+      "source_end": 242,
+      "source_body_sha256": "865d7f3753d51f4d305cdf79187639642970693fff60ef77f0ea29806dcd3251",
+      "source_assertions": [
+        {
+          "source_line": 241,
+          "expression": "assert_eq!(pruned, vec![\"a1\".to_string(), \"a2\".to_string()])",
+          "sha256": "b37352f3762dd0f3956ef848a3a8cd6c0b8aad21c4ded5b2f29ccb4733a53a13",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/retention_test.go",
+          "test": "TestRetentionSquashesWindowsKeepsOtherKinds",
+          "line": 17,
+          "body_sha256": "fdd3af5212d2809c221fa1730a5a51115510983ee38dba3d5ea542b8441ce544"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/retention.rs",
+      "source_test": "scheduler_config_follows_the_toggle_unless_env_forces_it",
+      "source_start": 245,
+      "source_end": 283,
+      "source_body_sha256": "f67094e9baa040e31a2ded3ff9c129cfa6e015b90e46227ccdd2da0b95e8716b",
+      "source_assertions": [
+        {
+          "source_line": 247,
+          "expression": "assert_eq!(\n            none,\n            SchedulerConfig {\n                forced: None,\n                window_secs: DEFAULT_WINDOW_SECS,\n                min_age_secs: DEFAULT_MIN_AGE_SECS\n            }\n        )",
+          "sha256": "c1365f4185830ec40af336bcd8438ada1507d31980cca0317dc41f3f7b6c88e0",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 256,
+          "expression": "assert!(!none.effective(false))",
+          "sha256": "22147a1f6a17f52190d67073825d2614791b04d02b82484eabf5a8e6112fa21c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 257,
+          "expression": "assert!(none.effective(true))",
+          "sha256": "18aed195a6536dd835b76b3e3a1209f3f3b83f5f31ad0308c670d257d89fcedd",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 262,
+          "expression": "assert_eq!(c.forced, Some(false), \"{off:?} forces it off\")",
+          "sha256": "5b06deca2fcf5ffa48fc6202268eeb71f8cd33eac277466ab1c26756ddc2038b",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 263,
+          "expression": "assert!(!c.effective(true), \"{off:?} beats the toggle\")",
+          "sha256": "41e047ca8794b2b6404d0c33b4b1e46052c83c5b7020b7f82de1e42d6090c555",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 269,
+          "expression": "assert!(c.effective(false), \"{on:?} forces it on\")",
+          "sha256": "d80997625af666724f096db0f3812ab209765ac1d9ec3cc31b86dae95d8331e5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 275,
+          "expression": "assert_eq!(c.forced, None, \"{unknown:?} leaves it to the toggle\")",
+          "sha256": "dfbdae89d4c4bcd62592f6b3eed697c5e1ce64a2b305f3f8f5bd3ef2db029b7e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 282,
+          "expression": "assert_eq!((c.window_secs, c.min_age_secs), (120, DEFAULT_MIN_AGE_SECS))",
+          "sha256": "fa6575817aa5379358bf42587926200636408d0528bb0e1f3bb9e91d3118d8cc",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/retention_test.go",
+          "test": "TestRetentionConfigToggleAndEnv",
+          "line": 28,
+          "body_sha256": "1f561e22ee2060b183b3f9854b5939c1f3165308b5c6d5e6bbf5516fb311af02"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/retention.rs",
+      "source_test": "due_runs_at_most_once_a_day_and_never_when_off",
+      "source_start": 286,
+      "source_end": 292,
+      "source_body_sha256": "a6af79e80f5f0308d331c02a9ae1e5fcdb3cce3eb833cfd5a32c950e1c82c3a5",
+      "source_assertions": [
+        {
+          "source_line": 288,
+          "expression": "assert!(!due(false, None, now), \"off never runs\")",
+          "sha256": "56c988b973aa798699d3f97a4b69e041dbada6bce28152bcdb623e7347de6eb6",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 289,
+          "expression": "assert!(due(true, None, now), \"on + never ran → due\")",
+          "sha256": "982bd7b456fda64bf494a2982dd3aba0c1727bcaf01d16e4c14a37a2af49411b",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 290,
+          "expression": "assert!(!due(true, Some(now - Duration::hours(3)), now))",
+          "sha256": "3850155591c1434e5162cb31730a1049015d43facd137593e29f16a4657a9c81",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 291,
+          "expression": "assert!(due(true, Some(now - Duration::hours(25)), now))",
+          "sha256": "00a05bf6ba5a2762eb00d9030930f619717fa4bb7631a1bbe27de716e7234ef2",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/retention_test.go",
+          "test": "TestRetentionDueAtMostDailyAndNeverOff",
+          "line": 65,
+          "body_sha256": "2e78ec1f34bcfde7390e4665367cad5b10b515297781371165325fab4ed057e2"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/retention.rs",
+      "source_test": "protected_and_head_are_never_candidates",
+      "source_start": 295,
+      "source_end": 305,
+      "source_body_sha256": "4fb7e33d712848933a58ab9f708182e4d2b1cdef08c61f2eabbe767f6aa4d894",
+      "source_assertions": [
+        {
+          "source_line": 302,
+          "expression": "assert_eq!(plan(&versions, &protected, 600), vec![\"a2\".to_string()])",
+          "sha256": "5ae8196eeb7e1786e54b7e50dd82dafccda2335533b2123c4063122900c54ff5",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 304,
+          "expression": "assert!(plan(&versions[..1], &HashSet::new(), 600).is_empty())",
+          "sha256": "9a3b70e9a4f37b79063037a92f18378c28c4e28d73966d37e4265f6131faea6e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/retention_test.go",
+          "test": "TestRetentionProtectedHeadAndUnorderedSequence",
+          "line": 21,
+          "body_sha256": "b0d8c453bd3c0a17c3dd39bea74c9b1bc6a7c582e1c73a87e62adcb19e1b9d2a"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format/scene3d.rs",
+      "source_test": "validates_the_spec_example_and_the_empty_scene",
+      "source_start": 1118,
+      "source_end": 1124,
+      "source_body_sha256": "dee52db110473ff981e316f6d77813efaeb670685910367b658ab85a3e763615",
+      "source_assertions": [
+        {
+          "source_line": 1120,
+          "expression": "assert_eq!(s.objects.len(), 3)",
+          "sha256": "1f329fb1807f2af0754194b7da375e857c0ace04ad8f7da674bcf7288a07d935",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1121,
+          "expression": "assert_eq!(s.objects[1].kind, ObjectKind::Box)",
+          "sha256": "bbf75ccd0ac081bb7dcad1b717dcd162f1d399c095738c5db1b79184f7878a7f",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1123,
+          "expression": "assert!(validate(&empty).is_ok())",
+          "sha256": "ee80a3b3548b0a5ba2d7c658fe3637a4759d2264e1b6c56e3b241af4df46b9e9",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/scene3d_test.go",
+          "test": "TestScene3DValidatesSpecAndEmpty",
+          "line": 35,
+          "body_sha256": "083800e55137d178c671657dd92ad9b22fd93876e8b6e6a056831adb2f56e43b"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format/scene3d.rs",
+      "source_test": "rejects_unknown_types_bad_numbers_and_unsafe_ids",
+      "source_start": 1127,
+      "source_end": 1175,
+      "source_body_sha256": "b21f8630f5025f4a3bdc9c63f1d3de2592a87c2e9871e15397e3021cff2ee1a6",
+      "source_assertions": [
+        {
+          "source_line": 1130,
+          "expression": "assert!(validate(&d).is_err(), \"unknown object type\")",
+          "sha256": "6bc5fe547f2e923db7c3cb8ef42098f9edb99c916dcc8067b9f1e3b57c7d2d2a",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1134,
+          "expression": "assert!(validate(&d).is_err(), \"non-numeric coordinate\")",
+          "sha256": "3a71e9065866d78102a0d694778ac39e2b534762627a525a2841c286a30f980c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1138,
+          "expression": "assert!(validate(&d).is_err(), \"out-of-range coordinate\")",
+          "sha256": "1f062af99de495e8bb0423f1c3afd61109a6ecbf6b00c938b3bb7e123318ee97",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1142,
+          "expression": "assert!(validate(&d).is_err(), \"roughness > 1\")",
+          "sha256": "708cdd23b7ba20762eba8138f4c73417154da505dbf3c8dcbc38c037f16c37af",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1146,
+          "expression": "assert!(validate(&d).is_err(), \"traversing attachment id\")",
+          "sha256": "d5eaa49a45397457b8073d13b1214f13b46331d84dad5686fadf178fb8e3b062",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1150,
+          "expression": "assert!(validate(&d).is_err(), \"gltf without attachment_id\")",
+          "sha256": "85d9bf1a59c0762bd18fcd6bd89e2625fc401940d489d7aea1782bc8c272f490",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1154,
+          "expression": "assert!(validate(&d).is_err(), \"attachment_id on a box\")",
+          "sha256": "7360152d61c887bd0c56fee3465a28aacb133a4b384057caa1a6a29d9e4cb283",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1158,
+          "expression": "assert!(validate(&d).is_err(), \"duplicate id\")",
+          "sha256": "4af29966b88942fd30cfc8c3804649df04c580a166c0a3d4e925428c00631381",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1162,
+          "expression": "assert!(validate(&d).is_err(), \"group references unknown id\")",
+          "sha256": "fa046fdacbbe1468a68f3da71f5ff713bf4902b6f47e03e7ba377a278df09469",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1166,
+          "expression": "assert!(validate(&d).is_err(), \"non-hex colour\")",
+          "sha256": "1b5a953662b4fbc39b954cbe874ea4ffc1896e274df40edb00a4dfd4f6f81d56",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1170,
+          "expression": "assert!(validate(&d).is_err(), \"wrong doc type\")",
+          "sha256": "16b47ee0507bcdf972a4d1427d6be2d973ccc5d182651e1c15caa70ade0601c0",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1174,
+          "expression": "assert!(validate(&d).is_err(), \"fov out of range\")",
+          "sha256": "1d695791d367f8ab9db9c01bb9cd8d410d9e1de7eba31e26637bb037bb5d8089",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/scene3d_test.go",
+          "test": "TestScene3DRejectsUnknownTypesBadNumbersUnsafeIDs",
+          "line": 44,
+          "body_sha256": "66b10e00559785c874c449ea189cb09ed1146e8fcd7fd3aba8c831d5a3466287"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format/scene3d.rs",
+      "source_test": "rejects_oversized_documents",
+      "source_start": 1178,
+      "source_end": 1187,
+      "source_body_sha256": "0e650271a1e827196da6bc9c58c2450ba99dec1da989b4a2f4b0eb350f192726",
+      "source_assertions": [
+        {
+          "source_line": 1186,
+          "expression": "assert!(err.to_string().contains(\"too many objects\"), \"{err}\")",
+          "sha256": "197a1154f19cf82874a67949d99771b897d0b2bdac2661ce0e5f2ae4a872e14e",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/scene3d_test.go",
+          "test": "TestScene3DRejectsOversizedDocuments",
+          "line": 54,
+          "body_sha256": "2fda02d40aa8869e00c6c29a6c9c4dad4e3477907aa3201edbd639186d9981e4"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format/scene3d.rs",
+      "source_test": "v2_documents_validate_and_v1_stays_readable",
+      "source_start": 1273,
+      "source_end": 1295,
+      "source_body_sha256": "3af8609c83299dbf28ecd94e5f312b0f3b2afc7491bc6637da75068d1574f0f7",
+      "source_assertions": [
+        {
+          "source_line": 1275,
+          "expression": "assert_eq!(s.version, DOC_VERSION_V2)",
+          "sha256": "b1156ad6caa130b52d4f882d075401b1b49bc052dcc16839795cade54323eddd",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1276,
+          "expression": "assert_eq!(s.cameras[0].id, \"hero\")",
+          "sha256": "8b84e05a9e8bb1cbc457988d31f733149cb1c880fd1f4a8733f81b1d54642475",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1277,
+          "expression": "assert_eq!(s.states[1].easing, Some(Easing::EaseInOut))",
+          "sha256": "cba80baf276baa8873c7f54be48def2d4568c36ec0c1f38deda4b989dcc62a63",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1278,
+          "expression": "assert_eq!(\n            s.objects[0].material.as_ref().unwrap().preset,\n            Some(MaterialPreset::GlossyPlastic)\n        )",
+          "sha256": "e3f3a6b67fb0a4aa48ed8540126653e7684dc5ce83145cc956327f1240bf6037",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1282,
+          "expression": "assert_eq!(\n            s.environment.as_ref().unwrap().preset,\n            EnvPreset::StudioSoft\n        )",
+          "sha256": "70b82b7fd921bac21b0c364cabdfacc20f4b6a4e20fc8a013f650fc941801c08",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1287,
+          "expression": "assert!(validate(&sample()).is_ok())",
+          "sha256": "fe96b719fbd59859df8f06428e69a8438ec827926834d1f191c4be8e46254625",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1291,
+          "expression": "assert!(validate(&d).is_ok())",
+          "sha256": "9a24951bc67f5bc3f6774cf7a9e69031dab68d231fe64b74ddf1f7634e438453",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 1294,
+          "expression": "assert!(err.to_string().contains(\"version\"), \"{err}\")",
+          "sha256": "03b8216710afb00dda81dfe001ec3b14963e1b9fe8355f96afb49624ce8e0125",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/scene3d_test.go",
+          "test": "TestScene3DV2AndV1Compatibility",
+          "line": 67,
+          "body_sha256": "79c55d38d3b4ec4c84aa160beb0783f0c716281a91d603ce8233b5c5b00d0b39"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-design/src/format/scene3d.rs",
+      "source_test": "v2_rejects_bad_tokens_uris_states_and_ranges",
+      "source_start": 1305,
+      "source_end": 1375,
+      "source_body_sha256": "c9e2e0253902b089ce5c580807bcecb51e90016c77a90996fb4a7c6e731f7502",
+      "source_assertions": [],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/scene3d_test.go",
+          "test": "TestScene3DV2RejectsBadTokensURIsStatesRanges",
+          "line": 85,
+          "body_sha256": "9eb37ac5ba901f728fc0a7f252ea1edbed799f1c15b5465ae8438d2d6824d0a4"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    },
+    {
+      "source_file": "crates/otto-server/src/design_hall.rs",
+      "source_test": "scene3d_content_is_schema_validated",
+      "source_start": 51,
+      "source_end": 61,
+      "source_body_sha256": "d99a9c12fd14aaa7ae991c2d86292937de437b0a873d6c52f7fe9ea5ffa293db",
+      "source_assertions": [
+        {
+          "source_line": 52,
+          "expression": "assert!(validate_content(\n            \"scene3d\",\n            br#\"{\"type\":\"otto-scene3d\",\"version\":1,\"objects\":[]}\"#\n        )\n        .is_ok())",
+          "sha256": "bd552ed68b374c8f0d183b96d7c991d419bb23e6ce54c21cb1fa07a514e6084c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 57,
+          "expression": "assert!(validate_content(\"scene3d\", br#\"{\"type\":\"nope\",\"version\":1}\"#).is_err())",
+          "sha256": "65b3b33d6ee0c0bcb1c71e718b3d325d3c3f336b0907ea0c6966019b751f821c",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 58,
+          "expression": "assert!(validate_content(\"scene3d\", b\"not json\").is_err())",
+          "sha256": "d4fcd8e33f35bc852aa7592c55241528c18def460f7d7637087142847f00e0b8",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        },
+        {
+          "source_line": 60,
+          "expression": "assert!(validate_content(\"html\", b\"<p>x</p>\").is_ok())",
+          "sha256": "d861c6cc3b56cca7340eb9b0ca5e8cfc04e7c42d792715d7e07139883b1a5d52",
+          "status": "inventory_retained_case_linked_pending_independent_expression_review"
+        }
+      ],
+      "go_case_links": [
+        {
+          "file": "internal/designhall/scene3d_test.go",
+          "test": "TestScene3DHostValidatorAndValueBeforeTypedSemantics",
+          "line": 103,
+          "body_sha256": "a02910ccebaa80d6440c21130204a727500c2572ba91eb0722f6a56893f19dfc"
+        }
+      ],
+      "status": "author_case_linked_private_race_observed_not_independent_expression_certification"
+    }
+  ]
+}

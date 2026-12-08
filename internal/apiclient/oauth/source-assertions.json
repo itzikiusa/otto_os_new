@@ -1,0 +1,182 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_file": "/Users/otto-dev/claude_ade/crates/otto-server/src/routes/api_oauth.rs",
+  "source_sha256": "87380c2c61a30fb343410cdc623c61d4ef7f5ff126b516b108bea869fbaa77b5",
+  "scope": "Five original browser-flow cases/twelve macros, plus two directly related original host-binding/error cases/eleven macros. Additional lifecycle/HTTP/private integration regressions are separate; no whole API Client certification.",
+  "cases": [
+    {
+      "source_case": "s256_matches_rfc7636_vector",
+      "source_line": 430,
+      "assertions": [
+        {
+          "source_line": 431,
+          "expression": "assert_eq!(\n            challenge(\"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\"),\n            \"E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\"\n        )"
+        }
+      ],
+      "go_file": "internal/apiclient/oauth/source_test.go",
+      "go_test": "TestSourceS256MatchesRFC7636Vector",
+      "go_line": 13
+    },
+    {
+      "source_case": "verifier_has_required_entropy_and_url_safe_encoding",
+      "source_line": 437,
+      "assertions": [
+        {
+          "source_line": 439,
+          "expression": "assert_eq!(a.len(), 43)"
+        },
+        {
+          "source_line": 440,
+          "expression": "assert!(a\n            .chars()\n            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_'))"
+        },
+        {
+          "source_line": 443,
+          "expression": "assert_ne!(a, random_token())"
+        }
+      ],
+      "go_file": "internal/apiclient/oauth/source_test.go",
+      "go_test": "TestSourceVerifierEntropyAndURLSafeEncoding",
+      "go_line": 18
+    },
+    {
+      "source_case": "callback_state_is_single_use_and_expires",
+      "source_line": 468,
+      "assertions": [
+        {
+          "source_line": 471,
+          "expression": "assert!(claim(&mut map, \"s\").is_some())"
+        },
+        {
+          "source_line": 472,
+          "expression": "assert!(claim(&mut map, \"s\").is_none())"
+        },
+        {
+          "source_line": 476,
+          "expression": "assert!(claim(&mut map, \"old\").is_none())"
+        }
+      ],
+      "go_file": "internal/apiclient/oauth/source_test.go",
+      "go_test": "TestSourceCallbackStateSingleUseAndExpiry",
+      "go_line": 36
+    },
+    {
+      "source_case": "changed_authorization_is_not_overwritten",
+      "source_line": 479,
+      "assertions": [
+        {
+          "source_line": 480,
+          "expression": "assert!(unchanged_auth(&json!({\"client_id\":\"new\"}), &json!({\"client_id\":\"old\"})).is_err())"
+        },
+        {
+          "source_line": 481,
+          "expression": "assert!(unchanged_auth(&json!({\"client_id\":\"same\"}), &json!({\"client_id\":\"same\"})).is_ok())"
+        }
+      ],
+      "go_file": "internal/apiclient/oauth/../oauth_credentials_test.go",
+      "go_test": "TestSourceChangedAuthorizationIsNotOverwritten",
+      "go_line": 180
+    },
+    {
+      "source_case": "actor_is_reloaded_so_disabled_or_demoted_root_cannot_retain_privileges",
+      "source_line": 485,
+      "assertions": [
+        {
+          "source_line": 495,
+          "expression": "assert!(fresh_actor(&pool, &\"u\".into()).await.unwrap().is_root)"
+        },
+        {
+          "source_line": 500,
+          "expression": "assert!(!fresh_actor(&pool, &\"u\".into()).await.unwrap().is_root)"
+        },
+        {
+          "source_line": 505,
+          "expression": "assert!(fresh_actor(&pool, &\"u\".into()).await.is_err())"
+        }
+      ],
+      "go_file": "internal/apiclient/oauth/source_test.go",
+      "go_test": "TestSourceFreshActorReloadsDemotionAndDisabled",
+      "go_line": 47
+    }
+  ],
+  "related_cases": [
+    {
+      "source_file": "/Users/otto-dev/claude_ade/crates/otto-apiclient/src/engine/tests.rs",
+      "source_sha256": "b402daed03b45abe11d3b4a5c28d1eb351e203e521419520eadb80604516d67c",
+      "source_case": "oauth_secrets_bind_to_the_saved_token_endpoint",
+      "source_line": 428,
+      "assertions": [
+        {
+          "source_line": 429,
+          "expression": "assert!(oauth_token_url_bound(\n        \"https://auth.test/oauth/token\",\n        \"https://auth.test/oauth/token\"\n    ))"
+        },
+        {
+          "source_line": 433,
+          "expression": "assert!(oauth_token_url_bound(\n        \"https://auth.test/oauth/token\",\n        \"https://AUTH.test/v2/token\"\n    ))"
+        },
+        {
+          "source_line": 437,
+          "expression": "assert!(!oauth_token_url_bound(\n        \"https://auth.test/oauth/token\",\n        \"https://attacker.example/token\"\n    ))"
+        },
+        {
+          "source_line": 441,
+          "expression": "assert!(!oauth_token_url_bound(\"\", \"https://attacker.example/token\"))"
+        },
+        {
+          "source_line": 442,
+          "expression": "assert!(oauth_token_url_bound(\"{{AUTH}}/token\", \"{{AUTH}}/token\"))"
+        }
+      ],
+      "go_file": "internal/apiclient/oauth/flow_test.go",
+      "go_test": "TestSourceTokenEndpointBindingUsesWHATWGHostIdentity",
+      "go_line": 395
+    },
+    {
+      "source_file": "/Users/otto-dev/claude_ade/crates/otto-server/tests/unit/api_client.rs",
+      "source_sha256": "cc3a47707d11c978005f07baf704179c27ed9041dd7b83508cf95bd36a494c4f",
+      "source_case": "oauth_errors_prefer_the_endpoint_message_and_bound_the_excerpt",
+      "source_line": 647,
+      "assertions": [
+        {
+          "source_line": 649,
+          "expression": "assert_eq!(oauth_error_message(401, &described, \"\"), \"bad secret\")"
+        },
+        {
+          "source_line": 651,
+          "expression": "assert_eq!(oauth_error_message(400, &bare, \"\"), \"invalid_grant\")"
+        },
+        {
+          "source_line": 654,
+          "expression": "assert!(msg.starts_with(\"token endpoint returned 502: <html>\"))"
+        },
+        {
+          "source_line": 655,
+          "expression": "assert!(msg.ends_with('\u2026'))"
+        },
+        {
+          "source_line": 656,
+          "expression": "assert!(msg.len() < 400, \"excerpt must stay short: {}\", msg.len())"
+        },
+        {
+          "source_line": 658,
+          "expression": "assert!(msg.contains(\"without an access_token\"))"
+        }
+      ],
+      "go_file": "internal/apiclient/oauth/token_test.go",
+      "go_test": "TestSourceOAuthErrorsPreferEndpointMessageAndBoundExcerpt",
+      "go_line": 14
+    }
+  ],
+  "production_checkpoint": {
+    "internal/apiclient/oauth_credentials.go": "97487bd96ee5939d582924466af35908659a346bc44fc587c8b1f8bcbceaf67f",
+    "internal/apiclient/secure_requests.go": "b876ecedc84beafa62bf857854ba1e6558a6d5a1163c6c9870d614fd695012f8",
+    "internal/apiclient/environments.go": "447807a5e2a3d38ec25c7d402748c4c8dd34cf300e7bc46cc8394383d0c5cbb0",
+    "internal/apiclient/oauth/service.go": "30f1df7d09fa8126458c2f07f029f8db95c208da2843e8f8bdd9597c4a3a9e36",
+    "internal/apiclient/oauth/browser.go": "a17b6a026bed6068bc69c48cb12369b595ed8433c38d8efed0f67fb0d42bb4fe",
+    "internal/apiclient/oauth/token.go": "464d77d880faf96e4d0eb2d4ecc3b36ba23ff85597de947f5eb8fee63b911dad",
+    "internal/apiclienthttp/oauth.go": "5e1944b77c7dca6bf72a5c88170154763aad6543056d74d8db55e6e79026e138",
+    "internal/apiclienthttp/overview.go": "6b3517bc849999749d5da300d810e282e8eb2feb482d2e4d901a51bcd037e08b"
+  },
+  "daemon_helper_checkpoint": {
+    "internal/daemon/apiclient_oauth.go": "53ff200c11b115233cd21a0ebad0600908b73bfafa34f316481aa28e547c9339"
+  }
+}

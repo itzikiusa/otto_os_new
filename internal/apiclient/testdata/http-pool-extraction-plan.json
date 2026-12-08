@@ -1,0 +1,943 @@
+{
+  "schema_version": 1,
+  "status": "plan only; no sourcehttp implementation or test move yet",
+  "baseline_source": {
+    "path": "internal/apiclient/http_pool.go",
+    "sha256": "0c8fb9753b5b353c5e3568e7cff0a32bd00c46b350885bbdfcfd64bc8cde5da7"
+  },
+  "baseline_report": {
+    "path": "reports/local/apiclient-root-selected-race.jsonl",
+    "sha256": "a54921c0b674f82da1cbce50762ec63c232a945af5aacb01f175b6b1687183ed",
+    "case_passes": 166,
+    "failures": 0,
+    "skips": 0
+  },
+  "files": [
+    {
+      "from": "internal/apiclient/http_pool_test.go",
+      "proposed_to": "internal/sourcehttp/http_pool_test.go",
+      "sha256": "fc0b3e55ef48463c1063ac61fe77f5d36cea4387db22b4bda69d2d0c86f2c77b",
+      "declared_tests": [
+        "TestSourceHTTPPoolPrivatePolicy",
+        "TestSourceHTTPPoolUnknownDeliveryObservationNeverRetries"
+      ],
+      "literal_t_failure_call_count": 3
+    },
+    {
+      "from": "internal/apiclient/http_pool_h2_test.go",
+      "proposed_to": "internal/sourcehttp/http_pool_h2_test.go",
+      "sha256": "8f7bdfc0030e0b43ed1d8406311c42504d6df2423500500a398c78e557b27dce",
+      "declared_tests": [
+        "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream"
+      ],
+      "literal_t_failure_call_count": 12
+    },
+    {
+      "from": "internal/apiclient/http_pool_lifecycle_test.go",
+      "proposed_to": "internal/sourcehttp/http_pool_lifecycle_test.go",
+      "sha256": "cc09842c1e2f037758c44387f724da7417fcd841aa106cf4a18382e43021de28",
+      "declared_tests": [
+        "TestSourceHTTPPoolRetainsMoreThan100IdleConnections",
+        "TestSourceHTTPPoolIdleExpiryPreservesActiveResponseThenCloses",
+        "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly",
+        "TestSourceHTTPPoolDoesNotReplayH1AcrossALPNTransition"
+      ],
+      "literal_t_failure_call_count": 19
+    },
+    {
+      "from": "internal/apiclient/http_leaf_test.go",
+      "proposed_to": "internal/sourcehttp/http_leaf_test.go",
+      "sha256": "718dbf9701ae24cb60ac97711c9068cfea1c55a20f8625a8c78f75eee165cac3",
+      "declared_tests": [
+        "TestCandidateHTTP2LeafPublicClientConnRegistration",
+        "TestCandidateHTTP2LeafGOAWAYCarriesUnprocessedProof",
+        "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode",
+        "TestCandidateHTTP2PoolNACKAndConcurrentStream",
+        "TestCandidateHTTP2PoolRetryBudgetAndDenials",
+        "TestCandidateHTTP2PoolCancellationBeforeRetryDial",
+        "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode",
+        "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites",
+        "TestCandidateHTTP2FactoryPreservesHTTP1ALPNTransition",
+        "TestCandidateHTTP2PoolCloseIdleJoinsActiveCleanup",
+        "TestCandidateHTTP2PoolGOAWAYPreservesIncludedActiveStream",
+        "TestCandidateHTTP2PoolUncloneableBodyNeverRetriesProof"
+      ],
+      "literal_t_failure_call_count": 35
+    },
+    {
+      "from": "internal/apiclient/http_retry_policy_test.go",
+      "proposed_to": "internal/sourcehttp/http_retry_policy_test.go",
+      "sha256": "bbfc6070f6f4ae268c785eba7e627127ad6bd43c5f0f140a276b912b947ed1da",
+      "declared_tests": [
+        "TestRejectedTraceGateLosesNotDeliveredNegativeControl",
+        "TestHTTPRetryGateKeepsRedirectHopsPoolingAndCallerTrace"
+      ],
+      "literal_t_failure_call_count": 8
+    },
+    {
+      "from": "internal/apiclient/http_retry_prototype_test.go",
+      "proposed_to": "internal/sourcehttp/http_retry_prototype_test.go",
+      "sha256": "210eb4662d46a0ebc3b70950a1ccb23cbab98f1791889d5915abe2fe94c62ccc",
+      "declared_tests": [],
+      "literal_t_failure_call_count": 0
+    },
+    {
+      "from": "internal/apiclient/http_clientconn_test.go",
+      "proposed_to": "internal/sourcehttp/http_clientconn_test.go",
+      "sha256": "a73114476d141b578568dee7ed8e88ad758089a2d7c767fc121aec2ddd5c33b4",
+      "declared_tests": [
+        "TestPublicClientConnSingleH1AttemptWireObservations"
+      ],
+      "literal_t_failure_call_count": 8
+    }
+  ],
+  "runtime_test_mapping": [
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionMatcherContextAndErrorIdentity",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-word",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-digit",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-space",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/verbose",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/intersection",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/intersection-negative",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/difference",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/symmetric-difference",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-property",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-boundary",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/lazy-capture",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/reject-lookahead",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/reject-lookbehind",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/reject-backref",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/reject-unclosed",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPCookieJarRetainedByCachedAndExecutingClients/cached",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPAdmissionBeforeDecodeAndReadRoles",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPCookieJarRetainedByCachedAndExecutingClients/executing",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPCookieJarRetainedByCachedAndExecutingClients",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPSavedSecretDefaultsProjectionAndCrossWorkspace",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPCancelledExecutionReleasesCookieJarLease",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/plain/zero",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/plain/partial",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/plain/delivered",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/tls/zero",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/tls/partial",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/tls/delivered",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafPublicClientConnRegistration",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYCarriesUnprocessedProof",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-first",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-internal",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-first-internal",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-included",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/delivered-eof",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-repeated",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-repeated-error",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolNACKAndConcurrentStream/refused",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolNACKAndConcurrentStream/goaway",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolNACKAndConcurrentStream/cancel",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolNACKAndConcurrentStream",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/refused-always",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/goaway-always",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/goaway-internal",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/goaway-included",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/goaway-repeated-error",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/delivered-eof",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPExecuteAndHistoryUseRealEngine",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolCancellationBeforeRetryDial",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/1",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/2",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/3",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/4",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/5",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/6",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/7",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/8",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/9",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/10",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/11",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/12",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/13",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites/zero/plain",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites/zero/tls",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites/partial/plain",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites/partial/tls",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ALPNTransition",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolCloseIdleJoinsActiveCleanup",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolGOAWAYPreservesIncludedActiveStream",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCandidateHTTP2PoolUncloneableBodyNeverRetriesProof",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream/refused",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream/goaway",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream/cancel",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolRetainsMoreThan100IdleConnections",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPBodyRejectionsAndRealEnvironmentSecrets",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolIdleExpiryPreservesActiveResponseThenCloses",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly/finish",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly/cancel",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolDoesNotReplayH1AcrossALPNTransition",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolPrivatePolicy/zero/plain",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolPrivatePolicy/zero/tls",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolPrivatePolicy/partial/plain",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolPrivatePolicy/partial/tls",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolPrivatePolicy",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceHTTPPoolUnknownDeliveryObservationNeverRetries",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestRejectedTraceGateLosesNotDeliveredNegativeControl/plain",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestRejectedTraceGateLosesNotDeliveredNegativeControl/tls",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestRejectedTraceGateLosesNotDeliveredNegativeControl",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPRetryGateKeepsRedirectHopsPoolingAndCallerTrace",
+      "proposed_package": "otto/internal/sourcehttp"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPHistoryMetadataAndAgentStampPreserveExtras",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/plain/empty/POST",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPPreservesNonNullFreeformJSONAndEmptyPatchNames",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/plain/empty/GET",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPStorageGaugeCacheAndConfiguredPrune",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/plain/body/POST",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPHistorySourceHeadersPreserveSessionPrecedence",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/plain/body/GET",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPActualChangedAndHistoryEventsFollowSuccessfulWrites",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/tls/empty/POST",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPHistoryInsertFailureDoesNotPublishSuccessEvent",
+      "proposed_package": "otto/internal/apiclienthttp"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/tls/empty/GET",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/tls/body/POST",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/tls/body/GET",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPRealPrivateOptInRepeatedHeadersAndStatus",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPFormsCookiesIsolationRedirectAndCancellation",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPGraphQLAndMultipartValidation",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPRawBodyDownloadOwnershipAndCap",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPGuardedExplicitTLSOverrideAndCookieRedaction",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPStoredSecretHostBindingAndAgentCannotConfirm",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPEnvironmentSecretBindingUsesOriginalVariables",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPHistoryStripsMultipartAndUTF8Caps",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPSourceTimeoutZeroMeansDefaultAndLongTimeoutIsRetained",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPActualTraceAndMultipartContentType",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHTTPHistoryHeaderAttributionIsSeparateFromAgentAuthority",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestExecutorRequiresActualHostDependencies",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/simple_get",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/query",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/json_bearer",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/data_implies_post",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/urlencode",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/basic",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/get_data",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/ansi_c",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/attached",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/ignored_value_flags",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/multipart",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/json_flag",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/convenience",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/cookie_file",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/basic_header",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestVariablesSourceSemantics",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestJSONPathSourceSubset",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAssertionsSourceOperatorsAndDescriptions",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestWireDefaultsAndOptionality",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestOpenAPIActualExport",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceMalformedPercentAndRegexUnicode",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestWireSourceCaseAndDuplicateKnownFields",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestDomainWireDatesUseChronoUTCSerialization",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestJSONValueCoercionKeepsSourceNumbersAndHTML",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestJSONCoercionDoesNotMutateInput",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestOpenAPIExampleRetainsSourceNumberKinds",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestRepositoryCollectionsWorkspaceCyclesAndCascade",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestRepositoryRequestPatchAndScalarProjection",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAuthSecretsSourceOwnershipAndRedaction",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSourceShortSecretsAndEnvironmentLifecycle",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSavedRequestSecretBlobNeverInSQLiteAndNullKeeps",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCredentialReadFailuresAndSQLFailurePreserveBlob",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestAutomationAndHistoryWorkspaceOwnership",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestHistoryLiteralSearchAndStableOrder",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestCollectionValidationPrecedesCredentialWrites",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestSecureRequestProvenanceMergesInsideGuard",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestDurableRunHeaderStepDeltaAndLegacy",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestScriptAcceptanceCorpusIntegrity",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestStorageAndOptInPruneStayWorkspaceScoped",
+      "proposed_package": "otto/internal/apiclient"
+    },
+    {
+      "from_package": "otto/internal/apiclient",
+      "test": "TestRetentionSettingsRespectSourceIntegerKindsAndBounds",
+      "proposed_package": "otto/internal/apiclient"
+    }
+  ],
+  "assertion_preservation": "literal counts are a preliminary inventory, not a semantic proof; coordinator-reviewed Go AST call/condition comparison and exact runtime tuple mapping required after move",
+  "allowed_algorithm_diff": [
+    "package/type rename sourceHTTPPool to Pool",
+    "constructor accepts a copied validated IdleTimeout",
+    "exported readonly selected HTTP2 constant/owned ConnectionFactory helper",
+    "optional validated guard pool-builder delegates to identical private constructor"
+  ],
+  "forbidden": [
+    "duplicate algorithm",
+    "mutable public connection/factory/timer fields",
+    "public test-inspector/setter",
+    "global http.Client timeout",
+    "configurable retry classifier or broadened replay policy",
+    "removing or weakening assertions",
+    "rejected prototype in production",
+    "new MCP/netguard edits by this owner"
+  ]
+}

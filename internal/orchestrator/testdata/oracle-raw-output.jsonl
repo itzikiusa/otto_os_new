@@ -1,0 +1,40 @@
+{"id":"orchestrator-raw-0000","schema":"Action","result":{"category":"data","error":"action: invalid type: boolean `false`, expected variant identifier at line 1 column 15","path":"action","line":1,"column":15}}
+{"id":"orchestrator-raw-0001","schema":"ActionPlain","result":{"category":"data","error":"invalid type: boolean `false`, expected variant identifier at line 1 column 15","path":"","line":1,"column":15}}
+{"id":"orchestrator-raw-0002","schema":"Action","result":{"category":"syntax","error":"late[0]: expected value at line 1 column 10","path":"late[0]","line":1,"column":10}}
+{"id":"orchestrator-raw-0003","schema":"ActionPlain","result":{"category":"syntax","error":"expected value at line 1 column 10","path":"","line":1,"column":10}}
+{"id":"orchestrator-raw-0004","schema":"Action","result":{"category":"data","error":"action: unknown variant `bogus`, expected one of `spawn_sessions`, `broadcast`, `open_connection`, `run_command` at line 1 column 17","path":"action","line":1,"column":17}}
+{"id":"orchestrator-raw-0005","schema":"ActionPlain","result":{"category":"data","error":"unknown variant `bogus`, expected one of `spawn_sessions`, `broadcast`, `open_connection`, `run_command` at line 1 column 17","path":"","line":1,"column":17}}
+{"id":"orchestrator-raw-0006","schema":"Action","result":{"category":"syntax","error":"late[0]: expected value at line 1 column 43","path":"late[0]","line":1,"column":43}}
+{"id":"orchestrator-raw-0007","schema":"ActionPlain","result":{"category":"syntax","error":"expected value at line 1 column 43","path":"","line":1,"column":43}}
+{"id":"orchestrator-raw-0008","schema":"Action","result":{"category":"data","error":"[0]: invalid type: boolean `false`, expected variant identifier at line 1 column 6","path":"[0]","line":1,"column":6}}
+{"id":"orchestrator-raw-0009","schema":"ActionPlain","result":{"category":"data","error":"invalid type: boolean `false`, expected variant identifier at line 1 column 6","path":"","line":1,"column":6}}
+{"id":"orchestrator-raw-0010","schema":"Action","result":{"category":"data","error":"[0]: unknown variant `bogus`, expected one of `spawn_sessions`, `broadcast`, `open_connection`, `run_command` at line 1 column 8","path":"[0]","line":1,"column":8}}
+{"id":"orchestrator-raw-0011","schema":"ActionPlain","result":{"category":"data","error":"unknown variant `bogus`, expected one of `spawn_sessions`, `broadcast`, `open_connection`, `run_command` at line 1 column 8","path":"","line":1,"column":8}}
+{"id":"orchestrator-raw-0012","schema":"Action","result":{"category":"syntax","error":"[1][0]: expected value at line 1 column 15","path":"[1][0]","line":1,"column":15}}
+{"id":"orchestrator-raw-0013","schema":"ActionPlain","result":{"category":"syntax","error":"expected value at line 1 column 15","path":"","line":1,"column":15}}
+{"id":"orchestrator-raw-0014","schema":"Action","result":{"category":"data","error":"action: invalid type: boolean `false`, expected variant identifier at line 2 column 16","path":"action","line":2,"column":16}}
+{"id":"orchestrator-raw-0015","schema":"ActionPlain","result":{"category":"data","error":"invalid type: boolean `false`, expected variant identifier at line 2 column 16","path":"","line":2,"column":16}}
+{"id":"orchestrator-raw-0016","schema":"Action","result":{"category":"syntax","error":"trailing characters at line 1 column 35","path":"","line":1,"column":35}}
+{"id":"orchestrator-raw-0017","schema":"ActionPlain","result":{"category":"syntax","error":"trailing characters at line 1 column 35","path":"","line":1,"column":35}}
+{"id":"orchestrator-raw-0018","schema":"ActionPlan","result":{"category":"data","error":"[0].action: invalid type: boolean `false`, expected variant identifier at line 1 column 16","path":"[0].action","line":1,"column":16}}
+{"id":"orchestrator-raw-0019","schema":"ActionPlanPlain","result":{"category":"data","error":"invalid type: boolean `false`, expected variant identifier at line 1 column 16","path":"","line":1,"column":16}}
+{"id":"orchestrator-raw-0020","schema":"ActionPlan","result":{"category":"data","error":"[0].action: invalid type: boolean `false`, expected variant identifier at line 2 column 17","path":"[0].action","line":2,"column":17}}
+{"id":"orchestrator-raw-0021","schema":"ActionPlanPlain","result":{"category":"data","error":"invalid type: boolean `false`, expected variant identifier at line 2 column 17","path":"","line":2,"column":17}}
+{"id":"orchestrator-raw-0022","schema":"ActionPlan","result":{"category":"data","error":"[0].action: unknown variant `bogus`, expected one of `spawn_sessions`, `broadcast`, `open_connection`, `run_command` at line 1 column 18","path":"[0].action","line":1,"column":18}}
+{"id":"orchestrator-raw-0023","schema":"ActionPlanPlain","result":{"category":"data","error":"unknown variant `bogus`, expected one of `spawn_sessions`, `broadcast`, `open_connection`, `run_command` at line 1 column 18","path":"","line":1,"column":18}}
+{"id":"orchestrator-raw-0024","schema":"ActionPlan","result":{"category":"syntax","error":"trailing characters at line 1 column 37","path":"","line":1,"column":37}}
+{"id":"orchestrator-raw-0025","schema":"ActionPlanPlain","result":{"category":"syntax","error":"trailing characters at line 1 column 37","path":"","line":1,"column":37}}
+{"id":"orchestrator-raw-0026","schema":"ExecutePlanReq","result":{"category":"data","error":"plan[0].action: invalid type: boolean `false`, expected variant identifier at line 1 column 24","path":"plan[0].action","line":1,"column":24}}
+{"id":"orchestrator-raw-0027","schema":"ExecutePlanReqPlain","result":{"category":"data","error":"invalid type: boolean `false`, expected variant identifier at line 1 column 24","path":"","line":1,"column":24}}
+{"id":"orchestrator-raw-0028","schema":"ExecutePlanReq","result":{"category":"data","error":"plan[0].action: invalid type: boolean `false`, expected variant identifier at line 2 column 25","path":"plan[0].action","line":2,"column":25}}
+{"id":"orchestrator-raw-0029","schema":"ExecutePlanReqPlain","result":{"category":"data","error":"invalid type: boolean `false`, expected variant identifier at line 2 column 25","path":"","line":2,"column":25}}
+{"id":"orchestrator-raw-0030","schema":"ExecutePlanReq","result":{"category":"syntax","error":"late: expected value at line 1 column 20","path":"late","line":1,"column":20}}
+{"id":"orchestrator-raw-0031","schema":"ExecutePlanReqPlain","result":{"category":"syntax","error":"expected value at line 1 column 20","path":"","line":1,"column":20}}
+{"id":"orchestrator-raw-0032","schema":"OrchestrateReq","result":{"category":"data","error":"text: invalid type: integer `4`, expected a string at line 1 column 9","path":"text","line":1,"column":9}}
+{"id":"orchestrator-raw-0033","schema":"OrchestrateReqPlain","result":{"category":"data","error":"invalid type: integer `4`, expected a string at line 1 column 9","path":"","line":1,"column":9}}
+{"id":"orchestrator-raw-0034","schema":"OrchestrateReq","result":{"category":"data","error":"optimize: invalid type: null, expected a boolean at line 1 column 27","path":"optimize","line":1,"column":27}}
+{"id":"orchestrator-raw-0035","schema":"OrchestrateReqPlain","result":{"category":"data","error":"invalid type: null, expected a boolean at line 1 column 27","path":"","line":1,"column":27}}
+{"id":"orchestrator-raw-0036","schema":"OrchestrateReq","result":{"category":"data","error":"text: invalid type: integer `4`, expected a string at line 2 column 10","path":"text","line":2,"column":10}}
+{"id":"orchestrator-raw-0037","schema":"OrchestrateReqPlain","result":{"category":"data","error":"invalid type: integer `4`, expected a string at line 2 column 10","path":"","line":2,"column":10}}
+{"id":"orchestrator-raw-0038","schema":"OrchestrateReq","result":{"category":"syntax","error":"trailing characters at line 1 column 14","path":"","line":1,"column":14}}
+{"id":"orchestrator-raw-0039","schema":"OrchestrateReqPlain","result":{"category":"syntax","error":"trailing characters at line 1 column 14","path":"","line":1,"column":14}}

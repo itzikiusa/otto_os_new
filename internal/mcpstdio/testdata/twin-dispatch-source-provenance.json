@@ -1,0 +1,6 @@
+{
+  "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/ottod/src/mcp_tools/tests/twin_dispatch_snapshot.json",
+  "source_sha256": "c27fd91d362dc1b7164ee97c4c3eb4e57047fc8a3ea6d8b49d76d6710effcc2f",
+  "copied_sha256": "c27fd91d362dc1b7164ee97c4c3eb4e57047fc8a3ea6d8b49d76d6710effcc2f",
+  "kind": "unchanged original characterization fixture; no new Rust execution"
+}

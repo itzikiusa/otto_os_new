@@ -1,0 +1,267 @@
+{
+  "SQS": [
+    {
+      "id": "messages_sent",
+      "metric": "NumberOfMessagesSent",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "Sent"
+    },
+    {
+      "id": "messages_received",
+      "metric": "NumberOfMessagesReceived",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "Received"
+    },
+    {
+      "id": "messages_deleted",
+      "metric": "NumberOfMessagesDeleted",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "Deleted"
+    },
+    {
+      "id": "empty_receives",
+      "metric": "NumberOfEmptyReceives",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "Empty receives"
+    },
+    {
+      "id": "sent_message_size",
+      "metric": "SentMessageSize",
+      "stat": "Average",
+      "unit": "bytes",
+      "label": "Avg message size"
+    },
+    {
+      "id": "bytes_in",
+      "metric": "SentMessageSize",
+      "stat": "Sum",
+      "unit": "bytes",
+      "label": "Bytes in"
+    },
+    {
+      "id": "oldest_message_age",
+      "metric": "ApproximateAgeOfOldestMessage",
+      "stat": "Maximum",
+      "unit": "seconds",
+      "label": "Age of oldest message"
+    },
+    {
+      "id": "messages_visible",
+      "metric": "ApproximateNumberOfMessagesVisible",
+      "stat": "Average",
+      "unit": "count",
+      "label": "Visible"
+    },
+    {
+      "id": "messages_not_visible",
+      "metric": "ApproximateNumberOfMessagesNotVisible",
+      "stat": "Average",
+      "unit": "count",
+      "label": "In flight"
+    },
+    {
+      "id": "messages_delayed",
+      "metric": "ApproximateNumberOfMessagesDelayed",
+      "stat": "Average",
+      "unit": "count",
+      "label": "Delayed"
+    }
+  ],
+  "EC2": [
+    {
+      "id": "cpu",
+      "metric": "CPUUtilization",
+      "stat": "Average",
+      "unit": "percent",
+      "label": "CPU"
+    },
+    {
+      "id": "network_in",
+      "metric": "NetworkIn",
+      "stat": "Sum",
+      "unit": "bytes",
+      "label": "Network in"
+    },
+    {
+      "id": "network_out",
+      "metric": "NetworkOut",
+      "stat": "Sum",
+      "unit": "bytes",
+      "label": "Network out"
+    },
+    {
+      "id": "packets_in",
+      "metric": "NetworkPacketsIn",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "Packets in"
+    },
+    {
+      "id": "packets_out",
+      "metric": "NetworkPacketsOut",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "Packets out"
+    },
+    {
+      "id": "disk_read_bytes",
+      "metric": "DiskReadBytes",
+      "stat": "Sum",
+      "unit": "bytes",
+      "label": "Disk read"
+    },
+    {
+      "id": "disk_write_bytes",
+      "metric": "DiskWriteBytes",
+      "stat": "Sum",
+      "unit": "bytes",
+      "label": "Disk write"
+    },
+    {
+      "id": "disk_read_ops",
+      "metric": "DiskReadOps",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "Disk read ops"
+    },
+    {
+      "id": "disk_write_ops",
+      "metric": "DiskWriteOps",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "Disk write ops"
+    },
+    {
+      "id": "status_check_failed",
+      "metric": "StatusCheckFailed",
+      "stat": "Maximum",
+      "unit": "count",
+      "label": "Status check failed"
+    },
+    {
+      "id": "cpu_credit_balance",
+      "metric": "CPUCreditBalance",
+      "stat": "Average",
+      "unit": "count",
+      "label": "CPU credit balance"
+    },
+    {
+      "id": "cpu_credit_usage",
+      "metric": "CPUCreditUsage",
+      "stat": "Sum",
+      "unit": "count",
+      "label": "CPU credit usage"
+    }
+  ],
+  "RDS": [
+    {
+      "id": "cpu",
+      "metric": "CPUUtilization",
+      "stat": "Average",
+      "unit": "percent",
+      "label": "CPU"
+    },
+    {
+      "id": "connections",
+      "metric": "DatabaseConnections",
+      "stat": "Average",
+      "unit": "count",
+      "label": "Connections"
+    },
+    {
+      "id": "freeable_memory",
+      "metric": "FreeableMemory",
+      "stat": "Average",
+      "unit": "bytes",
+      "label": "Freeable memory"
+    },
+    {
+      "id": "free_storage",
+      "metric": "FreeStorageSpace",
+      "stat": "Average",
+      "unit": "bytes",
+      "label": "Free storage"
+    },
+    {
+      "id": "read_iops",
+      "metric": "ReadIOPS",
+      "stat": "Average",
+      "unit": "count_per_sec",
+      "label": "Read IOPS"
+    },
+    {
+      "id": "write_iops",
+      "metric": "WriteIOPS",
+      "stat": "Average",
+      "unit": "count_per_sec",
+      "label": "Write IOPS"
+    },
+    {
+      "id": "read_latency",
+      "metric": "ReadLatency",
+      "stat": "Average",
+      "unit": "seconds",
+      "label": "Read latency"
+    },
+    {
+      "id": "write_latency",
+      "metric": "WriteLatency",
+      "stat": "Average",
+      "unit": "seconds",
+      "label": "Write latency"
+    },
+    {
+      "id": "read_throughput",
+      "metric": "ReadThroughput",
+      "stat": "Average",
+      "unit": "bytes_per_sec",
+      "label": "Read throughput"
+    },
+    {
+      "id": "write_throughput",
+      "metric": "WriteThroughput",
+      "stat": "Average",
+      "unit": "bytes_per_sec",
+      "label": "Write throughput"
+    },
+    {
+      "id": "network_rx",
+      "metric": "NetworkReceiveThroughput",
+      "stat": "Average",
+      "unit": "bytes_per_sec",
+      "label": "Network receive"
+    },
+    {
+      "id": "network_tx",
+      "metric": "NetworkTransmitThroughput",
+      "stat": "Average",
+      "unit": "bytes_per_sec",
+      "label": "Network transmit"
+    },
+    {
+      "id": "swap_usage",
+      "metric": "SwapUsage",
+      "stat": "Average",
+      "unit": "bytes",
+      "label": "Swap usage"
+    },
+    {
+      "id": "disk_queue_depth",
+      "metric": "DiskQueueDepth",
+      "stat": "Average",
+      "unit": "count",
+      "label": "Disk queue depth"
+    },
+    {
+      "id": "burst_balance",
+      "metric": "BurstBalance",
+      "stat": "Average",
+      "unit": "percent",
+      "label": "Burst balance"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Complete Rust source file/hash inventory for otto-memory and state memory leaf; case entries are not a claim of behavior equivalence. Actual implemented local retrieval/governance cases and report scope are in PARITY.md. Remote, vault, HTTP, merge/split/import and other untouched paths remain pending.",
+  "files": [
+    {
+      "source": "crates/otto-state/src/memory.rs",
+      "sha256": "5ccf7adf3d5afd713fab1f68c1cb7e343cb9974885ef9e815b1d3b3bf9c8c87f",
+      "tests": [
+        {
+          "name": "transient_fts_failure_is_an_error_not_unavailable",
+          "line": 1538,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "upsert_and_remove_go_through_the_rowid_map",
+          "line": 1548,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "legacy_index_gets_its_map_built_and_deduplicated",
+          "line": 1583,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "undo_restores_the_pre_forget_state",
+          "line": 1648,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "a_second_undo_with_the_same_token_fails_and_keeps_the_state",
+          "line": 1677,
+          "status": "inventoried_not_yet_independently_mapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-memory/src/governance.rs",
+      "sha256": "5dee8b4f20cd9fb8ac88ce5c044d14eb7511d2abe35a4ebb48595cf11e0b1d68",
+      "tests": [
+        {
+          "name": "valid_states_accepted",
+          "line": 468,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "invalid_states_rejected",
+          "line": 476,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "parses_h2_sections",
+          "line": 486,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "parses_no_headings_as_single_section",
+          "line": 500,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "empty_sections_filtered",
+          "line": 510,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "cursorrules_tagged_constraint",
+          "line": 521,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "agents_md_tagged_fact",
+          "line": 528,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "empty_content_yields_no_memories",
+          "line": 536,
+          "status": "inventoried_not_yet_independently_mapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-memory/src/http.rs",
+      "sha256": "2029a2a313ea51ac043b1275943b35a50b6688cab0c0cdb3da2782d83961ca89",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/src/ingest.rs",
+      "sha256": "cb685a34c2360de6da59b79cdebafef7cb878ed68bc9dfbf3455001fa95d3494",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/src/lib.rs",
+      "sha256": "3fa635a22191aa22d514c3cb7a12ab1a431a41c2ed802e74eeeef240758f8462",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/src/remote.rs",
+      "sha256": "6697cf5e98edaded2c1d0b6a213f53499a00209f5f13da7b0be5ea3da7df5761",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/src/retrieve.rs",
+      "sha256": "8f06be3494b33463512289f3643a4e3e8ca72dee7994f7059996d6d8ff6a1599",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/src/service.rs",
+      "sha256": "4e539ec8f06570319cfbfe6a2215710cd4f671c383ef11cc8f7e96876065b4c8",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/src/test_support.rs",
+      "sha256": "c560179ded7fc058342a1f486f1ea7a94a1dfdae6b9b7beca1ca06bf5c163919",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/src/types.rs",
+      "sha256": "a5d34337c085c685200b6846da2604478fe6754b1db82a73e3bcdf2c02b2a2d8",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/src/vault.rs",
+      "sha256": "d4b24afc3b3e52b880a0dd8b7876f30aa80a363c6675b504bc91c13fa1885157",
+      "tests": []
+    },
+    {
+      "source": "crates/otto-memory/tests/collections_graph.rs",
+      "sha256": "fb4033e6a4ee2e4376a9f42e2d61bb529c5fc94983be51edfac702d4ad836a69",
+      "tests": [
+        {
+          "name": "code_chunks_are_searchable",
+          "line": 23,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "graphify_import_builds_traversable_graph",
+          "line": 64,
+          "status": "inventoried_not_yet_independently_mapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-memory/tests/integrity.rs",
+      "sha256": "73483c0b623a52552f479385eb826433b15d52b4f76988047c245583b403cdff",
+      "tests": [
+        {
+          "name": "resaving_a_forgotten_memory_reactivates_it",
+          "line": 55,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "update_into_a_duplicate_body_is_a_conflict",
+          "line": 88,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "fts_is_written_with_the_row_and_drift_is_reconciled_on_start",
+          "line": 123,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "reimporting_a_governance_file_keeps_accepted_memories",
+          "line": 187,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "concurrent_saves_on_a_file_database_all_succeed",
+          "line": 220,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "merge_whose_text_equals_a_source_keeps_that_source_live",
+          "line": 277,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "split_refuses_parts_equal_to_the_parent_or_each_other",
+          "line": 324,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "bump_access_counts_each_hit_once_in_one_statement",
+          "line": 379,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "undo_tokens_are_random_and_expire",
+          "line": 407,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "warm_fts_reconciles_before_the_first_request",
+          "line": 442,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "undo_token_is_not_serialized_and_undo_is_pinned_to_its_memory",
+          "line": 464,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "search_bounds_untrusted_result_counts_before_arithmetic_and_fetch",
+          "line": 500,
+          "status": "inventoried_not_yet_independently_mapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-memory/tests/needle.rs",
+      "sha256": "55b5301b81a018a512dfd2d5587db2d40b56a976a06b26dd9f4d6b79b336332f",
+      "tests": [
+        {
+          "name": "needle_in_haystack_via_service",
+          "line": 49,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "semantic_path_finds_related",
+          "line": 91,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "exact_duplicate_is_noop",
+          "line": 129,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "needle_in_haystack_over_http",
+          "line": 186,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "kinds_filter_applies_before_limit",
+          "line": 248,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "private_rows_are_not_mutable_or_discoverable_through_graph_routes",
+          "line": 285,
+          "status": "inventoried_not_yet_independently_mapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-memory/tests/remote_share.rs",
+      "sha256": "0c6c6a22a53fab9f4eb0bd6a60e191dd5dbc8051410de34a8bda925bdb3d61dd",
+      "tests": [
+        {
+          "name": "team_shares_one_memory_across_instances",
+          "line": 90,
+          "status": "inventoried_not_yet_independently_mapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-memory/tests/sharing.rs",
+      "sha256": "2056923106dc7070abdca8e653ec90acf5641032905a16b62f1516ec66b31eec",
+      "tests": [
+        {
+          "name": "private_memory_is_hidden_from_other_members",
+          "line": 35,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "dedup_never_returns_or_reactivates_another_users_private_row",
+          "line": 76,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "malformed_visibility_is_rejected_instead_of_becoming_shared",
+          "line": 104,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "merging_shared_and_private_sources_keeps_result_private",
+          "line": 114,
+          "status": "inventoried_not_yet_independently_mapped"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-memory/tests/vault.rs",
+      "sha256": "6ede0d70daedfd0644a97567315f940857fa3a5ee86ea3fb8db827498ae78483",
+      "tests": [
+        {
+          "name": "failed_export_is_reported_and_identical_retry_repairs_it",
+          "line": 30,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "concurrent_duplicate_exports_publish_one_complete_note",
+          "line": 62,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "export_retry_refuses_non_file_destination",
+          "line": 85,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "save_writes_an_obsidian_note",
+          "line": 104,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "markdown_round_trips",
+          "line": 132,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "reindex_shared_vault_makes_it_searchable",
+          "line": 149,
+          "status": "inventoried_not_yet_independently_mapped"
+        },
+        {
+          "name": "automatic_shared_vault_export_omits_private_memories",
+          "line": 196,
+          "status": "inventoried_not_yet_independently_mapped"
+        }
+      ]
+    }
+  ],
+  "total_discovered_cases": 45
+}

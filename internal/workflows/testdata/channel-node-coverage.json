@@ -1,0 +1,29 @@
+{
+  "scope": "actual channel_notify node only; full source case/assertion certification remains pending",
+  "source": {
+    "path": "crates/otto-server/src/workflow_engine/nodes/channel_notify.rs",
+    "sha256": "7ba25ce085e243d1617bef38be5f56a3997bc8a381678b29f2815c521216f757"
+  },
+  "implementation": [
+    "internal/workflows/channel_host.go",
+    "internal/workflows/nodes_channel.go",
+    "internal/workflows/store_run_workspace.go"
+  ],
+  "source_cases": [
+    "notify_targets_keep_only_this_workspaces_push_channels",
+    "reply_target_stays_in_the_originating_thread_only_on_its_channel"
+  ],
+  "evidence": {
+    "private_race_seconds": 3.622,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -run '^(TestSourceWorkflowNotify|TestWorkflowNotifyMessage|TestWorkflowChannelNotify)' -count=1 -timeout 30s",
+    "scope": "actual adapters/private peers/private SQLite; source helper cases and persisted budget\u2192notify, cancellation and errors",
+    "mounted": {
+      "seconds": 2.868,
+      "scope": "coordinator actual mounted Channel/Broker/Memory selection, shared actual factory",
+      "report": "reports/local/workflow-channel-broker-memory-actual-mounted.log"
+    }
+  },
+  "pending": [
+    "full source workflow/channel/UI/resource assertion certification"
+  ]
+}

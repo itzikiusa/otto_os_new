@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "status": "bounded_HTTP_checkpoint_no_daemon_mount",
+  "original_inventory_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/webhook/{token}",
+      "source": "crates/otto-server/src/routes/workflows.rs:1639",
+      "implementation": "internal/workflowhttp/routes.go:107",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/node-types",
+      "source": "crates/otto-server/src/routes/workflows.rs:30",
+      "implementation": "internal/workflowhttp/routes.go:24",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/templates",
+      "source": "crates/otto-server/src/routes/workflows.rs:919",
+      "implementation": "internal/workflowhttp/routes.go:27",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/{wid}/workflows",
+      "source": "crates/otto-server/src/routes/workflows.rs:35",
+      "implementation": "internal/workflowhttp/routes.go:30",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{wid}/workflows",
+      "source": "crates/otto-server/src/routes/workflows.rs:45",
+      "implementation": "internal/workflowhttp/routes.go:38",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{wid}/workflows/from-template",
+      "source": "crates/otto-server/src/routes/workflows.rs:931",
+      "implementation": "internal/workflowhttp/routes.go:39",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workspaces/{wid}/workflows/generate",
+      "source": "crates/otto-server/src/routes/workflows.rs:232",
+      "implementation": null,
+      "status": "pending_actual_orchestrator",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}",
+      "source": "crates/otto-server/src/routes/workflows.rs:72",
+      "implementation": "internal/workflowhttp/routes.go:40",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "PATCH",
+      "path": "/workflows/{id}",
+      "source": "crates/otto-server/src/routes/workflows.rs:83",
+      "implementation": "internal/workflowhttp/routes.go:46",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "DELETE",
+      "path": "/workflows/{id}",
+      "source": "crates/otto-server/src/routes/workflows.rs:210",
+      "implementation": "internal/workflowhttp/routes.go:47",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/run",
+      "source": "crates/otto-server/src/routes/workflows.rs:554",
+      "implementation": "internal/workflowhttp/routes.go:60",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/validate",
+      "source": "crates/otto-server/src/routes/workflows.rs:1458",
+      "implementation": "internal/workflowhttp/routes.go:61",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/triggers/preview",
+      "source": "crates/otto-server/src/routes/workflows.rs:1472",
+      "implementation": "internal/workflowhttp/routes.go:77",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}/runs",
+      "source": "crates/otto-server/src/routes/workflows.rs:849",
+      "implementation": "internal/workflowhttp/routes.go:88",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workspaces/{wid}/workflow-runs/active",
+      "source": "crates/otto-server/src/routes/workflows.rs:903",
+      "implementation": "internal/workflowhttp/routes.go:89",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}/versions",
+      "source": "crates/otto-server/src/routes/workflows.rs:131",
+      "implementation": "internal/workflowhttp/routes.go:57",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}/versions/{v}",
+      "source": "crates/otto-server/src/routes/workflows.rs:154",
+      "implementation": "internal/workflowhttp/routes.go:58",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/versions/{v}/restore",
+      "source": "crates/otto-server/src/routes/workflows.rs:171",
+      "implementation": "internal/workflowhttp/routes.go:59",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflows/{id}/triggers",
+      "source": "crates/otto-server/src/routes/workflows.rs:1502",
+      "implementation": "internal/workflowhttp/routes.go:78",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workflows/{id}/triggers",
+      "source": "crates/otto-server/src/routes/workflows.rs:1526",
+      "implementation": "internal/workflowhttp/routes.go:85",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "PATCH",
+      "path": "/workflow-triggers/{id}",
+      "source": "crates/otto-server/src/routes/workflows.rs:1587",
+      "implementation": "internal/workflowhttp/routes.go:86",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "DELETE",
+      "path": "/workflow-triggers/{id}",
+      "source": "crates/otto-server/src/routes/workflows.rs:1617",
+      "implementation": "internal/workflowhttp/routes.go:87",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}",
+      "source": "crates/otto-server/src/routes/workflows.rs:889",
+      "implementation": "internal/workflowhttp/routes.go:97",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/progress",
+      "source": "crates/otto-server/src/routes/workflow_progress.rs:33",
+      "implementation": "internal/workflowhttp/routes.go:98",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/checkpoints",
+      "source": "crates/otto-server/src/routes/workflow_progress.rs:83",
+      "implementation": "internal/workflowhttp/routes.go:99",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/checkpoints/{node_id}",
+      "source": "crates/otto-server/src/routes/workflow_progress.rs:114",
+      "implementation": "internal/workflowhttp/routes.go:100",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/nodes/{node_id}",
+      "source": "crates/otto-server/src/routes/workflow_progress.rs:126",
+      "implementation": "internal/workflowhttp/routes.go:101",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/context/browse",
+      "source": "crates/otto-server/src/routes/workflow_run_files.rs:115",
+      "implementation": "internal/workflowhttp/routes.go:102",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "GET",
+      "path": "/workflow-runs/{id}/context/read",
+      "source": "crates/otto-server/src/routes/workflow_run_files.rs:179",
+      "implementation": "internal/workflowhttp/routes.go:103",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workflow-runs/{id}/cancel",
+      "source": "crates/otto-server/src/routes/workflows.rs:811",
+      "implementation": "internal/workflowhttp/routes.go:104",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workflow-runs/{id}/retry-node",
+      "source": "crates/otto-server/src/routes/workflows.rs:648",
+      "implementation": "internal/workflowhttp/routes.go:105",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    },
+    {
+      "method": "POST",
+      "path": "/workflow-runs/{id}/approve",
+      "source": "crates/otto-server/src/routes/workflows.rs:1745",
+      "implementation": "internal/workflowhttp/routes.go:106",
+      "status": "implemented_bounded_handler_checkpoint",
+      "exact_source_assertion_status": "pending"
+    }
+  ],
+  "outside_router_conversion": "pending actual scheduled-task owner",
+  "tests": {
+    "TestActualCRUDVersionsAndUtilityHTTP": "internal/workflowhttp/http_test.go:165",
+    "TestAuthRoleHumanAndReadOnlyOrdering": "internal/workflowhttp/http_test.go:201",
+    "TestRawExtractionAndUnclaimedRoutes": "internal/workflowhttp/http_test.go:225",
+    "TestWebhookTokenAndUntrustedInput": "internal/workflowhttp/http_test.go:249",
+    "TestRunFilesContainmentLimitsAndCursor": "internal/workflowhttp/http_test.go:275",
+    "TestSourceExactRestartAndQueryErrors": "internal/workflowhttp/http_test.go:315",
+    "TestSourceNullWebhookTokenRegeneratedAndUnicodeMalformedBody": "internal/workflowhttp/http_test.go:342",
+    "TestApprovalActualPendingGateAndReplayConflict": "internal/workflowhttp/http_test.go:357",
+    "TestCancelAnnouncesOnePersistedCASWinner": "internal/workflowhttp/http_test.go:384",
+    "TestManagedWritableSessionGraphNullMetadataAndScope": "internal/workflowhttp/http_test.go:413",
+    "TestFeatureAndWorkspaceAxesStayIndependent": "internal/workflowhttp/http_test.go:444",
+    "TestRegisteredLocationAnyWorkspaceWithoutGitCapability": "internal/workflowhttp/http_test.go:475",
+    "TestSupportedRegistryHas31ExactMethods": "internal/workflowhttp/http_test.go:501",
+    "TestConcurrentWebhookIdleAdmissionAndRequestLifetime": "internal/workflowhttp/http_test.go:514",
+    "TestNonObjectSessionMetadataIsWritableSourceBinding": "internal/workflowhttp/http_test.go:557",
+    "TestCursorRejectsNoncanonicalWhitespaceAndBindsRun": "internal/workflowhttp/http_test.go:570",
+    "TestBodyCapsOptionalExtractionAndUTF8FileCaps": "internal/workflowhttp/http_test.go:586",
+    "TestSourceRouterGuardsBeforeMethodFallbackAndScratch": "internal/workflowhttp/http_test.go:625",
+    "TestTemplatesAlwaysUseViewAndTriggerValueOrder": "internal/workflowhttp/http_test.go:660",
+    "TestOtherRegisteredHandlersUseActualPersistedRows": "internal/workflowhttp/http_test.go:680",
+    "TestRequiredDependenciesAndClosedAdmission": "internal/workflowhttp/http_test.go:763",
+    "TestPreviewDoesNotPersistAndTriggerAuthorRules": "internal/workflowhttp/http_test.go:779",
+    "TestSourceScratchEmpty404AndVersionPathExtraction": "internal/workflowhttp/http_test.go:822",
+    "TestHEADExtractorErrorsRetainLengthWithoutBody": "internal/workflowhttp/http_test.go:844",
+    "TestSourceHTTPInputSanitationAndReviewMode": "internal/workflows/http_helpers_test.go:9",
+    "TestSourceTriggerSpecGuards": "internal/workflows/http_helpers_test.go:31"
+  },
+  "evidence": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/workflowhttp ./internal/workflows -count=1",
+    "exit_code": 0,
+    "path": "internal/workflowhttp/phase3-race.jsonl",
+    "sha256": "7612a3604e47169863dcc9b4fa20567e5b3e4228d271b8bae027ee4cd76a3079",
+    "packages": [
+      {
+        "package": "otto/internal/workflowhttp",
+        "elapsed_seconds": 7.392
+      },
+      {
+        "package": "otto/internal/workflows",
+        "elapsed_seconds": 9.745
+      }
+    ],
+    "passing_test_events": 77
+  },
+  "files": [
+    {
+      "path": "internal/workflowhttp/PHASE3.md",
+      "sha256": "4dfc8d2feb362652607cdabe5e3cee2d82a22b2795e0b6beac9df6acda527516",
+      "bytes": 11226
+    },
+    {
+      "path": "internal/workflowhttp/cursor.go",
+      "sha256": "76a1d1fdf8de03c50c3beb8de619b3f0b7885b3958be6627f8d9e9d0b91f7b17",
+      "bytes": 511
+    },
+    {
+      "path": "internal/workflowhttp/files.go",
+      "sha256": "09b48ff44960f655dcc09d761d6425c7e419d24e3f2cfde60a3740da82393e58",
+      "bytes": 6058
+    },
+    {
+      "path": "internal/workflowhttp/http.go",
+      "sha256": "442a2e00cd26e83193ed759f935071938b11a172529ce1289ae49eddc3f47923",
+      "bytes": 11267
+    },
+    {
+      "path": "internal/workflowhttp/http_test.go",
+      "sha256": "b26bd630f560f6f937cb3a68860ee2a6efeed4ddf52393793914c08ff2491c97",
+      "bytes": 31941
+    },
+    {
+      "path": "internal/workflowhttp/location.go",
+      "sha256": "ae54f6657454e0b5e82fbd312c85a8c963c62cd2f32933e3beb825c54a619087",
+      "bytes": 4566
+    },
+    {
+      "path": "internal/workflowhttp/policy.go",
+      "sha256": "18c4d657237944332a7dc8964c24464faab10aced91fde8ad309ee05cc022394",
+      "bytes": 3087
+    },
+    {
+      "path": "internal/workflowhttp/progress.go",
+      "sha256": "9733c162d94740b4a971e5bf962672b405bb38d043d5f637d9378c570318dd37",
+      "bytes": 4374
+    },
+    {
+      "path": "internal/workflowhttp/routes.go",
+      "sha256": "8c1d140a4838413c18f3cc5db9c6a38733cfc96ddcee04230f39e01c9caa4ef5",
+      "bytes": 19430
+    },
+    {
+      "path": "internal/workflows/http_helpers.go",
+      "sha256": "c03621c3b105b0d406b4969536d181412ef5c378310a30a4606165e4bead6b06",
+      "bytes": 5725
+    },
+    {
+      "path": "internal/workflows/http_helpers_test.go",
+      "sha256": "76864b55b9c7c4b7ba8c32e8bd58777a689dde227c50fdc125c8341329015cbe",
+      "bytes": 1956
+    }
+  ],
+  "source_selected_upstream": [
+    {
+      "source": "/Users/otto-dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/axum-0.8.9/src/extract/path/mod.rs",
+      "sha256": "d75df8f7586bd6e7ef69953335f71cab6ba7bfe8e4c21c7caed3b175ff7806af",
+      "version": "axum 0.8.9",
+      "role": "source-selected upstream path tuple errors; static reading, not Rust oracle"
+    },
+    {
+      "source": "/Users/otto-dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/axum-0.8.9/src/extract/path/de.rs",
+      "sha256": "d66b931638a0d8c24c30d9c1c787b1060b8ef045d41272c9d1887765f1016089",
+      "version": "axum 0.8.9",
+      "role": "source-selected upstream path tuple errors; static reading, not Rust oracle"
+    }
+  ],
+  "coverage_warning": "All original source cases/assertions remain pending exact mapping. Go group links and all31 method probes do not establish exhaustive source assertion parity, daemon integration, UI or unexecuted native branches. See PHASE3.md limitations."
+}

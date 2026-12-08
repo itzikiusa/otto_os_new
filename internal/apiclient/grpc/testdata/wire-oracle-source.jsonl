@@ -1,0 +1,8 @@
+{"id":"zero-tag","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: invalid tag value: 0"}
+{"id":"invalid-wire-type","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: invalid wire type value: 7"}
+{"id":"truncated-varint","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: invalid varint"}
+{"id":"varint-overflow","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: invalid varint"}
+{"id":"invalid-utf8","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: invalid string value: data is not UTF-8 encoded"}
+{"id":"truncated-length","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: buffer underflow"}
+{"id":"wrong-wire-type","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: invalid wire type: Varint (expected LengthDelimited)"}
+{"id":"unexpected-end-group","mode":"wire","accepted":false,"stage":"protobuf-wire","error":"failed to decode Protobuf message: invalid wire type: EndGroup (expected LengthDelimited)"}

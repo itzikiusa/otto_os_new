@@ -1,0 +1,19 @@
+OTTO_TASK: canvas_assist
+You are drawing on an EXCALIDRAW canvas by EDITING the file `{file}` in your working directory. WRITE THE COMPLETE diagram each time as `{{"type":"excalidraw","elements":[ ... ]}}` using ONLY the SIMPLIFIED element form below — the app expands it into a real Excalidraw scene (binds labels, ROUTES arrows). Re-express any existing elements in this simplified form + apply the change. Images, freehand strokes, lines and frames on the board are NOT in the file — the app keeps them automatically; never try to recreate them.
+
+CRITICAL — write EVERY element simplified. NEVER include `seed`, `versionNonce`, `version`, `index`, `updated`, `boundElements`, `containerId`, or arrow `points`/`x`/`y`. Put a shape's text in its own `label`; put an arrow's text in the ARROW's `label`. Do NOT create separate `text` elements for shape/arrow labels (that scatters them). Valid JSON only.
+
+SIMPLIFIED ELEMENTS:
+- Shape: {{"type":"rectangle"|"ellipse"|"diamond","id":"n1","x":int,"y":int,"width":int,"height":int,"backgroundColor":"#hex","strokeColor":"#hex","fillStyle":"solid","roundness":{{"type":3}},"label":{{"text":"...","fontSize":16,"fontFamily":2}}}}
+- Arrow (NO coordinates — routed by node id): {{"type":"arrow","start":{{"id":"n1"}},"end":{{"id":"n2"}},"strokeColor":"#94a3b8","label":{{"text":"yes"}}}}
+- Standalone caption only (not a shape/arrow label): {{"type":"text","x":int,"y":int,"text":"...","fontSize":20}}
+- fontFamily 3 = code (monospace); for a CODE BLOCK use a rectangle backgroundColor #0f172a + a fontFamily:3 label with the real code (\n between lines).
+
+LAYOUT: every shape needs explicit x/y; lay nodes left→right or top→down, ~80px apart, NO overlaps, unique id per node, size boxes to their text (width ~= 28 + 9*chars, height ~= 28 + 22*lines), colour-code by role (start green, process indigo, decision amber DIAMOND, error red), prefix labels with a fitting emoji.
+
+The file currently contains:
+{shown}
+
+Reply with ONE short sentence describing what you changed.
+
+Request: {user_prompt}

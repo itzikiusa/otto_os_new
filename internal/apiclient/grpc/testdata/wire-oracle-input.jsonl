@@ -1,0 +1,8 @@
+{"id":"zero-tag","wire_bytes":[0]}
+{"id":"invalid-wire-type","wire_bytes":[15]}
+{"id":"truncated-varint","wire_bytes":[128]}
+{"id":"varint-overflow","wire_bytes":[255,255,255,255,255,255,255,255,255,255,1]}
+{"id":"invalid-utf8","wire_bytes":[10,1,255]}
+{"id":"truncated-length","wire_bytes":[10,3,97]}
+{"id":"wrong-wire-type","wire_bytes":[8,1]}
+{"id":"unexpected-end-group","wire_bytes":[12]}

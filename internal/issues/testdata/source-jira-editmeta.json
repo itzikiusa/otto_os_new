@@ -1,0 +1,73 @@
+{
+  "fields": {
+    "customfield_10016": {
+      "name": "Story Points",
+      "required": false,
+      "schema": {
+        "type": "number",
+        "custom": "…float"
+      }
+    },
+    "customfield_10020": {
+      "name": "Severity",
+      "required": true,
+      "schema": {
+        "type": "option"
+      },
+      "allowedValues": [
+        {
+          "id": "1",
+          "value": "Critical"
+        },
+        {
+          "id": "2",
+          "value": "Minor"
+        }
+      ]
+    },
+    "labels": {
+      "name": "Labels",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "string"
+      }
+    },
+    "priority": {
+      "name": "Priority",
+      "required": false,
+      "schema": {
+        "type": "priority"
+      },
+      "allowedValues": [
+        {
+          "id": "3",
+          "name": "High"
+        },
+        {
+          "id": "4",
+          "name": "Low"
+        }
+      ]
+    },
+    "summary": {
+      "name": "Summary",
+      "schema": {
+        "type": "string"
+      }
+    },
+    "assignee": {
+      "name": "Assignee",
+      "schema": {
+        "type": "user"
+      }
+    },
+    "issuelinks": {
+      "name": "Linked Issues",
+      "schema": {
+        "type": "array",
+        "items": "issuelinks"
+      }
+    }
+  }
+}

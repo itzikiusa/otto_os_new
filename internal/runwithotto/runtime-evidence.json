@@ -1,0 +1,202 @@
+{
+  "scope": "Source-mapped Run implementation with scoped private and coordinator-owned actual pipeline evidence; no whole-feature, daemon mount, native UI or resource certificate",
+  "evidence": [
+    {
+      "report": "reports/local/runwithotto-private-phase-runtime-http-race.jsonl",
+      "sha256": "e2d8599241f22bd6e1bf344196bf490ab3f661c986bc10bec3d2dda928d7b6d0",
+      "pass": 49,
+      "fail": 0,
+      "skip": 0,
+      "packages": [
+        {
+          "Package": "otto/internal/runwithottorepo",
+          "Action": "pass",
+          "Elapsed": 3.507
+        },
+        {
+          "Package": "otto/internal/productrepo",
+          "Action": "pass",
+          "Elapsed": 1.909
+        },
+        {
+          "Package": "otto/internal/runwithotto",
+          "Action": "pass",
+          "Elapsed": 7.135
+        }
+      ]
+    },
+    {
+      "report": "reports/local/runwithotto-channels-corrected-green.jsonl",
+      "sha256": "bd2a91b5f7abaae057d6aca8cd11e2b96cf21f6a8900a67e7c8b8108150a6932",
+      "pass": 3,
+      "fail": 0,
+      "skip": 0,
+      "packages": [
+        {
+          "Package": "otto/internal/runwithotto",
+          "Action": "pass",
+          "Elapsed": 1.8820000000000001
+        }
+      ]
+    },
+    {
+      "report": "reports/local/runwithotto-actual-source-provision-proof.log",
+      "sha256": "4814d7de8e0a13e4dd4cc1780765ba9b8d9affad890a9b9cba5b227b7ff24cdc"
+    },
+    {
+      "report": "reports/local/runwithotto-actual-managed-execution-stage.log",
+      "sha256": "751a225877f4229ff46b52fa13efd11ef862dee085ddba916dad7e7fbc187548"
+    },
+    {
+      "report": "reports/local/runwithotto-webhook-first.jsonl",
+      "sha256": "c23e95d2f10b07da07f753a7a546c73ae402e65a9cdbe381d285c18e829d9fe7",
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "packages": [
+        {
+          "Package": "otto/internal/runwithotto",
+          "Action": "pass",
+          "Elapsed": 2.275
+        }
+      ]
+    },
+    {
+      "report": "reports/local/runwithotto-full-constructor-corrected.log",
+      "sha256": "47c48990795f9df1c207bc147d9507b81bc9d97125fdbb077a35ccd6e8df46b5"
+    },
+    {
+      "report": "reports/local/runwithotto-goal-outcome-source.jsonl",
+      "sha256": "bb43539d67066e4c0e39bd7a4ad406ee197acddb3d778ab3e004eb4805a44848",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "packages": [
+        {
+          "Package": "otto/internal/runwithotto",
+          "Action": "pass",
+          "Elapsed": 2.107
+        }
+      ]
+    },
+    {
+      "report": "reports/local/runwithotto-http-wire-edges.jsonl",
+      "sha256": "e3278693fc178a4ade2afb232c449f35e39906e092816f4a2c5a86f453200d21",
+      "pass": 1,
+      "fail": 0,
+      "skip": 0,
+      "packages": [
+        {
+          "Package": "otto/internal/runwithotto",
+          "Action": "pass",
+          "Elapsed": 1.95
+        }
+      ]
+    },
+    {
+      "report": "reports/local/runwithotto-actual-complete-pipeline.log",
+      "sha256": "c4bcc630684d4a017b94f14f2a7149e949648677e28a1b8536daec0c957d9f29",
+      "scope": "failed fixture: invalid nested JSON emitted by printf format, not production draft completion"
+    },
+    {
+      "report": "reports/local/runwithotto-draft-fixture-printf-diagnostic.json",
+      "sha256": "2fc386d0aaf700684882cebfe156f042151ca2f34a533f27899534b4d52d3356",
+      "scope": "root harmless fixed-command byte diagnosis; no full pipeline outcome"
+    },
+    {
+      "report": "reports/local/runwithotto-actual-complete-pipeline-corrected.log",
+      "sha256": "b2c48031b9eefbae568622ac40bdf61dce12dcc2def6c1bfbfdddedb3968ca99",
+      "scope": "reached completed; failed incorrect fixture stage_enter requirement for source approval transition"
+    },
+    {
+      "report": "reports/local/runwithotto-actual-complete-pipeline-source-events.log",
+      "sha256": "4c45aa7f4164fd895fa086f82960a4efcafc46c33ff92d38754cbb1e29ca097e",
+      "scope": "coordinator actual complete managed single-agent pipeline PASS package7.790/test6.12; source exact nine-state visibility; no installed CLI/remote provider/publication"
+    },
+    {
+      "report": "reports/local/runwithotto-runtime-retirement-final-private.jsonl",
+      "sha256": "4b5b701097350114527be7cc1b5fdd5e606c60955e88c4b96df36e9a6e696672",
+      "scope": "private Run+neutral DAO63PASS0FAIL0SKIP; Run9.808s/DAO3.505s"
+    },
+    {
+      "report": "reports/local/runwithotto-retirement-webhook-independent-first.jsonl",
+      "sha256": "bc5686056900ebd356125ad2d955de4447ea8aba0a37a8222e366f677ac43a86",
+      "scope": "private nine focused ownership-retirement/webhook/unchanged independent regression cases PASS3.597s"
+    },
+    {
+      "report": "reports/local/runwithotto-owner-store-red.log",
+      "sha256": "37f84294cd25a3d80aa03792666d7fd7b8725de295594e96c5f2bd2c7190d232",
+      "scope": "missing actual dependency identity API expected RED"
+    },
+    {
+      "report": "reports/local/runwithotto-owner-store-green.log",
+      "sha256": "77e512fa992c04bf0c4c2c873394ead5643680acea0ed1258f6d9a293d8170f6",
+      "scope": "actual same/foreign/nil identity private PASS2.082s"
+    },
+    {
+      "report": "reports/local/runwithotto-host-red.log",
+      "sha256": "7558a57169c64a25a266a6bfdefdad2e40142a5c59155c7daada631ab074732d",
+      "scope": "NEW daemon helper undefined APIs expected RED, tests kept overlay until concrete implementation"
+    },
+    {
+      "report": "reports/local/runwithotto-host-policy-red.log",
+      "sha256": "d9e96589c6cb502d41ce2b85e69a1a9d9ad014359ee461e29a15ba9621527c6d",
+      "scope": "actual feature denial exposed enum diagnostic encoding bug, corrected with Capability.String"
+    },
+    {
+      "report": "reports/local/runwithotto-host-green.log",
+      "sha256": "8c68af0a70b529837360259a8ea14735219bc1c23c03f305fd04cbe81149291d",
+      "scope": "daemon helper initial concrete private gate PASS3.261s"
+    },
+    {
+      "report": "reports/local/runwithotto-host-final-private.jsonl",
+      "sha256": "40097d31e9c4a105dc37fb89b0fe81466bd15770f5914e45a3831cf58bd6a11d",
+      "scope": "initial published helper gate failure: owner cancellation reached Runtime before startup AfterFunc; retained unchanged predicate",
+      "pass": 6,
+      "fail": 2,
+      "skip": 0,
+      "packages": [
+        {
+          "Package": "otto/internal/daemon",
+          "Action": "fail",
+          "Elapsed": 2.482
+        }
+      ]
+    },
+    {
+      "report": "reports/local/runwithotto-host-final-corrected.jsonl",
+      "sha256": "ea8fa0fe4ac600607201ac0c846cbc0f34b359edfdfed5a2723a1b3f336755f5",
+      "scope": "concrete daemon Run helper scoped private race gate; no application mount",
+      "pass": 8,
+      "fail": 0,
+      "skip": 0,
+      "packages": [
+        {
+          "Package": "otto/internal/daemon",
+          "Action": "pass",
+          "Elapsed": 3.532
+        }
+      ]
+    },
+    {
+      "report": "reports/local/runwithotto-posthost-private.jsonl",
+      "sha256": "7161ed7cc854a824200cd76495c6e59478707965747fa2217cd6d2377f682613",
+      "scope": "full normal Run+neutral DAO post-helper/accessor race; no opt-in actual children",
+      "pass": 65,
+      "fail": 0,
+      "skip": 0,
+      "packages": [
+        {
+          "Package": "otto/internal/runwithottorepo",
+          "Action": "pass",
+          "Elapsed": 3.222
+        },
+        {
+          "Package": "otto/internal/runwithotto",
+          "Action": "pass",
+          "Elapsed": 10.385
+        }
+      ]
+    }
+  ]
+}

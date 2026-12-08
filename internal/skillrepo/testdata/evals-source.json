@@ -1,0 +1,1929 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Neutral Evals/GoldenTasks/Matrices persistence only. 38 source methods, 10 source cases and 82 original assertion sites author-mapped; no independent certification or runtime/HTTP claim.",
+  "files": [
+    {
+      "source": "crates/otto-state/src/skill_evals.rs",
+      "sha256": "57aef1a719bc080d77b182c0fa6b9858df1e6fc871a9679aa8ccaac2dc5df261",
+      "methods": [
+        {
+          "name": "create_eval",
+          "line": 155,
+          "signature": "pub async fn create_eval( &self, workspace_id: &Id, source_skill: &str, task: &str, impl_cli: &str, target_iterations: u32, config: &serde_json::Value, ) -> Result<SkillEval>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 24,
+              "signature": "func (r *EvalsRepo) CreateEval(ctx context.Context, ws, skill, task, cli string, n uint32, config any) (sm.SkillEval, error) {"
+            }
+          ]
+        },
+        {
+          "name": "create_eval_ex",
+          "line": 182,
+          "signature": "pub async fn create_eval_ex( &self, workspace_id: &Id, source_skill: &str, task: &str, impl_cli: &str, target_iterations: u32, config: &serde_json::Value, mode: &str, golden_task_id: Option<&str>, matrix_id: Option<&str>, dims: Option<(&str, &str, &str)>, ) -> Result<SkillEval>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 27,
+              "signature": "func (r *EvalsRepo) CreateEvalEx(ctx context.Context, ws, skill, task, cli string, n uint32, config any, mode string, golden, matrix *string, dims *[3]string) (sm.SkillEval, error) {"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "line": 229,
+          "signature": "pub async fn delete(&self, id: &Id) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 45,
+              "signature": "func (r *EvalsRepo) Delete(ctx context.Context, id string) error {"
+            }
+          ]
+        },
+        {
+          "name": "cancel_running",
+          "line": 248,
+          "signature": "pub async fn cancel_running(&self, id: &Id, error: &str) -> Result<bool>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 52,
+              "signature": "func (r *EvalsRepo) CancelRunning(ctx context.Context, id, reason string) (bool, error) {"
+            }
+          ]
+        },
+        {
+          "name": "set_status",
+          "line": 262,
+          "signature": "pub async fn set_status( &self, id: &Id, status: SkillEvalStatus, error: Option<&str>, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 56,
+              "signature": "func (r *EvalsRepo) SetStatus(ctx context.Context, id string, status sm.SkillEvalStatus, reason *string) error {"
+            }
+          ]
+        },
+        {
+          "name": "finish_running",
+          "line": 279,
+          "signature": "pub async fn finish_running( &self, id: &Id, status: SkillEvalStatus, error: Option<&str>, ) -> Result<bool>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 60,
+              "signature": "func (r *EvalsRepo) FinishRunning(ctx context.Context, id string, status sm.SkillEvalStatus, reason *string) (bool, error) {"
+            }
+          ]
+        },
+        {
+          "name": "begin_validation_retry",
+          "line": 301,
+          "signature": "pub async fn begin_validation_retry( &self, eval_id: &Id, iter_id: &Id, index: usize, agent: &EvalValidationState, ) -> Result<bool>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 67,
+              "signature": "func (r *EvalsRepo) BeginValidationRetry(ctx context.Context, id, it string, index uint64, agent sm.EvalValidationState) (bool, error) {"
+            }
+          ]
+        },
+        {
+          "name": "set_summary",
+          "line": 330,
+          "signature": "pub async fn set_summary( &self, id: &Id, summary: &str, best_iteration: Option<u32>, best_score: Option<f64>, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 93,
+              "signature": "func (r *EvalsRepo) SetSummary(ctx context.Context, id, summary string, best *uint32, score *float64) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_scored_summary",
+          "line": 351,
+          "signature": "pub async fn set_scored_summary( &self, id: &Id, summary: &str, best_iteration: u32, best_score: f64, composite: Option<f64>, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 103,
+              "signature": "func (r *EvalsRepo) SetScoredSummary(ctx context.Context, id, summary string, best uint32, score float64, composite *float64) error {"
+            }
+          ]
+        },
+        {
+          "name": "fail_running",
+          "line": 368,
+          "signature": "pub async fn fail_running(&self, error: &str) -> Result<u64>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 107,
+              "signature": "func (r *EvalsRepo) FailRunning(ctx context.Context, reason string) (uint64, error) {"
+            }
+          ]
+        },
+        {
+          "name": "add_iteration",
+          "line": 381,
+          "signature": "pub async fn add_iteration( &self, eval_id: &Id, iter: u32, base_iter: Option<u32>, skill_name: &str, skill_before: &str, impl_provider: &str, agents: &[EvalValidationState], ) -> Result<EvalIteration>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 111,
+              "signature": "func (r *EvalsRepo) AddIteration(ctx context.Context, id string, iter uint32, base *uint32, name, before, provider string, agents []sm.EvalValidationState) (sm.EvalIteration, error) {"
+            }
+          ]
+        },
+        {
+          "name": "set_iter_agents",
+          "line": 417,
+          "signature": "pub async fn set_iter_agents( &self, iter_id: &Id, agents: &[EvalValidationState], ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 123,
+              "signature": "func (r *EvalsRepo) SetIterAgents(ctx context.Context, it string, agents []sm.EvalValidationState) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_iter_agent_at",
+          "line": 435,
+          "signature": "pub async fn set_iter_agent_at( &self, iter_id: &Id, index: usize, agent: &EvalValidationState, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 131,
+              "signature": "func (r *EvalsRepo) SetIterAgentAt(ctx context.Context, it string, index uint64, agent sm.EvalValidationState) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_iter_status",
+          "line": 457,
+          "signature": "pub async fn set_iter_status(&self, iter_id: &Id, status: &str, note: &str) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 139,
+              "signature": "func (r *EvalsRepo) SetIterStatus(ctx context.Context, it, status, note string) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_iter_impl",
+          "line": 469,
+          "signature": "pub async fn set_iter_impl( &self, iter_id: &Id, impl_session_id: Option<&str>, impl_summary: &str, worktree_path: Option<&str>, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 143,
+              "signature": "func (r *EvalsRepo) SetIterImpl(ctx context.Context, it string, session *string, summary string, path *string) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_iter_score",
+          "line": 491,
+          "signature": "pub async fn set_iter_score(&self, iter_id: &Id, score: f64) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 147,
+              "signature": "func (r *EvalsRepo) SetIterScore(ctx context.Context, it string, score float64) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_iter_improvement",
+          "line": 502,
+          "signature": "pub async fn set_iter_improvement( &self, iter_id: &Id, skill_after: Option<&str>, improvement_summary: &str, skill_diff: &str, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 151,
+              "signature": "func (r *EvalsRepo) SetIterImprovement(ctx context.Context, it string, after *string, summary, diff string) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_iter_scoring",
+          "line": 524,
+          "signature": "pub async fn set_iter_scoring( &self, iter_id: &Id, scoring: &EvalScore, proof_pack_id: Option<&str>, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 155,
+              "signature": "func (r *EvalsRepo) SetIterScoring(ctx context.Context, it string, score sm.EvalScore, pack *string) error {"
+            }
+          ]
+        },
+        {
+          "name": "begin_human_rating",
+          "line": 547,
+          "signature": "pub async fn begin_human_rating( &self, eval_id: &Id, iter_id: &Id, pending: &EvalScore, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 163,
+              "signature": "func (r *EvalsRepo) BeginHumanRating(ctx context.Context, id, it string, pending sm.EvalScore) error {"
+            }
+          ]
+        },
+        {
+          "name": "publish_iter_scoring",
+          "line": 574,
+          "signature": "pub async fn publish_iter_scoring( &self, eval_id: &Id, iter_id: &Id, scoring: &EvalScore, proof_pack_id: &str, badge_score: Option<f64>, reason: &str, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 187,
+              "signature": "func (r *EvalsRepo) PublishIterScoring(ctx context.Context, id, it string, score sm.EvalScore, pack string, badge *float64, reason string) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_iter_human",
+          "line": 616,
+          "signature": "pub async fn set_iter_human( &self, iter_id: &Id, rating: u8, note: &str, rater: &str, ) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 231,
+              "signature": "func (r *EvalsRepo) SetIterHuman(ctx context.Context, it string, rating uint8, note, rater string) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_eval_composite",
+          "line": 637,
+          "signature": "pub async fn set_eval_composite(&self, eval_id: &Id, composite: f64) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 238,
+              "signature": "func (r *EvalsRepo) SetEvalComposite(ctx context.Context, id string, n float64) error {"
+            }
+          ]
+        },
+        {
+          "name": "set_promoted",
+          "line": 648,
+          "signature": "pub async fn set_promoted(&self, eval_id: &Id, by: &str) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 242,
+              "signature": "func (r *EvalsRepo) SetPromoted(ctx context.Context, id, by string) error {"
+            }
+          ]
+        },
+        {
+          "name": "list_for_matrix",
+          "line": 666,
+          "signature": "pub async fn list_for_matrix(&self, matrix_id: &str) -> Result<Vec<SkillEval>>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 268,
+              "signature": "func (r *EvalsRepo) ListForMatrix(ctx context.Context, id string) ([]sm.SkillEval, error) {"
+            }
+          ]
+        },
+        {
+          "name": "get_iteration",
+          "line": 682,
+          "signature": "pub async fn get_iteration(&self, iter_id: &Id) -> Result<EvalIteration>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 249,
+              "signature": "func (r *EvalsRepo) GetIteration(ctx context.Context, id string) (sm.EvalIteration, error) {"
+            }
+          ]
+        },
+        {
+          "name": "get_eval",
+          "line": 692,
+          "signature": "pub async fn get_eval(&self, id: &Id) -> Result<SkillEval>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 260,
+              "signature": "func (r *EvalsRepo) GetEval(ctx context.Context, id string) (sm.SkillEval, error) {"
+            }
+          ]
+        },
+        {
+          "name": "list_for_workspace",
+          "line": 704,
+          "signature": "pub async fn list_for_workspace(&self, workspace_id: &Id) -> Result<Vec<SkillEval>>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 280,
+              "signature": "func (r *EvalsRepo) ListForWorkspace(ctx context.Context, id string) ([]sm.SkillEval, error) {"
+            }
+          ]
+        },
+        {
+          "name": "list_summaries",
+          "line": 744,
+          "signature": "pub async fn list_summaries( &self, workspace_id: &Id, skill: Option<&str>, limit: u32, cursor: Option<&str>, ) -> Result<SkillEvalSummaryPage>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/evals.go",
+              "line": 304,
+              "signature": "func (r *EvalsRepo) ListSummaries(ctx context.Context, ws string, skill *string, limit uint32, cursor *string) (sm.SkillEvalSummaryPage, error) {"
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "name": "cancel_never_overwrites_a_settled_eval",
+          "line": 839,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 856,
+              "macro": "assert",
+              "source_text": "assert!(!repo.cancel_running(&eval.id, \"stop\").await.unwrap())",
+              "sha256": "2d8dfcff72cf9e504ca870e832309c15908f7770b26162dcf7837173d62c6203",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 39,
+                  "assertion": "evalPredicate(t, 856, !ok)",
+                  "sha256": "0cb8b8d343ceb3cb7285a429cf97f5f5e46674166c8d356fb4d6fbcf5934920c"
+                }
+              ]
+            },
+            {
+              "line": 857,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(\n            repo.get_eval(&eval.id).await.unwrap().status,\n            SkillEvalStatus::Done\n        )",
+              "sha256": "17551592ccd53b423755ec10697a31ff9a5310806012aec9b1953a43f606bca8",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 42,
+                  "assertion": "evalPredicate(t, 857, v.Status == sm.EvalDone)",
+                  "sha256": "20cdce6f41a9f0026eccaedffde11eced4ea06180459b91635b97699ec2da4c6"
+                }
+              ]
+            },
+            {
+              "line": 864,
+              "macro": "assert",
+              "source_text": "assert!(repo.cancel_running(&eval.id, \"stop\").await.unwrap())",
+              "sha256": "6ac5b900404e5966c86e16e76e2971a03aa82db1f07dc82a2dbeebfc12a1b1a0",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 46,
+                  "assertion": "evalPredicate(t, 864, ok)",
+                  "sha256": "23d404401e943f0fd6fa286b9a13630d391480845c46ab2b8a957fdf41dd11f4"
+                }
+              ]
+            },
+            {
+              "line": 865,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(\n            repo.get_eval(&eval.id).await.unwrap().status,\n            SkillEvalStatus::Cancelled\n        )",
+              "sha256": "f7b2a5901d37726f001a5e37b1b4a2d365f3bde0d71fb7c18217649a669687f9",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 49,
+                  "assertion": "evalPredicate(t, 865, v.Status == sm.EvalCancelled)",
+                  "sha256": "4761079b4fbc0d75400787b06c335310ffb90ca70c203cd3dd018af98e30c183"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/evals_source_test.go",
+            "name": "TestSourceSkillEvals/cancel_never_overwrites_a_settled_eval"
+          }
+        },
+        {
+          "name": "score_publication_and_rating_admission_roll_back_on_headline_failure",
+          "line": 871,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 906,
+              "macro": "assert",
+              "source_text": "assert!(repo\n            .publish_iter_scoring(\n                &eval.id,\n                &iter.id,\n                &new,\n                \"new-pack\",\n                Some(20.0),\n                \"replacement\"\n            )\n            .await\n            .is_err())",
+              "sha256": "1da5e9619a15daec996975f1a555abffa3f3dc672fa98fd3882900e1519d36a3",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 68,
+                  "assertion": "evalPredicate(t, 906, e != nil)",
+                  "sha256": "9e7d28210fcfbcd1851ce3eed0a7313a28c87367b0b960c1097f6d2cb6fd0a4f"
+                }
+              ]
+            },
+            {
+              "line": 918,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(stored.composite_score, Some(100.0))",
+              "sha256": "cc3dcfa482494301662730b0c8fb2a21e5e67b5f35852bb4518a72f30572aff0",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 71,
+                  "assertion": "evalPredicate(t, 918, got.CompositeScore != nil && *got.CompositeScore == 100)",
+                  "sha256": "6ecf9692ccc9c9fb246d9c40a39da7e48dfb69d4733a02422a30ebb73176a373"
+                }
+              ]
+            },
+            {
+              "line": 919,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(stored.best_score, Some(100.0))",
+              "sha256": "5cc069815fcc4e2b596c02f9e5c5bbae1ed5ea2b7d3525450bec2f1cca1a2f6c",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 72,
+                  "assertion": "evalPredicate(t, 919, got.BestScore != nil && *got.BestScore == 100)",
+                  "sha256": "508a635ddee906670c5f26e9308a46490094308b1aed6a78b4a7bf827bb8a1cc"
+                }
+              ]
+            },
+            {
+              "line": 920,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(stored.iterations[0].score, 100.0)",
+              "sha256": "e24bf5178229b89682cb5bfd2b5e286ae558a6152e68ef2f34298e6f2aefc2bf",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 73,
+                  "assertion": "evalPredicate(t, 920, got.Iterations[0].Score == 100)",
+                  "sha256": "d864bbd43a6e528efacb0402ccea11a5095e64012f30b865ca91ce7d6f259ceb"
+                }
+              ]
+            },
+            {
+              "line": 921,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(stored.iterations[0].proof_pack_id.as_deref(), Some(\"pack\"))",
+              "sha256": "3b57f510cec74ddf7c0d6f637792b988019a7c19d4e7c770301de4916abe227f",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 74,
+                  "assertion": "evalPredicate(t, 921, got.Iterations[0].ProofPackID != nil && *got.Iterations[0].ProofPackID == \"pack\")",
+                  "sha256": "275c41da0a5bd553afcc62394418029115d1ee85d89212b0698de5f71dc6cc07"
+                }
+              ]
+            },
+            {
+              "line": 922,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(\n            stored.iterations[0].scoring.as_ref().unwrap().composite,\n            100.0\n        )",
+              "sha256": "b1511b770b509c108b3d6678bf7bf8332675d5548d473a19b3bc332dd7a7af4a",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 75,
+                  "assertion": "evalPredicate(t, 922, got.Iterations[0].Scoring.Composite == 100)",
+                  "sha256": "e7003da343d0e471fae4613bf618c6745e0a9217bc7926b71360b4af92118c7d"
+                }
+              ]
+            },
+            {
+              "line": 927,
+              "macro": "assert",
+              "source_text": "assert!(repo\n            .begin_human_rating(&eval.id, &iter.id, &new)\n            .await\n            .is_err())",
+              "sha256": "bb02d32b210b1d617754a525ce4575ef951a9eb5bd80aa59397a18bb85137717",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 78,
+                  "assertion": "evalPredicate(t, 927, e != nil)",
+                  "sha256": "d03a3a5cc0805d0b551d42530c20b4228e290a02565d6f6fb84234209a8af860"
+                }
+              ]
+            },
+            {
+              "line": 932,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(stored.iterations[0].human_rating, Some(5))",
+              "sha256": "c888235c94c76e5b894fb39bab4ce06bf3510ca3657037c4fb911dd413dd4b7d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 81,
+                  "assertion": "evalPredicate(t, 932, got.Iterations[0].HumanRating != nil && *got.Iterations[0].HumanRating == 5)",
+                  "sha256": "360727256284cd11a88724e0a13f46d116fe8e6c58cdb5a15e0eb9fbbfb54355"
+                }
+              ]
+            },
+            {
+              "line": 933,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(stored.iterations[0].human_note, \"old\")",
+              "sha256": "c2ddd492fe6e19abc42f69503f7778f6b1ae968bbbfc108b3545779e5eed86e7",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 82,
+                  "assertion": "evalPredicate(t, 933, got.Iterations[0].HumanNote == \"old\")",
+                  "sha256": "b39eaaf4cff5fa12f5959f582a78d0fdf41050147755d0c609736441b2c913c6"
+                }
+              ]
+            },
+            {
+              "line": 934,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(\n            stored.iterations[0].scoring.as_ref().unwrap().proof_status,\n            \"passed\"\n        )",
+              "sha256": "4e6ae7ac76fa5837acc4489301eb2f17575d2bf699ddcf540082516b3d9d1f82",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 83,
+                  "assertion": "evalPredicate(t, 934, got.Iterations[0].Scoring.ProofStatus == \"passed\")",
+                  "sha256": "2b47b27bc497c9ba1ea2000b469c64626c930375edecb2d99e309c0ea11c7b33"
+                }
+              ]
+            },
+            {
+              "line": 938,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(stored.best_score, Some(100.0))",
+              "sha256": "5cc069815fcc4e2b596c02f9e5c5bbae1ed5ea2b7d3525450bec2f1cca1a2f6c",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 84,
+                  "assertion": "evalPredicate(t, 938, got.BestScore != nil && *got.BestScore == 100)",
+                  "sha256": "749e910d25abcb5bab103fb8e198da50d84e1b023e4faca56b490160da18891e"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/evals_source_test.go",
+            "name": "TestSourceSkillEvals/score_publication_and_rating_admission_roll_back_on_headline_failure"
+          }
+        },
+        {
+          "name": "interrupted_validation_retry_preserves_original_command_signals",
+          "line": 941,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 981,
+              "macro": "assert",
+              "source_text": "assert!(repo\n            .begin_validation_retry(&eval.id, &iter.id, 0, &pending)\n            .await\n            .unwrap())",
+              "sha256": "95169e3e9578afe356bfb5d91c0f3ad82d6780f072e455fd5f08c1eacba463dc",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 99,
+                  "assertion": "evalPredicate(t, 981, ok)",
+                  "sha256": "fd9485712c0408655443985be27b234c59b93a2ad444c9ee2b700fdc31a40049"
+                }
+              ]
+            },
+            {
+              "line": 989,
+              "macro": "assert",
+              "source_text": "assert!(restarted\n            .begin_validation_retry(&eval.id, &iter.id, 0, &pending)\n            .await\n            .unwrap())",
+              "sha256": "5f597ffaf42f98d491b7f40746739755a0611395afe91344c4802cec0a3bc967",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 105,
+                  "assertion": "evalPredicate(t, 989, ok)",
+                  "sha256": "cef476ec962dda18530480f2cb3b1b99a38c5a890d94308c593264ec4fb3e16c"
+                }
+              ]
+            },
+            {
+              "line": 997,
+              "macro": "assert",
+              "source_text": "assert!(preserved.tests.ran)",
+              "sha256": "eeb79ad1fd6b8176706a4331a321df2c0d7eaa5f85e5bb524d89622580fb90a1",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 111,
+                  "assertion": "evalPredicate(t, 997, it.Scoring.Tests.Ran)",
+                  "sha256": "aaa80afaabe953df2bd0912c55ef70d96c3b9aa4e89b44422296c3b5cba9a543"
+                }
+              ]
+            },
+            {
+              "line": 998,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(preserved.tests.score, 0.0)",
+              "sha256": "53805e7efe8a0002338667d62c911720cdfc15516b7838360a9297cccaa7a82b",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 112,
+                  "assertion": "evalPredicate(t, 998, it.Scoring.Tests.Score == 0)",
+                  "sha256": "eceb1f02a99c417d3f74a705753acac76411dfb5ce4dea9cd16a3b409ecb2b11"
+                }
+              ]
+            },
+            {
+              "line": 999,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(preserved.tests.detail, \"original failed test command\")",
+              "sha256": "28b14508ef64ecf61f8a8f9cf5a20360e158c1f42a57c4346de51a4a5fd8ed08",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 113,
+                  "assertion": "evalPredicate(t, 999, it.Scoring.Tests.Detail == \"original failed test command\")",
+                  "sha256": "06436aa7ff0dc97d4ceb0c9db8e5917bbb8f5955a9f8513c650c7822febb7017"
+                }
+              ]
+            },
+            {
+              "line": 1000,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(preserved.proof_status, \"pending\")",
+              "sha256": "3e2f7982ffdce3051c733ea955c4e631b820501c8a7f1d2af17baa478d6af03e",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 114,
+                  "assertion": "evalPredicate(t, 1000, it.Scoring.ProofStatus == \"pending\")",
+                  "sha256": "59c1168c4a7e63c51dcf18767a0e875dc1c55031ffa2bd0563f26988d2c9b843"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/evals_source_test.go",
+            "name": "TestSourceSkillEvals/interrupted_validation_retry_preserves_original_command_signals"
+          }
+        },
+        {
+          "name": "retry_invalidates_scores_and_completion_cannot_overwrite_cancellation",
+          "line": 1003,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1050,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(usize::from(a.unwrap()) + usize::from(b.unwrap()), 1)",
+              "sha256": "b971edfea3349613796a35ba0b50fdf03aa5f6324d9d9983d9e8ad757112577e",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 149,
+                  "assertion": "evalPredicate(t, 1050, wins == 1)",
+                  "sha256": "603cf0356d83abefce76af49214d732e132eb914238902467f5742ef2b1bac7b"
+                }
+              ]
+            },
+            {
+              "line": 1052,
+              "macro": "assert",
+              "source_text": "assert!(current.composite_score.is_none())",
+              "sha256": "447695a70ceaaad9f8ef2cd11a74afcfc91f9588b20736d02ccca645f5001de6",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 152,
+                  "assertion": "evalPredicate(t, 1052, got.CompositeScore == nil)",
+                  "sha256": "b703d6c8d218f528313cda6d3a49ef9bad66bded32263021bf3b49340bbfe370"
+                }
+              ]
+            },
+            {
+              "line": 1053,
+              "macro": "assert",
+              "source_text": "assert!(current.best_score.is_none())",
+              "sha256": "4fb9110932c9ac5cac7e9306f1d4f133cf6347ab86e17e0a3a95ad8de4d1eefc",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 153,
+                  "assertion": "evalPredicate(t, 1053, got.BestScore == nil)",
+                  "sha256": "14ab37a434a4334c09fd0c0f4bca0f5d5eb5add487bb3cd0a44ca5eab90cb9fc"
+                }
+              ]
+            },
+            {
+              "line": 1054,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(\n            current.iterations[0].scoring.as_ref().unwrap().proof_status,\n            \"pending\"\n        )",
+              "sha256": "3fec3755fb57c088b15e62b0b4d0c48a5742cbfd92dacf3d118d8aab228084f8",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 154,
+                  "assertion": "evalPredicate(t, 1054, got.Iterations[0].Scoring.ProofStatus == \"pending\")",
+                  "sha256": "0de68d7469631ea01515e14769fdc29d51080301aead8f5b49eee036553126f4"
+                }
+              ]
+            },
+            {
+              "line": 1058,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(current.status, SkillEvalStatus::Running)",
+              "sha256": "8094e778765cdf58503aca98f3df909f5fe5dc88737066c0ab8c18fae4221688",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 155,
+                  "assertion": "evalPredicate(t, 1058, got.Status == sm.EvalRunning)",
+                  "sha256": "ebc9ae9a7e25bead79bcf4906e7da4f1beff49aee0a80afd79a73ad0fe3a4ecb"
+                }
+              ]
+            },
+            {
+              "line": 1062,
+              "macro": "assert",
+              "source_text": "assert!(!repo\n            .finish_running(&eval.id, SkillEvalStatus::Done, None)\n            .await\n            .unwrap())",
+              "sha256": "edbb0e71820329daf30c506ea5488247731fd0b41bb8071df56ced45cb47570d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 159,
+                  "assertion": "evalPredicate(t, 1062, !ok)",
+                  "sha256": "b2c8869043b4fe8616d12b3552dcc5f8da8cf287a8e31bcd121c8ea0b1653709"
+                }
+              ]
+            },
+            {
+              "line": 1066,
+              "macro": "assert",
+              "source_text": "assert!(!repo\n            .begin_validation_retry(&eval.id, &it.id, 0, &pending)\n            .await\n            .unwrap())",
+              "sha256": "d96ab3b6a3270256ef34394c21ece8198d39ddbcba788f0c1366ce0e73f36a1d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 162,
+                  "assertion": "evalPredicate(t, 1066, !ok)",
+                  "sha256": "ca48d5b6c68c4b176cec18b4749e970baba34651eb56418bd31a31e3a943c17a"
+                }
+              ]
+            },
+            {
+              "line": 1070,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(\n            repo.get_eval(&eval.id).await.unwrap().status,\n            SkillEvalStatus::Cancelled\n        )",
+              "sha256": "f7b2a5901d37726f001a5e37b1b4a2d365f3bde0d71fb7c18217649a669687f9",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 165,
+                  "assertion": "evalPredicate(t, 1070, got.Status == sm.EvalCancelled)",
+                  "sha256": "923deb18c8a00bb67a51601ae98c7cbb4fbae3b14f3e443c975e192c8cf79873"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/evals_source_test.go",
+            "name": "TestSourceSkillEvals/retry_invalidates_scores_and_completion_cannot_overwrite_cancellation"
+          }
+        },
+        {
+          "name": "run_iteration_round_trip_and_atomic_agent_update",
+          "line": 1104,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1120,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(eval.status, SkillEvalStatus::Running)",
+              "sha256": "2ef6fa19a23dc96d50bd556becc0b042707b4093aad3e3c89028e704eeef4603",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 170,
+                  "assertion": "evalPredicate(t, 1120, v.Status == sm.EvalRunning)",
+                  "sha256": "658344ea967feb41da30b6db7f400602f00f38b9756296338b7fbc53b96d2796"
+                }
+              ]
+            },
+            {
+              "line": 1121,
+              "macro": "assert",
+              "source_text": "assert!(eval.iterations.is_empty())",
+              "sha256": "b74c7d4d9ec3000b6115bd59c7e3e776b265c2e54b75382c6c4be99976f957d2",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 171,
+                  "assertion": "evalPredicate(t, 1121, len(v.Iterations) == 0)",
+                  "sha256": "ed32694fe95c2db81cfb7fb8311b050fea993ed7805d808dbf0a402997b72644"
+                }
+              ]
+            },
+            {
+              "line": 1135,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.iter, 1)",
+              "sha256": "aa94db9135e90970ffbb9788b6d31b27d6c228c77909e065e1b0b1855ce30b07",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 174,
+                  "assertion": "evalPredicate(t, 1135, it.Iter == 1)",
+                  "sha256": "edb85c710a4fe3f98d0480213bbc65e9be60fa588b2ea3ee96fdb0373b89ff17"
+                }
+              ]
+            },
+            {
+              "line": 1136,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.agents.len(), 2)",
+              "sha256": "c1fb66c5532f86e061ca95f0f379d4981d871732ee6085a514a01b4cb512b2cf",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 175,
+                  "assertion": "evalPredicate(t, 1136, len(it.Agents) == 2)",
+                  "sha256": "b35d6d6a9c94ae6645febd5b31994e82b66ba98ac16873877603e0d79231da08"
+                }
+              ]
+            },
+            {
+              "line": 1166,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(loaded.iterations.len(), 1)",
+              "sha256": "b21242ef8e5ef7ad78d6f280dafaeab29c1f32b199976c9b8e51e0fced9d6fc1",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 191,
+                  "assertion": "evalPredicate(t, 1166, len(got.Iterations) == 1)",
+                  "sha256": "48571c1efa301c8e686b33c796780c3c15cc188d28ee0b111ff2905680a754e2"
+                }
+              ]
+            },
+            {
+              "line": 1168,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.agents.len(), 2)",
+              "sha256": "c1fb66c5532f86e061ca95f0f379d4981d871732ee6085a514a01b4cb512b2cf",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 193,
+                  "assertion": "evalPredicate(t, 1168, len(it.Agents) == 2)",
+                  "sha256": "94c01b57c8aff12bfe4ebdcd462ea4014d4f2b0d829c85bc99b83bc0318fb31f"
+                }
+              ]
+            },
+            {
+              "line": 1169,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.agents[0].status, \"done\")",
+              "sha256": "792ce48a2e0c25e98820539128c862781113cee0bf89cb1f900a6b30a69e7709",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 194,
+                  "assertion": "evalPredicate(t, 1169, it.Agents[0].Status == \"done\")",
+                  "sha256": "5453abad541a7b5ec4cbf8c00907ab9c3fbfc35b0694b4e204e4fea4fcd8a28f"
+                }
+              ]
+            },
+            {
+              "line": 1170,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.agents[0].session_id.as_deref(), Some(\"s0\"))",
+              "sha256": "61ad5cef03e961027cc01b2e1be27d7152301d0f6920f0c0609b91ad831e1180",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 195,
+                  "assertion": "evalPredicate(t, 1170, it.Agents[0].SessionID != nil && *it.Agents[0].SessionID == \"s0\")",
+                  "sha256": "26e997f671f92a5459ccdffcc4114452983b0b7384307fcf4c5662a5cbeaae0c"
+                }
+              ]
+            },
+            {
+              "line": 1171,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.agents[0].findings.len(), 1)",
+              "sha256": "48420a6568db853673a58185ee7368a58822f614fc5fab22027fbd6624535d74",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 196,
+                  "assertion": "evalPredicate(t, 1171, len(it.Agents[0].Findings) == 1)",
+                  "sha256": "7f10c9c0db6a79ceabac92cfa1a3db58623dc1425ab63a72ab08cfe262757919"
+                }
+              ]
+            },
+            {
+              "line": 1172,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(\n            it.agents[0].findings[0].suggestion,\n            \"use logger.InfoF(ctx, ...)\"\n        )",
+              "sha256": "6c1b83f2bbdee16302be4c94df968b12e1f0eda6ccb73d2081ce61acd7f61785",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 197,
+                  "assertion": "evalPredicate(t, 1172, it.Agents[0].Findings[0].Suggestion == \"use logger.InfoF(ctx, ...)\")",
+                  "sha256": "add5f108241b4540e71db73aeaaf8a98387d714f770be295b053c3762d9b4ce1"
+                }
+              ]
+            },
+            {
+              "line": 1176,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.agents[1].status, \"running\")",
+              "sha256": "10d82b8f639a54ab593e0542794adae5541da2ce1a046c8e425c4742b200a36f",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 198,
+                  "assertion": "evalPredicate(t, 1176, it.Agents[1].Status == \"running\")",
+                  "sha256": "6b95dd51e29b82612dbf127f1caf947a9d62d1da58602801e47885e933439805"
+                }
+              ]
+            },
+            {
+              "line": 1177,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.score, 85.5)",
+              "sha256": "b7f6699ede44227aae2c2ca427087605047249d62205f462bc84a47d93f434b3",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 199,
+                  "assertion": "evalPredicate(t, 1177, it.Score == 85.5)",
+                  "sha256": "cd9be3c1aa3734bfab938c38e3c113430ebbd3c93f707b1b735c14b1d6a10646"
+                }
+              ]
+            },
+            {
+              "line": 1178,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(loaded.best_iteration, Some(1))",
+              "sha256": "01d7e9ed94c9bd28af4e3b49458b6229788a795a19736de756ac4d6589b6f827",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 200,
+                  "assertion": "evalPredicate(t, 1178, got.BestIteration != nil && *got.BestIteration == 1)",
+                  "sha256": "eac988d088a0c08ec39675af7190784f67f872d78a4bce52d9ea0038a20891c7"
+                }
+              ]
+            },
+            {
+              "line": 1181,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(list.len(), 1)",
+              "sha256": "ca2e5df265556cadbe06ad592503fb2a69c77dc15e7fb42ee155fbb876554cfb",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 203,
+                  "assertion": "evalPredicate(t, 1181, len(rows) == 1)",
+                  "sha256": "b490ca8e410f497cc4008d19a043e623186f504c6a0e7a6dcc9d261045595235"
+                }
+              ]
+            },
+            {
+              "line": 1182,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(list[0].iterations.len(), 1, \"batched iterations attach\")",
+              "sha256": "65b5db46feb4e49bbbff5bc9fb3ab32bbd02084e22157398b521e7c102f22970",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 204,
+                  "assertion": "evalPredicate(t, 1182, len(rows[0].Iterations) == 1)",
+                  "sha256": "224f8061089a857aeb3e19258f7deac5e8d99d0ffdd7182b49e61a61cacc4d56"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/evals_source_test.go",
+            "name": "TestSourceSkillEvals/run_iteration_round_trip_and_atomic_agent_update"
+          }
+        },
+        {
+          "name": "summaries_page_by_keyset_and_filter_by_skill",
+          "line": 1185,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1215,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(p1.items.len(), 2)",
+              "sha256": "bdb1f1b38ca3e9da6358b94d20c3aeebde63a2d7ec7443425b15fe1dbe280a9c",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 222,
+                  "assertion": "evalPredicate(t, 1215, len(p1.Items) == 2)",
+                  "sha256": "ac3858e09348d64847d606a3824ee99656b2eb1cb99c3c4ddb1580fac1b220ad"
+                }
+              ]
+            },
+            {
+              "line": 1216,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(p1.items[0].iteration_count, 1)",
+              "sha256": "ab0cd9f20bfae0fa3dd013837074bd6cd4e4ef276edcf7cb66e9fdb0e3d407fc",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 223,
+                  "assertion": "evalPredicate(t, 1216, p1.Items[0].IterationCount == 1)",
+                  "sha256": "dc045a70f759b3cbd260143cbc32af5235e664d9d785c44a55de75f0315cdf6f"
+                }
+              ]
+            },
+            {
+              "line": 1225,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(p3.items.len(), 1)",
+              "sha256": "69424610d720e31af499bfa15c41157697caa8332042b6c355e946f470a26c45",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 228,
+                  "assertion": "evalPredicate(t, 1225, len(p3.Items) == 1)",
+                  "sha256": "0dec9d66d861fea8cf07befcd32209f5e705b23b122b4b2f73f2b7e84f8ea786"
+                }
+              ]
+            },
+            {
+              "line": 1226,
+              "macro": "assert",
+              "source_text": "assert!(p3.next_cursor.is_none())",
+              "sha256": "7c0b930389246ed86d4021194f4ecf2e9858d2c3b84cb05214c6ca0ff5d196cd",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 229,
+                  "assertion": "evalPredicate(t, 1226, p3.NextCursor == nil)",
+                  "sha256": "294044c1eac5a652380ed8aeaa2bd87adf4c38c298e0d394069773c0b7b9765e"
+                }
+              ]
+            },
+            {
+              "line": 1235,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(seen, want, \"every run exactly once across pages\")",
+              "sha256": "6aa35a9b4197651c249f0250440d269ec78ca80eeac8b15ea1e08570df0a62f7",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 245,
+                  "assertion": "evalPredicate(t, 1235, equal)",
+                  "sha256": "aec9c157c2a7ffabbb93b74213af37d19c587459707a4075f211bbe5acebc552"
+                }
+              ]
+            },
+            {
+              "line": 1241,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(even.items.len(), 3)",
+              "sha256": "179017e7a8ac432473cbb55d88b362279942617e8a404914da8cad219636170d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 248,
+                  "assertion": "evalPredicate(t, 1241, len(even.Items) == 3)",
+                  "sha256": "7925d183f7092d16ff9cd23382b7578d54c056b6ae7da7d96572b11bc04c1d8e"
+                }
+              ]
+            },
+            {
+              "line": 1242,
+              "macro": "assert",
+              "source_text": "assert!(even.items.iter().all(|s| s.source_skill == \"even\"))",
+              "sha256": "04af973457b9c34d8b6130539b1de2aac2c7ff5dabf3be19b45ae94c0fa9b080",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 253,
+                  "assertion": "evalPredicate(t, 1242, allEven)",
+                  "sha256": "21795c33b94ead7ef3296fda87d0a2edc393510fa3668830d03fcc11a4f862be"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/evals_source_test.go",
+            "name": "TestSourceSkillEvals/summaries_page_by_keyset_and_filter_by_skill"
+          }
+        },
+        {
+          "name": "scoring_human_and_matrix_dims_round_trip",
+          "line": 1245,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1265,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(eval.mode, \"score_only\")",
+              "sha256": "3c4140c1687500a1cd4001d38fa2477cdcc604c98d712ac1b431c31632a7cd6a",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 260,
+                  "assertion": "evalPredicate(t, 1265, v.Mode == \"score_only\")",
+                  "sha256": "df7a5a99fa9a113358c12baaed2e6904279b0f521fd5d83dbbd1686d93ffeed2"
+                }
+              ]
+            },
+            {
+              "line": 1266,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(eval.golden_task_id.as_deref(), Some(\"gt1\"))",
+              "sha256": "e6dbdf458849e1c3830f08a61d96643a40ad714a8751e14f29a1d9f1a297eb24",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 261,
+                  "assertion": "evalPredicate(t, 1266, v.GoldenTaskID != nil && *v.GoldenTaskID == \"gt1\")",
+                  "sha256": "3d21f6a24bd1818ded2e2398919646c3ba7f40ea74633befe881bea6bd446f57"
+                }
+              ]
+            },
+            {
+              "line": 1267,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(eval.matrix_id.as_deref(), Some(\"mx1\"))",
+              "sha256": "bb2347ba1a2bd0d8c47be3d1761f6f9daed6922e3d928ff6a72b3ca5fa3cdd01",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 262,
+                  "assertion": "evalPredicate(t, 1267, v.MatrixID != nil && *v.MatrixID == \"mx1\")",
+                  "sha256": "58c238c7d5b4886371dce91e2674ec6a685dcb5c200b35aab3f6dceec994ea10"
+                }
+              ]
+            },
+            {
+              "line": 1268,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(eval.dim_provider.as_deref(), Some(\"claude\"))",
+              "sha256": "5ec11439a29cb5fe6bfaa7203af84a1bc19cb96ea08db6d4032321d43a21faa7",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 263,
+                  "assertion": "evalPredicate(t, 1268, v.DimProvider != nil && *v.DimProvider == \"claude\")",
+                  "sha256": "014dd4835625983838fb00736ebeef945eeafdb3fea786c1906890cab55c428e"
+                }
+              ]
+            },
+            {
+              "line": 1291,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(loaded.composite_score, Some(92.5))",
+              "sha256": "f31ee2ce3571672b3fbfb44fd89db7974a65d2455ac006f223bb8706634b9503",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 278,
+                  "assertion": "evalPredicate(t, 1291, got.CompositeScore != nil && *got.CompositeScore == 92.5)",
+                  "sha256": "54c5414a0c53089904c47334e4c0e1d43008d279628a9d280592b55a83ff64e5"
+                }
+              ]
+            },
+            {
+              "line": 1292,
+              "macro": "assert",
+              "source_text": "assert!(loaded.promoted)",
+              "sha256": "f2fa622db5210053a448e1aff01339465e78121bb61d752a6f677254b70aa205",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 279,
+                  "assertion": "evalPredicate(t, 1292, got.Promoted)",
+                  "sha256": "6fcc12d9b6060655b08297580ae56ff2d9d9b113276c9aaf6ca862da40d724d4"
+                }
+              ]
+            },
+            {
+              "line": 1293,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(loaded.promoted_by.as_deref(), Some(\"root\"))",
+              "sha256": "072e7670a4a9f61198acb406f9f592e647149032a1a58148da0e1e7088b15048",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 280,
+                  "assertion": "evalPredicate(t, 1293, got.PromotedBy != nil && *got.PromotedBy == \"root\")",
+                  "sha256": "4ffd908afdbb6885b909593379f952554a69e59e2a944e9565a9b2288fd166db"
+                }
+              ]
+            },
+            {
+              "line": 1296,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(scoring.proof_status, \"passed\")",
+              "sha256": "4df74b809af5e5b89d1158598d2b9aa6689b3813b8f92e82f8ea8ed60fb15b13",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 285,
+                  "assertion": "evalPredicate(t, 1296, it.Scoring.ProofStatus == \"passed\")",
+                  "sha256": "67719dc22246a73058c8e136986716964de36deec322951de2a4c438d6f82cdd"
+                }
+              ]
+            },
+            {
+              "line": 1297,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(scoring.done_score, 88)",
+              "sha256": "03c70214c535dcb8e42c337f9b168743c21394e616a7af52d2b3ea58da90485e",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 286,
+                  "assertion": "evalPredicate(t, 1297, it.Scoring.DoneScore == 88)",
+                  "sha256": "c98b62f1ea45a06fb0185815cee802ffad52048b4fbf1733710024d0d654710f"
+                }
+              ]
+            },
+            {
+              "line": 1298,
+              "macro": "assert",
+              "source_text": "assert!((scoring.composite - 92.5).abs() < 1e-9)",
+              "sha256": "ea7f6c7c3c7d3b854fc494f294093ea40e6c377e25e050975833a33b5c234f64",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 287,
+                  "assertion": "evalPredicate(t, 1298, math.Abs(it.Scoring.Composite-92.5) < 1e-9)",
+                  "sha256": "e92e8147bb851a05477ee62975ab53a109803454ec4964e24e913f3df6487be6"
+                }
+              ]
+            },
+            {
+              "line": 1299,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.proof_pack_id.as_deref(), Some(\"pp1\"))",
+              "sha256": "1eacb81cba5b152cb5b921ccca1eeac5350b73c0da282367ad9e28d7e6f60b1d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 288,
+                  "assertion": "evalPredicate(t, 1299, it.ProofPackID != nil && *it.ProofPackID == \"pp1\")",
+                  "sha256": "7c586e7067cf91535c515abe5f6fee28b98866317c2f14f42259a2a781835647"
+                }
+              ]
+            },
+            {
+              "line": 1300,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.human_rating, Some(4))",
+              "sha256": "27879510bb8d0d814adf305c644bd93430e0c1e80282279580ca559f3fc9b52e",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 289,
+                  "assertion": "evalPredicate(t, 1300, it.HumanRating != nil && *it.HumanRating == 4)",
+                  "sha256": "75c73488a5f4f5dfb5ce146e2d71c0f39ea8c48c9aed2ee13d6b723f1b34f505"
+                }
+              ]
+            },
+            {
+              "line": 1301,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(it.human_note, \"looks good\")",
+              "sha256": "4efd613b0b3d4b911992f0e6d5769d7aebecad972fc99a0ee3bf81b18c5d766c",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 290,
+                  "assertion": "evalPredicate(t, 1301, it.HumanNote == \"looks good\")",
+                  "sha256": "473e8e65feed88dd621d34665c00ce9fdba324ea5f995e184777780b7b148296"
+                }
+              ]
+            },
+            {
+              "line": 1305,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(cells.len(), 1)",
+              "sha256": "35cffd1db1f8356c0c3e01d3386a25393f224db2f251d0f0a795d9d0e313d8bb",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 293,
+                  "assertion": "evalPredicate(t, 1305, len(cells) == 1)",
+                  "sha256": "32bcf73550b354d56ad172d91052bfd2d6614b5e1ed8dc6d31e8a307190ceceb"
+                }
+              ]
+            },
+            {
+              "line": 1306,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(cells[0].id, eval.id)",
+              "sha256": "c79e45b53f9e0bceeb6b3073e6b9e88a4b46ea489fe2daab414f4d3ea37917c2",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/evals_source_test.go",
+                  "line": 294,
+                  "assertion": "evalPredicate(t, 1306, cells[0].ID == v.ID)",
+                  "sha256": "2a9e9dbe2a2cfe143c488874e597cd4a24e447339d9e70d9a1744f16d70dbe94"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/evals_source_test.go",
+            "name": "TestSourceSkillEvals/scoring_human_and_matrix_dims_round_trip"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/eval_lab.rs",
+      "sha256": "feffced2ab1b2c8c5ea3d496ed993698ec8880dd3b2600f93ff3e3ed8f7dba0f",
+      "methods": [
+        {
+          "name": "create",
+          "line": 71,
+          "signature": "pub async fn create( &self, workspace_id: &str, repo_key: &str, input: &GoldenTaskInput, origin: &str, source_eval_id: Option<&str>, source_iter_id: Option<&str>, created_by: &str, ) -> Result<GoldenTask>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/golden.go",
+              "line": 34,
+              "signature": "func (r *GoldenTasksRepo) Create(ctx context.Context, ws, repo string, input sm.GoldenTaskInput, origin string, sourceEval, sourceIter *string, createdBy string) (sm.GoldenTask, error) {"
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "line": 115,
+          "signature": "pub async fn get(&self, id: &str) -> Result<GoldenTask>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/golden.go",
+              "line": 47,
+              "signature": "func (r *GoldenTasksRepo) Get(ctx context.Context, id string) (sm.GoldenTask, error) {"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "line": 126,
+          "signature": "pub async fn list( &self, workspace_id: &str, repo_key: Option<&str>, ) -> Result<Vec<GoldenTask>>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/golden.go",
+              "line": 51,
+              "signature": "func (r *GoldenTasksRepo) List(ctx context.Context, ws string, repo *string) ([]sm.GoldenTask, error) {"
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "line": 151,
+          "signature": "pub async fn update(&self, id: &str, input: &GoldenTaskInput) -> Result<GoldenTask>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/golden.go",
+              "line": 60,
+              "signature": "func (r *GoldenTasksRepo) Update(ctx context.Context, id string, input sm.GoldenTaskInput) (sm.GoldenTask, error) {"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "line": 176,
+          "signature": "pub async fn delete(&self, id: &str) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/golden.go",
+              "line": 71,
+              "signature": "func (r *GoldenTasksRepo) Delete(ctx context.Context, id string) error {"
+            }
+          ]
+        },
+        {
+          "name": "find_by_source_iter",
+          "line": 187,
+          "signature": "pub async fn find_by_source_iter(&self, iter_id: &str) -> Result<Option<GoldenTask>>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/golden.go",
+              "line": 75,
+              "signature": "func (r *GoldenTasksRepo) FindBySourceIter(ctx context.Context, id string) (*sm.GoldenTask, error) {"
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "line": 244,
+          "signature": "pub async fn create( &self, workspace_id: &str, name: &str, mode: &str, repo_key: &str, providers: &[String], skills: &[String], prompts: &[MatrixPrompt], created_by: &str, ) -> Result<EvalMatrix>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/matrices.go",
+              "line": 37,
+              "signature": "func (r *MatricesRepo) Create(ctx context.Context, ws, name, mode, repo string, providers, skills []string, prompts []sm.MatrixPrompt, createdBy string) (sm.EvalMatrix, error) {"
+            }
+          ]
+        },
+        {
+          "name": "get",
+          "line": 283,
+          "signature": "pub async fn get(&self, id: &str) -> Result<EvalMatrix>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/matrices.go",
+              "line": 58,
+              "signature": "func (r *MatricesRepo) Get(ctx context.Context, id string) (sm.EvalMatrix, error) {"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "line": 292,
+          "signature": "pub async fn list(&self, workspace_id: &str) -> Result<Vec<EvalMatrix>>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/matrices.go",
+              "line": 62,
+              "signature": "func (r *MatricesRepo) List(ctx context.Context, ws string) ([]sm.EvalMatrix, error) {"
+            }
+          ]
+        },
+        {
+          "name": "set_status",
+          "line": 303,
+          "signature": "pub async fn set_status(&self, id: &str, status: &str) -> Result<()>",
+          "status": "implemented-author-reviewed",
+          "destination": [
+            {
+              "path": "internal/skillrepo/matrices.go",
+              "line": 65,
+              "signature": "func (r *MatricesRepo) SetStatus(ctx context.Context, id, status string) error {"
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "name": "golden_crud_and_repo_filter",
+          "line": 343,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 372,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(a.origin, \"manual\")",
+              "sha256": "6cbabef4c5adbed60bb9092d18439938ecc166b255e8051e53b6c728b0550e0f",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 43,
+                  "assertion": "evalPredicate(t, 372, a.Origin == \"manual\")",
+                  "sha256": "ea18d65feb61b6d0009ac8bb26c6d9d027a3e83a6767992c940ddb767debc8c6"
+                }
+              ]
+            },
+            {
+              "line": 373,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(a.tags, vec![\"go\".to_string()])",
+              "sha256": "7c76344e8865409f03a1b9d4585ca8acc7747580281c43ae91ac11ae1d95f5d7",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 44,
+                  "assertion": "evalPredicate(t, 373, reflect.DeepEqual(a.Tags, []string{\"go\"}))",
+                  "sha256": "6de7538ce5e04293697adc5bcaba0ff4bcc18708b5823099c40631a75983eff1"
+                }
+              ]
+            },
+            {
+              "line": 376,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(repo.list(\"ws1\", Some(\"repoA\")).await.unwrap().len(), 1)",
+              "sha256": "67091534728afd30daee2b7fc57a07f27714d615d2987a6cc22a03858109c07d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 47,
+                  "assertion": "evalPredicate(t, 376, len(rows) == 1)",
+                  "sha256": "dd1e735ca62a313630db35ed0e7c6f93d4a3a67d97201ca049927daf0abd661f"
+                }
+              ]
+            },
+            {
+              "line": 377,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(repo.list(\"ws1\", None).await.unwrap().len(), 2)",
+              "sha256": "d0429d4aaae20f08cab7e7464b036058ad467b9299d4d2984dcb98f06d79603c",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 50,
+                  "assertion": "evalPredicate(t, 377, len(rows) == 2)",
+                  "sha256": "1252fad43a9d9dd3d9b3f54606581e82adb281b0cf7fdd1b145d058b3703650f"
+                }
+              ]
+            },
+            {
+              "line": 383,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(a2.name, \"task A renamed\")",
+              "sha256": "1af5a00853d2d715122fcf10fa012a15975d65f6bc75de546df2b28fac496886",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 55,
+                  "assertion": "evalPredicate(t, 383, a.Name == \"task A renamed\")",
+                  "sha256": "8dd1d0eb56207802281e03450315478153ee1a3c15b1a05c03ea221e63bcddf9"
+                }
+              ]
+            },
+            {
+              "line": 384,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(a2.test_cmd, \"go test ./...\")",
+              "sha256": "aa42ec42d0aaad92ca6f86e7076a5ac49e98c4d4ca511ab779ed409fc3bb9ed0",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 56,
+                  "assertion": "evalPredicate(t, 384, a.TestCmd == \"go test ./...\")",
+                  "sha256": "926fbcda346e8a5567c0ba951f69e1ed045a759efc6f80fbef285d8719ae2f56"
+                }
+              ]
+            },
+            {
+              "line": 388,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(repo.list(\"ws1\", None).await.unwrap().len(), 1)",
+              "sha256": "7eb55a955021730331eec26dc2dbf1dca5f0df055b344d3c2a2e06a51ac89f92",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 60,
+                  "assertion": "evalPredicate(t, 388, len(rows) == 1)",
+                  "sha256": "3a662cea06e0da7a5007c260d55257cf28dd0b499cd4ac572a2f526285e381f6"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/golden_source_test.go",
+            "name": "TestSourceEvalLab/golden_crud_and_repo_filter"
+          }
+        },
+        {
+          "name": "regression_dedupe_by_source_iter",
+          "line": 391,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 395,
+              "macro": "assert",
+              "source_text": "assert!(repo.find_by_source_iter(\"iterX\").await.unwrap().is_none())",
+              "sha256": "80496359cd5bc4144a1593755d56de8c0bd22585f9c0517e65db3f4dcaa0d34f",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 66,
+                  "assertion": "evalPredicate(t, 395, found == nil)",
+                  "sha256": "91fbbe5f96e412e586bcee9829f966af15977815f162d4fbac9bc88ec4ebdc38"
+                }
+              ]
+            },
+            {
+              "line": 408,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(g.origin, \"regression\")",
+              "sha256": "ce86fd9988d636f46ebe5bfd319f68162ec2365a0b8fb9362b504c56b0346afc",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 69,
+                  "assertion": "evalPredicate(t, 408, g.Origin == \"regression\")",
+                  "sha256": "bd4fc4415da8efe0bdc0c870675fc58215ec19d097d1f497fa4524a0a11bb992"
+                }
+              ]
+            },
+            {
+              "line": 410,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(found.map(|t| t.id), Some(g.id))",
+              "sha256": "c51aa48b1eb497d3f778bf50b97a1e29d34222b9cddb6bfb93b9f83c591b0fd2",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 72,
+                  "assertion": "evalPredicate(t, 410, found != nil && found.ID == g.ID)",
+                  "sha256": "e8f99ec4b06b9e02aee770edb8e5263961174ad78e414a1e440d5469b5159738"
+                }
+              ]
+            },
+            {
+              "line": 423,
+              "macro": "assert",
+              "source_text": "assert!(dup.is_err())",
+              "sha256": "f80cc1d8709af2b115c3bf8108737df3306c39d5ffef9a59b5ee3a8ffd158f1a",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 74,
+                  "assertion": "evalPredicate(t, 423, e != nil)",
+                  "sha256": "685fe11c3c4bc4ee771322a849380672c51a161e44c3267e40baddbc85c4aa98"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/golden_source_test.go",
+            "name": "TestSourceEvalLab/regression_dedupe_by_source_iter"
+          }
+        },
+        {
+          "name": "matrix_create_get_list",
+          "line": 426,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 448,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(m.status, \"running\")",
+              "sha256": "f9e53678e2fb82364e99a5c35ec42a58df53dc1b34d52a47a5032323c765d044",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 81,
+                  "assertion": "evalPredicate(t, 448, m.Status == \"running\")",
+                  "sha256": "951869a7e35cf5de88a956716afaf3459694d832932daaa3421bda6107731c20"
+                }
+              ]
+            },
+            {
+              "line": 449,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(m.providers.len(), 2)",
+              "sha256": "d9994f62214a7596eaf5b99fd1d9dab9f1342d3ac7aab49660312556b8c691d0",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 82,
+                  "assertion": "evalPredicate(t, 449, len(m.Providers) == 2)",
+                  "sha256": "94e825faa4412faf6e38cee272feb9fb455ef45b2b35bf31774696237477e5e0"
+                }
+              ]
+            },
+            {
+              "line": 450,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(m.prompts.len(), 1)",
+              "sha256": "3c48857b6fb056f73dfc0cc842838a8698199f9c7da0c5ee2edaa29f10dbffd9",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 83,
+                  "assertion": "evalPredicate(t, 450, len(m.Prompts) == 1)",
+                  "sha256": "5c749eb3cbf47fe6180800783169c28101765d47f1641872913268e506f01082"
+                }
+              ]
+            },
+            {
+              "line": 453,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(repo.get(&m.id).await.unwrap().status, \"done\")",
+              "sha256": "4c0e89112b48942e1fb18969a8d9416c59733124de65e45988c170d4e9bc2517",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 87,
+                  "assertion": "evalPredicate(t, 453, m.Status == \"done\")",
+                  "sha256": "da171441fe394931e04d94d419207b2a82c3323567d9685b4c0dcd0493d804f6"
+                }
+              ]
+            },
+            {
+              "line": 454,
+              "macro": "assert_eq",
+              "source_text": "assert_eq!(repo.list(\"ws1\").await.unwrap().len(), 1)",
+              "sha256": "442ef646cbfcbd07507dfd4e9342f571d20ef8b354ed8ff8b3dfc5eec0b48882",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/skillrepo/golden_source_test.go",
+                  "line": 90,
+                  "assertion": "evalPredicate(t, 454, len(rows) == 1)",
+                  "sha256": "e6453a6b72b06f04d33da6cd42165c1cc595d8f0ea4e991a510fe4d40e5e4016"
+                }
+              ]
+            }
+          ],
+          "destination_case": {
+            "path": "internal/skillrepo/golden_source_test.go",
+            "name": "TestSourceEvalLab/matrix_create_get_list"
+          }
+        }
+      ]
+    }
+  ],
+  "independent_certifications": 0,
+  "behavior_notes": [
+    "Actual Store.WithWrite owns writer serialization; constructors are inert and borrow Store.",
+    "Retry/rating/score publication preserve source atomic transactions and admission predicates; rejected retry rolls back without a generic error.",
+    "Delete intentionally preserves two separate source writes: child deletion may commit before parent deletion fails.",
+    "Config any is already materialized Value: orderedjson.Marshal writes it directly; persisted DB JSON is source-decoded once on reads.",
+    "Optional row try_get defaults, u32 casts, strict source Chrono eval timestamps, raw Golden/Matrix date strings and raw keyset cursor spelling are preserved.",
+    "SQLx-required malformed SQLite String is rejected as controlled Internal rather than propagating a Rust row.get panic; valid rows retain exact types.",
+    "Selected Config returned from a DB read is source-materialized again by that read, matching source row_to_eval; no hidden byte or numeric identity cache."
+  ],
+  "production_snapshot": [
+    {
+      "path": "internal/skillrepo/evals.go",
+      "sha256": "5de88b0fe9d27c7bcf7f5800bbcb32ce8cca9e487de4026a3d30208b975f8606"
+    },
+    {
+      "path": "internal/skillrepo/evals_controls_test.go",
+      "sha256": "6fce7693d5aa22cd83356cf12b2510c7a0f20ea0c9557e5b164141f2308a60d4"
+    },
+    {
+      "path": "internal/skillrepo/evals_helpers.go",
+      "sha256": "7fb03a4622ad2fd2ce0a8a2d067ada4909c176f5cbf5fc2ac143f3fb41752429"
+    },
+    {
+      "path": "internal/skillrepo/evals_rows.go",
+      "sha256": "2790cba7bce2e814fc43a1cda201b6b9d75f328ceebfb5c25d60025368b42b15"
+    },
+    {
+      "path": "internal/skillrepo/evals_source_test.go",
+      "sha256": "f7460de8b6d7658a8ae03aa74111f5da1867fa497926dbd5b9361079f189c1ac"
+    },
+    {
+      "path": "internal/skillrepo/evals_sql.go",
+      "sha256": "da18aacff74c236a88ffd4f6d4972181a47a5a49d23429f4f4314fe098a410f3"
+    },
+    {
+      "path": "internal/skillrepo/golden.go",
+      "sha256": "108ab24c74b2e60338a2d5707c6ff55f8966308fe13db3768b90055c6c372664"
+    },
+    {
+      "path": "internal/skillrepo/golden_source_test.go",
+      "sha256": "e95fe230c6da8a9292ba1f4ddd00841903283bfc9533845ea955a3814126986d"
+    },
+    {
+      "path": "internal/skillrepo/matrices.go",
+      "sha256": "c673477c826701143b890a1c6d3287d44f61cc65e45240edacf30738824ebec8"
+    },
+    {
+      "path": "internal/skillrepo/evals_timestamp_test.go",
+      "sha256": "39440749914b5037816cf6dc00161fae09c2b0dd3264dc3ab6e759961756242c"
+    }
+  ],
+  "verification": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -count=1 -json ./internal/skillrepo",
+    "report": "internal/skillrepo/testdata/evals-private-race.jsonl",
+    "sha256": "3e9e732a1f45823484b4217a524df179de43c18f3a54b372c0f6e2ad8feab805",
+    "result": "pass",
+    "package_seconds": 4.979,
+    "own_source_cases": 10,
+    "own_original_assertions": 82,
+    "own_source_methods": 38,
+    "own_supplemental_cases": 4,
+    "includes_borrowed_review_dao_tests": true,
+    "scope": "private SQLite only; no runtime, HTTP, agent, native or independent certification"
+  },
+  "timestamp_diagnostic_followup": {
+    "scope": "Source convert.ts detailed timestamp error reused via existing chronotime.ParseRFC3339Detailed; core.Error preserved",
+    "test": "TestEvalTimestampSourceDiagnostic",
+    "red_log": "/tmp/otto-evals-timestamp-red.log",
+    "green_log": "/tmp/otto-evals-timestamp-green.log",
+    "green_seconds": 1.252,
+    "full_previous_report_covers": "pre-diagnostic helper snapshot; new isolated case separately reported; no full re-run after follow-up yet"
+  }
+}

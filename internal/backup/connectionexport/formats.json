@@ -1,0 +1,72 @@
+[
+  {
+    "id": "json",
+    "label": "Otto JSON — all connections",
+    "password_support": "native",
+    "description": "Complete profile records, including advanced parameters and optional plaintext credentials.",
+    "import_instructions": "JSON format otto-connections, version 1. Each connections entry preserves the profile fields; password is optional. Local paths remain references; private-key files are not read or copied. This is a portable interchange file, not a native third-party backup.",
+    "kinds": [
+      "*"
+    ]
+  },
+  {
+    "id": "csv",
+    "label": "CSV — all connections",
+    "password_support": "native",
+    "description": "Readable summary columns plus record_json for lossless advanced profile data.",
+    "import_instructions": "UTF-8 RFC 4180 CSV. Parse record_json in each row as the complete profile record, including password when selected. Summary columns are JSON string literals, so spreadsheet formula prefixes cannot execute. Native tool imports use the dedicated formats below.",
+    "kinds": [
+      "*"
+    ]
+  },
+  {
+    "id": "mysql_workbench",
+    "label": "MySQL Workbench",
+    "password_support": "sidecar",
+    "description": "Workbench connections.xml; optional separate credential JSON because Workbench keeps passwords in its OS vault.",
+    "import_instructions": "Quit Workbench. Back up its existing connections.xml, then merge the exported db.mgmt.Connection entries into that file (do not overwrite existing connections). Restart Workbench. Enter sidecar passwords into Store in Vault manually; the sidecar is not a Workbench credential import. Profiles requiring inline certificate material or SSH transport are listed as skipped.",
+    "kinds": [
+      "mysql"
+    ]
+  },
+  {
+    "id": "dbeaver_mysql",
+    "label": "DBeaver — MySQL",
+    "password_support": "native",
+    "description": "DBeaver Custom CSV with MySQL JDBC URLs and optional passwords.",
+    "import_instructions": "DBeaver: File → Import → Third Party Configuration → Custom. Select the MySQL driver, CSV and UTF-8, then choose this file. Driver availability depends on your DBeaver installation. Profiles requiring SSH transport or inline certificates are skipped.",
+    "kinds": [
+      "mysql"
+    ]
+  },
+  {
+    "id": "dbeaver_mongodb",
+    "label": "DBeaver — MongoDB",
+    "password_support": "native",
+    "description": "DBeaver Custom CSV with MongoDB connection URIs and optional passwords.",
+    "import_instructions": "DBeaver: File → Import → Third Party Configuration → Custom. Select the MongoDB driver, CSV and UTF-8, then choose this file. MongoDB requires a DBeaver edition with that driver. Profiles requiring SSH transport or inline certificates are skipped.",
+    "kinds": [
+      "mongodb"
+    ]
+  },
+  {
+    "id": "nosqlbooster",
+    "label": "NoSQLBooster 9+ — MongoDB",
+    "password_support": "native",
+    "description": "The native MongoDB URI-list import supported since NoSQLBooster 9.",
+    "import_instructions": "NoSQLBooster 9+: Connections → Import → From File...; alternatively copy the text and choose From Clipboard (URI List). Each URI is preceded by a // comment naming the connection. Passwords are percent-encoded when selected; otherwise enter them after import. SSH and certificate settings that cannot be represented by a URI are listed as skipped.",
+    "kinds": [
+      "mongodb"
+    ]
+  },
+  {
+    "id": "redisinsight",
+    "label": "RedisInsight — Redis",
+    "password_support": "native",
+    "description": "Native RedisInsight JSON array with database, ACL username and TLS settings.",
+    "import_instructions": "RedisInsight: Add Redis database → Import connections, then choose the JSON file. Supports direct standalone Redis profiles, including inline TLS certificates. SSH and sentinel/cluster configurations without a verified equivalent are listed as skipped. Private-key files are never read.",
+    "kinds": [
+      "redis"
+    ]
+  }
+]

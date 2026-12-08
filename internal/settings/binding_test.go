@@ -1,0 +1,29 @@
+package settings
+
+import (
+	"context"
+	"otto/internal/state"
+	"path/filepath"
+	"testing"
+)
+
+func TestSettingsRepositoryUsesStoreObservesExactInitializedOwner(t *testing.T) {
+	ctx := context.Background()
+	a, e := state.Open(ctx, filepath.Join(t.TempDir(), "a.db"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer a.Close()
+	b, e := state.Open(ctx, filepath.Join(t.TempDir(), "b.db"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer b.Close()
+	r := New(a)
+	var absent *SettingsRepo
+	empty := &state.Store{}
+	alias := &state.Store{Reader: a.Reader, Writer: a.Writer}
+	if !r.UsesStore(a) || r.UsesStore(b) || r.UsesStore(nil) || r.UsesStore(alias) || absent.UsesStore(a) || New(empty).UsesStore(empty) {
+		t.Fatal("incorrect repository identity")
+	}
+}

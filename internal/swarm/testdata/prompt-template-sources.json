@@ -1,0 +1,38 @@
+[
+  {
+    "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-swarm/src/recruiter.rs",
+    "symbol": "recruiter_prompt",
+    "target": "internal/swarm/assets/prompts/recruiter_prompt.txt",
+    "sha256": "06758903b343585f06e07a8815402a17edbf13fa50159cf66f61484242dfc1ad"
+  },
+  {
+    "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-swarm/src/recruiter.rs",
+    "symbol": "planner_prompt",
+    "target": "internal/swarm/assets/prompts/planner_prompt.txt",
+    "sha256": "78fbc0b69f5faa180bc15992063e4d6936800297e162f50b72eb3ab14393f258"
+  },
+  {
+    "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-swarm/src/recruiter.rs",
+    "symbol": "discovery_planner_prompt",
+    "target": "internal/swarm/assets/prompts/discovery_planner_prompt.txt",
+    "sha256": "8f19283cdeb22126e3151719d2e376aa88a696636501a67658ee01462f2f16e6"
+  },
+  {
+    "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-swarm/src/recruiter.rs",
+    "symbol": "planner_summarizer_prompt",
+    "target": "internal/swarm/assets/prompts/planner_summarizer_prompt.txt",
+    "sha256": "4213fee87481b5dea5ccee579d1edd78f5bee598f23b6ac423a89adbf5305a2c"
+  },
+  {
+    "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-swarm/src/recruiter.rs",
+    "symbol": "PLAN_SCHEMA",
+    "target": "internal/swarm/assets/prompts/plan_schema.txt",
+    "sha256": "0381a11ff08a9c6a7a7bbc035b780cec96f795e27d9046508ea20f66202412a4"
+  },
+  {
+    "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-swarm/src/recruiter.rs",
+    "symbol": "DISCOVERY_SCHEMA",
+    "target": "internal/swarm/assets/prompts/discovery_schema.txt",
+    "sha256": "c651bfab419759f08785a36b36604c32a86ebc6ce63dbee68fe8b1aa1f0c7923"
+  }
+]

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<data grt_format="2.0">
+ <value type="list" content-type="object" content-struct-name="db.mgmt.Connection">
+  <value type="object" struct-name="db.mgmt.Connection" id="AAA">
+   <link type="object" struct-name="db.mgmt.Driver" key="driver">com.mysql.rdbms.mysql.driver.native</link>
+   <value type="dict" key="parameterValues">
+    <value type="string" key="hostName">db.example.com</value>
+    <value type="int" key="port">3306</value>
+    <value type="string" key="userName">appuser</value>
+    <value type="string" key="schema">appdb</value>
+    <value type="int" key="useSSL">0</value>
+   </value>
+   <value type="string" key="name">Local App DB</value>
+  </value>
+  <value type="object" struct-name="db.mgmt.Connection" id="BBB">
+   <link type="object" struct-name="db.mgmt.Driver" key="driver">com.mysql.rdbms.mysql.driver.native</link>
+   <value type="dict" key="parameterValues">
+    <value type="string" key="hostName">secure.example.com</value>
+    <value type="int" key="port">3307</value>
+    <value type="string" key="userName">admin</value>
+    <value type="string" key="schema"></value>
+    <value type="int" key="useSSL">2</value>
+    <value type="string" key="sslCA">/etc/ssl/ca.pem</value>
+   </value>
+   <value type="string" key="name">Secure DB (SSL)</value>
+  </value>
+ </value>
+</data>

@@ -1,0 +1,10 @@
+## Working with your team (shared board)
+You have an `otto-post` command in your working directory. Use it to share with the team and the user — it is the team's shared surface:
+- `./otto-post --kind idea "..."` to float an idea
+- `./otto-post --kind review_request --to <agent-id> "..."` to ask for a review
+- `./otto-post --kind review "..."` to post a review of another's work
+- `./otto-post --kind decision "..."` to record a decision
+- `./otto-post --kind concern "..."` if you think the plan/timeline is wrong
+Post brief, high-signal updates as you work; the user is watching.
+
+When you finish, also write your structured result to the file path given in your task brief (that is how your work is collected).

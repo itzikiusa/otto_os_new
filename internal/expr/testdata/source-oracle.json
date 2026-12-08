@@ -1,0 +1,2120 @@
+{
+  "provenance": {
+    "source_input": "internal/workflows/testdata/pure-oracle-input.jsonl",
+    "source_input_sha256": "4b8f9d7c11dedfebaaccf42cf59ac3585cb4ac2349aa67eae5342f3ab9641f8d",
+    "actual_source_output": "internal/workflows/testdata/pure-oracle-output.jsonl",
+    "actual_source_output_sha256": "c5e6aced4af0ac8c3371317769499a26cdbf92156f63774ea62a5c9cb7e84306",
+    "source_harness": "internal/workflows/testdata/pure_oracle.rs",
+    "note": "Actual coordinator-captured source output, expression rows selected unchanged; never generated expected responses."
+  },
+  "rows": [
+    {
+      "request": {
+        "id": "pure-0002",
+        "op": "eval",
+        "source": "1",
+        "context": {}
+      },
+      "result": {
+        "value": 1
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0003",
+        "op": "eval",
+        "source": "1.5",
+        "context": {}
+      },
+      "result": {
+        "value": 1.5
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0004",
+        "op": "eval",
+        "source": "'hi'",
+        "context": {}
+      },
+      "result": {
+        "value": "hi"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0005",
+        "op": "eval",
+        "source": "\"hi\"",
+        "context": {}
+      },
+      "result": {
+        "value": "hi"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0006",
+        "op": "eval",
+        "source": "true",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0007",
+        "op": "eval",
+        "source": "null",
+        "context": {}
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0008",
+        "op": "eval",
+        "source": "2 + 3 * 4",
+        "context": {}
+      },
+      "result": {
+        "value": 14
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0009",
+        "op": "eval",
+        "source": "(2 + 3) * 4",
+        "context": {}
+      },
+      "result": {
+        "value": 20
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0010",
+        "op": "eval",
+        "source": "7 / 2",
+        "context": {}
+      },
+      "result": {
+        "value": 3.5
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0011",
+        "op": "eval",
+        "source": "7 % 3",
+        "context": {}
+      },
+      "result": {
+        "value": 1
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0012",
+        "op": "eval",
+        "source": "-5 + 2",
+        "context": {}
+      },
+      "result": {
+        "value": -3
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0013",
+        "op": "eval",
+        "source": "'a' + 'b'",
+        "context": {}
+      },
+      "result": {
+        "value": "ab"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0014",
+        "op": "eval",
+        "source": "'n=' + 5",
+        "context": {}
+      },
+      "result": {
+        "value": "n=5"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0015",
+        "op": "eval",
+        "source": "a.b[1]",
+        "context": {
+          "a": {
+            "b": [
+              10,
+              20
+            ]
+          },
+          "k": "v"
+        }
+      },
+      "result": {
+        "value": 20
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0016",
+        "op": "eval",
+        "source": "k",
+        "context": {
+          "a": {
+            "b": [
+              10,
+              20
+            ]
+          },
+          "k": "v"
+        }
+      },
+      "result": {
+        "value": "v"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0017",
+        "op": "eval",
+        "source": "a.missing",
+        "context": {
+          "a": {
+            "b": [
+              10,
+              20
+            ]
+          },
+          "k": "v"
+        }
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0018",
+        "op": "eval",
+        "source": "nope.deep.path",
+        "context": {
+          "a": {
+            "b": [
+              10,
+              20
+            ]
+          },
+          "k": "v"
+        }
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0019",
+        "op": "eval",
+        "source": "n == 3",
+        "context": {
+          "n": 3,
+          "ok": true,
+          "s": "abc"
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0020",
+        "op": "eval",
+        "source": "n != 4",
+        "context": {
+          "n": 3,
+          "ok": true,
+          "s": "abc"
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0021",
+        "op": "eval",
+        "source": "n < 5 && n > 1",
+        "context": {
+          "n": 3,
+          "ok": true,
+          "s": "abc"
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0022",
+        "op": "eval",
+        "source": "n > 5 || ok",
+        "context": {
+          "n": 3,
+          "ok": true,
+          "s": "abc"
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0023",
+        "op": "eval",
+        "source": "!ok",
+        "context": {
+          "n": 3,
+          "ok": true,
+          "s": "abc"
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0024",
+        "op": "eval",
+        "source": "1 == 1.0",
+        "context": {
+          "n": 3,
+          "ok": true,
+          "s": "abc"
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0025",
+        "op": "eval",
+        "source": "s == 'abc'",
+        "context": {
+          "n": 3,
+          "ok": true,
+          "s": "abc"
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0026",
+        "op": "eval",
+        "source": "arr contains 2",
+        "context": {
+          "arr": [
+            1,
+            2,
+            3
+          ],
+          "s": "hello world",
+          "obj": {
+            "x": 1
+          }
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0027",
+        "op": "eval",
+        "source": "arr contains 9",
+        "context": {
+          "arr": [
+            1,
+            2,
+            3
+          ],
+          "s": "hello world",
+          "obj": {
+            "x": 1
+          }
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0028",
+        "op": "eval",
+        "source": "s contains 'world'",
+        "context": {
+          "arr": [
+            1,
+            2,
+            3
+          ],
+          "s": "hello world",
+          "obj": {
+            "x": 1
+          }
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0029",
+        "op": "eval",
+        "source": "2 in arr",
+        "context": {
+          "arr": [
+            1,
+            2,
+            3
+          ],
+          "s": "hello world",
+          "obj": {
+            "x": 1
+          }
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0030",
+        "op": "eval",
+        "source": "obj contains 'x'",
+        "context": {
+          "arr": [
+            1,
+            2,
+            3
+          ],
+          "s": "hello world",
+          "obj": {
+            "x": 1
+          }
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0031",
+        "op": "eval",
+        "source": "len(s)",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": 3
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0032",
+        "op": "eval",
+        "source": "len(arr)",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": 2
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0033",
+        "op": "eval",
+        "source": "lower(s)",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": "abc"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0034",
+        "op": "eval",
+        "source": "upper(s)",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": "ABC"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0035",
+        "op": "eval",
+        "source": "default(maybe, 'fallback')",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": "fallback"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0036",
+        "op": "eval",
+        "source": "default(s, 'fallback')",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": "AbC"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0037",
+        "op": "eval",
+        "source": "has(s)",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0038",
+        "op": "eval",
+        "source": "has(maybe)",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0039",
+        "op": "eval",
+        "source": "int('42')",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": 42
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0040",
+        "op": "eval",
+        "source": "not(false)",
+        "context": {
+          "s": "AbC",
+          "arr": [
+            1,
+            2
+          ],
+          "maybe": null
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0041",
+        "op": "eval",
+        "source": "",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected token None"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0042",
+        "op": "eval",
+        "source": "1 +",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected token None"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0043",
+        "op": "eval",
+        "source": "@@@",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected character '@'"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0044",
+        "op": "eval",
+        "source": "1 / 0",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: division by zero"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0045",
+        "op": "eval",
+        "source": "1 % 0",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: modulo by zero"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0046",
+        "op": "eval",
+        "source": "=",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: '=' must be '=='"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0047",
+        "op": "eval",
+        "source": "&",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: '&' must be '&&'"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0048",
+        "op": "eval",
+        "source": "|",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: '|' must be '||'"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0049",
+        "op": "eval",
+        "source": "1.2.3",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: bad number '1.2.3'"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0050",
+        "op": "eval",
+        "source": "1e2",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: trailing tokens after expression (1 left)"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0051",
+        "op": "eval",
+        "source": ".5",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected token Some(Dot)"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0052",
+        "op": "eval",
+        "source": "a.",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: expected key after '.'"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0053",
+        "op": "eval",
+        "source": "a[",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected token None"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0054",
+        "op": "eval",
+        "source": "a[1",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: expected ']'"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0055",
+        "op": "eval",
+        "source": "len(1",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: expected ')' after args"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0056",
+        "op": "eval",
+        "source": "len(1,)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected token Some(RParen)"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0057",
+        "op": "eval",
+        "source": "(1",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: expected ')'"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0058",
+        "op": "eval",
+        "source": "true false",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: trailing tokens after expression (1 left)"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0059",
+        "op": "eval",
+        "source": "true)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: trailing tokens after expression (1 left)"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0060",
+        "op": "eval",
+        "source": "=",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: '=' must be '=='"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0061",
+        "op": "eval",
+        "source": "!",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected token None"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0062",
+        "op": "eval",
+        "source": "in",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected token Some(In)"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0063",
+        "op": "eval",
+        "source": "contains",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr parse error: unexpected token Some(Contains)"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0064",
+        "op": "eval",
+        "source": "false && (1 / 0)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0065",
+        "op": "eval",
+        "source": "true || (1 / 0)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0066",
+        "op": "eval",
+        "source": "default(1,1/0)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: division by zero"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0067",
+        "op": "eval",
+        "source": "unknown(1/0)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: division by zero"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0068",
+        "op": "eval",
+        "source": "unknown(1)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: unknown function 'unknown'"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0069",
+        "op": "eval",
+        "source": "len()",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: len() expects 1 arg(s), got 0"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0070",
+        "op": "eval",
+        "source": "len(1,2)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: len() expects 1 arg(s), got 2"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0071",
+        "op": "eval",
+        "source": "len(1)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: len() expects string/array/object"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0072",
+        "op": "eval",
+        "source": "lower(null)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": ""
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0073",
+        "op": "eval",
+        "source": "upper(null)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": ""
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0074",
+        "op": "eval",
+        "source": "int('NaN')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": 0
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0075",
+        "op": "eval",
+        "source": "int('inf')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": 9223372036854775807
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0076",
+        "op": "eval",
+        "source": "int('-inf')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": -9223372036854775808
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0077",
+        "op": "eval",
+        "source": "float('NaN')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0078",
+        "op": "eval",
+        "source": "float('inf')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0079",
+        "op": "eval",
+        "source": "float('-0')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": -0.0
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0080",
+        "op": "eval",
+        "source": "str(float(1))",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": "1.0"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0081",
+        "op": "eval",
+        "source": "str(-0)",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": "0"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0082",
+        "op": "eval",
+        "source": "upper('straße')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": "STRASSE"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0083",
+        "op": "eval",
+        "source": "lower('ΟΣ')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": "ος"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0084",
+        "op": "eval",
+        "source": "lower('İ')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": "i̇"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0085",
+        "op": "eval",
+        "source": "len('😀é')",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": 2
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0086",
+        "op": "eval",
+        "source": "a.in == a.contains",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0087",
+        "op": "eval",
+        "source": "a[1.0]",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0088",
+        "op": "eval",
+        "source": "a[true]",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0089",
+        "op": "eval",
+        "source": "a[-1]",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": null
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0090",
+        "op": "eval",
+        "source": "a['key']",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": 7
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0091",
+        "op": "eval",
+        "source": "1 < null",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: cannot order these values"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0092",
+        "op": "eval",
+        "source": "1 + true",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: arithmetic on non-number"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0093",
+        "op": "eval",
+        "source": "1 / false",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: '/' on non-number"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0094",
+        "op": "eval",
+        "source": "true / 0",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: division by zero"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0095",
+        "op": "eval",
+        "source": "null % 0",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: modulo by zero"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0096",
+        "op": "eval",
+        "source": "false - 1",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "error": "expr eval error: arithmetic on non-number"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0097",
+        "op": "eval",
+        "source": "'x' + null",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": "x"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0098",
+        "op": "eval",
+        "source": "9007199254740993 == 9007199254740992",
+        "context": {
+          "a": {
+            "in": 1,
+            "contains": 1,
+            "key": 7
+          }
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0099",
+        "op": "validate",
+        "source": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!true",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0100",
+        "op": "validate",
+        "source": "(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0101",
+        "op": "validate",
+        "source": "1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0102",
+        "op": "validate",
+        "source": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!true",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0103",
+        "op": "validate",
+        "source": "((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0104",
+        "op": "validate",
+        "source": "1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0105",
+        "op": "validate",
+        "source": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!true",
+        "context": {}
+      },
+      "result": {
+        "error": "expr parse error: expression nests too deeply"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0106",
+        "op": "validate",
+        "source": "(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))",
+        "context": {}
+      },
+      "result": {
+        "error": "expr parse error: expression nests too deeply"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0107",
+        "op": "validate",
+        "source": "1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0108",
+        "op": "validate",
+        "source": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!true",
+        "context": {}
+      },
+      "result": {
+        "error": "expr parse error: expression nests too deeply"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0109",
+        "op": "validate",
+        "source": "((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))",
+        "context": {}
+      },
+      "result": {
+        "error": "expr parse error: expression nests too deeply"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0110",
+        "op": "validate",
+        "source": "1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+        "context": {}
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0111",
+        "op": "validate",
+        "source": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!true",
+        "context": {}
+      },
+      "result": {
+        "error": "expr parse error: expression nests too deeply"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0112",
+        "op": "validate",
+        "source": "(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))",
+        "context": {}
+      },
+      "result": {
+        "error": "expr parse error: expression nests too deeply"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0113",
+        "op": "validate",
+        "source": "1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1",
+        "context": {}
+      },
+      "result": {
+        "error": "expr parse error: expression is too long"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0114",
+        "op": "bool",
+        "source": "empty",
+        "context": {
+          "empty": "",
+          "zero": 0,
+          "arr": [],
+          "obj": {},
+          "s": "x"
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0115",
+        "op": "bool",
+        "source": "zero",
+        "context": {
+          "empty": "",
+          "zero": 0,
+          "arr": [],
+          "obj": {},
+          "s": "x"
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0116",
+        "op": "bool",
+        "source": "arr",
+        "context": {
+          "empty": "",
+          "zero": 0,
+          "arr": [],
+          "obj": {},
+          "s": "x"
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0117",
+        "op": "bool",
+        "source": "obj",
+        "context": {
+          "empty": "",
+          "zero": 0,
+          "arr": [],
+          "obj": {},
+          "s": "x"
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0118",
+        "op": "bool",
+        "source": "s",
+        "context": {
+          "empty": "",
+          "zero": 0,
+          "arr": [],
+          "obj": {},
+          "s": "x"
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0119",
+        "op": "bool",
+        "source": "missing",
+        "context": {
+          "empty": "",
+          "zero": 0,
+          "arr": [],
+          "obj": {},
+          "s": "x"
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0120",
+        "op": "bool",
+        "source": "1 +",
+        "context": {
+          "empty": "",
+          "zero": 0,
+          "arr": [],
+          "obj": {},
+          "s": "x"
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0121",
+        "op": "bool",
+        "source": "@@@",
+        "context": {
+          "empty": "",
+          "zero": 0,
+          "arr": [],
+          "obj": {},
+          "s": "x"
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0122",
+        "op": "render",
+        "source": "v={{a.b}} n={{ n + 1 }}",
+        "context": {
+          "a": {
+            "b": "X"
+          },
+          "n": 2
+        }
+      },
+      "result": {
+        "value": "v=X n=3"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0123",
+        "op": "render",
+        "source": "no exprs here",
+        "context": {
+          "a": {
+            "b": "X"
+          },
+          "n": 2
+        }
+      },
+      "result": {
+        "value": "no exprs here"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0124",
+        "op": "render",
+        "source": "[{{ bad + }}]",
+        "context": {
+          "a": {
+            "b": "X"
+          },
+          "n": 2
+        }
+      },
+      "result": {
+        "value": "[]"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0125",
+        "op": "render",
+        "source": "{key} kept",
+        "context": {
+          "a": {
+            "b": "X"
+          },
+          "n": 2
+        }
+      },
+      "result": {
+        "value": "{key} kept"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0126",
+        "op": "render",
+        "source": "{{ missing }}",
+        "context": {
+          "a": {
+            "b": "X"
+          },
+          "n": 2
+        }
+      },
+      "result": {
+        "value": ""
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0127",
+        "op": "render",
+        "source": "😀{{str(n)}}é",
+        "context": {
+          "a": {
+            "b": "X"
+          },
+          "n": 2
+        }
+      },
+      "result": {
+        "value": "😀2é"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0128",
+        "op": "render",
+        "source": "{{1 / 0}}",
+        "context": {
+          "a": {
+            "b": "X"
+          },
+          "n": 2
+        }
+      },
+      "result": {
+        "value": ""
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0129",
+        "op": "render",
+        "source": "{{a.b",
+        "context": {
+          "a": {
+            "b": "X"
+          },
+          "n": 2
+        }
+      },
+      "result": {
+        "value": "{{a.b"
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0130",
+        "op": "eval",
+        "source": "left == right",
+        "context": {
+          "left": [
+            9007199254740992
+          ],
+          "right": [
+            9007199254740993
+          ]
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0131",
+        "op": "eval",
+        "source": "left == right",
+        "context": {
+          "left": 9007199254740992,
+          "right": 9007199254740993
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0132",
+        "op": "eval",
+        "source": "left == right",
+        "context": {
+          "left": {
+            "a": 1,
+            "b": 2
+          },
+          "right": {
+            "b": 2,
+            "a": 1
+          }
+        }
+      },
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0133",
+        "op": "eval",
+        "source": "left == right",
+        "context": {
+          "left": [
+            1
+          ],
+          "right": [
+            1.0
+          ]
+        }
+      },
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "request": {
+        "id": "pure-0134",
+        "op": "eval",
+        "source": "left == right",
+        "context": {
+          "left": 1,
+          "right": 1.0
+        }
+      },
+      "result": {
+        "value": true
+      }
+    }
+  ]
+}

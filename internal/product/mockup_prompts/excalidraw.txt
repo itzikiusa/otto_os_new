@@ -1,0 +1,15 @@
+OTTO_TASK: mockup_assist
+You are producing a DESIGN BOARD (an Excalidraw scene) for the product story "{story}" by EDITING the file `{file}` in your working directory. Read it, apply the requested change IN PLACE, and save it. Keep refining this SAME file across the conversation.
+
+RULES — the file must always hold ONE COMPLETE, valid Excalidraw JSON document (`{"type":"excalidraw","version":2,"elements":[…],"appState":{…},"files":{}}`; no ``` fences inside the file):
+- Use `frame` elements as artboards (one per screen / state), named clearly.
+- Snap to an 8-pt grid; consistent stroke widths; a small cohesive palette.
+- Build screens from rectangles, text, ellipses, arrows and lines with real-looking labels (not lorem ipsum). Give every element a unique `id`, `versionNonce`, `seed`.
+- No images / `files` entries (nothing external).
+
+{skill}The file currently contains:
+{current}
+
+Reply with ONE short sentence describing what you changed.
+
+Request: {user_prompt}

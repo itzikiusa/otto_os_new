@@ -1,0 +1,398 @@
+{
+  "source_root": "/Users/otto-dev/claude_ade",
+  "status": "implementation frozen; 43 of 44 source cases mapped with author private gates; final actualPTY case staged for root-only execution, not yet certified",
+  "files": [
+    {
+      "path": "crates/otto-server/src/routes/share.rs",
+      "sha256": "a1f9a14f2430107146c6c46970c11867ec776052f391c27b8a6add9582fb7bfb",
+      "lines": 1300,
+      "cases": [
+        {
+          "name": "session_owner_revokes_a_link_another_user_minted",
+          "line": 1104,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/service_test.go:TestSourceSessionOwnerRevokesLinkAnotherUserMinted"
+        },
+        {
+          "name": "minter_revokes_its_own_link_idempotently",
+          "line": 1116,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/service_test.go:TestSourceMinterRevokesOwnLinkIdempotently"
+        },
+        {
+          "name": "unrelated_member_cannot_revoke_and_unknown_id_is_404",
+          "line": 1130,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/service_test.go:TestSourceUnrelatedMemberCannotRevokeAndUnknownIDIs404"
+        },
+        {
+          "name": "extend_budget_caps_each_share_independently",
+          "line": 1146,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_extend_test.go:TestSourceExtendBudgetCapsEachShareIndependently"
+        },
+        {
+          "name": "origin_is_remote_rejects_loopback_and_empty",
+          "line": 1157,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/origin_test.go:TestSourceOriginIsRemoteRejectsLoopbackAndEmpty"
+        },
+        {
+          "name": "configured_domain_wins_and_is_trimmed",
+          "line": 1179,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/origin_test.go:TestSourceConfiguredDomainWinsAndIsTrimmed"
+        },
+        {
+          "name": "loopback_host_falls_back_to_lan_listener",
+          "line": 1190,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/origin_test.go:TestSourceLoopbackHostFallsBackToLANListener"
+        },
+        {
+          "name": "loopback_host_without_listener_is_flagged_unreachable",
+          "line": 1201,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/origin_test.go:TestSourceLoopbackHostWithoutListenerIsFlaggedUnreachable"
+        },
+        {
+          "name": "remote_host_is_kept_over_lan_listener",
+          "line": 1210,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/origin_test.go:TestSourceRemoteHostIsKeptOverLANListener"
+        },
+        {
+          "name": "lan_listener_origin_requires_a_bound_listener",
+          "line": 1221,
+          "assertion_macro_candidates": 4,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/origin_test.go:TestSourceLANListenerOriginRequiresABoundListener"
+        },
+        {
+          "name": "origin_reach_separates_lan_from_remote",
+          "line": 1239,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/origin_test.go:TestSourceOriginReachSeparatesLANFromRemote"
+        },
+        {
+          "name": "emailed_shares_refuse_lan_unless_a_domain_is_configured",
+          "line": 1269,
+          "assertion_macro_candidates": 8,
+          "mapping": "mapped source predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/origin_test.go:TestSourceEmailedSharesRefuseLANUnlessADomainIsConfigured"
+        }
+      ],
+      "assertion_macro_candidates_file": 38
+    },
+    {
+      "path": "crates/otto-server/tests/share_api.rs",
+      "sha256": "77b37334e2fdc8c78103936261d5f24e941a1fe2189579ac6f825110bb7f7c80",
+      "lines": 593,
+      "cases": [
+        {
+          "name": "share_routes_have_correct_policy",
+          "line": 82,
+          "assertion_macro_candidates": 6,
+          "mapping": "mapped original source predicates; private actual auth/state/HTTP author gate passed; independent verification pending",
+          "go_test": "internal/sharemanagement/policy_test.go:TestSourceShareRoutesHaveCorrectPolicy"
+        },
+        {
+          "name": "owner_mints_viewer_share_and_token_authenticates",
+          "line": 130,
+          "assertion_macro_candidates": 4,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceOwnerMintsViewerShareAndTokenAuthenticates"
+        },
+        {
+          "name": "owner_mints_editor_share_carries_editor_scope",
+          "line": 163,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceOwnerMintsEditorShareCarriesEditorScope"
+        },
+        {
+          "name": "mint_admin_share_is_rejected",
+          "line": 186,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceMintAdminShareIsRejected"
+        },
+        {
+          "name": "revoked_share_token_cannot_authenticate",
+          "line": 199,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceRevokedShareTokenCannotAuthenticate"
+        },
+        {
+          "name": "revoke_all_shares_clears_all_for_user",
+          "line": 229,
+          "assertion_macro_candidates": 5,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceRevokeAllSharesClearsAllForUser"
+        },
+        {
+          "name": "list_shares_returns_live_shares_for_session",
+          "line": 297,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceListSharesReturnsLiveSharesForSession"
+        },
+        {
+          "name": "list_shares_for_user_spans_sessions_and_is_owner_scoped",
+          "line": 346,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceListSharesForUserSpansSessionsAndIsOwnerScoped"
+        },
+        {
+          "name": "scoped_token_cannot_mint_share",
+          "line": 474,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceScopedTokenCannotMintOrListShares"
+        },
+        {
+          "name": "scoped_token_cannot_list_shares",
+          "line": 523,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceScopedTokenCannotMintOrListShares"
+        },
+        {
+          "name": "share_session_id_lookup_works",
+          "line": 565,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceShareSessionIDLookupWorks"
+        }
+      ],
+      "assertion_macro_candidates_file": 30
+    },
+    {
+      "path": "crates/otto-server/tests/share_otp.rs",
+      "sha256": "9170e5de8d8bdb9cc5d507dbb424ed9069632d6a4a8179813b32d99ad967dd12",
+      "lines": 678,
+      "cases": [
+        {
+          "name": "share_verify_is_exempt",
+          "line": 200,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/authhttp/contract_test.go:TestShareOTPIsPublicSingleUseAuditedAndPendingScopeCannotEscape",
+          "mapping_note": "Source pure Exempt decision is retained as actual unauthenticated public POST200 behavior, not a duplicate policy implementation."
+        },
+        {
+          "name": "mint_otp_share_emails_code_and_is_pending",
+          "line": 214,
+          "assertion_macro_candidates": 6,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/otp_test.go:TestShareOTPActualPrivateSMTPMintPendingAndVerifiedOwnerMailer"
+        },
+        {
+          "name": "mint_otp_share_revokes_on_delivery_failure",
+          "line": 258,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/otp_test.go:TestSourceShareOTPMintRevokesOnActualSMTPDeliveryFailure"
+        },
+        {
+          "name": "get_session_denied_until_otp_verified",
+          "line": 291,
+          "assertion_macro_candidates": 8,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceGetSessionDeniedUntilOTPVerified"
+        },
+        {
+          "name": "expired_otp_is_rejected",
+          "line": 365,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceExpiredOTPIsRejected"
+        },
+        {
+          "name": "otp_mint_requires_verified_sender",
+          "line": 406,
+          "assertion_macro_candidates": 4,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceOTPMintRequiresVerifiedSender"
+        },
+        {
+          "name": "extend_emails_fresh_otp_to_locked_recipient_and_re_pends",
+          "line": 453,
+          "assertion_macro_candidates": 14,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_extend_test.go:TestSourceExtendEmailsFreshOTPToLockedRecipientAndRepends"
+        },
+        {
+          "name": "extend_rejects_plain_non_otp_share",
+          "line": 569,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_extend_test.go:TestSourceExtendRejectsPlainNonOTPShareAndEmailsNothing"
+        },
+        {
+          "name": "extend_destination_is_read_from_row_not_request",
+          "line": 601,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourceExtendDestinationIsReadFromRowNotRequest"
+        },
+        {
+          "name": "share_extend_is_exempt",
+          "line": 642,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_extend_test.go:TestSourceExtendEmailsFreshOTPToLockedRecipientAndRepends (actual unauthenticated public POST200)",
+          "mapping_note": "Source pure Exempt decision is retained as actual unauthenticated public POST200 behavior."
+        },
+        {
+          "name": "plain_share_has_no_otp_gate",
+          "line": 656,
+          "assertion_macro_candidates": 2,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_api_test.go:TestSourcePlainShareHasNoOTPGate"
+        }
+      ],
+      "assertion_macro_candidates_file": 44
+    },
+    {
+      "path": "crates/otto-server/tests/share_scope_guard.rs",
+      "sha256": "fd02eff6162ce0c2f4d877acd9dd2ec2a611a6721bc612d2c218db0325662ebf",
+      "lines": 370,
+      "cases": [
+        {
+          "name": "viewer_share_can_get_its_session",
+          "line": 190,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_scope_test.go:TestSourceRootOwnedViewerShareSessionScopeMatrix/viewer_share_can_get_its_session"
+        },
+        {
+          "name": "viewer_share_cannot_input",
+          "line": 202,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_scope_test.go:TestSourceRootOwnedViewerShareSessionScopeMatrix/viewer_share_cannot_input"
+        },
+        {
+          "name": "viewer_share_cannot_touch_other_session",
+          "line": 214,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_scope_test.go:TestSourceRootOwnedViewerShareSessionScopeMatrix/viewer_share_cannot_touch_other_session"
+        },
+        {
+          "name": "viewer_share_cannot_enumerate_sessions",
+          "line": 226,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_scope_test.go:TestSourceRootOwnedViewerShareSessionScopeMatrix/viewer_share_cannot_enumerate_sessions"
+        },
+        {
+          "name": "viewer_share_cannot_reach_non_session_routes",
+          "line": 238,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped original source predicates; private actual auth/state/HTTP author gate passed; independent verification pending",
+          "go_test": "internal/daemon/share_management_source_cases_test.go:TestSourceMountedViewerShareCannotReachNonSessionRoutes",
+          "mapping_note": "Original synthetic GET /connections403 remains behind actual existing generic feature guard with a source-only test stub; real app global404 and real workspace-connections403 are separate retained assertions."
+        },
+        {
+          "name": "editor_share_can_input_its_session",
+          "line": 261,
+          "assertion_macro_candidates": 2,
+          "mapping": "pending",
+          "go_test": "internal/daemon/share_management_pty_interop_test.go:TestSourceMountedEditorShareCanInputItsSessionActualPTY",
+          "staged_root_only": true,
+          "mapping_note": "Both original200 assertions plus actual PTY output proof staged; worker does not run child processes. Buildtag otto_share_pty_interop; env OTTO_SHARE_PTY_INTEROP=1."
+        },
+        {
+          "name": "editor_share_still_bounded_to_one_session",
+          "line": 278,
+          "assertion_macro_candidates": 1,
+          "mapping": "mapped original source predicates; private actual auth/state/HTTP author gate passed; independent verification pending",
+          "go_test": "internal/daemon/share_management_source_cases_test.go:TestSourceMountedEditorShareStillBoundedToOneSession"
+        },
+        {
+          "name": "normal_root_token_unaffected",
+          "line": 305,
+          "assertion_macro_candidates": 5,
+          "mapping": "mapped original source predicates; private actual auth/state/HTTP author gate passed; independent verification pending",
+          "go_test": "internal/daemon/share_management_source_cases_test.go:TestSourceMountedNormalRootTokenUnaffected"
+        },
+        {
+          "name": "share_whoami_reports_the_scoped_role",
+          "line": 356,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source predicates; author private actual state/protocol tests, independent verification pending",
+          "go_test": "internal/sharemanagement/source_scope_test.go:TestSourceShareWhoamiReportsScopedRole"
+        }
+      ],
+      "assertion_macro_candidates_file": 20
+    },
+    {
+      "path": "crates/otto-server/src/routes/audit.rs",
+      "sha256": "b3c3b262f4a0debdb995a427350ef2d60cbf0d622ccf853e97373f6881cb7af0",
+      "lines": 71
+    },
+    {
+      "path": "crates/otto-server/src/routes/settings.rs",
+      "sha256": "ffe117014fcff70dd8ecc47c3d428dd3a683d59555e9ecd1f011dd9730ce0ded",
+      "lines": 487
+    },
+    {
+      "path": "crates/otto-core/src/api/auth.rs",
+      "sha256": "50c5c0de9cacbb01f9e80c99b95f9132cf1bb35f1e33ba74855ca9c95036db87",
+      "lines": 506
+    },
+    {
+      "path": "crates/otto-core/src/api/security.rs",
+      "sha256": "27f0acd4c7230855bf651ba4864ceb66cc05bd89350c73903b31909c9d04e05c",
+      "lines": 52
+    },
+    {
+      "path": "crates/otto-server/src/transport.rs",
+      "sha256": "34d40559153b8921358a7d5a20a03cafa5469c472f3873c9f082e0fc0d3e586c",
+      "lines": 92
+    },
+    {
+      "path": "crates/otto-server/src/policy.rs",
+      "sha256": "0612425ba11d50ec4d521d07a09a7c50d24364abd97cbb1d6f94b3697c394efc",
+      "lines": 3449
+    },
+    {
+      "path": "crates/otto-server/src/routes/email_sender.rs",
+      "sha256": "d6e9fe37c15b21d64af285ef784932a3338963404b05ad5be14af24da1000d1f",
+      "lines": 242,
+      "cases": [
+        {
+          "name": "reverify_without_sender_or_secret_is_invalid_and_stays_unverified",
+          "line": 218,
+          "assertion_macro_candidates": 3,
+          "mapping": "mapped source three predicates; author private tests, independent verification pending",
+          "go_test": "internal/sharemanagement/email_test.go:TestSourceEmailSenderReverifyWithoutSenderOrSecret"
+        }
+      ],
+      "assertion_macro_candidates_file": 3
+    }
+  ],
+  "notes": [
+    "Original four direct share files contain 43 named cases/132 assertion macro candidates; email sender adds1/3. Candidate counts are source lexical sites, not executed assertion counts.",
+    "Existing auth/authhttp tests cover overlapping OTP/scope behavior; not automatically marked equivalent without original assertion reconciliation.",
+    "Application mounting and real listener truth are root integration work; helper-level private tests do not certify mount."
+  ],
+  "pending_boundaries": [
+    "editor_share_can_input_its_session: original input200+GET200 and actual owned private PTY execution proof staged with explicit opt-in; root execution receipt required.",
+    "All mappings remain author-level; independent source/assertion reconciliation is not claimed merely from gate success."
+  ]
+}

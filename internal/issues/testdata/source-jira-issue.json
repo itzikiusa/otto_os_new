@@ -1,0 +1,133 @@
+{
+  "body": {
+    "key": "PROJ-123",
+    "id": "10001",
+    "fields": {
+      "summary": "Login page crashes on mobile",
+      "status": {
+        "name": "In Progress"
+      },
+      "issuetype": {
+        "name": "Bug"
+      },
+      "description": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Steps to reproduce the crash."
+              }
+            ]
+          }
+        ]
+      },
+      "assignee": {
+        "accountId": "acc-1",
+        "displayName": "Alice Smith",
+        "avatarUrls": {
+          "48x48": "https://cdn.example.com/alice.png"
+        }
+      },
+      "reporter": {
+        "accountId": "acc-2",
+        "displayName": "Bob Jones",
+        "avatarUrls": {
+          "48x48": "https://cdn.example.com/bob.png"
+        }
+      },
+      "priority": {
+        "name": "High"
+      },
+      "labels": [
+        "mobile",
+        "crash"
+      ],
+      "customfield_10016": 8.0,
+      "attachment": [
+        {
+          "id": "att-99",
+          "filename": "screenshot.png",
+          "mimeType": "image/png",
+          "size": 45678,
+          "created": "2024-01-15T10:00:00.000+0000",
+          "author": {
+            "displayName": "Alice Smith"
+          }
+        }
+      ],
+      "issuelinks": [
+        {
+          "type": {
+            "inward": "is blocked by",
+            "outward": "blocks"
+          },
+          "outwardIssue": {
+            "key": "PROJ-100",
+            "fields": {
+              "summary": "Auth service down",
+              "status": {
+                "name": "Open"
+              },
+              "issuetype": {
+                "name": "Bug"
+              }
+            }
+          }
+        }
+      ],
+      "comment": {
+        "comments": [
+          {
+            "id": "cmt-1",
+            "author": {
+              "displayName": "Charlie Dev"
+            },
+            "created": "2024-01-16T09:00:00.000+0000",
+            "body": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Confirmed on iOS 17."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "changelog": {
+      "histories": [
+        {
+          "author": {
+            "displayName": "Alice Smith"
+          },
+          "created": "2024-01-14T08:00:00.000+0000",
+          "items": [
+            {
+              "field": "status",
+              "fromString": "To Do",
+              "toString": "In Progress"
+            }
+          ]
+        }
+      ]
+    },
+    "names": {
+      "customfield_10016": "Story Points"
+    }
+  },
+  "names": {
+    "customfield_10016": "Story Points"
+  }
+}

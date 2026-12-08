@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "status": "Nine-kind actual checkpoint, not full workflow parity",
+  "logs": [
+    {
+      "path": "internal/workflows/testdata/http-node-race.jsonl",
+      "sha256": "c81ad4fb54724a43f4136eaa669715a1ebf14776daec72152afacd08849395dd",
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/workflows ./internal/workflowhttp ./internal/providerresolve -count=1",
+      "exit_code": 0,
+      "passing_test_events": 118,
+      "packages": [
+        {
+          "package": "otto/internal/workflowhttp",
+          "seconds": 7.891
+        },
+        {
+          "package": "otto/internal/providerresolve",
+          "seconds": 1.482
+        },
+        {
+          "package": "otto/internal/workflows",
+          "seconds": 17.056
+        }
+      ],
+      "skips": [
+        "TestActualLinkedWorktreeLocationPreflight"
+      ]
+    },
+    {
+      "path": "internal/workflows/testdata/http-node-daemon-race.jsonl",
+      "sha256": "ca2c69043892df07acd461cc25a34740aee94e0d2aff7ce81d105e7b9ff870f9",
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/daemon -run '^Test(IntegratedWorkflowsMounted|WorkflowHost)' -count=1",
+      "exit_code": 0,
+      "passing_test_events": 14,
+      "packages": [
+        {
+          "package": "otto/internal/daemon",
+          "seconds": 3.284
+        }
+      ],
+      "skips": []
+    }
+  ],
+  "initial_red_log": {
+    "path": "internal/workflows/testdata/http-node-initial-red.jsonl",
+    "sha256": "785e37558dfc08091203608c020b43abb285eb0458fe6e5f6ee29f1a43246a6c"
+  },
+  "files": [
+    {
+      "path": "internal/workflows/nodes_http.go",
+      "sha256": "556edeb6c6191ffa4d8ce118ca340fc221996148aaca1c4cc06bb8a2a1c1e2be"
+    },
+    {
+      "path": "internal/workflows/nodes_http_test.go",
+      "sha256": "9752588939493841af2905a66b883cc936732b26e39571fc53e233501d7556bf"
+    },
+    {
+      "path": "internal/workflows/network_fixture_test.go",
+      "sha256": "41aee0d9bb7428f8f6c5c014165dd1fdb4fcf0ac0ec0b9b211f298aec033e9e7"
+    },
+    {
+      "path": "internal/workflows/service.go",
+      "sha256": "7754b30e3dcf8426e2140ef6aa1ab30ffc796465402f7fe7318e3521a04e6b33"
+    },
+    {
+      "path": "internal/workflows/driver.go",
+      "sha256": "3d8cdcf94f7230b026d9ae60a206e9a01a4a8234cbaf8e0b81d51e83f5dd277f"
+    },
+    {
+      "path": "internal/workflows/service_test.go",
+      "sha256": "4b487991cd1670d666110a7a81aba982b12f87e051223333071d54b9990c4a9b"
+    },
+    {
+      "path": "internal/workflows/scheduler_nodes_test.go",
+      "sha256": "07f56c3e7a46ab2aeee50dbc91164e8bb9d88cbf133e21a6a453a2dee8ad9e73"
+    },
+    {
+      "path": "internal/workflows/transaction_host.go",
+      "sha256": "66f715678a44d35b2287bfd7d6dcfcdcdc9087ba731f0427a28d9968597616ae"
+    },
+    {
+      "path": "internal/workflows/transaction_host_test.go",
+      "sha256": "cb0e3958c4eb030c7f83da6f34a02b583100aae2f78f2ced62d7a58161e8074d"
+    },
+    {
+      "path": "internal/workflows/store_runs.go",
+      "sha256": "edc189f11eee0aafe694822f9a040bb500be83c12fcb9a639279f6289dd52567"
+    },
+    {
+      "path": "internal/daemon/workflows_mount_test.go",
+      "sha256": "614689ca6024f6d75035e5633a8fa8e8d4106d4274ebdaf5e18050197a4adc29"
+    },
+    {
+      "path": "internal/workflows/HTTP_NODE.md",
+      "sha256": "b2e076d14d9590c34730b529dbbe59a1b66dc80e90adf61ae5b2337737ce9e5e"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/http_request.rs",
+      "sha256": "8d8f3992d57ab1e6c40cac25c9fa858d3cef750f27cd61c4e26dc26943be7eac"
+    },
+    {
+      "path": "crates/otto-netguard/src/lib.rs",
+      "sha256": "0634ea43918ad8cb0af66dd1e03b1c3281c0aa55f50f093970fabdd8a824cbc0"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_api_request.rs",
+      "sha256": "5afc1123bec05580d292c8ffc61a16e4b9b6d6311242eb70c0123664f77d79b5"
+    },
+    {
+      "path": "crates/otto-core/src/api/api_client.rs",
+      "sha256": "10c1067f0be1366967ec5403996583de2b083f91ad196916e3353082046520b2"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "d40d1139abcf40449754f622085fc9f09db61f94945f40204900f5f44d550aad"
+    }
+  ],
+  "immutable_inventory_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "implemented_core_kinds": 9,
+  "unsupported_kinds": 17,
+  "memory_bound": "Source unbounded body preserved; 30s client timeout does not establish response-memory cap",
+  "automatic_triggers": false,
+  "source_assertion_mapping": "Original inventory unchanged/pending; private behavior tests are not an exhaustive source assertion certification"
+}

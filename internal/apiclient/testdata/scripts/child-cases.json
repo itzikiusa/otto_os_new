@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "required tests; no child/runtime implementation or execution claimed",
+  "cases": [
+    {
+      "id": "source-wall-timeout",
+      "source": "scripts.rs:506",
+      "worker_behavior": "ignore stdin and remain alive",
+      "deadline_ms": 300,
+      "assertions": [
+        "elapsed below5s",
+        "outcome.error contains timed out",
+        "child killed and reaped before slot release"
+      ]
+    },
+    {
+      "id": "source-crash",
+      "source": "scripts.rs:522",
+      "worker_behavior": "exit nonzero",
+      "assertions": [
+        "outcome.error contains script runner failed",
+        "daemon survives",
+        "next job succeeds"
+      ]
+    },
+    {
+      "id": "source-cleared-env-limits",
+      "source": "scripts.rs:539",
+      "worker_behavior": "record synthetic inherited sentinel and resource limits",
+      "assertions": [
+        "no inherited environment sentinel",
+        "CPU soft/hard15s",
+        "data soft/hard512MiB where enforced",
+        "macOS RSS watchdog remains required"
+      ]
+    },
+    {
+      "id": "source-oom-exit",
+      "source": "scripts.rs:575",
+      "worker_behavior": "exit86",
+      "assertions": [
+        "exact outcome.error: script stopped: it used more than 512 MiB of memory",
+        "daemon and SQL/regex worker survive"
+      ]
+    },
+    {
+      "id": "source-max4-slots",
+      "source": "scripts.rs:269,446",
+      "worker_behavior": "four running synthetic jobs and fifth queued",
+      "assertions": [
+        "at most4children",
+        "cancel queued job starts no child",
+        "release slot only after kill/wait"
+      ]
+    },
+    {
+      "id": "source-output-cap",
+      "source": "scripts.rs:271,415",
+      "worker_behavior": "write32MiB boundary plus one byte; finish or keep writing",
+      "assertions": [
+        "bounded output allocation at source32MiB take",
+        "test valid JSON plus whitespace at and beyond cap separately from truncated invalid JSON",
+        "complete capped valid JSON follows source default/unknown-field serde behavior",
+        "stalled capped producer is killed and reaped on deadline"
+      ]
+    },
+    {
+      "id": "protocol-bad-json",
+      "source": "scripts.rs:419",
+      "worker_behavior": "exit0 with invalid JSON or wrong-typed outcome",
+      "assertions": [
+        "exact source-compatible parse diagnostics captured in oracle",
+        "empty/default outcome fields retained on failure"
+      ]
+    },
+    {
+      "id": "source-rss-watchdog",
+      "source": "scripts.rs:343",
+      "worker_behavior": "allocate above512MiB",
+      "assertions": [
+        "poll20ms peakRSS accounting",
+        "exit86",
+        "Linux KiB vs macOS byte units",
+        "host idle memory and next job unaffected"
+      ]
+    },
+    {
+      "id": "disjoint-runtime",
+      "source": "source script isolation plus shared syntax worker contract",
+      "worker_behavior": "cancel/kill/crash one script while SQL and regex pending",
+      "assertions": [
+        "SQL/regex replies intact",
+        "no shared PID or pipes",
+        "no global runtime jobs",
+        "script child has no state DB or socket descriptors"
+      ]
+    }
+  ]
+}

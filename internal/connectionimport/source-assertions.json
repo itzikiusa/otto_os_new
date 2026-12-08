@@ -1,0 +1,1840 @@
+{
+  "schema": 1,
+  "scope": "provided-content all four vendor parsers, JDBC/engine/port/dedupe helpers; locators/scans/HTTP not claimed",
+  "source_file": "crates/otto-connections/src/conn_import.rs",
+  "source_sha256": "849586f1f41a53e760e1a6e1c6cc95517802a88e3fe9c49a9a3fafdcdee4b2a5",
+  "source_tests_sha256": "bc2f4bd85306c9e812241b55ba95a8b9f9b58b968d64b9e9322550658e1e132a",
+  "fixtures": {
+    "internal/connectionimport/testdata/workbench-connections.xml": "a3e834c926bbc81152c8c8d8b6d77f31370a68dce75c63fc7096826f0d590d8c",
+    "internal/connectionimport/testdata/datagrip-data-sources.xml": "8d0619aeb85dbe04ab28da4f74a490be3904f9171a8fd15867b5c530494fbf5d",
+    "internal/connectionimport/testdata/datagrip-local.xml": "b373005cdbaa677555366034babeae4b2a9c92087a29dbd530a70b4580e1ff6c",
+    "internal/connectionimport/testdata/nosqlbooster-app.json": "aba70ad5ad500045036d7ad6ff66b0d87f8f4d4164971926b2fb2ca9b1bbdd2b",
+    "internal/connectionimport/testdata/dbeaver-data-sources.json": "d6948c602a8b451d54eb3dbba34206f196bd7ac1962d304ac93923b2e67b413c"
+  },
+  "certified_complete": false,
+  "cases": 25,
+  "lexical_assertion_sites": 104,
+  "source_cases": [
+    {
+      "name": "jdbc_mysql_full",
+      "source_case_sha256": "ddf650897ed9a16996c1fe2a4d4e36ec1e96066181144f75ffc5d23b55282efa",
+      "destination_case": "TestSourceJDBCMySQLFull",
+      "destination_ref": "internal/connectionimport/formats_test.go:65",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:67",
+          "text": "if j == nil {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:70",
+          "text": "eq(t, j.Scheme, \"mysql\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:71",
+          "text": "eq(t, j.Host, \"db.example.com\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:72",
+          "text": "portIs(t, j.Port, 3306)"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:73",
+          "text": "textIs(t, j.DB, \"appdb\")"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:13",
+          "source_assertion": "assert_eq!(j.scheme, \"mysql\")",
+          "source_assertion_sha256": "4818ed3832dcd9cfc65390227c91a38bce7c34376620712ca3e7b6c2a3e9e5e9",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:70",
+          "destination_predicate": "eq(t, j.Scheme, \"mysql\")",
+          "destination_context": "\teq(t, j.Scheme, \"mysql\")\n\teq(t, j.Host, \"db.example.com\")\n\tportIs(t, j.Port, 3306)",
+          "destination_context_sha256": "4261e4d13043ffb8da6c9a4c0405ec0a0b19f8744b8696100f4fe988d36bb9df",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:14",
+          "source_assertion": "assert_eq!(j.host, \"db.example.com\")",
+          "source_assertion_sha256": "cb53d3c8dddd3714bb4f62be79177d3dcc3f4422bac85530ed135c248bb26153",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:71",
+          "destination_predicate": "eq(t, j.Host, \"db.example.com\")",
+          "destination_context": "\teq(t, j.Host, \"db.example.com\")\n\tportIs(t, j.Port, 3306)\n\ttextIs(t, j.DB, \"appdb\")",
+          "destination_context_sha256": "b31f555a42185c6fef4440b2ae61d3661c53651e2e97f41fae19ce42b18671c0",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:15",
+          "source_assertion": "assert_eq!(j.port, Some(3306))",
+          "source_assertion_sha256": "ad55ca323e3ff7ee47ac55b7cfc75fa165140ce4374fa81cc0c42af92c338695",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:72",
+          "destination_predicate": "portIs(t, j.Port, 3306)",
+          "destination_context": "\tportIs(t, j.Port, 3306)\n\ttextIs(t, j.DB, \"appdb\")\n}",
+          "destination_context_sha256": "3054037d3a531d1c097b5ee6dcd53ceb6beeb97b791ace85c23a7666cb8e02c1",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:16",
+          "source_assertion": "assert_eq!(j.db.as_deref(), Some(\"appdb\"))",
+          "source_assertion_sha256": "a07f8f0c8f8a492fe394297e2359286645bcf06216e6c0938c2a8ba2cb7fd581",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:73",
+          "destination_predicate": "textIs(t, j.DB, \"appdb\")",
+          "destination_context": "\ttextIs(t, j.DB, \"appdb\")\n}\nfunc TestSourceJDBCClickHouseAndNoDB(t *testing.T) {",
+          "destination_context_sha256": "2acabffa8b866bd6d46fa6d86117704e93e39281040acdd865b9a50ae53163ae",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "jdbc_clickhouse_and_no_db",
+      "source_case_sha256": "6a03c9ead88e342f705282b01bc4e53dcfb7fbc5e65281dae445ea514487d900",
+      "destination_case": "TestSourceJDBCClickHouseAndNoDB",
+      "destination_ref": "internal/connectionimport/formats_test.go:75",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:77",
+          "text": "if j == nil {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:80",
+          "text": "eq(t, j.Scheme, \"clickhouse\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:81",
+          "text": "eq(t, j.Host, \"ch.example.com\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:82",
+          "text": "portIs(t, j.Port, 8123)"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:83",
+          "text": "if j.DB != nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:22",
+          "source_assertion": "assert_eq!(j.scheme, \"clickhouse\")",
+          "source_assertion_sha256": "76b107903b28ba669735e7d0f82b89212faa5fbfc79883da8093c4185b02d49c",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:80",
+          "destination_predicate": "eq(t, j.Scheme, \"clickhouse\")",
+          "destination_context": "\teq(t, j.Scheme, \"clickhouse\")\n\teq(t, j.Host, \"ch.example.com\")\n\tportIs(t, j.Port, 8123)",
+          "destination_context_sha256": "0e751f124de7cb21d197dc27f50bd2b80ef74aa247323cc8d06994f6823b98fc",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:23",
+          "source_assertion": "assert_eq!(j.host, \"ch.example.com\")",
+          "source_assertion_sha256": "ae27a75920834b5ac9fa838452ec67dfee03c32d96e0c10fb133b0ca9ca90d24",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:81",
+          "destination_predicate": "eq(t, j.Host, \"ch.example.com\")",
+          "destination_context": "\teq(t, j.Host, \"ch.example.com\")\n\tportIs(t, j.Port, 8123)\n\tif j.DB != nil {",
+          "destination_context_sha256": "1b70f3dac3cadd62715e92bcc2448e093338d7ea0a0f355ed434a4019ccb7c84",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:24",
+          "source_assertion": "assert_eq!(j.port, Some(8123))",
+          "source_assertion_sha256": "f1deae42fec2323520cc252a62a10d950ccc7e9bb9a13912d79b7c55057f4372",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:82",
+          "destination_predicate": "portIs(t, j.Port, 8123)",
+          "destination_context": "\tportIs(t, j.Port, 8123)\n\tif j.DB != nil {\n\t\tt.Fatal(j.DB)",
+          "destination_context_sha256": "5f712196ce2b4e9a1e6474b4f61e6230f04c6ce8312d4e6ef529ffeb13492aaa",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:25",
+          "source_assertion": "assert_eq!(j.db, None)",
+          "source_assertion_sha256": "54285ac01d3ba8c3b5c97cdeecae70cb7b1df7705dcfde6e7a3d6e6221e74035",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:83",
+          "destination_predicate": "if j.DB != nil {",
+          "destination_context": "\tif j.DB != nil {\n\t\tt.Fatal(j.DB)\n\t}",
+          "destination_context_sha256": "1da939f551a178c391f0aaac1d9407ba74e49876e5e38038e556201cd0b9dc85"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "jdbc_no_port",
+      "source_case_sha256": "20895e82da8971be8dc7b590415f16a1c32070bee767600574f55f1399931fb3",
+      "destination_case": "TestSourceJDBCNoPort",
+      "destination_ref": "internal/connectionimport/formats_test.go:87",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:89",
+          "text": "if j == nil {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:92",
+          "text": "eq(t, j.Host, \"localhost\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:93",
+          "text": "if j.Port != nil {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:96",
+          "text": "textIs(t, j.DB, \"mydb\")"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:31",
+          "source_assertion": "assert_eq!(j.host, \"localhost\")",
+          "source_assertion_sha256": "823bf65a087e86f3df528c51fe9a52c2e5bd3e7966c159181c9408c83d0e5ff0",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:92",
+          "destination_predicate": "eq(t, j.Host, \"localhost\")",
+          "destination_context": "\teq(t, j.Host, \"localhost\")\n\tif j.Port != nil {\n\t\tt.Fatal(j.Port)",
+          "destination_context_sha256": "9948f9b7059d85ae371f049156ff98bdcee642e536b72909c5141a970b68cbbf",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:32",
+          "source_assertion": "assert_eq!(j.port, None)",
+          "source_assertion_sha256": "ab067bba9872d8dbcf509e14e89c3567fb629d1587194dc9e43db09baaddd2c6",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:93",
+          "destination_predicate": "if j.Port != nil {",
+          "destination_context": "\tif j.Port != nil {\n\t\tt.Fatal(j.Port)\n\t}",
+          "destination_context_sha256": "d0f3187047f58a01932082e99e0c7a28d2e26a28aa2d511da2b88505fa59bf36"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:33",
+          "source_assertion": "assert_eq!(j.db.as_deref(), Some(\"mydb\"))",
+          "source_assertion_sha256": "0a67994bff2aff5a0f0af9e8e183045ab2a73674a4928976df6ba1b9e9901da4",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:96",
+          "destination_predicate": "textIs(t, j.DB, \"mydb\")",
+          "destination_context": "\ttextIs(t, j.DB, \"mydb\")\n}\nfunc TestSourceJDBCUserinfoStrippedAndReplicaSet(t *testing.T) {",
+          "destination_context_sha256": "ceb748e64693f07fb3149753d7c3673cf5c6772589d8f6e689d7b702fb1ed88d",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "jdbc_userinfo_stripped_and_replica_set",
+      "source_case_sha256": "dc136ce836b1a6ac9bd09f57498e2bb18ce59ad70977cca5e0c7d1ee2e95f5e6",
+      "destination_case": "TestSourceJDBCUserinfoStrippedAndReplicaSet",
+      "destination_ref": "internal/connectionimport/formats_test.go:98",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:100",
+          "text": "if j == nil {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:103",
+          "text": "eq(t, j.Host, \"a.example.com\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:104",
+          "text": "portIs(t, j.Port, 27017)"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:105",
+          "text": "textIs(t, j.DB, \"admin\")"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:41",
+          "source_assertion": "assert_eq!(j.host, \"a.example.com\")",
+          "source_assertion_sha256": "d4c9bf03dc76c59a2703e5caaee57a916eea2ee662d8534d9f5940567255c04d",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:103",
+          "destination_predicate": "eq(t, j.Host, \"a.example.com\")",
+          "destination_context": "\teq(t, j.Host, \"a.example.com\")\n\tportIs(t, j.Port, 27017)\n\ttextIs(t, j.DB, \"admin\")",
+          "destination_context_sha256": "615d3f8b29b30c83160d6ee5914dadbed206252784509e47563a59d30d284067",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:42",
+          "source_assertion": "assert_eq!(j.port, Some(27017))",
+          "source_assertion_sha256": "5022f9bc26c54d6697050b66ee02d0dd89b521be6bd266f8ab22d3902679d98d",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:104",
+          "destination_predicate": "portIs(t, j.Port, 27017)",
+          "destination_context": "\tportIs(t, j.Port, 27017)\n\ttextIs(t, j.DB, \"admin\")\n}",
+          "destination_context_sha256": "54e797226cab16393d2a7c6608fa381fb44cbb61b0175801451c68d62e86a881",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:43",
+          "source_assertion": "assert_eq!(j.db.as_deref(), Some(\"admin\"))",
+          "source_assertion_sha256": "3ef2d1f355664e08e4ecec472a5c8376a7bfb7347f69fdfbc01400eb41999fcb",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:105",
+          "destination_predicate": "textIs(t, j.DB, \"admin\")",
+          "destination_context": "\ttextIs(t, j.DB, \"admin\")\n}\nfunc TestSourceJDBCIPv6(t *testing.T) {",
+          "destination_context_sha256": "ea4176b3c95824028c21c074fefbf4bb57e5be477d6682fe6955b1c7be189d33",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "jdbc_ipv6",
+      "source_case_sha256": "c72e042977dd74de1c7fd8925aaa1590b7bb3f26046ffb6c7aae1ae3f15ca8f3",
+      "destination_case": "TestSourceJDBCIPv6",
+      "destination_ref": "internal/connectionimport/formats_test.go:107",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:109",
+          "text": "if j == nil {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:112",
+          "text": "eq(t, j.Host, \"::1\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:113",
+          "text": "portIs(t, j.Port, 3306)"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:49",
+          "source_assertion": "assert_eq!(j.host, \"::1\")",
+          "source_assertion_sha256": "19dc2a5f2a9d2e3d6f6755272a2420ebdc3f50671ff8c097ddc58dd88d845494",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:112",
+          "destination_predicate": "eq(t, j.Host, \"::1\")",
+          "destination_context": "\teq(t, j.Host, \"::1\")\n\tportIs(t, j.Port, 3306)\n}",
+          "destination_context_sha256": "73e1286ce15a828e2b141d08074ad3705c7eeaeae1bd7210ea08cbd046283526",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:50",
+          "source_assertion": "assert_eq!(j.port, Some(3306))",
+          "source_assertion_sha256": "ad55ca323e3ff7ee47ac55b7cfc75fa165140ce4374fa81cc0c42af92c338695",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:113",
+          "destination_predicate": "portIs(t, j.Port, 3306)",
+          "destination_context": "\tportIs(t, j.Port, 3306)\n}\nfunc TestSourceJDBCGarbageIsNone(t *testing.T) {",
+          "destination_context_sha256": "465449dea2b60ebf9c9043fc1f78d26043b4b014bbd04e756e74b5be20147a08",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "jdbc_garbage_is_none",
+      "source_case_sha256": "598f13ace7b0fd696c7af241f2388bf6d74fc04044ab874434e7f600aeb5e6cf",
+      "destination_case": "TestSourceJDBCGarbageIsNone",
+      "destination_ref": "internal/connectionimport/formats_test.go:115",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:116",
+          "text": "if ParseJDBCURL(\"not a url\") != nil {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:119",
+          "text": "if ParseJDBCURL(\"jdbc:mysql://\") != nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:55",
+          "source_assertion": "assert!(parse_jdbc_url(\"not a url\").is_none())",
+          "source_assertion_sha256": "f468822d87b2a0423dac160bd1843a948a90b1478adb00906203c89c4aa20583",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:116",
+          "destination_predicate": "if ParseJDBCURL(\"not a url\") != nil {",
+          "destination_context": "\tif ParseJDBCURL(\"not a url\") != nil {\n\t\tt.Fatal(\"garbage accepted\")\n\t}",
+          "destination_context_sha256": "89d0dc259eb4631138d0e9c3fb1cb096eaf2cdf5e205dd1c3df66ab31d520a99"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:56",
+          "source_assertion": "assert!(parse_jdbc_url(\"jdbc:mysql://\").is_none())",
+          "source_assertion_sha256": "aaf3456c2bb0fd13d48922ba78f0e3b29d7c689489c84ffbb4b90c9ef9c7db62",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:119",
+          "destination_predicate": "if ParseJDBCURL(\"jdbc:mysql://\") != nil {",
+          "destination_context": "\tif ParseJDBCURL(\"jdbc:mysql://\") != nil {\n\t\tt.Fatal(\"empty host accepted\")\n\t}",
+          "destination_context_sha256": "999e5f5f6914320bbef73486a7bd15d63e5a7223f52d3fc0a14737a9ae463bdb"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "engine_mapping",
+      "source_case_sha256": "53fe17c1bcf480c1faed1f9b2a90294f574acead04bee33dacb5c159471ace14",
+      "destination_case": "TestSourceEngineMapping",
+      "destination_ref": "internal/connectionimport/formats_test.go:123",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:129",
+          "text": "if e != nil || kind != c.kind {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:135",
+          "text": "if e == nil || !strings.Contains(e.Error(), c.note) {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:63",
+          "source_assertion": "assert_eq!(kind_for_engine(\"mysql\").unwrap(), ConnectionKind::Mysql)",
+          "source_assertion_sha256": "db9b25cf8d965e4b42d69a3dc08c15856ca10b65142cf5ff94931fd8e27a8abe",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:64",
+          "source_assertion": "assert_eq!(kind_for_engine(\"mysql8\").unwrap(), ConnectionKind::Mysql)",
+          "source_assertion_sha256": "d2e11af0d3979f3e0e6dda8f04d205984a050c7521875085321e5762c48d3d18",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:65",
+          "source_assertion": "assert_eq!(kind_for_engine(\"mariadb\").unwrap(), ConnectionKind::Mysql)",
+          "source_assertion_sha256": "b9a27a89005a77db2d947617de0dc41d60ef814e3158b59bbe0b1f544b22bfff",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:66",
+          "source_assertion": "assert_eq!(\n        kind_for_engine(\"com.mysql.rdbms.mysql.driver.native\").unwrap(),\n        ConnectionKind::Mysql\n    )",
+          "source_assertion_sha256": "42ed9a423a86f4fad2afac52ad88462391347c21197d9fcc05a0d366a6507485",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:70",
+          "source_assertion": "assert_eq!(\n        kind_for_engine(\"com_clickhouse\").unwrap(),\n        ConnectionKind::Clickhouse\n    )",
+          "source_assertion_sha256": "08c7157a1ff0d3386994c43402ce93b9f8c620b2f997b7e125f0b56b555280af",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:74",
+          "source_assertion": "assert_eq!(kind_for_engine(\"mongo\").unwrap(), ConnectionKind::Mongodb)",
+          "source_assertion_sha256": "3d3e1eb858215abe28eafdd14293f118612148a6b1736c7d2aa0aac787e1e33c",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:75",
+          "source_assertion": "assert_eq!(kind_for_engine(\"redis\").unwrap(), ConnectionKind::Redis)",
+          "source_assertion_sha256": "8991c18004c2f44b34a962149fb3444f248fc473a59ecd4406a37a97cb87f2b0",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:77",
+          "source_assertion": "assert_eq!(\n        kind_for_engine(\"postgresql\").unwrap(),\n        ConnectionKind::Postgres\n    )",
+          "source_assertion_sha256": "6d4a86aef6d83baa0e7a83f20894369e0dcf3164036f17c4a09815a165c9edd1",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:81",
+          "source_assertion": "assert_eq!(\n        kind_for_engine(\"postgis\").unwrap(),\n        ConnectionKind::Postgres\n    )",
+          "source_assertion_sha256": "6491e0efe7224afd81fb683a83b0210ad97561ed427c47c873f1fa3259046b0e",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:129",
+          "destination_predicate": "if e != nil || kind != c.kind {",
+          "destination_context": "\t\tif e != nil || kind != c.kind {\n\t\t\tt.Fatal(c, kind, e)\n\t\t}",
+          "destination_context_sha256": "d8d25dadbf2ae8d200ee9f96144275b40cfa34ff40a9ed154fcc92af7ebff57c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:86",
+          "source_assertion": "assert!(kind_for_engine(\"oracle\").unwrap_err().contains(\"Oracle\"))",
+          "source_assertion_sha256": "62336e270e7c30cad9340ac41d2366868f1ee5f1fea96a1bde841d497041af76",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:135",
+          "destination_predicate": "if e == nil || !strings.Contains(e.Error(), c.note) {",
+          "destination_context": "\t\tif e == nil || !strings.Contains(e.Error(), c.note) {\n\t\t\tt.Fatal(c, e)\n\t\t}",
+          "destination_context_sha256": "76003e953d6676c26150f8e9c5b3c475632ed31a007e9ef19901111c272a230f",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:87",
+          "source_assertion": "assert!(kind_for_engine(\"mssql\").unwrap_err().contains(\"SQL Server\"))",
+          "source_assertion_sha256": "11f4d3020aa446dca825ebd99f283c04b1d7a78d45de812e6affd20d6bd088bf",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:135",
+          "destination_predicate": "if e == nil || !strings.Contains(e.Error(), c.note) {",
+          "destination_context": "\t\tif e == nil || !strings.Contains(e.Error(), c.note) {\n\t\t\tt.Fatal(c, e)\n\t\t}",
+          "destination_context_sha256": "76003e953d6676c26150f8e9c5b3c475632ed31a007e9ef19901111c272a230f",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:88",
+          "source_assertion": "assert!(kind_for_engine(\"sqlite\").unwrap_err().contains(\"SQLite\"))",
+          "source_assertion_sha256": "eaea34b026af731010dcc3f342d486cf91e94b2fa9710a709804b53c17cf70f2",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:135",
+          "destination_predicate": "if e == nil || !strings.Contains(e.Error(), c.note) {",
+          "destination_context": "\t\tif e == nil || !strings.Contains(e.Error(), c.note) {\n\t\t\tt.Fatal(c, e)\n\t\t}",
+          "destination_context_sha256": "76003e953d6676c26150f8e9c5b3c475632ed31a007e9ef19901111c272a230f",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "workbench_normal_and_ssl",
+      "source_case_sha256": "2a239613a8d34bc2252a97a33dbfed2e95338117ad435a190ab8f7cc0615cb2a",
+      "destination_case": "TestSourceWorkbenchNormalAndSSL",
+      "destination_ref": "internal/connectionimport/workbench_test.go:41",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/workbench_test.go:43",
+          "text": "if err != nil {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:47",
+          "text": "if len(warnings) != 0 {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:50",
+          "text": "if len(rows) != 2 {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:54",
+          "text": "if a.Name != \"Local App DB\" {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:57",
+          "text": "if a.Kind == nil || *a.Kind != connectionsrepo.Mysql {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:60",
+          "text": "if !a.Supported {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:63",
+          "text": "if !a.NeedsPassword {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:66",
+          "text": "equalParams(t, a.Params, `{\"host\":\"db.example.com\",\"port\":3306,\"user\":\"appuser\",\"db\":\"appdb\"}`)"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:68",
+          "text": "if b.Name != \"Secure DB (SSL)\" {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:71",
+          "text": "equalParams(t, b.Params, `{\"host\":\"secure.example.com\",\"port\":3307,\"user\":\"admin\",\"tls\":{\"mode\":\"required\",\"verify\":false,\"ca_cert\":\"/etc/ssl/ca.pem\"}}`)"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:125",
+          "source_assertion": "assert!(warnings.is_empty(), \"warnings: {warnings:?}\")",
+          "source_assertion_sha256": "8d126f717884948e9d192c35f90501df039a0cea4ed42c3999b27770192598d8",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:47",
+          "destination_predicate": "if len(warnings) != 0 {",
+          "destination_context": "\tif len(warnings) != 0 {\n\t\tt.Fatal(warnings)\n\t}",
+          "destination_context_sha256": "733d6d65155f0cf803791533ec354f1569aaadfe91ab79eb0950a845726e4897"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:126",
+          "source_assertion": "assert_eq!(conns.len(), 2)",
+          "source_assertion_sha256": "f0f8b76d7f40f189a1f3d4f54aa9c78a8cb3af9afcac3a6a28d4afd2b519fca4",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:50",
+          "destination_predicate": "if len(rows) != 2 {",
+          "destination_context": "\tif len(rows) != 2 {\n\t\tt.Fatal(rows)\n\t}",
+          "destination_context_sha256": "fb64da14960307af4d746ea9deba5e5a544cf85a3ce4ce3e4587e3183bba518e"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:129",
+          "source_assertion": "assert_eq!(a.name, \"Local App DB\")",
+          "source_assertion_sha256": "85e6d69a56c3ef4ebb6b148ce91722eef593423dd7c731c8fe8cf568d9a1df22",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:54",
+          "destination_predicate": "if a.Name != \"Local App DB\" {",
+          "destination_context": "\tif a.Name != \"Local App DB\" {\n\t\tt.Fatal(a.Name)\n\t}",
+          "destination_context_sha256": "bf26d983a3a812e635babc14aab989698cbd9909ee9767511f947028ec7b4ddf"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:130",
+          "source_assertion": "assert_eq!(a.kind, Some(ConnectionKind::Mysql))",
+          "source_assertion_sha256": "9bacf75d4526d6a270064e62165a5fc0a591321bc662cfba54aa599c9632c4a8",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:57",
+          "destination_predicate": "if a.Kind == nil || *a.Kind != connectionsrepo.Mysql {",
+          "destination_context": "\tif a.Kind == nil || *a.Kind != connectionsrepo.Mysql {\n\t\tt.Fatal(a.Kind)\n\t}",
+          "destination_context_sha256": "ba48f2e4a9fa585d65473e3d57ff47174c0560ee41fd999396de54e6d1d2620a"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:131",
+          "source_assertion": "assert!(a.supported)",
+          "source_assertion_sha256": "a0eb242789ee7bd22351acaa943e8be76c3e62e76d8d04ceca190de229e0b191",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:60",
+          "destination_predicate": "if !a.Supported {",
+          "destination_context": "\tif !a.Supported {\n\t\tt.Fatal(\"supported false\")\n\t}",
+          "destination_context_sha256": "dba1d21222b9d9e71c7d023f209c471ea34b122fd5f14becdde60969de7701af"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:132",
+          "source_assertion": "assert!(a.needs_password)",
+          "source_assertion_sha256": "ec02f966fbbf6f00939b1c292c642df83a642db7b9c0abc060db2e3b069403d0",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:63",
+          "destination_predicate": "if !a.NeedsPassword {",
+          "destination_context": "\tif !a.NeedsPassword {\n\t\tt.Fatal(\"password requirement lost\")\n\t}",
+          "destination_context_sha256": "25d3cac9fa5e431df6e0a04ee00859cc676c0f0c5ebb274813f7a53523d07ad6"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:133",
+          "source_assertion": "assert_eq!(\n        a.params,\n        json!({\"host\":\"db.example.com\",\"port\":3306,\"user\":\"appuser\",\"db\":\"appdb\"})\n    )",
+          "source_assertion_sha256": "8b4a1ed80296a3aa838f7bb6a7fb9b1ad1c2d0f98f94ec853e84f684c4769c7c",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:66",
+          "destination_predicate": "equalParams(t, a.Params, `{\"host\":\"db.example.com\",\"port\":3306,\"user\":\"appuser\",\"db\":\"appdb\"}`)",
+          "destination_context": "\tequalParams(t, a.Params, `{\"host\":\"db.example.com\",\"port\":3306,\"user\":\"appuser\",\"db\":\"appdb\"}`)\n\tb := rows[1]\n\tif b.Name != \"Secure DB (SSL)\" {",
+          "destination_context_sha256": "404e3e573d6904f1134543be41f58b644d6ee3f519258b6471eedc71417cf849",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:139",
+          "source_assertion": "assert_eq!(b.name, \"Secure DB (SSL)\")",
+          "source_assertion_sha256": "347438b88abbdfedc7e3ecd5b886609a528304d65bd7ee39c76c78e8981640b4",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:68",
+          "destination_predicate": "if b.Name != \"Secure DB (SSL)\" {",
+          "destination_context": "\tif b.Name != \"Secure DB (SSL)\" {\n\t\tt.Fatal(b.Name)\n\t}",
+          "destination_context_sha256": "367f6390b5c7a3a988d243c9f73f7cfb94081bc26c8c51edba5769e185b129fd"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:144",
+          "source_assertion": "assert_eq!(\n        b.params,\n        json!({\n            \"host\":\"secure.example.com\",\"port\":3307,\"user\":\"admin\",\n            \"tls\":{\"mode\":\"required\",\"verify\":false,\"ca_cert\":\"/etc/ssl/ca.pem\"}\n        })\n    )",
+          "source_assertion_sha256": "514405f57b7a02c39d4aebb941ac890151d0d63c2eb1c5adef7f600143bf0e05",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:71",
+          "destination_predicate": "equalParams(t, b.Params, `{\"host\":\"secure.example.com\",\"port\":3307,\"user\":\"admin\",\"tls\":{\"mode\":\"required\",\"verify\":false,\"ca_cert\":\"/etc/ssl/ca.pem\"}}`)",
+          "destination_context": "\tequalParams(t, b.Params, `{\"host\":\"secure.example.com\",\"port\":3307,\"user\":\"admin\",\"tls\":{\"mode\":\"required\",\"verify\":false,\"ca_cert\":\"/etc/ssl/ca.pem\"}}`)\n}\n",
+          "destination_context_sha256": "88cc1eb5d05296aac476cdce77c37fb8d540c3e50bb9242abf435c33d0dd7f3f",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "workbench_ssl_levels_map_to_mode_and_verify",
+      "source_case_sha256": "c46703831c1c46e3ea13004ed1e972c3ce45c8796950b5efc9e67b6dea84aa45",
+      "destination_case": "TestSourceWorkbenchSSLLevelsMapToModeAndVerify",
+      "destination_ref": "internal/connectionimport/workbench_test.go:74",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/workbench_test.go:82",
+          "text": "if len(rows) != 1 || len(warnings) != 0 {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:87",
+          "text": "if mode, _ := tls.Get(\"mode\"); mode != c.mode {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:90",
+          "text": "if verify, _ := tls.Get(\"verify\"); verify != c.verify {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:183",
+          "source_assertion": "assert_eq!(tls[\"mode\"], json!(mode), \"useSSL={level}\")",
+          "source_assertion_sha256": "8c8b12f13a48393ba1e31fa3bd48244a685533c6b6e05302dc4ed67364024a83",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:87",
+          "destination_predicate": "if mode, _ := tls.Get(\"mode\"); mode != c.mode {",
+          "destination_context": "\t\tif mode, _ := tls.Get(\"mode\"); mode != c.mode {\n\t\t\tt.Fatal(c.level, mode)\n\t\t}",
+          "destination_context_sha256": "527077d602ff0edfd53854f999cafa19e17ebff0bccb3225c5990d00430382be"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:184",
+          "source_assertion": "assert_eq!(tls[\"verify\"], json!(verify), \"useSSL={level}\")",
+          "source_assertion_sha256": "ee138270f75fc1008bfa09ccdacf9a41015ba1b0fc6a71b472edefdc83fd89e5",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:90",
+          "destination_predicate": "if verify, _ := tls.Get(\"verify\"); verify != c.verify {",
+          "destination_context": "\t\tif verify, _ := tls.Get(\"verify\"); verify != c.verify {\n\t\t\tt.Fatal(c.level, verify)\n\t\t}",
+          "destination_context_sha256": "237a8f14bdb5ae7832e2728a2ca6a6493232c94216ba159505bf673bcf7ad921"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "workbench_missing_host_skipped",
+      "source_case_sha256": "f13c3ad9cdd1fa0019c01bfa3bad707ff442d505190ac88c4983eedf104d2f92",
+      "destination_case": "TestSourceWorkbenchMissingHostSkipped",
+      "destination_ref": "internal/connectionimport/workbench_test.go:96",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/workbench_test.go:99",
+          "text": "if len(rows) != 0 {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:102",
+          "text": "if len(warnings) != 1 {"
+        },
+        {
+          "ref": "internal/connectionimport/workbench_test.go:105",
+          "text": "if !strings.Contains(warnings[0], \"No Host\") {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:198",
+          "source_assertion": "assert!(conns.is_empty())",
+          "source_assertion_sha256": "f3160b502a77e059d5b259c20846476944d6f482252afedf53263fc4fa675224",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:99",
+          "destination_predicate": "if len(rows) != 0 {",
+          "destination_context": "\tif len(rows) != 0 {\n\t\tt.Fatal(rows)\n\t}",
+          "destination_context_sha256": "c03eb3a6ae8c89bfdcb917afd640b1f193014ab92ebbd23663b52dc773727dfc"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:199",
+          "source_assertion": "assert_eq!(warnings.len(), 1)",
+          "source_assertion_sha256": "3ee218696aadf3f6c31ee4a322f0dfc710e4621c63f68efa540732a98f30210d",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:102",
+          "destination_predicate": "if len(warnings) != 1 {",
+          "destination_context": "\tif len(warnings) != 1 {\n\t\tt.Fatal(warnings)\n\t}",
+          "destination_context_sha256": "5842c286f586b63747bcc84b5935cce867ee1119e0a7802f9580010e62dcf94a"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:200",
+          "source_assertion": "assert!(warnings[0].contains(\"No Host\"))",
+          "source_assertion_sha256": "1d97b392238eab64195aaa0e1594da41b27083aebb25bde0f9fe57c30fedc311",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/workbench_test.go:105",
+          "destination_predicate": "if !strings.Contains(warnings[0], \"No Host\") {",
+          "destination_context": "\tif !strings.Contains(warnings[0], \"No Host\") {\n\t\tt.Fatal(warnings)\n\t}",
+          "destination_context_sha256": "4eecf625914d040e6282494a51ca88aae61e0dc6e5bbf8f50c1693c5082a0056"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "dbeaver_mysql_with_ssh_tunnel",
+      "source_case_sha256": "e1adc8a0717143c7a759bfbb60f0c2763775d9cc2c07119c4dc20707141f5ffc",
+      "destination_case": "TestSourceDBeaverMySQLWithSSHTunnel",
+      "destination_ref": "internal/connectionimport/formats_test.go:141",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:143",
+          "text": "if len(w) != 0 {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:147",
+          "text": "if p.Kind == nil || *p.Kind != connectionsrepo.Mysql {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:150",
+          "text": "if !p.Supported {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:153",
+          "text": "eq(t, field(t, p.Params, \"host\"), \"mysql.example.com\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:154",
+          "text": "eq(t, field(t, p.Params, \"port\"), uint64(3306))"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:155",
+          "text": "eq(t, field(t, p.Params, \"ssh\", \"host\"), \"bastion.example.com\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:156",
+          "text": "eq(t, field(t, p.Params, \"ssh\", \"port\"), uint64(22))"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:157",
+          "text": "eq(t, field(t, p.Params, \"ssh\", \"user\"), \"deploy\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:158",
+          "text": "eq(t, field(t, p.Params, \"ssh\", \"identity_file\"), \"/home/me/.ssh/id_rsa\")"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:260",
+          "source_assertion": "assert!(warnings.is_empty(), \"warnings: {warnings:?}\")",
+          "source_assertion_sha256": "8d126f717884948e9d192c35f90501df039a0cea4ed42c3999b27770192598d8",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:143",
+          "destination_predicate": "if len(w) != 0 {",
+          "destination_context": "\tif len(w) != 0 {\n\t\tt.Fatal(w)\n\t}",
+          "destination_context_sha256": "4f4ea163e74b3f6d70768f0b84f55f93989fed3a163de9cb7b727d0a9d976214"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:262",
+          "source_assertion": "assert_eq!(mysql.kind, Some(ConnectionKind::Mysql))",
+          "source_assertion_sha256": "330191e9c727f910ed1dd69407f8e35c4b067d6279bc3c764daf28a8325e0926",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:147",
+          "destination_predicate": "if p.Kind == nil || *p.Kind != connectionsrepo.Mysql {",
+          "destination_context": "\tif p.Kind == nil || *p.Kind != connectionsrepo.Mysql {\n\t\tt.Fatal(p.Kind)\n\t}",
+          "destination_context_sha256": "6a911e52cd118d219978916f9357c0e6d74ddd0296b1c3c444e1c2da05780975"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:263",
+          "source_assertion": "assert!(mysql.supported)",
+          "source_assertion_sha256": "5bd55d3e176ca5252bdf0467bf7242a9ec7d228eaaa94332d8d5c546941c6382",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:150",
+          "destination_predicate": "if !p.Supported {",
+          "destination_context": "\tif !p.Supported {\n\t\tt.Fatal(\"unsupported\")\n\t}",
+          "destination_context_sha256": "7d0b6f73e3f7f5c608ed2cdaa8fc5571e3578b91a5110ae3f772dc197cab2583"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:264",
+          "source_assertion": "assert_eq!(mysql.params[\"host\"], json!(\"mysql.example.com\"))",
+          "source_assertion_sha256": "ecf37edb1061c15e2e6669fcdc0d43e1743e05a8784e30c4b5d90f4470cfd220",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:153",
+          "destination_predicate": "eq(t, field(t, p.Params, \"host\"), \"mysql.example.com\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"host\"), \"mysql.example.com\")\n\teq(t, field(t, p.Params, \"port\"), uint64(3306))\n\teq(t, field(t, p.Params, \"ssh\", \"host\"), \"bastion.example.com\")",
+          "destination_context_sha256": "5ef74f50b4669b351ba6715727f338f97150cc05a90968aeca3023df05f57013",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:265",
+          "source_assertion": "assert_eq!(mysql.params[\"port\"], json!(3306))",
+          "source_assertion_sha256": "79700f656853422034160201a2e232e806b44a31492717e2bdbc93923ff260dc",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:154",
+          "destination_predicate": "eq(t, field(t, p.Params, \"port\"), uint64(3306))",
+          "destination_context": "\teq(t, field(t, p.Params, \"port\"), uint64(3306))\n\teq(t, field(t, p.Params, \"ssh\", \"host\"), \"bastion.example.com\")\n\teq(t, field(t, p.Params, \"ssh\", \"port\"), uint64(22))",
+          "destination_context_sha256": "55c94a3303d0b0302e6cf3436d614f5b7f212d72f2e10fabad248cc70469a332",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:267",
+          "source_assertion": "assert_eq!(mysql.params[\"ssh\"][\"host\"], json!(\"bastion.example.com\"))",
+          "source_assertion_sha256": "80b91291f057e48f92424b95da2433e968b3e0b47397853c74fc176cab3a971e",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:155",
+          "destination_predicate": "eq(t, field(t, p.Params, \"ssh\", \"host\"), \"bastion.example.com\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"ssh\", \"host\"), \"bastion.example.com\")\n\teq(t, field(t, p.Params, \"ssh\", \"port\"), uint64(22))\n\teq(t, field(t, p.Params, \"ssh\", \"user\"), \"deploy\")",
+          "destination_context_sha256": "0202754571ec738335798cb4c334f3037c087fa56932bf9cc64c581fa3b2383e",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:268",
+          "source_assertion": "assert_eq!(mysql.params[\"ssh\"][\"port\"], json!(22))",
+          "source_assertion_sha256": "70254386cc76755c9886daa92a0ce57713a889f0c263741523563de52db8bf37",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:156",
+          "destination_predicate": "eq(t, field(t, p.Params, \"ssh\", \"port\"), uint64(22))",
+          "destination_context": "\teq(t, field(t, p.Params, \"ssh\", \"port\"), uint64(22))\n\teq(t, field(t, p.Params, \"ssh\", \"user\"), \"deploy\")\n\teq(t, field(t, p.Params, \"ssh\", \"identity_file\"), \"/home/me/.ssh/id_rsa\")",
+          "destination_context_sha256": "4b9e9421b24f39f46e6507d985dc2c95d2198cf9f1db050908a2b5fc3a7e69cf",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:269",
+          "source_assertion": "assert_eq!(mysql.params[\"ssh\"][\"user\"], json!(\"deploy\"))",
+          "source_assertion_sha256": "d3e2b72c3b75a1553ce0fceb7c285c07b336c5e829d7b71facc2914afce99172",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:157",
+          "destination_predicate": "eq(t, field(t, p.Params, \"ssh\", \"user\"), \"deploy\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"ssh\", \"user\"), \"deploy\")\n\teq(t, field(t, p.Params, \"ssh\", \"identity_file\"), \"/home/me/.ssh/id_rsa\")\n}",
+          "destination_context_sha256": "6f658f1103b6091a52609e993f940fe854b511f6bbe6a48b02a6f4b3645024d1",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:270",
+          "source_assertion": "assert_eq!(\n        mysql.params[\"ssh\"][\"identity_file\"],\n        json!(\"/home/me/.ssh/id_rsa\")\n    )",
+          "source_assertion_sha256": "11962b43a4ad9f85089d14a04fd339f1f661136f913337d6337adb91a3e540d7",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:158",
+          "destination_predicate": "eq(t, field(t, p.Params, \"ssh\", \"identity_file\"), \"/home/me/.ssh/id_rsa\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"ssh\", \"identity_file\"), \"/home/me/.ssh/id_rsa\")\n}\nfunc TestSourceDBeaverClickHouseWithSSL(t *testing.T) {",
+          "destination_context_sha256": "aa3af94bdfbf21a17088cf27156900c440003b14be132b299fdbf004dea4aed2",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "dbeaver_clickhouse_with_ssl",
+      "source_case_sha256": "3f94bca9d7a6943f31399d9e93c55f9c314b456818b992590a7f98a0b345de6e",
+      "destination_case": "TestSourceDBeaverClickHouseWithSSL",
+      "destination_ref": "internal/connectionimport/formats_test.go:160",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:163",
+          "text": "if p.Kind == nil || *p.Kind != connectionsrepo.Clickhouse {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:166",
+          "text": "eq(t, field(t, p.Params, \"host\"), \"ch.example.com\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:167",
+          "text": "eq(t, field(t, p.Params, \"port\"), uint64(8443))"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:168",
+          "text": "eq(t, field(t, p.Params, \"db\"), \"metrics\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:169",
+          "text": "equalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:280",
+          "source_assertion": "assert_eq!(ch.kind, Some(ConnectionKind::Clickhouse))",
+          "source_assertion_sha256": "f081d6e929a0297c597e879e34d79adc6a7c58b2d1d799342887d311e0ea8359",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:163",
+          "destination_predicate": "if p.Kind == nil || *p.Kind != connectionsrepo.Clickhouse {",
+          "destination_context": "\tif p.Kind == nil || *p.Kind != connectionsrepo.Clickhouse {\n\t\tt.Fatal(p.Kind)\n\t}",
+          "destination_context_sha256": "834d3c42e88f301de3baaaf8b7f3679d21e86af90333c8ad6c5dafe79bca5b50"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:281",
+          "source_assertion": "assert_eq!(ch.params[\"host\"], json!(\"ch.example.com\"))",
+          "source_assertion_sha256": "9f5825592c471a8e1cf9b73bfc0253e41d5bfcfd8cae48ff633b4c8229201058",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:166",
+          "destination_predicate": "eq(t, field(t, p.Params, \"host\"), \"ch.example.com\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"host\"), \"ch.example.com\")\n\teq(t, field(t, p.Params, \"port\"), uint64(8443))\n\teq(t, field(t, p.Params, \"db\"), \"metrics\")",
+          "destination_context_sha256": "5beb3a3284dba3fac4fe4b13a13228de2fcec991a6ed980e5cc25b2a2103445c",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:282",
+          "source_assertion": "assert_eq!(ch.params[\"port\"], json!(8443))",
+          "source_assertion_sha256": "6605f5c5df94fbbcddb51bdaafee4932f2e9c9202afda98a7175dead4c0833eb",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:167",
+          "destination_predicate": "eq(t, field(t, p.Params, \"port\"), uint64(8443))",
+          "destination_context": "\teq(t, field(t, p.Params, \"port\"), uint64(8443))\n\teq(t, field(t, p.Params, \"db\"), \"metrics\")\n\tequalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)",
+          "destination_context_sha256": "d5d3cdec09477d5c6f5715610cde13dc1337103c59c1cb78df18efd8a6f4d384",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:283",
+          "source_assertion": "assert_eq!(ch.params[\"db\"], json!(\"metrics\"))",
+          "source_assertion_sha256": "ac7bc326afe66fc1303b61ad83735105d81de175ac8d4f25b0e11e2e15dff711",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:168",
+          "destination_predicate": "eq(t, field(t, p.Params, \"db\"), \"metrics\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"db\"), \"metrics\")\n\tequalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)\n}",
+          "destination_context_sha256": "2020fd81fad9a67662da30e48a191d3da8c6eedcdd39363fd9914b4d4685e20b",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:284",
+          "source_assertion": "assert_eq!(ch.params[\"tls\"], json!({\"mode\":\"required\",\"verify\":false}))",
+          "source_assertion_sha256": "b4a9b7a33725114098c62a0d3a8ce392b3f7d2b513e757f47a57996f40ab605a",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:169",
+          "destination_predicate": "equalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)",
+          "destination_context": "\tequalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)\n}\nfunc TestSourceDBeaverPostgresSupported(t *testing.T) {",
+          "destination_context_sha256": "73663df859a4e0a4c971beb29e1e5010a1680a0c202e663a7b148b40b24161fc",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "dbeaver_postgres_supported",
+      "source_case_sha256": "6d1baf0be8aca909d06f28b601e4bfa1c5dedd83e4d4cd6df6321dac77e10c53",
+      "destination_case": "TestSourceDBeaverPostgresSupported",
+      "destination_ref": "internal/connectionimport/formats_test.go:171",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:174",
+          "text": "if p.Kind == nil || *p.Kind != connectionsrepo.Postgres {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:177",
+          "text": "if !p.Supported {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:291",
+          "source_assertion": "assert_eq!(pg.kind, Some(ConnectionKind::Postgres))",
+          "source_assertion_sha256": "ee9f2055f724bb81448fd3b4f15e75d8ec5d776d8886eafe5288526de3629688",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:174",
+          "destination_predicate": "if p.Kind == nil || *p.Kind != connectionsrepo.Postgres {",
+          "destination_context": "\tif p.Kind == nil || *p.Kind != connectionsrepo.Postgres {\n\t\tt.Fatal(p.Kind)\n\t}",
+          "destination_context_sha256": "89aa55389dbf206269025b333c08726b7016987ab4016ee50cf93b1d946fa28d"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:292",
+          "source_assertion": "assert!(pg.supported)",
+          "source_assertion_sha256": "afd13b28f4e05d97d1409c02a2538f1f4d5bb22352ac855514ca15e314db998e",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:177",
+          "destination_predicate": "if !p.Supported {",
+          "destination_context": "\tif !p.Supported {\n\t\tt.Fatal(\"unsupported\")\n\t}",
+          "destination_context_sha256": "7d0b6f73e3f7f5c608ed2cdaa8fc5571e3578b91a5110ae3f772dc197cab2583"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "dbeaver_ssh_disabled_not_emitted",
+      "source_case_sha256": "19f6fc06178d8ab9d3a77bd16362bd6235a1ed9cc1a3f6c9fe855c590e932154",
+      "destination_case": "TestSourceDBeaverSSHDisabledNotEmitted",
+      "destination_ref": "internal/connectionimport/formats_test.go:181",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:183",
+          "text": "if len(rows) != 1 {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:186",
+          "text": "if _, ok := rows[0].Params.Get(\"ssh\"); ok {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:301",
+          "source_assertion": "assert!(conns[0].params.get(\"ssh\").is_none())",
+          "source_assertion_sha256": "ccb9e1ff465784c64c2940abf29c449bf5ae46d778f48ab0cd411ee4cdca39ad",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:186",
+          "destination_predicate": "if _, ok := rows[0].Params.Get(\"ssh\"); ok {",
+          "destination_context": "\tif _, ok := rows[0].Params.Get(\"ssh\"); ok {\n\t\tt.Fatal(\"disabled tunnel emitted\")\n\t}",
+          "destination_context_sha256": "40d248f849a639ee6c936feb0112fe3f3724171661ada045f1ef220fbadae47e"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "datagrip_local_parses_user_and_ssl",
+      "source_case_sha256": "88582be7098a881f766bd2043e69a18d41106d993cc0b9114e5c93f8dd90aaf8",
+      "destination_case": "TestSourceDataGripLocalParsesUserAndSSL",
+      "destination_ref": "internal/connectionimport/formats_test.go:191",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:193",
+          "text": "eq(t, l.Users[\"uuid-mysql\"], \"shopadmin\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:194",
+          "text": "eq(t, l.Users[\"uuid-mongo\"], \"mongouser\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:196",
+          "text": "if !ok || !v {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:203",
+          "text": "if len(w) != 0 {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:345",
+          "source_assertion": "assert_eq!(local.users.get(\"uuid-mysql\").unwrap(), \"shopadmin\")",
+          "source_assertion_sha256": "a7ebd5fb6422132a8ab4e8481234a6ab8b58a5927559c17eb04386b5d30d59eb",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:193",
+          "destination_predicate": "eq(t, l.Users[\"uuid-mysql\"], \"shopadmin\")",
+          "destination_context": "\teq(t, l.Users[\"uuid-mysql\"], \"shopadmin\")\n\teq(t, l.Users[\"uuid-mongo\"], \"mongouser\")\n\tv, ok := l.SSL[\"uuid-mysql\"]",
+          "destination_context_sha256": "0263cda5f027416a23a726ab65db3136ee2d3a3c2135c4412c11088f8619d076",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:346",
+          "source_assertion": "assert_eq!(local.users.get(\"uuid-mongo\").unwrap(), \"mongouser\")",
+          "source_assertion_sha256": "67243b600adc0e8bc487866668f199dcf70b2685e1b926ce009cb384668e3a13",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:194",
+          "destination_predicate": "eq(t, l.Users[\"uuid-mongo\"], \"mongouser\")",
+          "destination_context": "\teq(t, l.Users[\"uuid-mongo\"], \"mongouser\")\n\tv, ok := l.SSL[\"uuid-mysql\"]\n\tif !ok || !v {",
+          "destination_context_sha256": "cea95db706063a056e37c71c7275663db441f4f14da80cd77cbacae6a95ecf00",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:347",
+          "source_assertion": "assert_eq!(local.ssl.get(\"uuid-mysql\"), Some(&true))",
+          "source_assertion_sha256": "9a6432c2bd9fba45bb5254d12cc25bee4d345a0e5193d75efed2f7a41c5775e3",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:196",
+          "destination_predicate": "if !ok || !v {",
+          "destination_context": "\tif !ok || !v {\n\t\tt.Fatal(l.SSL)\n\t}",
+          "destination_context_sha256": "67af8468598679e56882f7ce9a595693afa1aa1e9ab80f5cf0ce52503552cfd6"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "datagrip_mysql_joins_local_user_and_ssl",
+      "source_case_sha256": "bb6403ffe01b3ca9cc5176d9752edf91fccc6b1bbf4883c59a3a978b606d8b24",
+      "destination_case": "TestSourceDataGripMySQLJoinsLocalUserAndSSL",
+      "destination_ref": "internal/connectionimport/formats_test.go:208",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:210",
+          "text": "if p.Kind == nil || *p.Kind != connectionsrepo.Mysql {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:213",
+          "text": "eq(t, field(t, p.Params, \"host\"), \"localhost\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:214",
+          "text": "eq(t, field(t, p.Params, \"port\"), uint64(3306))"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:215",
+          "text": "eq(t, field(t, p.Params, \"db\"), \"shop\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:216",
+          "text": "eq(t, field(t, p.Params, \"user\"), \"shopadmin\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:217",
+          "text": "equalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:218",
+          "text": "if !p.NeedsPassword {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:354",
+          "source_assertion": "assert!(warnings.is_empty(), \"warnings: {warnings:?}\")",
+          "source_assertion_sha256": "8d126f717884948e9d192c35f90501df039a0cea4ed42c3999b27770192598d8",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:203",
+          "destination_predicate": "if len(w) != 0 {",
+          "destination_context": "\tif len(w) != 0 {\n\t\tt.Fatal(w)\n\t}",
+          "destination_context_sha256": "4f4ea163e74b3f6d70768f0b84f55f93989fed3a163de9cb7b727d0a9d976214",
+          "shared_helper": "dg(t) invokes real ParseDataGrip and rejects every warning before returning profiles"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:356",
+          "source_assertion": "assert_eq!(my.kind, Some(ConnectionKind::Mysql))",
+          "source_assertion_sha256": "b417de439737d23b4682df565743b6608b86bb8fde302f16830f15bc1ff81e93",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:210",
+          "destination_predicate": "if p.Kind == nil || *p.Kind != connectionsrepo.Mysql {",
+          "destination_context": "\tif p.Kind == nil || *p.Kind != connectionsrepo.Mysql {\n\t\tt.Fatal(p.Kind)\n\t}",
+          "destination_context_sha256": "6a911e52cd118d219978916f9357c0e6d74ddd0296b1c3c444e1c2da05780975"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:357",
+          "source_assertion": "assert_eq!(my.params[\"host\"], json!(\"localhost\"))",
+          "source_assertion_sha256": "4f685df7263c50f7ddf991c3753d167667f8da96b20122e949dbcb7f6e1197d9",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:213",
+          "destination_predicate": "eq(t, field(t, p.Params, \"host\"), \"localhost\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"host\"), \"localhost\")\n\teq(t, field(t, p.Params, \"port\"), uint64(3306))\n\teq(t, field(t, p.Params, \"db\"), \"shop\")",
+          "destination_context_sha256": "7890d9d9a95044c25f55d5f7fc4a5ede897214831f1fe46e33ce9ac89839a98b",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:358",
+          "source_assertion": "assert_eq!(my.params[\"port\"], json!(3306))",
+          "source_assertion_sha256": "90e5e837b16ab08743ebcbf72bf799726cd0341aca43ac86070a7d8696261316",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:214",
+          "destination_predicate": "eq(t, field(t, p.Params, \"port\"), uint64(3306))",
+          "destination_context": "\teq(t, field(t, p.Params, \"port\"), uint64(3306))\n\teq(t, field(t, p.Params, \"db\"), \"shop\")\n\teq(t, field(t, p.Params, \"user\"), \"shopadmin\")",
+          "destination_context_sha256": "181b09a05c7c5532f708efa9205de87971e67b8914a11cb874fa565060d22323",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:359",
+          "source_assertion": "assert_eq!(my.params[\"db\"], json!(\"shop\"))",
+          "source_assertion_sha256": "4b91720f1b725c82f4c8ac997ed7b77ad989a157400176019bb2ac8997adb1ab",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:215",
+          "destination_predicate": "eq(t, field(t, p.Params, \"db\"), \"shop\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"db\"), \"shop\")\n\teq(t, field(t, p.Params, \"user\"), \"shopadmin\")\n\tequalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)",
+          "destination_context_sha256": "37760ddc15dbb1754caac412b5953f0c606dac4308a19f9f641231552d9aec3d",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:360",
+          "source_assertion": "assert_eq!(my.params[\"user\"], json!(\"shopadmin\"))",
+          "source_assertion_sha256": "d3b1bac4d1270c2d60d2079bb49a086ad2e6798c7b007d252b065e4ea3749ad5",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:216",
+          "destination_predicate": "eq(t, field(t, p.Params, \"user\"), \"shopadmin\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"user\"), \"shopadmin\")\n\tequalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)\n\tif !p.NeedsPassword {",
+          "destination_context_sha256": "e9e6600c54ebd5ebc5e7f10b4dc7cb85c6af004c5f796d1641b20119c06959f8",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:361",
+          "source_assertion": "assert_eq!(my.params[\"tls\"], json!({\"mode\":\"required\",\"verify\":false}))",
+          "source_assertion_sha256": "a081b24e1d72ad9386a75f8f46602e70921377b16d056c946be63e619b8b40fc",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:217",
+          "destination_predicate": "equalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)",
+          "destination_context": "\tequalParams(t, field(t, p.Params, \"tls\").(*orderedjson.Object), `{\"mode\":\"required\",\"verify\":false}`)\n\tif !p.NeedsPassword {\n\t\tt.Fatal(\"password requirement lost\")",
+          "destination_context_sha256": "0a5a0430ee9bba4c1418dafbea19ad59a41a4b0d29937a924f6bcd9bfdbbaaea",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:362",
+          "source_assertion": "assert!(my.needs_password)",
+          "source_assertion_sha256": "3318db1a4c816ea89ea60271dce8285d7d5e4f17f47d07307474d30d470999fc",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:218",
+          "destination_predicate": "if !p.NeedsPassword {",
+          "destination_context": "\tif !p.NeedsPassword {\n\t\tt.Fatal(\"password requirement lost\")\n\t}",
+          "destination_context_sha256": "ecd695b6fd93469e7b6078d9a1a3a1564fd1556e7a01797a4d9b9c6c6f2f863c"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "datagrip_clickhouse_no_db_no_user",
+      "source_case_sha256": "02050c5b47ead8c1f10b063e1e27ef3cdc5807dccef0167804a88be2194f4356",
+      "destination_case": "TestSourceDataGripClickHouseNoDBNoUser",
+      "destination_ref": "internal/connectionimport/formats_test.go:222",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:224",
+          "text": "if p.Kind == nil || *p.Kind != connectionsrepo.Clickhouse {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:227",
+          "text": "eq(t, field(t, p.Params, \"host\"), \"ch.internal\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:228",
+          "text": "eq(t, field(t, p.Params, \"port\"), uint64(9000))"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:230",
+          "text": "if _, ok := p.Params.Get(key); ok {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:234",
+          "text": "if p.NeedsPassword {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:370",
+          "source_assertion": "assert_eq!(ch.kind, Some(ConnectionKind::Clickhouse))",
+          "source_assertion_sha256": "f081d6e929a0297c597e879e34d79adc6a7c58b2d1d799342887d311e0ea8359",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:224",
+          "destination_predicate": "if p.Kind == nil || *p.Kind != connectionsrepo.Clickhouse {",
+          "destination_context": "\tif p.Kind == nil || *p.Kind != connectionsrepo.Clickhouse {\n\t\tt.Fatal(p.Kind)\n\t}",
+          "destination_context_sha256": "834d3c42e88f301de3baaaf8b7f3679d21e86af90333c8ad6c5dafe79bca5b50",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:371",
+          "source_assertion": "assert_eq!(ch.params[\"host\"], json!(\"ch.internal\"))",
+          "source_assertion_sha256": "fcd0c281c04fecbf4a7b4e633c525a1560e6f11e09c150c9b0ac42ba785364d3",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:227",
+          "destination_predicate": "eq(t, field(t, p.Params, \"host\"), \"ch.internal\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"host\"), \"ch.internal\")\n\teq(t, field(t, p.Params, \"port\"), uint64(9000))\n\tfor _, key := range []string{\"db\", \"user\", \"tls\"} {",
+          "destination_context_sha256": "3884ca315d75b58337314964a3019ff7b3d616c98e94c5c70a0220f83dd99794",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value.",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:372",
+          "source_assertion": "assert_eq!(ch.params[\"port\"], json!(9000))",
+          "source_assertion_sha256": "9b876f62f36ecebe0ff4137d0c82ddfb90bec4524d4c8e0e7129392339a151c3",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:228",
+          "destination_predicate": "eq(t, field(t, p.Params, \"port\"), uint64(9000))",
+          "destination_context": "\teq(t, field(t, p.Params, \"port\"), uint64(9000))\n\tfor _, key := range []string{\"db\", \"user\", \"tls\"} {\n\t\tif _, ok := p.Params.Get(key); ok {",
+          "destination_context_sha256": "5f8bca3f3b257afa02845ca765f31fb9dcc1ec20f8aed0910869c387502b0a12",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value.",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:373",
+          "source_assertion": "assert!(ch.params.get(\"db\").is_none())",
+          "source_assertion_sha256": "ebfc0859d63dc25c766bc160f7e09f70952c5aceb70ed78ba9b72fd631ad048e",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:230",
+          "destination_predicate": "if _, ok := p.Params.Get(key); ok {",
+          "destination_context": "\t\tif _, ok := p.Params.Get(key); ok {\n\t\t\tt.Fatal(\"unexpected parameter\", key)\n\t\t}",
+          "destination_context_sha256": "5e1d187ac20a5a599e9637d9d16de422927bf3c0f8dc8b7bfae60670c43bd87b",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:374",
+          "source_assertion": "assert!(ch.params.get(\"user\").is_none())",
+          "source_assertion_sha256": "ff50d72de09a05230aa4763f0422c9b1dcd1478174ee3475188c8b9bf09eb220",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:230",
+          "destination_predicate": "if _, ok := p.Params.Get(key); ok {",
+          "destination_context": "\t\tif _, ok := p.Params.Get(key); ok {\n\t\t\tt.Fatal(\"unexpected parameter\", key)\n\t\t}",
+          "destination_context_sha256": "5e1d187ac20a5a599e9637d9d16de422927bf3c0f8dc8b7bfae60670c43bd87b",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:375",
+          "source_assertion": "assert!(ch.params.get(\"tls\").is_none())",
+          "source_assertion_sha256": "1a208b4ff84cca345729787bd825def4e4e9bed388253cc60777437299ea3bb0",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:230",
+          "destination_predicate": "if _, ok := p.Params.Get(key); ok {",
+          "destination_context": "\t\tif _, ok := p.Params.Get(key); ok {\n\t\t\tt.Fatal(\"unexpected parameter\", key)\n\t\t}",
+          "destination_context_sha256": "5e1d187ac20a5a599e9637d9d16de422927bf3c0f8dc8b7bfae60670c43bd87b",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:376",
+          "source_assertion": "assert!(!ch.needs_password)",
+          "source_assertion_sha256": "5a287ea169ebb1da85477bd2cbea35c2905098511fa72a644033f4b0bdc9e200",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:234",
+          "destination_predicate": "if p.NeedsPassword {",
+          "destination_context": "\tif p.NeedsPassword {\n\t\tt.Fatal(\"password unexpectedly required\")\n\t}",
+          "destination_context_sha256": "4d9bb77d860943ba6918477f1a5fdaf418c7cf88e7832404d2f411a4622ef150",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "datagrip_mongo_builds_conn_string",
+      "source_case_sha256": "578883485ef9204789addbd2fb83191e7169caff2af7140da864cae14e816d10",
+      "destination_case": "TestSourceDataGripMongoBuildsConnString",
+      "destination_ref": "internal/connectionimport/formats_test.go:238",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:240",
+          "text": "if p.Kind == nil || *p.Kind != connectionsrepo.Mongodb {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:243",
+          "text": "eq(t, field(t, p.Params, \"conn_string\"), \"mongodb://mongouser:{secret}@mongo.example.com:27017/store\")"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:244",
+          "text": "if !p.NeedsPassword {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:384",
+          "source_assertion": "assert_eq!(mongo.kind, Some(ConnectionKind::Mongodb))",
+          "source_assertion_sha256": "b2b01d52233db46e285ce2d506d5f2ec0f7c99b6d2a87f9021cdc4a18660137e",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:240",
+          "destination_predicate": "if p.Kind == nil || *p.Kind != connectionsrepo.Mongodb {",
+          "destination_context": "\tif p.Kind == nil || *p.Kind != connectionsrepo.Mongodb {\n\t\tt.Fatal(p.Kind)\n\t}",
+          "destination_context_sha256": "59efb7954277447a3efeea05afb142011a2ee9fab64cebf965a58d1b2cae5708"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:386",
+          "source_assertion": "assert_eq!(\n        mongo.params[\"conn_string\"],\n        json!(\"mongodb://mongouser:{secret}@mongo.example.com:27017/store\")\n    )",
+          "source_assertion_sha256": "6ac3e61fc1bd4a3c3cd3ec8c269c721dc9ecbb40fbacf7f005e031a924030046",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:243",
+          "destination_predicate": "eq(t, field(t, p.Params, \"conn_string\"), \"mongodb://mongouser:{secret}@mongo.example.com:27017/store\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"conn_string\"), \"mongodb://mongouser:{secret}@mongo.example.com:27017/store\")\n\tif !p.NeedsPassword {\n\t\tt.Fatal(\"password requirement lost\")",
+          "destination_context_sha256": "39752b1e067de755706acfd38d4789c53da1c9246ef05d33038820eba3bca138",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:390",
+          "source_assertion": "assert!(mongo.needs_password)",
+          "source_assertion_sha256": "f762c02a3d06a5db073c32e752da06d7f041ecbcee5ec9f4d686396155d05b09",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:244",
+          "destination_predicate": "if !p.NeedsPassword {",
+          "destination_context": "\tif !p.NeedsPassword {\n\t\tt.Fatal(\"password requirement lost\")\n\t}",
+          "destination_context_sha256": "ecd695b6fd93469e7b6078d9a1a3a1564fd1556e7a01797a4d9b9c6c6f2f863c"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "datagrip_postgres_supported",
+      "source_case_sha256": "e88a10479bee01b51706b48cb621a27319fbf7180ecca1656a9cddfa04b396a9",
+      "destination_case": "TestSourceDataGripPostgresSupported",
+      "destination_ref": "internal/connectionimport/formats_test.go:248",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:250",
+          "text": "if !p.Supported {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:253",
+          "text": "if p.Kind == nil || *p.Kind != connectionsrepo.Postgres {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:398",
+          "source_assertion": "assert!(pg.supported)",
+          "source_assertion_sha256": "afd13b28f4e05d97d1409c02a2538f1f4d5bb22352ac855514ca15e314db998e",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:250",
+          "destination_predicate": "if !p.Supported {",
+          "destination_context": "\tif !p.Supported {\n\t\tt.Fatal(\"unsupported\")\n\t}",
+          "destination_context_sha256": "7d0b6f73e3f7f5c608ed2cdaa8fc5571e3578b91a5110ae3f772dc197cab2583"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:399",
+          "source_assertion": "assert_eq!(pg.kind, Some(ConnectionKind::Postgres))",
+          "source_assertion_sha256": "ee9f2055f724bb81448fd3b4f15e75d8ec5d776d8886eafe5288526de3629688",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:253",
+          "destination_predicate": "if p.Kind == nil || *p.Kind != connectionsrepo.Postgres {",
+          "destination_context": "\tif p.Kind == nil || *p.Kind != connectionsrepo.Postgres {\n\t\tt.Fatal(p.Kind)\n\t}",
+          "destination_context_sha256": "89aa55389dbf206269025b333c08726b7016987ab4016ee50cf93b1d946fa28d"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "nosqlbooster_srv",
+      "source_case_sha256": "23cc4eff84f5c67000b62e959f89aa92342000b4e58672f06b71e7a83a16f33d",
+      "destination_case": "TestSourceNoSQLBoosterSRV",
+      "destination_ref": "internal/connectionimport/formats_test.go:258",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:260",
+          "text": "if len(w) != 0 {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:264",
+          "text": "if p.Kind == nil || *p.Kind != connectionsrepo.Mongodb {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:267",
+          "text": "if !p.NeedsPassword {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:271",
+          "text": "if !strings.HasPrefix(cs, \"mongodb+srv://svcuser:{secret}@cluster0.abcde.mongodb.net/prod?\") {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:274",
+          "text": "if !strings.Contains(cs, \"authSource=admin\") {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:277",
+          "text": "if !strings.Contains(cs, \"ssl=true\") {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:280",
+          "text": "if strings.Contains(cs, \":27017\") {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:444",
+          "source_assertion": "assert!(warnings.is_empty(), \"warnings: {warnings:?}\")",
+          "source_assertion_sha256": "8d126f717884948e9d192c35f90501df039a0cea4ed42c3999b27770192598d8",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:260",
+          "destination_predicate": "if len(w) != 0 {",
+          "destination_context": "\tif len(w) != 0 {\n\t\tt.Fatal(w)\n\t}",
+          "destination_context_sha256": "4f4ea163e74b3f6d70768f0b84f55f93989fed3a163de9cb7b727d0a9d976214"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:446",
+          "source_assertion": "assert_eq!(srv.kind, Some(ConnectionKind::Mongodb))",
+          "source_assertion_sha256": "0f0b3be459439e70523139b547b7f5599b62c2632b2114930900304be584fb07",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:264",
+          "destination_predicate": "if p.Kind == nil || *p.Kind != connectionsrepo.Mongodb {",
+          "destination_context": "\tif p.Kind == nil || *p.Kind != connectionsrepo.Mongodb {\n\t\tt.Fatal(p.Kind)\n\t}",
+          "destination_context_sha256": "59efb7954277447a3efeea05afb142011a2ee9fab64cebf965a58d1b2cae5708"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:447",
+          "source_assertion": "assert!(srv.needs_password)",
+          "source_assertion_sha256": "81b2a2c2093e04d7c83c4b41b9d83e8adef261b5dfe259c136989afefed6bf74",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:267",
+          "destination_predicate": "if !p.NeedsPassword {",
+          "destination_context": "\tif !p.NeedsPassword {\n\t\tt.Fatal(\"password requirement lost\")\n\t}",
+          "destination_context_sha256": "ecd695b6fd93469e7b6078d9a1a3a1564fd1556e7a01797a4d9b9c6c6f2f863c"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:450",
+          "source_assertion": "assert!(cs.starts_with(\"mongodb+srv://svcuser:{secret}@cluster0.abcde.mongodb.net/prod?\"))",
+          "source_assertion_sha256": "ee462b45d7b231542da1fb2459cbc45732a3c61222a7d3531bc040cdbcd93513",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:271",
+          "destination_predicate": "if !strings.HasPrefix(cs, \"mongodb+srv://svcuser:{secret}@cluster0.abcde.mongodb.net/prod?\") {",
+          "destination_context": "\tif !strings.HasPrefix(cs, \"mongodb+srv://svcuser:{secret}@cluster0.abcde.mongodb.net/prod?\") {\n\t\tt.Fatal(cs)\n\t}",
+          "destination_context_sha256": "fc2315ccc83662562373d73d42ca007daa3ecb4cf936962147cae86addc74120"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:451",
+          "source_assertion": "assert!(cs.contains(\"authSource=admin\"))",
+          "source_assertion_sha256": "220c26ac56b03d5683a26c9188563c77b5d1b0213b43ed4eed7fde340f9ba46c",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:274",
+          "destination_predicate": "if !strings.Contains(cs, \"authSource=admin\") {",
+          "destination_context": "\tif !strings.Contains(cs, \"authSource=admin\") {\n\t\tt.Fatal(cs)\n\t}",
+          "destination_context_sha256": "92163d80ba8a74f507d981d059dae66a9caaf8570f5262d93c7bb44e50cfb147"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:452",
+          "source_assertion": "assert!(cs.contains(\"ssl=true\"))",
+          "source_assertion_sha256": "a0f1fbba767199e9b45ac81e7433f7b6a9ff60a75992a505e17c2da9daece285",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:277",
+          "destination_predicate": "if !strings.Contains(cs, \"ssl=true\") {",
+          "destination_context": "\tif !strings.Contains(cs, \"ssl=true\") {\n\t\tt.Fatal(cs)\n\t}",
+          "destination_context_sha256": "04118e7defe0ff926879e6fc974310fab89482218251907425f04d4bcb1bab5d"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:453",
+          "source_assertion": "assert!(!cs.contains(\":27017\"))",
+          "source_assertion_sha256": "6717f4cadafb9ca9c81267cfce18d8ad59c06f1ed7ecc6ccb26188c795e6b555",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:280",
+          "destination_predicate": "if strings.Contains(cs, \":27017\") {",
+          "destination_context": "\tif strings.Contains(cs, \":27017\") {\n\t\tt.Fatal(cs)\n\t}",
+          "destination_context_sha256": "6bbf171ebe8917231259d019202801c567dd47dd1ae5b365f84d5dbf415df2c7"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "nosqlbooster_replica_set",
+      "source_case_sha256": "696eab9c868c0e22739aecbd9d33edb8463d73e4404e5d24281cfc2cc30017aa",
+      "destination_case": "TestSourceNoSQLBoosterReplicaSet",
+      "destination_ref": "internal/connectionimport/formats_test.go:284",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:288",
+          "text": "if !strings.HasPrefix(cs, \"mongodb://rsadmin:{secret}@m1.example.com:27017,m2.example.com:27017,m3.example.com:27017/?\") {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:291",
+          "text": "if !strings.Contains(cs, \"replicaSet=rs0\") {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:294",
+          "text": "if !strings.Contains(cs, \"authSource=admin\") {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:462",
+          "source_assertion": "assert!(cs.starts_with(\n        \"mongodb://rsadmin:{secret}@m1.example.com:27017,m2.example.com:27017,m3.example.com:27017/?\"\n    ))",
+          "source_assertion_sha256": "03d016b04816a321c7f4acbea4f1e5b28e2ed669cf7cd383e2ad9fdd80108d79",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:288",
+          "destination_predicate": "if !strings.HasPrefix(cs, \"mongodb://rsadmin:{secret}@m1.example.com:27017,m2.example.com:27017,m3.example.com:27017/?\") {",
+          "destination_context": "\tif !strings.HasPrefix(cs, \"mongodb://rsadmin:{secret}@m1.example.com:27017,m2.example.com:27017,m3.example.com:27017/?\") {\n\t\tt.Fatal(cs)\n\t}",
+          "destination_context_sha256": "31843cc6638508b2ad9ad83ba2c1c4a493ac2ff0679567196b2ac48f51b57169"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:465",
+          "source_assertion": "assert!(cs.contains(\"replicaSet=rs0\"))",
+          "source_assertion_sha256": "dfc9a575505049a2278610f097cfe7ab0fb5967a907f82dd9dc380f6b9b3f47a",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:291",
+          "destination_predicate": "if !strings.Contains(cs, \"replicaSet=rs0\") {",
+          "destination_context": "\tif !strings.Contains(cs, \"replicaSet=rs0\") {\n\t\tt.Fatal(cs)\n\t}",
+          "destination_context_sha256": "394ba8cd816a7e509679cf9d31d7743d73c3beba814eb1b05149e8f2dac9cb31"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:466",
+          "source_assertion": "assert!(cs.contains(\"authSource=admin\"))",
+          "source_assertion_sha256": "220c26ac56b03d5683a26c9188563c77b5d1b0213b43ed4eed7fde340f9ba46c",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:294",
+          "destination_predicate": "if !strings.Contains(cs, \"authSource=admin\") {",
+          "destination_context": "\tif !strings.Contains(cs, \"authSource=admin\") {\n\t\tt.Fatal(cs)\n\t}",
+          "destination_context_sha256": "92163d80ba8a74f507d981d059dae66a9caaf8570f5262d93c7bb44e50cfb147"
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "nosqlbooster_no_auth_omits_secret",
+      "source_case_sha256": "16b42cd684f2c17350caefd810ec36d52237d3f0b864f5b04fcead838b1b5ef0",
+      "destination_case": "TestSourceNoSQLBoosterNoAuthOmitsSecret",
+      "destination_ref": "internal/connectionimport/formats_test.go:298",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:301",
+          "text": "if p.NeedsPassword {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:304",
+          "text": "eq(t, field(t, p.Params, \"conn_string\"), \"mongodb://127.0.0.1:27017/test\")"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:473",
+          "source_assertion": "assert!(!local.needs_password)",
+          "source_assertion_sha256": "9e3af6b05d430bd4b706489788e1ccb561ec55a4135ae12a045c7e34593c5f42",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:301",
+          "destination_predicate": "if p.NeedsPassword {",
+          "destination_context": "\tif p.NeedsPassword {\n\t\tt.Fatal(\"password unexpectedly required\")\n\t}",
+          "destination_context_sha256": "4d9bb77d860943ba6918477f1a5fdaf418c7cf88e7832404d2f411a4622ef150"
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:474",
+          "source_assertion": "assert_eq!(\n        local.params[\"conn_string\"],\n        json!(\"mongodb://127.0.0.1:27017/test\")\n    )",
+          "source_assertion_sha256": "bccb8650ae6bf5a6889c3cc6d84bd36a86d63bf31b4e2b8d94e779db4b3a3f79",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:304",
+          "destination_predicate": "eq(t, field(t, p.Params, \"conn_string\"), \"mongodb://127.0.0.1:27017/test\")",
+          "destination_context": "\teq(t, field(t, p.Params, \"conn_string\"), \"mongodb://127.0.0.1:27017/test\")\n}\nfunc TestSourceJSONPortAcceptsNumberStringAndFloatString(t *testing.T) {",
+          "destination_context_sha256": "78a711184254220e1c2c76bf79b081845984319a0c9f6d190da5716189e4998d",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "json_port_accepts_number_string_and_float_string",
+      "source_case_sha256": "5bc11097cebbe84e78be1026120485268b1d167a0443e7e026ab8b700192640a",
+      "destination_case": "TestSourceJSONPortAcceptsNumberStringAndFloatString",
+      "destination_ref": "internal/connectionimport/formats_test.go:306",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:309",
+          "text": "if v == json.Number(\"3306\") || v == \"3306\" {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:312",
+          "text": "portIs(t, JSONPort(v), want)"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:314",
+          "text": "if JSONPort(\"not-a-port\") != nil {"
+        },
+        {
+          "ref": "internal/connectionimport/formats_test.go:317",
+          "text": "if JSONPort(nil) != nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:484",
+          "source_assertion": "assert_eq!(json_port(Some(&json!(3306))), Some(3306))",
+          "source_assertion_sha256": "c9bfec8d3b5f9ecde19ac33d2020c252c442bceb1ca00bd74fa577fe179d232b",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:312",
+          "destination_predicate": "portIs(t, JSONPort(v), want)",
+          "destination_context": "\t\tportIs(t, JSONPort(v), want)\n\t}\n\tif JSONPort(\"not-a-port\") != nil {",
+          "destination_context_sha256": "094b002e75b0160fc09b1f51ddbfb397469b5bff26b09621b5d2d7633d60e939",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value.",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:485",
+          "source_assertion": "assert_eq!(json_port(Some(&json!(\"3306\"))), Some(3306))",
+          "source_assertion_sha256": "e4ed41197920f6f6e51f336af0cf544f5cf1225ce5510202b6d48eeaadf60715",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:312",
+          "destination_predicate": "portIs(t, JSONPort(v), want)",
+          "destination_context": "\t\tportIs(t, JSONPort(v), want)\n\t}\n\tif JSONPort(\"not-a-port\") != nil {",
+          "destination_context_sha256": "094b002e75b0160fc09b1f51ddbfb397469b5bff26b09621b5d2d7633d60e939",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value.",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:487",
+          "source_assertion": "assert_eq!(json_port(Some(&json!(22.0))), Some(22))",
+          "source_assertion_sha256": "59a0dfb34bd34c87d5f8db232d03ef2301d7e71c9ecb76764b3594ded7eb4dbe",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:312",
+          "destination_predicate": "portIs(t, JSONPort(v), want)",
+          "destination_context": "\t\tportIs(t, JSONPort(v), want)\n\t}\n\tif JSONPort(\"not-a-port\") != nil {",
+          "destination_context_sha256": "094b002e75b0160fc09b1f51ddbfb397469b5bff26b09621b5d2d7633d60e939",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value.",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:488",
+          "source_assertion": "assert_eq!(json_port(Some(&json!(\"22.0\"))), Some(22))",
+          "source_assertion_sha256": "0074017a3ae95ba0054a557374f14f015ef189375fe540deb046793ffd85d157",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:312",
+          "destination_predicate": "portIs(t, JSONPort(v), want)",
+          "destination_context": "\t\tportIs(t, JSONPort(v), want)\n\t}\n\tif JSONPort(\"not-a-port\") != nil {",
+          "destination_context_sha256": "094b002e75b0160fc09b1f51ddbfb397469b5bff26b09621b5d2d7633d60e939",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value.",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:489",
+          "source_assertion": "assert_eq!(json_port(Some(&json!(\"not-a-port\"))), None)",
+          "source_assertion_sha256": "d959b62b736b5a368025816b34a98282434aee94e763211366bac61004aef405",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:314",
+          "destination_predicate": "if JSONPort(\"not-a-port\") != nil {",
+          "destination_context": "\tif JSONPort(\"not-a-port\") != nil {\n\t\tt.Fatal(\"invalid accepted\")\n\t}",
+          "destination_context_sha256": "95f7fae50f24aedbacd36f1b997963a96507d1c7b8271cbc0d2f6be8d9b68f5c",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        },
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:490",
+          "source_assertion": "assert_eq!(json_port(None), None)",
+          "source_assertion_sha256": "8d22a1356154c6da9adb459727bd5b038a7a995b5be0a895f5dcb0a97a71b017",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:317",
+          "destination_predicate": "if JSONPort(nil) != nil {",
+          "destination_context": "\tif JSONPort(nil) != nil {\n\t\tt.Fatal(\"missing accepted\")\n\t}",
+          "destination_context_sha256": "b5be6a90735d6150c882f08e9b16c638adc8e9c3e21bf4e5dd33f1171f8884e3",
+          "loop_note": "Complete destination loop retains source original values; one shared assertion site checks each value."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "dedupe_drops_identical",
+      "source_case_sha256": "5e19737a0dc1db9744a4455f6b04c5fb1c14248105eed7141f882543a555d356",
+      "destination_case": "TestSourceDedupeDropsIdentical",
+      "destination_ref": "internal/connectionimport/formats_test.go:321",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:325",
+          "text": "eq(t, len(Dedupe([]ParsedConnection{p, p})), 1)"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:507",
+          "source_assertion": "assert_eq!(out.len(), 1)",
+          "source_assertion_sha256": "2c4d329e6e0480a803fca74066d75967bc8381d85f53525bada82d47024fae54",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:325",
+          "destination_predicate": "eq(t, len(Dedupe([]ParsedConnection{p, p})), 1)",
+          "destination_context": "\teq(t, len(Dedupe([]ParsedConnection{p, p})), 1)\n}\nfunc TestSourceDedupeWarningsKeepsFirstSeenOrder(t *testing.T) {",
+          "destination_context_sha256": "4a60124b49f2522750bc4f79d99e290b33e12afdbe9b74a660513f8aed895830",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    },
+    {
+      "name": "dedupe_warnings_keeps_first_seen_order",
+      "source_case_sha256": "4a73f35ff72acb234701a727af5ed877e9e6010f5f4e91debc4c98fc4021201b",
+      "destination_case": "TestSourceDedupeWarningsKeepsFirstSeenOrder",
+      "destination_ref": "internal/connectionimport/formats_test.go:327",
+      "destination_predicates": [
+        {
+          "ref": "internal/connectionimport/formats_test.go:329",
+          "text": "eq(t, DedupeWarnings([]string{a, b, a}), []string{a, b})"
+        }
+      ],
+      "assertions": [
+        {
+          "source_ref": "crates/otto-connections/src/conn_import/tests.rs:518",
+          "source_assertion": "assert_eq!(\n        out,\n        vec![\n            w(\"'X' has no parseable JDBC URL \u2014 skipped\"),\n            w(\"'Y' has no host \u2014 skipped\"),\n        ]\n    )",
+          "source_assertion_sha256": "3f6ac0f7aa516ceab608fdc7036d2515cd2ab434dff4f354cee63cca9454da0f",
+          "status": "authored_property_correspondence_observed_private_execution_pending_independent_review",
+          "destination_ref": "internal/connectionimport/formats_test.go:329",
+          "destination_predicate": "eq(t, DedupeWarnings([]string{a, b, a}), []string{a, b})",
+          "destination_context": "\teq(t, DedupeWarnings([]string{a, b, a}), []string{a, b})\n}\n",
+          "destination_context_sha256": "3c12cda94bd8dd73e90293c499d884a54d01a1e4a04a4c308b277f096b04d3bf",
+          "shared_helper": "formats_test.go eq/portIs/textIs and workbench_test.go equalParams enforce value/pointer/JSON equality; no success stub."
+        }
+      ],
+      "status": "authored_all_source_assertions_mapped_observed_private_execution_pending_independent_review"
+    }
+  ],
+  "assertion_status_counts": {
+    "authored_property_correspondence_observed_private_execution_pending_independent_review": 104
+  },
+  "status": "all_25_original_cases_authored_and_privately_executed_not_independently_certified",
+  "implementation_snapshot": {
+    "internal/connectionimport/workbench_test.go": "9c0c3ba4afe39e64d6c7278c954655ab945f34bfe2525eb5e62541232142d67a",
+    "internal/connectionimport/datagrip.go": "75173ad3e694f2eefbedfa1eb19946492b0e5cbf9001384a4d8718695ea3c568",
+    "internal/connectionimport/formats_test.go": "078d5a9309b1b0a48ec6c5933bb93c3be464d40737e2d7bddeda70539af61b6e",
+    "internal/connectionimport/dbeaver.go": "beb16e95c30e97fbb4f647042644ee9dd0ac5696839a958f2cad697870d93a61",
+    "internal/connectionimport/parts.go": "bd95d6f02ceead955ae3d834d9bb2db112e2df3a6270fc8c5bfd8155365ef0dc",
+    "internal/connectionimport/workbench.go": "67d581ae66aabfac70e9290645c9ab200d6f693df8b1d513d0ebfecd35776f50",
+    "internal/connectionimport/edges_test.go": "1ac5b90eefd847b8084a12316bb3f2f3c352dd3b12b95cc9a3b8a0650f3bcf02",
+    "internal/connectionimport/nosqlbooster.go": "a3d0e0374162630f6c3fbf7e14f3f08710c37182438e0cdcdf5f49c49aca042a"
+  },
+  "evidence": [
+    {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/connectionimport ./internal/backup/connectionexport -count=1",
+      "log": "/tmp/otto-connectionimport-family-final.log",
+      "exit": 0,
+      "package_seconds": {
+        "connectionimport": 1.255,
+        "connectionexport": 1.253
+      }
+    },
+    {
+      "log": "/tmp/otto-connectionimport-family-red.log",
+      "exit": 1,
+      "meaning": "missing new parser APIs before production"
+    },
+    {
+      "log": "/tmp/otto-connectionimport-family-first.log",
+      "exit": 1,
+      "meaning": "actual namespaced XML attribute mismatch; all original cases passed"
+    },
+    {
+      "log": "/tmp/otto-connectionimport-edges-first.log",
+      "exit": 1,
+      "meaning": "actual valid XML BOM rejected before source-correct prefix handling"
+    }
+  ],
+  "limitations": [
+    "No locators, home scans, disk reads of vendor configs or import HTTP handlers.",
+    "Exact roxmltree malformed-XML diagnostic wording remains unverified.",
+    "Source assertion macro counts include loops, not runtime-expanded assertion totals."
+  ]
+}

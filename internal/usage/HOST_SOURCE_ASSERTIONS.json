@@ -1,0 +1,160 @@
+{
+  "revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "certified_complete": false,
+  "source_file_sha256": "d4228a5913d4aaf3a08fec173e7ce080fac40720b973c5a02268ebfee5981228",
+  "source_original_route_tests": [
+    {
+      "source_test": "filter_keeps_only_visible_sessions",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 911,
+      "destination": "internal/usagehttp/http_test.go",
+      "destination_test": "TestOriginalFilterKeepsOnlyVisibleSessions",
+      "status": "exact_original_vectors_retained"
+    },
+    {
+      "source_test": "root_sees_everything_others_only_their_sessions",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 925,
+      "destination": "internal/usagehttp/http_test.go",
+      "destination_test": "TestOriginalRootSeesEverythingOthersOnlyTheirSessions",
+      "status": "exact_original_vectors_retained"
+    }
+  ],
+  "additional_http_contracts": [
+    {
+      "contract": "status_identity_privacy",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 74,
+      "destination_test": "usagehttp.TestSourceIdentityAuthorityAndRootReadPrivacy",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    },
+    {
+      "contract": "query_clamps_and_duplicates",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 59,
+      "destination_test": "usagehttp.TestSourceQueryDuplicatesAndBounds",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    },
+    {
+      "contract": "handler_extract_before_root",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 409,
+      "destination_test": "usagehttp.TestSourceGuardExtractionRootAndIngestOrder",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    },
+    {
+      "contract": "config_persist_clamps",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 409,
+      "destination_test": "usagehttp.TestSourceConfigClampsPersistenceAndStatusPrivacy",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    },
+    {
+      "contract": "actual_token_ingest_work_cost",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 517,
+      "destination_test": "usagehttp.TestSourceIngestRealManagerTokenWorkAndCost",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    },
+    {
+      "contract": "optional_ccusage_extract",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 248,
+      "destination_test": "usagehttp.TestSourceOptionalCrosscheckAndStrictBudgetRead",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    },
+    {
+      "contract": "installer_and_crosscheck_order",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 443,
+      "destination_test": "usagehttp.TestSourceExplicitInstallAndCrosscheckInjectedOnly",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    },
+    {
+      "contract": "budget_read_error",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 467,
+      "destination_test": "usagehttp.TestSourceOptionalCrosscheckAndStrictBudgetRead",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    },
+    {
+      "contract": "labels_and_workspace_rollup_cache",
+      "source_file": "crates/otto-server/src/routes/usage.rs",
+      "source_line": 103,
+      "destination_test": "usagehttp.TestSourceHTTPLabelAndWorkspaceCachesAndVisibility",
+      "status": "additional_fixture_assertions_not_original_source_test"
+    }
+  ],
+  "host_tests": [
+    {
+      "source_area": "ottod/src/main.rs start_usage_tailer",
+      "destination_test": "usage.TestOwnedTailerSameJournalAcrossReinitParkAndRestart",
+      "scope": "same real repository and journal, private transcript/provider fixture"
+    },
+    {
+      "source_area": "otto-server/src/boot/build.rs usage setting load",
+      "destination_test": "usage.TestSourceHostConfigStartupErrorsAndWholeDefaults"
+    },
+    {
+      "source_area": "otto-server/src/boot/tasks.rs activity recorder",
+      "destination_test": "usage.TestSourceRuntimeRecorderProviderCacheEvictionAndRetry"
+    },
+    {
+      "source_area": "otto-server/src/monitor.rs persistent sampler",
+      "destination_test": "usage.TestSourceRuntimeSamplerPersistentInterestParkAndJoin"
+    },
+    {
+      "source_area": "otto-server/src/monitor.rs budget subscriber",
+      "destination_test": "usage.TestSourceRuntimeBudgetTicksRetryWithoutStampRecoverAndDedupe"
+    }
+  ],
+  "boundaries": [
+    "No daemon mount or copied/live profile activation",
+    "Private HTTP peer data is protocol fixture evidence, not actual ClickHouse execution",
+    "Native FSEvents, Darwin sampling and real ClickHouse are separate coordinator proofs",
+    "Does not certify all otto-usage source assertions; leaf maps remain separate"
+  ],
+  "latest_verification": {
+    "command": "OTTO_USAGE_TEST_CLICKHOUSE= GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5,usage_sampler_fixture,otto_no_fsevents ./internal/usage/... ./internal/usagehttp",
+    "log": "/tmp/otto-usage-host-http-path-final.log",
+    "exit_code": 0,
+    "usage_seconds": 11.537,
+    "usagehttp_seconds": 4.433,
+    "actual_engine_or_native_execution": false
+  },
+  "independent_review_followups": [
+    {
+      "finding": "captured path percent-decoding/UTF-8 and encoded slash boundary",
+      "destination_test": "usagehttp.TestSourceCapturedPathDecodeOrderAndHEAD",
+      "red_log": "/tmp/otto-usage-http-path-red.log",
+      "green_log": "/tmp/otto-usage-host-http-path-final.log",
+      "source_semantics": "Path extractor after global authorization; before handler/query; invalid id/wid UTF-8 exact400 and HEAD no body"
+    }
+  ],
+  "daemon_code_only_composition": {
+    "production": "internal/daemon/usage.go",
+    "tests": [
+      "internal/daemon/usage_test.go",
+      "internal/daemon/usage_body_test.go"
+    ],
+    "cases": [
+      "TestUsageHostRealCompositionDefaultsMethodsAndBorrowedClose",
+      "TestUsageHostGuardSourceOrdering",
+      "TestUsageHostValidationAndStartupFailureDoNotActivate",
+      "TestUsageHostCloseCancelsAndJoinsHTTPBeforeEngine",
+      "TestUsageHostRequiredCapturedFactsAndCanceledBoot",
+      "TestUsageHostRealGrantsAndNonrootScope",
+      "TestUsageHostManagerIngestTokenIsBearerExemptAndDelivered",
+      "TestUsageHostCloseInterruptsAndJoinsStalledJSONBody",
+      "TestUsageHostNilParentRejectedWithoutPanicOrActivation",
+      "TestUsageHostShutdownJoinsBodyCloseCallback",
+      "TestUsageHostCanceledLifetimeRejectsWithoutTouchingBody"
+    ],
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5,usage_sampler_fixture,otto_no_fsevents ./internal/daemon -run '^TestUsageHost' -count=1 -timeout=60s",
+    "log": "/tmp/otto-daemon-usage-body-final.log",
+    "seconds": 4.334,
+    "exit_code": 0,
+    "application_server_mounted": false,
+    "native_or_real_engine_executed": false
+  }
+}

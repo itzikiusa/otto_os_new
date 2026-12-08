@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Owned native snip editor path fixture</title><body>Native editor lifecycle observation fixture<script>
+window.snipFirstBridge=typeof __OTTO_NATIVE__==='object';
+window.snipFirstRoute=window.__OTTO_ROUTE__;
+window.snipSharedStore=localStorage.getItem('owned-snip-fixture');
+__OTTO_NATIVE__.context().then(c=>window.snipContext=c);
+</script>

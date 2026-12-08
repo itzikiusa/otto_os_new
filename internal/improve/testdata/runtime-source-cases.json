@@ -1,0 +1,506 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "all 63 original otto-improve/ImprovementsRepo named groups plus 4 source channel glue groups; private assertion mapping, not provider/daemon execution certification",
+  "sources": [
+    {
+      "path": "crates/otto-improve/src/classify.rs",
+      "sha256": "6dc06e516e3312fd24851ca9ca23cbfad55d3677c2d8914bb35ea906959cbcac",
+      "cases": [
+        {
+          "source_case": "non_allowlisted_skill_always_queues_even_on_auto",
+          "line": 135,
+          "go_test": "TestSourceClassifyAutonomyAllowlistAndMemoryFloor",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "allowlisted_low_skill_applies_on_tiered",
+          "line": 145,
+          "go_test": "TestSourceClassifyAutonomyAllowlistAndMemoryFloor",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "allowlisted_structural_skill_queues_on_tiered",
+          "line": 156,
+          "go_test": "TestSourceClassifyAutonomyAllowlistAndMemoryFloor",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "memory_low_applies_on_tiered_without_allowlist",
+          "line": 167,
+          "go_test": "TestSourceClassifyAutonomyAllowlistAndMemoryFloor",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "propose_queues_everything",
+          "line": 173,
+          "go_test": "TestSourceClassifyAutonomyAllowlistAndMemoryFloor",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "clean_memory_passes_gate",
+          "line": 193,
+          "go_test": "TestSourceClassifyAutonomyAllowlistAndMemoryFloor",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "memory_with_injection_marker_is_rejected_by_gate_and_queued",
+          "line": 202,
+          "go_test": "TestSourceTieredMemoryInjectionIgnoreAndRemovalAssertions",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "memory_with_ignore_instructions_phrase_is_queued",
+          "line": 215,
+          "go_test": "TestSourceTieredMemoryInjectionIgnoreAndRemovalAssertions",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "oversized_memory_is_queued",
+          "line": 225,
+          "go_test": "TestSourceClassifyAutonomyAllowlistAndMemoryFloor",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "memory_removal_bypasses_content_gate",
+          "line": 233,
+          "go_test": "TestSourceTieredMemoryInjectionIgnoreAndRemovalAssertions",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/config.rs",
+      "sha256": "623e8ba5b01f44dc2bcdf1e0d44604752ca1275f9b78f08ffd68a7480d0c2b36",
+      "cases": [
+        {
+          "source_case": "missing_block_yields_defaults",
+          "line": 55,
+          "go_test": "TestSourceConfigDefaultsMalformedWholeFallbackAndTypedKinds",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "disabled_is_never_due",
+          "line": 63,
+          "go_test": "TestSourceSchedulingDueStrictBoundaryAndFullU32Cadence",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "enabled_without_next_run_is_due",
+          "line": 69,
+          "go_test": "TestSourceSchedulingDueStrictBoundaryAndFullU32Cadence",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "enabled_with_future_next_run_is_not_due",
+          "line": 78,
+          "go_test": "TestSourceSchedulingDueStrictBoundaryAndFullU32Cadence",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "write_config_preserves_other_keys",
+          "line": 89,
+          "go_test": "TestSourceWriteConfigPreservesOtherKeys",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/design.rs",
+      "sha256": "8a9321203ffacb14cf5f2d179f7925bd1f7e9247f82d8138f69a506bf9cdbefd",
+      "cases": [
+        {
+          "source_case": "rule_lines_round_trip_and_dedup",
+          "line": 413,
+          "go_test": "TestSourceDesignRuleLinesRoundTripAndDedup",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "design_rules_are_pending_only_deduped_and_reproposed_after_conflict",
+          "line": 434,
+          "go_test": "TestSourceDesignRulesPendingDedupConflictAndHumanDecision",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/digest.rs",
+      "sha256": "e8fbd8fa20725374f87e53e6999f0eb1be16e969be19da70942f0dcdf9d7af01",
+      "cases": [
+        {
+          "source_case": "extracts_skills_turns_errors_text",
+          "line": 232,
+          "go_test": "TestSourceDigestExtractsSkillsTurnsErrorsText",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "latest_correction_survives_long_history",
+          "line": 242,
+          "go_test": "TestSourceDigestLatestCorrectionSurvivesLongHistory",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "codex_deduplicates_event_and_response_messages",
+          "line": 254,
+          "go_test": "TestSourceDigestCodexDeduplicatesEventAndResponseMessages",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "unicode_budget_includes_labels_and_keeps_latest_evidence",
+          "line": 270,
+          "go_test": "TestSourceDigestUnicodeBudgetIncludesLabelsAndKeepsLatestEvidence",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "correction_survives_a_verbose_assistant_response",
+          "line": 279,
+          "go_test": "TestSourceDigestCorrectionSurvivesVerboseAssistant",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "text_is_capped",
+          "line": 292,
+          "go_test": "TestSourceDigestTextCapped",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/engine.rs",
+      "sha256": "9f0513d163151e08f1fc12a26c651e608390385a6b64d57f2819b02aad433a68",
+      "cases": [
+        {
+          "source_case": "recovery_run_completion_uses_latest_cadence_and_preserves_settings",
+          "line": 1454,
+          "go_test": "TestSourceRecoveryRunCompletionUsesLatestCadencePreservesSettings",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "an_early_error_still_settles_the_run",
+          "line": 1488,
+          "go_test": "TestSourceEvolveEarlyErrorSettlesRunAndReleasesAdmission",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "self_improve_provider_override_drives_the_run",
+          "line": 1533,
+          "go_test": "TestSourceSelfImproveProviderOverrideDrivesRun",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "learning_latest_codex_delta_retries_failures_and_skips_duplicates",
+          "line": 1737,
+          "go_test": "TestSourceLearningLatestCodexDeltaRetriesFailuresSkipsDuplicates",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "learning_keeps_a_new_trail_prompt_when_transcript_flush_lags",
+          "line": 1803,
+          "go_test": "TestSourceLearningLaggingTrailInvokesOnceAfterSuccessfulCheckpoint",
+          "status": "mapped_runtime_assertions",
+          "partial_go_tests": [
+            "TestEvidenceCollectMergesLaggingTrailAndRetainsSafeSkillNames"
+          ]
+        },
+        {
+          "source_case": "learning_uses_provider_neutral_trail_and_review_opt_in_dedup",
+          "line": 1839,
+          "go_test": "TestSourceLearningProviderNeutralTrailAndReviewOptInDedup",
+          "status": "mapped_runtime_assertions",
+          "partial_go_tests": [
+            "TestEvidenceCollectProviderNeutralFiltersBeforeLimit"
+          ]
+        },
+        {
+          "source_case": "memory_prompt_reads_only_the_bounded_prefix",
+          "line": 1911,
+          "go_test": "TestSourceMemoryPromptReadsSparseBoundedPrefix",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "approve_and_rollback_back_up_and_replace_atomically",
+          "line": 1967,
+          "go_test": "TestSourceManualApproveAndRollbackBackupAtomicSymlink",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "rollback_removal_preserves_recreated_file",
+          "line": 2026,
+          "go_test": "TestSourceManualRollbackRemovalPreservesRecreatedFile",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "concurrent_rollbacks_have_one_winner_and_no_conflict",
+          "line": 2050,
+          "go_test": "TestSourceManualConcurrentRollbacksOneWinnerNoConflict",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "concurrent_approve_and_reject_have_one_winner",
+          "line": 2087,
+          "go_test": "TestSourceManualConcurrentApproveRejectOneWinner",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "approve_removal_does_not_report_success_for_unreadable_target",
+          "line": 2115,
+          "go_test": "TestSourceManualUnreadableRemovalTargetNeverApplied",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "memory_low_edit_applies_and_rolls_back",
+          "line": 2129,
+          "go_test": "TestSourceMemoryLowEditAppliesAndRollsBack",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "learning_reads_used_unallowlisted_skill_but_only_queues_its_edit",
+          "line": 2287,
+          "go_test": "TestSourceLearningReadsUsedUnallowlistedSkillOnlyQueuesEdit",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "learning_review_discovers_unallowlisted_catalog_and_target_body",
+          "line": 2336,
+          "go_test": "TestSourceNarrativeDiscoveryCannotSelfAuthorizeAndEvents",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "learning_discovery_rejects_symlink_escape_and_bounds_skill_bodies",
+          "line": 2373,
+          "go_test": "TestSourceSkillDiscoverySymlinksOrderingAndBodyBounds",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "narrative_cannot_self_authorize_skill_edit_outside_configured_allowlist",
+          "line": 2394,
+          "go_test": "TestSourceNarrativeDiscoveryCannotSelfAuthorizeAndEvents",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "narrative_applies_skill_edit_only_when_configured_allowlisted",
+          "line": 2421,
+          "go_test": "TestSourceConfiguredAllowlistAppliesAndProviderFailureRetries",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "auto_apply_writes_atomically_and_leaves_a_backup",
+          "line": 2491,
+          "go_test": "TestSourceSafeAutoApplyBackupConflictNewAndRemove",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "auto_apply_queues_on_conflict_instead_of_clobbering",
+          "line": 2533,
+          "go_test": "TestSourceSafeAutoApplyBackupConflictNewAndRemove",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "auto_apply_creates_new_file_when_snapshot_was_absent",
+          "line": 2555,
+          "go_test": "TestSourceSafeAutoApplyBackupConflictNewAndRemove",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "auto_apply_remove_backs_up_then_deletes",
+          "line": 2567,
+          "go_test": "TestSourceSafeAutoApplyBackupConflictNewAndRemove",
+          "status": "mapped_feedback_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/evidence.rs",
+      "sha256": "2200272a31f6e9affdd91081e5f17039f0e9902430459c4285a9ff281d04a3f3",
+      "cases": [
+        {
+          "source_case": "cursors_skip_consumed_lines_and_retry_incomplete_lines_and_replacements",
+          "line": 215,
+          "go_test": "TestSourceEvidenceCursorsSkipConsumedRetryIncompleteAndReplacement",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "replaced_file_with_identical_eof_anchor_is_reread",
+          "line": 229,
+          "go_test": "TestSourceEvidenceReplacementWithIdenticalEOFAnchorReread",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "large_sources_read_recent_complete_tail",
+          "line": 243,
+          "go_test": "TestSourceEvidenceLargeSourcesReadRecentCompleteTail",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/http.rs",
+      "sha256": "1518909727541c526b296f1bda3bcc4f9b8adf35377373f16d313dfc66eff1e8",
+      "cases": []
+    },
+    {
+      "path": "crates/otto-improve/src/lib.rs",
+      "sha256": "49991788782371e295ab7b9175068029f9d009ebd4b9a970a8b6c086fffc5342",
+      "cases": []
+    },
+    {
+      "path": "crates/otto-improve/src/live.rs",
+      "sha256": "83c164fbb993fd7c2de92e09e32d3206f30296bbfff0fdae7c98beadcb92e9e1",
+      "cases": [
+        {
+          "source_case": "live_trigger_round_trips",
+          "line": 220,
+          "go_test": "TestSourceLiveTriggerRoundTrips",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/pathsafe.rs",
+      "sha256": "e1b42b3daf25df9ac5efbae97d5dcf67e364854ec962aab9873f900451e117dd",
+      "cases": [
+        {
+          "source_case": "skill_ref_resolves_under_workspace_without_library",
+          "line": 96,
+          "go_test": "TestSourceTargetsLibraryPreferenceAndMemoryReferenceQuirk",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "skill_ref_prefers_library_when_present",
+          "line": 111,
+          "go_test": "TestSourceTargetsLibraryPreferenceAndMemoryReferenceQuirk",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "memory_ref_resolves_under_project_memory",
+          "line": 138,
+          "go_test": "TestSourceMemoryRefResolvesUnderProjectMemory",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "traversal_is_rejected",
+          "line": 146,
+          "go_test": "TestSourceTargetsLibraryPreferenceAndMemoryReferenceQuirk",
+          "status": "mapped_feedback_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/producer.rs",
+      "sha256": "fa944092edabfba582ee977355188dea0c93629aefa39fc45c1ac36119d17a30",
+      "cases": []
+    },
+    {
+      "path": "crates/otto-improve/src/prompt.rs",
+      "sha256": "c651bcd00a67f7907b269285dbc42966107cfc66d6ab4a154fcdd636a5368251",
+      "cases": [
+        {
+          "source_case": "escape_strips_sentinel_markers",
+          "line": 193,
+          "go_test": "TestSourceUntrustedPromptEscaping",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "escape_neutralizes_code_fences",
+          "line": 201,
+          "go_test": "TestSourceUntrustedPromptEscaping",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "escape_defangs_role_markers",
+          "line": 207,
+          "go_test": "TestSourceUntrustedPromptEscaping",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "fenced_untrusted_cannot_break_out",
+          "line": 215,
+          "go_test": "TestSourceFencedUntrustedCannotBreakOut",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "build_prompt_fences_untrusted_digest_text",
+          "line": 230,
+          "go_test": "TestSourcePromptFencesUntrustedDigestText",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/proposal.rs",
+      "sha256": "1e9e178fa7f2a48a7f0ed63e3ac18eb007e5fb63ab5298d5190782a3672df510",
+      "cases": [
+        {
+          "source_case": "parses_fenced_proposal",
+          "line": 95,
+          "go_test": "TestSourceProposalFencesProseAndTypedDefaults",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "parses_with_surrounding_prose",
+          "line": 108,
+          "go_test": "TestSourceProposalFencesProseAndTypedDefaults",
+          "status": "mapped_feedback_assertions"
+        },
+        {
+          "source_case": "rejects_non_json",
+          "line": 116,
+          "go_test": "TestSourceProposalFencesProseAndTypedDefaults",
+          "status": "mapped_feedback_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-improve/src/scheduler.rs",
+      "sha256": "3cc4e0ca4a300538d844be693046456ebf9e19075da72b3c3cbc1bfb26ccc79d",
+      "cases": []
+    },
+    {
+      "path": "crates/otto-state/src/improvements.rs",
+      "sha256": "c7398d4840ed1b26d084926854a0ae65bc3a9af5a0877fb3d637de2e83426e16",
+      "cases": [
+        {
+          "source_case": "recovery_improvement_admission_serializes_all_workspace_triggers",
+          "line": 408,
+          "go_test": "TestSourceImprovementAdmissionSerializesAllWorkspaceTriggers",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "orphaned_running_runs_fail_at_boot",
+          "line": 445,
+          "go_test": "TestOrphanRecoveryPreservesCompletedAndSetsSourceDiagnostic",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-server/src/improve_channels.rs",
+      "sha256": "4a0e57dfb94685da577ec87634c402d6f55d2d1c8e69d7470b4eff9e2b9f881f",
+      "cases": [
+        {
+          "source_case": "nothing_changed_is_silent",
+          "line": 159,
+          "go_test": "TestSourceChannelNothingChangedIsSilent",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "applied_edits_collapse_duplicate_targets",
+          "line": 168,
+          "go_test": "TestSourceChannelAppliedEditsCollapseDuplicateTargets",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "pending_only_says_awaiting_approval",
+          "line": 181,
+          "go_test": "TestSourceChannelPendingOnlySaysAwaitingApproval",
+          "status": "mapped_runtime_assertions"
+        },
+        {
+          "source_case": "applied_plus_pending_notes_both",
+          "line": 193,
+          "go_test": "TestSourceChannelAppliedPlusPendingNotesBoth",
+          "status": "mapped_runtime_assertions"
+        }
+      ]
+    }
+  ]
+}

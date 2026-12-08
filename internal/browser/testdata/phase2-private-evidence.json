@@ -1,0 +1,11 @@
+{
+  "command": "OTTO_SQL_AST_TEST_BINARY= GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 -race ./internal/browser ./internal/sqlast -count=1",
+  "exit_code": 0,
+  "packages": {
+    "internal/browser": "2.421s",
+    "internal/sqlast": "2.318s"
+  },
+  "observed_output": "otto go-cache: preserving unrecognized scratch run-a3wqdhza\notto go-cache: preserving unrecognized scratch run-a3wqdhza\nok  \totto/internal/browser\t2.421s\nok  \totto/internal/sqlast\t2.318s\n",
+  "scope": "Private SQLite actual schemas and private HTTP plus synthetic parser/protocol peers. Actual shared Rust helper deliberately disabled; no native build/engine/daemon/user profile accessed.",
+  "independent_review": false
+}

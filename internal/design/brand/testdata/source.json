@@ -1,0 +1,91 @@
+{
+  "source_pin": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Authored case-level links, not an independent expression-by-expression assertion certification. Validators/extraction remain existing designhall provenance. Static rendering is not a full Rust/Go markup differential oracle.",
+  "source_cases": 4,
+  "source_assert_macro_sites": 46,
+  "source_hashes": {
+    "crates/otto-design/src/brand/doc.rs": "74a68719a3cef996df673b97ad1402e586f7e70ffb0fb0b872f9aeed8c56889b"
+  },
+  "go_hashes": {
+    "internal/design/brand/model.go": "023aa58bd1721f265ca628edc18c32956b18fc2201232460317acc85a952cb19",
+    "internal/design/brand/model_test.go": "672ee67bce30c0f978edb73bf7f07fb4f9ddbb66095d97153be42b40060ba350"
+  },
+  "cases": [
+    {
+      "source": "crates/otto-design/src/brand/doc.rs",
+      "function": "model_normalizes_and_flattens",
+      "start_line": 771,
+      "end_line": 796,
+      "body_sha256": "5dbf08e1e9b95cda6e1d6f46c16e7a6279191ccb6fe6b83ce84f4088d372e50d",
+      "assert_macro_sites": 12,
+      "go": [
+        {
+          "path": "internal/design/brand/model_test.go",
+          "function": "TestSourceModelNormalizesAndFlattens",
+          "line": 19,
+          "body_sha256": "971d76d0318c1fc07b8b9f9bdbe223c059c5177aa16717fbdeec1fee0bc463d4"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/brand/doc.rs",
+      "function": "model_skips_what_does_not_validate",
+      "start_line": 797,
+      "end_line": 811,
+      "body_sha256": "56413e341bd23097c09dc4b2952a95a4cc9edf53eed5066c7cddad6c086ec5c2",
+      "assert_macro_sites": 5,
+      "go": [
+        {
+          "path": "internal/design/brand/model_test.go",
+          "function": "TestSourceModelSkipsWhatDoesNotValidate",
+          "line": 34,
+          "body_sha256": "04a69bd3d69d79709be9179c05ed40cccf4758cb16afa4a5c87d074507e7e596"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/brand/doc.rs",
+      "function": "css_names_are_kebab_and_type_styles_expand",
+      "start_line": 812,
+      "end_line": 830,
+      "body_sha256": "efd671f9e323314a20d6abd2991e037db118ba96bf060d456e49fdaeea07b6e1",
+      "assert_macro_sites": 13,
+      "go": [
+        {
+          "path": "internal/design/brand/model_test.go",
+          "function": "TestSourceCSSVariablesExpandTypeStylesAndHelpers",
+          "line": 62,
+          "body_sha256": "e5fe4abd7d5520f3f11b6cf2513a3f3f85260a2b7bc286c4841420dd71962c61"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/brand/doc.rs",
+      "function": "helpers",
+      "start_line": 831,
+      "end_line": 848,
+      "body_sha256": "5c6b50646e67477298ad8b9969b47ee1e33c2965e1667ac970051363bbb048fa",
+      "assert_macro_sites": 16,
+      "go": [
+        {
+          "path": "internal/design/brand/model_test.go",
+          "function": "TestSourceReusedBrandURIAndColorHelpers",
+          "line": 88,
+          "body_sha256": "11fa7408ca8e762d9dadc08718a13b14ecf01d75ad168deaecffb391c59ba802"
+        },
+        {
+          "path": "internal/design/brand/model_test.go",
+          "function": "TestSourceCSSNamesAndFontRoles",
+          "line": 46,
+          "body_sha256": "0137879b25c7ae57e0022babd6753fe6b0077bd3133f5260f8a08615992ba2f9"
+        },
+        {
+          "path": "internal/design/brand/model_test.go",
+          "function": "TestSourceCSSVariablesExpandTypeStylesAndHelpers",
+          "line": 62,
+          "body_sha256": "e5fe4abd7d5520f3f11b6cf2513a3f3f85260a2b7bc286c4841420dd71962c61"
+        }
+      ]
+    }
+  ]
+}

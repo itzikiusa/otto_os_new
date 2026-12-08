@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Actual tray command fixture</title><body>Owned tray provider fixture<script>
+window.trayFirstBridge = typeof window.__OTTO_NATIVE__ === 'object';
+window.trayShownCount = 0;
+window.__OTTO_NATIVE__.listen('otto://tray-shown', () => window.trayShownCount++);
+window.__OTTO_NATIVE__.context().then(context => window.trayNativeContext = context);
+</script>

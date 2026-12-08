@@ -1,0 +1,330 @@
+{
+  "source_sha256": "d1478a511977d55bb1ae181ce7e17df3de856a53ccbb313bc4fc1d032130b32b",
+  "cases_sha256": "aaa7f3f3280c31c30005f3e643adff8f086b64e2c0c17f3e109664ca8ac855fc",
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "scope": "pure std path operations on synthetic strings; no filesystem supplied path accessed",
+  "results": [
+    {
+      "op": "join",
+      "left": "/a/link/..",
+      "right": "b",
+      "id": 0,
+      "result": "/a/link/../b"
+    },
+    {
+      "op": "join",
+      "left": "a",
+      "right": "",
+      "id": 1,
+      "result": "a/"
+    },
+    {
+      "op": "join",
+      "left": "",
+      "right": "",
+      "id": 2,
+      "result": ""
+    },
+    {
+      "op": "join",
+      "left": "/",
+      "right": "",
+      "id": 3,
+      "result": "/"
+    },
+    {
+      "op": "join",
+      "left": "/a",
+      "right": "/b",
+      "id": 4,
+      "result": "/b"
+    },
+    {
+      "op": "join",
+      "left": "/a/./",
+      "right": "b",
+      "id": 5,
+      "result": "/a/./b"
+    },
+    {
+      "op": "join",
+      "left": "/a///",
+      "right": "./b",
+      "id": 6,
+      "result": "/a///./b"
+    },
+    {
+      "op": "join",
+      "left": "a/b",
+      "right": "../c",
+      "id": 7,
+      "result": "a/b/../c"
+    },
+    {
+      "op": "join",
+      "left": "./",
+      "right": "b",
+      "id": 8,
+      "result": "./b"
+    },
+    {
+      "op": "parent",
+      "left": "/a/link/../file.jsonl",
+      "right": "",
+      "id": 9,
+      "result": "/a/link/.."
+    },
+    {
+      "op": "parent",
+      "left": "/a/foo/..",
+      "right": "",
+      "id": 10,
+      "result": "/a/foo"
+    },
+    {
+      "op": "parent",
+      "left": "/a/foo/.",
+      "right": "",
+      "id": 11,
+      "result": "/a"
+    },
+    {
+      "op": "parent",
+      "left": "foo",
+      "right": "",
+      "id": 12,
+      "result": ""
+    },
+    {
+      "op": "parent",
+      "left": "/",
+      "right": "",
+      "id": 13,
+      "result": null
+    },
+    {
+      "op": "parent",
+      "left": "",
+      "right": "",
+      "id": 14,
+      "result": null
+    },
+    {
+      "op": "parent",
+      "left": ".",
+      "right": "",
+      "id": 15,
+      "result": ""
+    },
+    {
+      "op": "parent",
+      "left": "..",
+      "right": "",
+      "id": 16,
+      "result": ""
+    },
+    {
+      "op": "parent",
+      "left": "foo/",
+      "right": "",
+      "id": 17,
+      "result": ""
+    },
+    {
+      "op": "parent",
+      "left": "foo/.",
+      "right": "",
+      "id": 18,
+      "result": ""
+    },
+    {
+      "op": "parent",
+      "left": "./foo",
+      "right": "",
+      "id": 19,
+      "result": "."
+    },
+    {
+      "op": "parent",
+      "left": "./foo/.",
+      "right": "",
+      "id": 20,
+      "result": "."
+    },
+    {
+      "op": "parent",
+      "left": "a//b/.",
+      "right": "",
+      "id": 21,
+      "result": "a"
+    },
+    {
+      "op": "parent",
+      "left": "a//b//..",
+      "right": "",
+      "id": 22,
+      "result": "a//b"
+    },
+    {
+      "op": "parent",
+      "left": "a//b//",
+      "right": "",
+      "id": 23,
+      "result": "a"
+    },
+    {
+      "op": "parent",
+      "left": "a///b/c",
+      "right": "",
+      "id": 24,
+      "result": "a///b"
+    },
+    {
+      "op": "parent",
+      "left": "a/./b/c",
+      "right": "",
+      "id": 25,
+      "result": "a/./b"
+    },
+    {
+      "op": "parent",
+      "left": "/a/./b/c",
+      "right": "",
+      "id": 26,
+      "result": "/a/./b"
+    },
+    {
+      "op": "parent",
+      "left": "a/.",
+      "right": "",
+      "id": 27,
+      "result": ""
+    },
+    {
+      "op": "parent",
+      "left": "a/..",
+      "right": "",
+      "id": 28,
+      "result": "a"
+    },
+    {
+      "op": "parent",
+      "left": "///foo",
+      "right": "",
+      "id": 29,
+      "result": "/"
+    },
+    {
+      "op": "parent",
+      "left": "//a//b",
+      "right": "",
+      "id": 30,
+      "result": "//a"
+    },
+    {
+      "op": "parent",
+      "left": "./",
+      "right": "",
+      "id": 31,
+      "result": ""
+    },
+    {
+      "op": "parent",
+      "left": "../",
+      "right": "",
+      "id": 32,
+      "result": ""
+    },
+    {
+      "op": "parent",
+      "left": "a/./b",
+      "right": "",
+      "id": 33,
+      "result": "a"
+    },
+    {
+      "op": "eq",
+      "left": "a//b/./",
+      "right": "a/b",
+      "id": 34,
+      "result": true
+    },
+    {
+      "op": "eq",
+      "left": "a/../b",
+      "right": "b",
+      "id": 35,
+      "result": false
+    },
+    {
+      "op": "eq",
+      "left": "//a//b",
+      "right": "/a/b",
+      "id": 36,
+      "result": true
+    },
+    {
+      "op": "eq",
+      "left": "foo/",
+      "right": "foo",
+      "id": 37,
+      "result": true
+    },
+    {
+      "op": "eq",
+      "left": "./a",
+      "right": "a",
+      "id": 38,
+      "result": false
+    },
+    {
+      "op": "prefix",
+      "left": "/a/link/../file",
+      "right": "/a",
+      "id": 39,
+      "result": true
+    },
+    {
+      "op": "prefix",
+      "left": "/a/link/../file",
+      "right": "/a/link/..",
+      "id": 40,
+      "result": true
+    },
+    {
+      "op": "prefix",
+      "left": "/a/file",
+      "right": "/a/link/..",
+      "id": 41,
+      "result": false
+    },
+    {
+      "op": "prefix",
+      "left": "./a",
+      "right": "a",
+      "id": 42,
+      "result": false
+    },
+    {
+      "op": "prefix",
+      "left": "a/./b",
+      "right": "a/b",
+      "id": 43,
+      "result": true
+    },
+    {
+      "op": "prefix",
+      "left": "foo",
+      "right": "",
+      "id": 44,
+      "result": true
+    },
+    {
+      "op": "prefix",
+      "left": "/a/bc",
+      "right": "/a/b",
+      "id": 45,
+      "result": false
+    }
+  ]
+}

@@ -1,0 +1,1129 @@
+{
+  "purpose": "Review-only exact source pure route emitter. No old application linkage/runtime delegation. Error enum removes thiserror-only attributes and retains Debug; no Display-error parity claim.",
+  "source_root": "/Users/otto-dev/claude_ade",
+  "extractions": [
+    {
+      "source": "crates/otto-mcp/src/outward/exec.rs",
+      "label": "argument helpers + SelfCall + issue_route + db_query_call + route_for",
+      "byte_start_inclusive": 8486,
+      "byte_end_exclusive": 79870,
+      "start_line": 206,
+      "end_line_inclusive": 2058,
+      "sha256": "bb523f22cdb5ee58bd41711ba4802489945fd8b05f55d96b37181768dbce1eba"
+    },
+    {
+      "source": "crates/otto-mcp/src/outward/exec.rs",
+      "label": "QUERY_DB_MAX_ROWS",
+      "byte_start_inclusive": 2455,
+      "byte_end_exclusive": 2495,
+      "start_line": 53,
+      "end_line_inclusive": 53,
+      "sha256": "064059e6841c0780d1f695feeec7edb670428f918e0a1d1393a4ca822a6443a8"
+    },
+    {
+      "source": "crates/otto-mcp/src/outward/exec.rs",
+      "label": "QUERY_DB_TIMEOUT_MS",
+      "byte_start_inclusive": 2694,
+      "byte_end_exclusive": 2739,
+      "start_line": 58,
+      "end_line_inclusive": 58,
+      "sha256": "220d41b59ab00cc8b79d9e5bf65fc5ca358837b76761ba818752a71a5fd2c500"
+    },
+    {
+      "source": "crates/otto-core/src/error.rs",
+      "label": "Error enum; only thiserror derive/attributes removed, Debug retained",
+      "byte_start_inclusive": 152,
+      "byte_end_exclusive": 1303,
+      "start_line": 4,
+      "end_line_inclusive": 35,
+      "sha256": "35e6b16951bce52b9a79856828f9fa34794165c2cae0f9f9c910772d7cf2e25a"
+    }
+  ],
+  "full_source_sha256": {
+    "crates/otto-mcp/src/outward/exec.rs": "d39cae9e1e543b46789d940c041c054490bb664c5c59d62dc8558e425f50cd36",
+    "crates/otto-core/src/error.rs": "6fbf3d4aafc94278d743c076bb8133e10d7ae6883a8743e0ec4fb1ad5f52c886",
+    "crates/otto-mcp/src/outward/tests.rs": "fd37d492c9b232cafd62f64653b1ff387bba41e6914a6f13b256188b721320d1"
+  },
+  "harness": "stdin synthetic vector JSON -> method/path/body or actual Error Debug. No source stub successful response. Unknown/handled-elsewhere tools retain source Invalid return.",
+  "vectors": {
+    "path": "internal/mcp/outward/testdata/route-inputs.json",
+    "count": 629,
+    "sha256": "898e8f23ff8e3df93d714e22e338d7bff84616c2dd6e184dbcddef31d6ec7fb7",
+    "catalog_seed_count": 466,
+    "actual_test_literal_count": 130,
+    "source_literals": [
+      {
+        "id": "source-literal:0",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 10862,
+        "byte_end_exclusive": 10913,
+        "sha256": "2ab3f1f99b726d4a04cc4d876c265bae69cc0c4744e8fef31cc0f5ec20d8769c",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:1",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 11125,
+        "byte_end_exclusive": 11164,
+        "sha256": "aa47c5545ab5a52f197be4e27d486c702792c5251298835794244f29cc50c39b",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:2",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 11364,
+        "byte_end_exclusive": 11412,
+        "sha256": "e0a497dbe51497e5a73545fa322d09ee580ef2dd27068c9f457a74c40b9cf7dc",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:3",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 11593,
+        "byte_end_exclusive": 11624,
+        "sha256": "84880e5ffcfa417854b81fd9740b3aa6f1eec5aa6cb892eec8aa801203044807",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:4",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 11797,
+        "byte_end_exclusive": 11851,
+        "sha256": "8696a7a21680c98a45863e738aeee8b2134cc621c9c183b6b68d7c26ec61f911",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:5",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 12205,
+        "byte_end_exclusive": 12309,
+        "sha256": "937ce6fb5b7da26d924382000abe9d93818430b527213be225765baa9a74a75e",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:6",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 12529,
+        "byte_end_exclusive": 12615,
+        "sha256": "ff2cc0e267b075560e2ed91608775a01b84d9cfd4f193b6228fc92e156aa0536",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:7",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 12829,
+        "byte_end_exclusive": 12871,
+        "sha256": "c161c4f6014460e74f5191087b0e2a42361fd23aef92c02f2a5665ae1d6e9906",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:8",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 13218,
+        "byte_end_exclusive": 13369,
+        "sha256": "2ae42a6b34455eae08a61076a14b646aa8cfa38bf76f198307f3364f9eaf82be",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:9",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 15851,
+        "byte_end_exclusive": 15897,
+        "sha256": "c09039ef72b2d046e754aab769c5d8c0cab428231ae01fbf9e6bbff7b5f37417",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:10",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 16152,
+        "byte_end_exclusive": 16192,
+        "sha256": "0afddd6fdefbedb803a156b6d4ced1a82a1c944db218f6b0b3ff44e476cf10ea",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:11",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 16441,
+        "byte_end_exclusive": 16457,
+        "sha256": "65a252744dd6ec725bd483c3d6bf98cda49e725bfd17c696d8d4290ad9bacd42",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:12",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 16607,
+        "byte_end_exclusive": 16668,
+        "sha256": "ed8f3657f594170b2d300e8e788bdea828aa67032d0cf2a8af7c00d92e962aed",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:13",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 16920,
+        "byte_end_exclusive": 16942,
+        "sha256": "4deae27d95385c358eecceee195568bdc66d0f1b99f25561e1804f7a8f0acbd1",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:14",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 17170,
+        "byte_end_exclusive": 17249,
+        "sha256": "ee761315ca3079d4c27609ff4fead39df9a2565d4e1cf8cb27d1916a40b9fc6d",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:15",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 17553,
+        "byte_end_exclusive": 17568,
+        "sha256": "7820aed0c8c55d1a22012976d513a660964030da3d2699eb2e9caa62b209d001",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:16",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 17831,
+        "byte_end_exclusive": 17867,
+        "sha256": "3b7320d22a8a0983feefbe7996fa5c3aec1df69117d714cf90db48c0b20ab8b3",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:17",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 18043,
+        "byte_end_exclusive": 18117,
+        "sha256": "812cf6e983335c543e6023867c439ed11a97380cee143275b0101e4ea919cf22",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:18",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 18394,
+        "byte_end_exclusive": 18460,
+        "sha256": "b0d53b77892ada5eafedc422cc32f54f647859c433ecb04a0a36e2d119f5857c",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:19",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 18892,
+        "byte_end_exclusive": 18942,
+        "sha256": "4d5a2e918e077acc3820bb9407edc3bb124baf4724e673802abe3c1f6a922713",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:20",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 19165,
+        "byte_end_exclusive": 19186,
+        "sha256": "00c272518ad22de7a427f71898509408edac746551972cb2ce2e523cad9456d2",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:21",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 22463,
+        "byte_end_exclusive": 22465,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:22",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 22583,
+        "byte_end_exclusive": 22606,
+        "sha256": "81b18a8df5e73a8e12d371c55bc07ffd45445dad1fd88e514279eadded04b354",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:23",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 22829,
+        "byte_end_exclusive": 22856,
+        "sha256": "a0207fb66fdb823db8429919b066893eedc888259f4908316bc068a4ae9f4782",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:24",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 22982,
+        "byte_end_exclusive": 23074,
+        "sha256": "955a80b8639a9a6990e48377446aba5a4a668fa5379c0eb3a2230942b94b7174",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:25",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 23329,
+        "byte_end_exclusive": 23360,
+        "sha256": "3e612c24e2b005c07723afe176762b3502bff28e7ff86dc08996efa56277345b",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:26",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 24022,
+        "byte_end_exclusive": 24071,
+        "sha256": "743f672c5c5e00677bb38fe5b895a86ecfa8966e06a669b02d725968d0783f88",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:27",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 24394,
+        "byte_end_exclusive": 24457,
+        "sha256": "7709fbe29461b6bfac24de808519c862df33048b1cde843ea91d038d5b647869",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:28",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 24781,
+        "byte_end_exclusive": 24839,
+        "sha256": "01c75bf2b4568c4bd3edd8dded4431edbd9b87f56a7d3737d2c500f843635f3b",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:29",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 25170,
+        "byte_end_exclusive": 25224,
+        "sha256": "b5ca6b1127e3727733ef15121df3a3d9d857e6e6dcacd4de5962a124b50dec97",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:30",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 25463,
+        "byte_end_exclusive": 25530,
+        "sha256": "7a0e02b1540b8778f224a25045f837aee6fdf13bf916f0207449557f205efc16",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:31",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 25719,
+        "byte_end_exclusive": 25738,
+        "sha256": "1f31d0230d93ce4ed77ba93f67ebb5958d9de81b938b05a76256f5aedd3cc4e7",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:32",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 25818,
+        "byte_end_exclusive": 25870,
+        "sha256": "9aa452dfbec57eca202dc87b1c628cd2076e3d4993d14f6bba547e97020fd224",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:33",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 26085,
+        "byte_end_exclusive": 26135,
+        "sha256": "8714b32a01286f425a6cbd77f402acf2cd5c6bb1feb5ec685995ed4c528badb9",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:34",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 26356,
+        "byte_end_exclusive": 26401,
+        "sha256": "2252a3a7f37d32a26472b7325299a7a176b6ad33ddbcbf7fa3ac7e592e5ef139",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:35",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 26635,
+        "byte_end_exclusive": 26678,
+        "sha256": "05b41335591ac006a8416597eb33f0a141a416d62501668c3ca27f88a6beb864",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:36",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 26852,
+        "byte_end_exclusive": 26862,
+        "sha256": "a2e0f104633a5821e6d1ec00745f8f1a10727d392249d4ddf92f4fcf7d3095ed",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:37",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 27014,
+        "byte_end_exclusive": 27016,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:38",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 27137,
+        "byte_end_exclusive": 27139,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:39",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 27354,
+        "byte_end_exclusive": 27373,
+        "sha256": "0555e73a8e1b97392d0952a183868d74b7191c581c4c471f286e0b8a8ccb18fb",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:40",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 27550,
+        "byte_end_exclusive": 27584,
+        "sha256": "145db2f589a954fdcbbb0946810d24cfad5469afe144b14fea2fc46d9ecb2049",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:41",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 27769,
+        "byte_end_exclusive": 27809,
+        "sha256": "c2e9a53bfa705cf67a59feb61fde9dad27e41da5c0432437dd5fe953e47829e6",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:42",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 30084,
+        "byte_end_exclusive": 30086,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:43",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 30304,
+        "byte_end_exclusive": 30323,
+        "sha256": "1f31d0230d93ce4ed77ba93f67ebb5958d9de81b938b05a76256f5aedd3cc4e7",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:44",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 30509,
+        "byte_end_exclusive": 30549,
+        "sha256": "9cbd400f50bf0bc4a585f46f97f93285283f12a9cfcd7bd4d7f084e7c8d5553d",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:45",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 30752,
+        "byte_end_exclusive": 30822,
+        "sha256": "df27ea703da731833570f39e31ef0cb903694ab950c7072eeb10d2505099daaf",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:46",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 31043,
+        "byte_end_exclusive": 31109,
+        "sha256": "884e9e8a1d2cdd5d2ce04a56b4dd3ca436c6d7d1e8512052f810550d95089a35",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:47",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 31330,
+        "byte_end_exclusive": 31372,
+        "sha256": "39b68fea111df9215e7e09b012ea1fc8f65d325ae8c01ce838925a0e435c571d",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:48",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 31574,
+        "byte_end_exclusive": 31611,
+        "sha256": "130021d3381123151fe2112b19d8482803821d67af149fa844617322d177ce5c",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:49",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 31854,
+        "byte_end_exclusive": 31904,
+        "sha256": "be1fa57bc467e942a987d8a42273ae8f8734a3fd4e985be61675252484cff3ab",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:50",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 32200,
+        "byte_end_exclusive": 32292,
+        "sha256": "79cb6199c1dfc68252933379170d00bdbe3f1e7a4058a2277a8a66049c626757",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:51",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 32643,
+        "byte_end_exclusive": 32711,
+        "sha256": "85154d8977eb73ab6a9af54cbe468c8866697a8d9f8986ffe00154497a17ff46",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:52",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 32940,
+        "byte_end_exclusive": 33002,
+        "sha256": "258657feb03cca6dde52b5fc605f258323c0adf1f6a99fc7a81e1fec05648977",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:53",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 33203,
+        "byte_end_exclusive": 33277,
+        "sha256": "0123838f23e65cc60a730537b38d0b7341590eb816eec6518a6758452b45f7f3",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:54",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 33616,
+        "byte_end_exclusive": 33685,
+        "sha256": "6968993cd2365686bb3cf2aa6be8d22fee2606f95298bf1be683a9e2e4f43bca",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:55",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 33896,
+        "byte_end_exclusive": 33936,
+        "sha256": "9cbd400f50bf0bc4a585f46f97f93285283f12a9cfcd7bd4d7f084e7c8d5553d",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:56",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 34138,
+        "byte_end_exclusive": 34157,
+        "sha256": "1f31d0230d93ce4ed77ba93f67ebb5958d9de81b938b05a76256f5aedd3cc4e7",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:57",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 34220,
+        "byte_end_exclusive": 34239,
+        "sha256": "1f31d0230d93ce4ed77ba93f67ebb5958d9de81b938b05a76256f5aedd3cc4e7",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:58",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 34298,
+        "byte_end_exclusive": 34327,
+        "sha256": "53f3cf2067f5c5862c0d0451ed847b555fc4229c2ae8e237c92d1bf4fa4df143",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:59",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 34448,
+        "byte_end_exclusive": 34450,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:60",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 34691,
+        "byte_end_exclusive": 34761,
+        "sha256": "93fac1f37908c02adbf5a1da1da2a69242e37d30ed431b9d2b2c2e2fae3e2f03",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:61",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 35045,
+        "byte_end_exclusive": 35085,
+        "sha256": "7e8681a288befac471ac2e23bd228d2c7a020ecebf2b7557c526b8687702abb1",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:62",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 35280,
+        "byte_end_exclusive": 35352,
+        "sha256": "2525bb6245926335e4e7aaff238e0b6c3ea497816423a20d456da34dc7bc6a94",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:63",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 35630,
+        "byte_end_exclusive": 35685,
+        "sha256": "35dd84b0a28ec8d61ae413890aee05a2ec1190611a967b4399ac0130285a63bb",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:64",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 35849,
+        "byte_end_exclusive": 35974,
+        "sha256": "96a3c6263ad763cc321c05319226231035563316734a950142352c89d1918acb",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:65",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 36319,
+        "byte_end_exclusive": 36357,
+        "sha256": "2bc2c055c304eae28b8257e654a95b48851abb630ae99df4e574c10fbdb9a0f5",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:66",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 36513,
+        "byte_end_exclusive": 36546,
+        "sha256": "76303fce483c14bf2c62092c03b60c6a0b6d57380a11d0f6b7756e8e3caca79a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:67",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 36711,
+        "byte_end_exclusive": 36730,
+        "sha256": "ab98140f0e8dd149dadc11c771ca1ecc159b2b461804d80dbc46af8b04f5be01",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:68",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 36874,
+        "byte_end_exclusive": 36987,
+        "sha256": "02c8972bcb71b9c29309c4583445b02ee394b52ab3b4eeeb90dfc101d2e03911",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:69",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 37373,
+        "byte_end_exclusive": 37464,
+        "sha256": "088b0c7a445a8c76365574c8e76282f563024b3fb6ef1c8f59c7732de826ada6",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:70",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 37574,
+        "byte_end_exclusive": 37612,
+        "sha256": "967fe854d074ef50f6b2de8f85cec738edbec60a29bdc72097e2c88ebceaf41d",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:71",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 37671,
+        "byte_end_exclusive": 37852,
+        "sha256": "58af70ef9a48c47f42041c369b6c07cf7c942b44c2e40b0d0002da24a52187fe",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:72",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 38155,
+        "byte_end_exclusive": 38193,
+        "sha256": "e45b47a5d800fe00d8b07a0b73dd7150bc572d1289a084cd40bb25a3f3e55aac",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:73",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 38262,
+        "byte_end_exclusive": 38295,
+        "sha256": "cd4be39fa16220e1bc5ddf182abae66c40ef7e69f73cf94c06b1cbeac2837475",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:74",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 39281,
+        "byte_end_exclusive": 39283,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:75",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 39336,
+        "byte_end_exclusive": 39352,
+        "sha256": "eeab46f5b522beccdc48d0cb9927886870a87230b74e9c0946d87ee3c66d8127",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:76",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 39436,
+        "byte_end_exclusive": 39464,
+        "sha256": "16838cff5898fa7f047a8333effc9d58b13bfdd33b43285c58b304a5385e504a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:77",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 39527,
+        "byte_end_exclusive": 39556,
+        "sha256": "6118f14fd20991cee9a535b7c69b222cca128492f11806825f703cf1b200f257",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:78",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 39613,
+        "byte_end_exclusive": 39615,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:80",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 41176,
+        "byte_end_exclusive": 41198,
+        "sha256": "4aebf900e53a2821f764480bf94d4a4648bc785597cbbb1bb3fdfe40cbcf7ef1",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:81",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 42955,
+        "byte_end_exclusive": 43094,
+        "sha256": "274be532a1118fcf9a885ca73777518106e2edbf2902400be2bbfb8239f1cc34",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:82",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 43575,
+        "byte_end_exclusive": 43635,
+        "sha256": "f9e052781cd2ab9022090d7324889ae8e3868379d5a75d550e4ce0ad912c8fcf",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:83",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 43759,
+        "byte_end_exclusive": 43781,
+        "sha256": "4aebf900e53a2821f764480bf94d4a4648bc785597cbbb1bb3fdfe40cbcf7ef1",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:84",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 43836,
+        "byte_end_exclusive": 43860,
+        "sha256": "907d5617d5d4277df39eb808b58722692e2de141974857245631cae6668ab12b",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:85",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 45165,
+        "byte_end_exclusive": 45223,
+        "sha256": "9eb943d67ed6032cbe4b4b33bba4a1a7e82a419b366304f64f913363bb935791",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:86",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 45635,
+        "byte_end_exclusive": 45652,
+        "sha256": "691531abc99462ce83d285839a21c264f4641dc5d95317a745d0a9b52721d1d2",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:87",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 45805,
+        "byte_end_exclusive": 45807,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:88",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 45924,
+        "byte_end_exclusive": 45926,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:89",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 45989,
+        "byte_end_exclusive": 45991,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:90",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 46948,
+        "byte_end_exclusive": 46970,
+        "sha256": "4deae27d95385c358eecceee195568bdc66d0f1b99f25561e1804f7a8f0acbd1",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:91",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 47141,
+        "byte_end_exclusive": 47157,
+        "sha256": "8a089e45c8a667b11ee9af16d5555ee36ab56efab4d5954a0bd54bb0f062ec76",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:92",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 47407,
+        "byte_end_exclusive": 47423,
+        "sha256": "8a089e45c8a667b11ee9af16d5555ee36ab56efab4d5954a0bd54bb0f062ec76",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:93",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 47590,
+        "byte_end_exclusive": 47606,
+        "sha256": "8a089e45c8a667b11ee9af16d5555ee36ab56efab4d5954a0bd54bb0f062ec76",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:94",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 56145,
+        "byte_end_exclusive": 56191,
+        "sha256": "a3f6a051cdc0de97c31dd3cf59b6599bad2cbb3299e1b4f339d1e1ae59ea6ae5",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:95",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 56569,
+        "byte_end_exclusive": 56622,
+        "sha256": "95852ac8e0aafa35a7a75c176e8c83f777fb5fa17a5849f08255d205f0b22176",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:96",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 56787,
+        "byte_end_exclusive": 56802,
+        "sha256": "6214eb6b4570d50b1bfeed92b22a387ee7cc1730fd370511109354da61917c5d",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:97",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 56917,
+        "byte_end_exclusive": 56946,
+        "sha256": "529efc4184abc4b11413f8cebb4383018ff4f56b77c699bdfdeac94024f633ab",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:98",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 57095,
+        "byte_end_exclusive": 57121,
+        "sha256": "1ad06940ddd44af7fbf50e40ef2061a223dd32d2110b5f0fa880cc20ec2d1dae",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:99",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 57319,
+        "byte_end_exclusive": 57345,
+        "sha256": "1ad06940ddd44af7fbf50e40ef2061a223dd32d2110b5f0fa880cc20ec2d1dae",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:100",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 57514,
+        "byte_end_exclusive": 57572,
+        "sha256": "1c48abc6e43b357f8e7bba527b93abb03762cb5208d04be584f553f7fc155ecc",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:101",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 57783,
+        "byte_end_exclusive": 57813,
+        "sha256": "931010238a43608e0e6c76366fdb4dd30d8d375c757e7017a12db542e00bc461",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:102",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 57990,
+        "byte_end_exclusive": 58034,
+        "sha256": "f244a001d20b97c79e30b1e9a34e059dd87abeb9a96266cfd3fb264c51e3310a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:103",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 58209,
+        "byte_end_exclusive": 58224,
+        "sha256": "0cf6d7338bc2e64d7b3befd6e434e94797ab003c08d7ff441ba8a108417155d8",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:104",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 58374,
+        "byte_end_exclusive": 58393,
+        "sha256": "be3ca6640d9c9d0e9db2b8e1a2dbb2d1945bc8dcf81552e3e03ec36069b78772",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:105",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 58584,
+        "byte_end_exclusive": 58624,
+        "sha256": "d0d7091f313a02128e2c61377f1f62eee2094c12a4e59aa4836e566e5e444b27",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:106",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 58805,
+        "byte_end_exclusive": 58821,
+        "sha256": "d70e65e3b1897fe7520dc5903c160f3a3178a509118f5e0148a5dd8e7a1d7ac4",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:107",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 58974,
+        "byte_end_exclusive": 59004,
+        "sha256": "8dd49a86c500844c1f2e33ecfa95ef5b58b3459e0d1a9a96708d45860defb390",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:108",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 59163,
+        "byte_end_exclusive": 59293,
+        "sha256": "aa2e783bb92a598fcd3fc563d434f196fd08a222778249b78d447e5ac6955ec0",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:109",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 59444,
+        "byte_end_exclusive": 59496,
+        "sha256": "b7770bb6be772c72bed623e69dffd3b8a29a5decc653c95c9ccd6c4ab5948c55",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:110",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 59728,
+        "byte_end_exclusive": 59774,
+        "sha256": "c776329d0175d4effc4d565dcccb3205985145b8eb8bf01d6a646b58335781d0",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:111",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 59974,
+        "byte_end_exclusive": 60003,
+        "sha256": "530ae50e6ed89c78dd3cf7495bed2a05f7cec3c97de7bb5b115c276b0ed27e04",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:112",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 60149,
+        "byte_end_exclusive": 60187,
+        "sha256": "1a4b6002f8772bd6a8a3ed4052a6d8089ef8ba348e95234e7a7b661dad8e536a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:113",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 61829,
+        "byte_end_exclusive": 61951,
+        "sha256": "b2aed936fa79ca2d1bdc9dbe18047b70c800631dab3c6318bf39b6eadf87050a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:114",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 62355,
+        "byte_end_exclusive": 62565,
+        "sha256": "5aad39fdd5a432240b26440afe765e9b1afc9c4bdf0b11831f2c3e8551bf64e8",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:115",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 62933,
+        "byte_end_exclusive": 63023,
+        "sha256": "819b668c249a9020d2df5893083587519f45cedd037c0546f8c67cea804115e9",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:116",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 63515,
+        "byte_end_exclusive": 63534,
+        "sha256": "1f31d0230d93ce4ed77ba93f67ebb5958d9de81b938b05a76256f5aedd3cc4e7",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:117",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 63742,
+        "byte_end_exclusive": 63781,
+        "sha256": "dffff099fe7b5946a3f86cdd5422bfe47c6d2ac0e14f589770f974dbe69e9001",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:118",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 63914,
+        "byte_end_exclusive": 63933,
+        "sha256": "1f31d0230d93ce4ed77ba93f67ebb5958d9de81b938b05a76256f5aedd3cc4e7",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:124",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 68224,
+        "byte_end_exclusive": 68226,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:125",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 68342,
+        "byte_end_exclusive": 68370,
+        "sha256": "99301aeaba27ecddb60cbae0ab284c192bf0c486438b27bed728248cf2a64c78",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:126",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 68555,
+        "byte_end_exclusive": 68604,
+        "sha256": "7bed0d92e70a8c11a370f4224478da0be7dbc529afda99683e70c00c6a608a65",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:127",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 68791,
+        "byte_end_exclusive": 68829,
+        "sha256": "7e71fa6fe2e652ed2d21c16f6abcbf45289ccdcaabcc4d2898bb37eb1a65f0f0",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:128",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 68999,
+        "byte_end_exclusive": 69020,
+        "sha256": "95ddf7d458e6f72d4e4baf97a5fb33837e4bb12809c3f731a58ab77e9ea31ab1",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:129",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 69187,
+        "byte_end_exclusive": 69227,
+        "sha256": "d5a3f076c00283ea97d737beabde78ac255782b42b0e24f329d8ad0d2006f206",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:130",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 69408,
+        "byte_end_exclusive": 69410,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:131",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 69470,
+        "byte_end_exclusive": 69472,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:132",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 71097,
+        "byte_end_exclusive": 71230,
+        "sha256": "45e1f09b4808f2b65dec66e871da4903c47ed04a33c618f5fd053af3acb6742d",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:133",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 71621,
+        "byte_end_exclusive": 71730,
+        "sha256": "44999990a27821ae8dd74db4d8b8048988677d9d4ed65605a8e7dd3263cbdbfd",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:134",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 72120,
+        "byte_end_exclusive": 72141,
+        "sha256": "95ddf7d458e6f72d4e4baf97a5fb33837e4bb12809c3f731a58ab77e9ea31ab1",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      },
+      {
+        "id": "source-literal:135",
+        "source": "crates/otto-mcp/src/outward/tests.rs",
+        "byte_start_inclusive": 72216,
+        "byte_end_exclusive": 72254,
+        "sha256": "26a76df8581583c31cc004946c7f1f24460f498f0abb363e9f3be3a23c3ee894",
+        "transform": "JSON literal; remove only trailing commas outside quoted strings"
+      }
+    ],
+    "skipped_nonliteral": [
+      {
+        "tool": "query_db_readonly",
+        "line": 1215,
+        "reason": "json! uses non-JSON Rust expressions; not represented as authoritative literal"
+      },
+      {
+        "tool": "get_confluence_page",
+        "line": 1892,
+        "reason": "json! uses non-JSON Rust expressions; not represented as authoritative literal"
+      },
+      {
+        "tool": "create_confluence_page",
+        "line": 1906,
+        "reason": "json! uses non-JSON Rust expressions; not represented as authoritative literal"
+      },
+      {
+        "tool": "create_confluence_page",
+        "line": 1921,
+        "reason": "json! uses non-JSON Rust expressions; not represented as authoritative literal"
+      },
+      {
+        "tool": "update_confluence_page",
+        "line": 1930,
+        "reason": "json! uses non-JSON Rust expressions; not represented as authoritative literal"
+      },
+      {
+        "tool": "comment_confluence_page",
+        "line": 1947,
+        "reason": "json! uses non-JSON Rust expressions; not represented as authoritative literal"
+      }
+    ]
+  }
+}

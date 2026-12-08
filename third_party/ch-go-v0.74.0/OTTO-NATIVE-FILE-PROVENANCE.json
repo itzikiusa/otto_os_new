@@ -1,0 +1,25 @@
+{
+  "status": "promoted exact root-oracle-tested revision-0 identity codec; app Native file capabilities remain disabled",
+  "module": "github.com/ClickHouse/ch-go",
+  "version": "v0.74.0",
+  "baseline_provenance": "OTTO-PROVENANCE.json",
+  "patch": "OTTO-NATIVE-FILE.patch",
+  "files": [
+    {
+      "path": "proto/reader.go",
+      "before_sha256": "727f68e289bf093018b35863663165192c8483d10b1dd78530b1f887fdb66301",
+      "after_sha256": "d693dd2ec910633dbd98c58a502d1d351c90a1cd6abf27dd899f18c3a05b0ba2",
+      "before_bytes": 6302,
+      "after_bytes": 6961
+    },
+    {
+      "path": "proto/col_str.go",
+      "before_sha256": "8f47a93227c78b0ef50b7641950ec0394d35ce66f030dcc4ca8d842f1148b10a",
+      "after_sha256": "fd617e0cf91497f7beb258323dee683acec3fdcac3cd424721c0b223f17b70f4",
+      "before_bytes": 5009,
+      "after_bytes": 5078
+    }
+  ],
+  "actual_receipt": "reports/local/clickhouse-native-file-oracle-b/report.json",
+  "frozen_source_hash_receipt": "reports/local/native-file-root-oracle-b-preflight.json"
+}

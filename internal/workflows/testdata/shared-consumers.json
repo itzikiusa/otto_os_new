@@ -1,0 +1,1758 @@
+{
+  "source_root": "/Users/otto-dev/claude_ade",
+  "note": "Direct typed module reference inventory; consumer behavior cases in workflow manifest and domain suites must also be mapped. No runtime verification claimed. Source hashes immutable inputs.",
+  "families": [
+    {
+      "name": "expr",
+      "owner": "inventory_plugins",
+      "source": "crates/otto-core/src/expr.rs",
+      "files": [
+        {
+          "path": "crates/otto-server/src/workflow_engine.rs",
+          "sha256": "ebc6a318988dc05654651d3897c1d3a1428f5801d45831f4a5d741b2bcf2e38f",
+          "consumer_lines": [
+            {
+              "line": 2647,
+              "source": "if !otto_core::expr::eval_bool(cond, &ctx) {"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-server/src/workflow_engine/nodes/loop_node.rs",
+          "sha256": "fbe92de864e94eaeae80459deff21a76bb6492dc854b30853e18146c7f01b911",
+          "consumer_lines": [
+            {
+              "line": 287,
+              "source": "if !until.is_empty() && otto_core::expr::eval_bool(&until, &ictx) {"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-server/src/workflow_engine/nodes/mod.rs",
+          "sha256": "6349c6d2223221897880d3e543f3b2d7d819ccfdf7822cf075b1b21b60b321b7",
+          "consumer_lines": [
+            {
+              "line": 176,
+              "source": "let value = otto_core::expr::eval(expr, &input)"
+            },
+            {
+              "line": 178,
+              "source": "let result = otto_core::expr::truthy(&value);"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-workflows/src/validation.rs",
+          "sha256": "6a72f79bc10604d69821104f4452a99fdd3f1523ad85e2e4f9b986a0330b8d6a",
+          "consumer_lines": [
+            {
+              "line": 47,
+              "source": "otto_core::expr::validate(condition)"
+            },
+            {
+              "line": 142,
+              "source": "if let Err(error) = otto_core::expr::validate(source) {"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-dbviewer/src/access.rs",
+          "sha256": "280cd2d2946e0a524dafe383f9c8b0d8d8ee13f24584fd6a002429df2a631bfa",
+          "consumer_lines": [
+            {
+              "line": 279,
+              "source": "if let Expr::Function(function) = expr {"
+            },
+            {
+              "line": 312,
+              "source": "let cast_type = match expr {"
+            },
+            {
+              "line": 558,
+              "source": "match expr {"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-dbviewer/src/drivers/mongo_sql.rs",
+          "sha256": "9837b48ffb598347cc4bb0e92a846403588d8f2a9a40295df4f81c2cf22c73dc",
+          "consumer_lines": [
+            {
+              "line": 270,
+              "source": "match expr {"
+            },
+            {
+              "line": 298,
+              "source": "match expr {"
+            },
+            {
+              "line": 398,
+              "source": "match expr {"
+            },
+            {
+              "line": 414,
+              "source": "match expr {"
+            },
+            {
+              "line": 530,
+              "source": "if let Expr::Function(f) = expr {"
+            },
+            {
+              "line": 542,
+              "source": "if let Expr::Function(f) = expr {"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "sha256": "5e568e78dbfeff9169c82effbe86828615068743c534bbfc742ec20af950ef01",
+          "consumer_lines": []
+        }
+      ],
+      "direct_leaf_cases": [
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "literals",
+          "line": 917,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "paths",
+          "line": 928,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "comparisons_and_bools",
+          "line": 937,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "arithmetic",
+          "line": 949,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "contains_and_in",
+          "line": 961,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "functions",
+          "line": 971,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "truthiness_rules",
+          "line": 986,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "eval_bool_swallows_errors",
+          "line": 997,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "div_by_zero_errors",
+          "line": 1005,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "templating",
+          "line": 1012,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "realistic_edge_conditions",
+          "line": 1023,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/expr.rs",
+          "name": "deep_nesting_is_refused_not_overflowed",
+          "line": 1034,
+          "status": "pending"
+        }
+      ],
+      "direct_assertion_lines": [
+        {
+          "line": 920,
+          "source": "assert_eq!(ev(\"1\", &c), json!(1));",
+          "status": "pending"
+        },
+        {
+          "line": 921,
+          "source": "assert_eq!(ev(\"1.5\", &c), json!(1.5));",
+          "status": "pending"
+        },
+        {
+          "line": 922,
+          "source": "assert_eq!(ev(\"'hi'\", &c), json!(\"hi\"));",
+          "status": "pending"
+        },
+        {
+          "line": 923,
+          "source": "assert_eq!(ev(\"\\\"hi\\\"\", &c), json!(\"hi\"));",
+          "status": "pending"
+        },
+        {
+          "line": 924,
+          "source": "assert_eq!(ev(\"true\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 925,
+          "source": "assert_eq!(ev(\"null\", &c), json!(null));",
+          "status": "pending"
+        },
+        {
+          "line": 931,
+          "source": "assert_eq!(ev(\"a.b[1]\", &c), json!(20));",
+          "status": "pending"
+        },
+        {
+          "line": 932,
+          "source": "assert_eq!(ev(\"k\", &c), json!(\"v\"));",
+          "status": "pending"
+        },
+        {
+          "line": 933,
+          "source": "assert_eq!(ev(\"a.missing\", &c), json!(null));",
+          "status": "pending"
+        },
+        {
+          "line": 934,
+          "source": "assert_eq!(ev(\"nope.deep.path\", &c), json!(null));",
+          "status": "pending"
+        },
+        {
+          "line": 940,
+          "source": "assert_eq!(ev(\"n == 3\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 941,
+          "source": "assert_eq!(ev(\"n != 4\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 942,
+          "source": "assert_eq!(ev(\"n < 5 && n > 1\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 943,
+          "source": "assert_eq!(ev(\"n > 5 || ok\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 944,
+          "source": "assert_eq!(ev(\"!ok\", &c), json!(false));",
+          "status": "pending"
+        },
+        {
+          "line": 945,
+          "source": "assert_eq!(ev(\"1 == 1.0\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 946,
+          "source": "assert_eq!(ev(\"s == 'abc'\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 952,
+          "source": "assert_eq!(ev(\"2 + 3 * 4\", &c), json!(14));",
+          "status": "pending"
+        },
+        {
+          "line": 953,
+          "source": "assert_eq!(ev(\"(2 + 3) * 4\", &c), json!(20));",
+          "status": "pending"
+        },
+        {
+          "line": 954,
+          "source": "assert_eq!(ev(\"7 / 2\", &c), json!(3.5));",
+          "status": "pending"
+        },
+        {
+          "line": 955,
+          "source": "assert_eq!(ev(\"7 % 3\", &c), json!(1));",
+          "status": "pending"
+        },
+        {
+          "line": 956,
+          "source": "assert_eq!(ev(\"-5 + 2\", &c), json!(-3));",
+          "status": "pending"
+        },
+        {
+          "line": 957,
+          "source": "assert_eq!(ev(\"'a' + 'b'\", &c), json!(\"ab\"));",
+          "status": "pending"
+        },
+        {
+          "line": 958,
+          "source": "assert_eq!(ev(\"'n=' + 5\", &c), json!(\"n=5\"));",
+          "status": "pending"
+        },
+        {
+          "line": 964,
+          "source": "assert_eq!(ev(\"arr contains 2\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 965,
+          "source": "assert_eq!(ev(\"arr contains 9\", &c), json!(false));",
+          "status": "pending"
+        },
+        {
+          "line": 966,
+          "source": "assert_eq!(ev(\"s contains 'world'\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 967,
+          "source": "assert_eq!(ev(\"2 in arr\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 968,
+          "source": "assert_eq!(ev(\"obj contains 'x'\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 974,
+          "source": "assert_eq!(ev(\"len(s)\", &c), json!(3));",
+          "status": "pending"
+        },
+        {
+          "line": 975,
+          "source": "assert_eq!(ev(\"len(arr)\", &c), json!(2));",
+          "status": "pending"
+        },
+        {
+          "line": 976,
+          "source": "assert_eq!(ev(\"lower(s)\", &c), json!(\"abc\"));",
+          "status": "pending"
+        },
+        {
+          "line": 977,
+          "source": "assert_eq!(ev(\"upper(s)\", &c), json!(\"ABC\"));",
+          "status": "pending"
+        },
+        {
+          "line": 978,
+          "source": "assert_eq!(ev(\"default(maybe, 'fallback')\", &c), json!(\"fallback\"));",
+          "status": "pending"
+        },
+        {
+          "line": 979,
+          "source": "assert_eq!(ev(\"default(s, 'fallback')\", &c), json!(\"AbC\"));",
+          "status": "pending"
+        },
+        {
+          "line": 980,
+          "source": "assert_eq!(ev(\"has(s)\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 981,
+          "source": "assert_eq!(ev(\"has(maybe)\", &c), json!(false));",
+          "status": "pending"
+        },
+        {
+          "line": 982,
+          "source": "assert_eq!(ev(\"int('42')\", &c), json!(42));",
+          "status": "pending"
+        },
+        {
+          "line": 983,
+          "source": "assert_eq!(ev(\"not(false)\", &c), json!(true));",
+          "status": "pending"
+        },
+        {
+          "line": 989,
+          "source": "assert!(!eval_bool(\"empty\", &c));",
+          "status": "pending"
+        },
+        {
+          "line": 990,
+          "source": "assert!(!eval_bool(\"zero\", &c));",
+          "status": "pending"
+        },
+        {
+          "line": 991,
+          "source": "assert!(!eval_bool(\"arr\", &c));",
+          "status": "pending"
+        },
+        {
+          "line": 992,
+          "source": "assert!(!eval_bool(\"obj\", &c));",
+          "status": "pending"
+        },
+        {
+          "line": 993,
+          "source": "assert!(eval_bool(\"s\", &c));",
+          "status": "pending"
+        },
+        {
+          "line": 994,
+          "source": "assert!(!eval_bool(\"missing\", &c));",
+          "status": "pending"
+        },
+        {
+          "line": 1001,
+          "source": "assert!(!eval_bool(\"1 +\", &c));",
+          "status": "pending"
+        },
+        {
+          "line": 1002,
+          "source": "assert!(!eval_bool(\"@@@\", &c));",
+          "status": "pending"
+        },
+        {
+          "line": 1008,
+          "source": "assert!(eval(\"1 / 0\", &c).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1009,
+          "source": "assert!(eval(\"1 % 0\", &c).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1015,
+          "source": "assert_eq!(render_template(\"v={{a.b}} n={{ n + 1 }}\", &c), \"v=X n=3\");",
+          "status": "pending"
+        },
+        {
+          "line": 1016,
+          "source": "assert_eq!(render_template(\"no exprs here\", &c), \"no exprs here\");",
+          "status": "pending"
+        },
+        {
+          "line": 1018,
+          "source": "assert_eq!(render_template(\"[{{ bad + }}]\", &c), \"[]\");",
+          "status": "pending"
+        },
+        {
+          "line": 1020,
+          "source": "assert_eq!(render_template(\"{key} kept\", &c), \"{key} kept\");",
+          "status": "pending"
+        },
+        {
+          "line": 1026,
+          "source": "assert!(eval_bool(\"output.passed == true\", &review_pass));",
+          "status": "pending"
+        },
+        {
+          "line": 1027,
+          "source": "assert!(eval_bool(\"output.blocking == 0\", &review_pass));",
+          "status": "pending"
+        },
+        {
+          "line": 1029,
+          "source": "assert!(eval_bool(\"output.passed == false\", &review_fail));",
+          "status": "pending"
+        },
+        {
+          "line": 1030,
+          "source": "assert!(!eval_bool(\"output.blocking == 0\", &review_fail));",
+          "status": "pending"
+        },
+        {
+          "line": 1031,
+          "source": "assert!(eval_bool(\"output.blocking > 0\", &review_fail));",
+          "status": "pending"
+        },
+        {
+          "line": 1046,
+          "source": "assert_eq!(m, \"expression nests too deeply\", \"{}\", &src[..12])",
+          "status": "pending"
+        },
+        {
+          "line": 1050,
+          "source": "assert!(eval(src, &json!({})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1054,
+          "source": "assert!(",
+          "status": "pending"
+        },
+        {
+          "line": 1058,
+          "source": "assert!(eval_bool(&format!(\"{}true\", \"!\".repeat(64)), &json!({})));",
+          "status": "pending"
+        },
+        {
+          "line": 1059,
+          "source": "assert_eq!(eval(\"((((1 + 2))))\", &json!({})).unwrap(), json!(3));",
+          "status": "pending"
+        }
+      ],
+      "status": "inventory_only"
+    },
+    {
+      "name": "cadence",
+      "owner": "inventory_plugins",
+      "source": "crates/otto-core/src/cadence.rs",
+      "files": [
+        {
+          "path": "crates/otto-automation/src/scheduled_tasks_engine.rs",
+          "sha256": "909915a781119e0b60754166881aa7f983403c3c38856fb92ae2c62c9988693a",
+          "consumer_lines": [
+            {
+              "line": 341,
+              "source": "let cursor = cadence::effective_cursor("
+            },
+            {
+              "line": 346,
+              "source": "cadence::served_occurrence("
+            },
+            {
+              "line": 351,
+              "source": "cadence::task_tz(&task.timezone),"
+            },
+            {
+              "line": 694,
+              "source": "let next = cadence::next_run(&task.schedule, now, cadence::task_tz(&task.timezone))"
+            },
+            {
+              "line": 1968,
+              "source": "!cadence::is_due_since("
+            },
+            {
+              "line": 2082,
+              "source": "cadence::next_run("
+            },
+            {
+              "line": 2118,
+              "source": "assert!(cadence::is_due_since("
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-automation/src/scheduled_tasks_scheduler.rs",
+          "sha256": "c55eabbf60c9b0b9b8efae45a89628f34ed8a8e585040111dcab05a8cbd152ee",
+          "consumer_lines": [
+            {
+              "line": 119,
+              "source": "let last = cadence::effective_cursor("
+            },
+            {
+              "line": 124,
+              "source": "let tz = cadence::task_tz(&task.timezone);"
+            },
+            {
+              "line": 128,
+              "source": "if !cadence::is_due_since(&task.schedule, last, created, now, tz) {"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-automation/src/cadence.rs",
+          "sha256": "52e5fda4945ddd67d664b3455ea94263c6a444e9d0b1e9f65732334faddb44be",
+          "consumer_lines": [
+            {
+              "line": 4,
+              "source": "pub use otto_core::cadence::*;"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-server/src/assistant_host.rs",
+          "sha256": "be735f8e28f4238c2edead904ad993c4d4fc0dad910aa0169513aad6a0527598",
+          "consumer_lines": [
+            {
+              "line": 159,
+              "source": "cadence::validate(spec)"
+            },
+            {
+              "line": 162,
+              "source": "cadence::once_at(spec, cadence::task_tz(tz))"
+            },
+            {
+              "line": 170,
+              "source": "cadence::is_due(spec, last_run, now, cadence::task_tz(tz))"
+            },
+            {
+              "line": 179,
+              "source": "cadence::is_due_since(spec, last_run, created, now, cadence::task_tz(tz))"
+            },
+            {
+              "line": 186,
+              "source": "cadence::effective_cursor(spec, last_run, armed)"
+            },
+            {
+              "line": 189,
+              "source": "cadence::next_run(spec, from, cadence::task_tz(tz))"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-server/src/routes/scheduled_tasks.rs",
+          "sha256": "9dda35ed728f861dea7634a6fd14d7c989c70abadb4b17f76aeb6c681b20d493",
+          "consumer_lines": [
+            {
+              "line": 376,
+              "source": "cadence::validate(schedule).map_err(ApiError)"
+            },
+            {
+              "line": 449,
+              "source": "let tz = cadence::task_tz(&timezone);"
+            },
+            {
+              "line": 450,
+              "source": "let next = cadence::next_run(&schedule, chrono::Utc::now(), tz).map(|d| d.to_rfc3339());"
+            },
+            {
+              "line": 583,
+              "source": "cadence::next_run("
+            },
+            {
+              "line": 586,
+              "source": "cadence::task_tz(&task.timezone),"
+            },
+            {
+              "line": 770,
+              "source": "let tz = cadence::task_tz(if timezone.trim().is_empty() {"
+            },
+            {
+              "line": 780,
+              "source": "/// same `cadence::next_run` the scheduler stamps into `next_run_at`."
+            },
+            {
+              "line": 790,
+              "source": "let Some(at) = cadence::next_run(schedule, cursor, tz) else {"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-server/src/routes/personal_agents.rs",
+          "sha256": "d3fc1a36bee6473fc040a6a0fabdf7ca1b29f1a40a950ddc1f3ac4425b890dd7",
+          "consumer_lines": [
+            {
+              "line": 554,
+              "source": "cadence::validate(&req.schedule).map_err(ApiError)?;"
+            },
+            {
+              "line": 609,
+              "source": "cadence::validate(s).map_err(ApiError)?;"
+            },
+            {
+              "line": 624,
+              "source": "let rearm = cadence::rearms("
+            },
+            {
+              "line": 632,
+              "source": "let reset_once = cadence::rearms_once(&schedule.schedule, req.schedule.as_ref());"
+            },
+            {
+              "line": 674,
+              "source": "let tz = cadence::task_tz(&schedule.timezone);"
+            },
+            {
+              "line": 676,
+              "source": "cadence::next_run(&schedule.schedule, chrono::Utc::now(), tz).map(|d| d.to_rfc3339());"
+            },
+            {
+              "line": 1462,
+              "source": "assert!(crate::cadence::validate(&s.schedule).is_ok());"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-server/src/routes/workflows.rs",
+          "sha256": "5e246ee2116c5b7a1ac10390adcb7cc4c201b11591c58f96ab10eb2a372034f1",
+          "consumer_lines": [
+            {
+              "line": 1483,
+              "source": "let tz = crate::cadence::task_tz("
+            },
+            {
+              "line": 1491,
+              "source": "let Some(at) = crate::cadence::next_run(&req.spec, cursor, tz) else {"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-server/tests/unit/scheduled_tasks_engine.rs",
+          "sha256": "84ede7002ac7c90a673757e27769bd80e009791913c1ce6bcb9a377a4250aae9",
+          "consumer_lines": [
+            {
+              "line": 28,
+              "source": "assert!(cadence::is_due_since("
+            },
+            {
+              "line": 288,
+              "source": "assert!(cadence::is_due_since("
+            },
+            {
+              "line": 326,
+              "source": "assert!(!cadence::is_due_since("
+            },
+            {
+              "line": 512,
+              "source": "assert!(cadence::is_due_since("
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-server/tests/unit/scheduled_tasks_routes.rs",
+          "sha256": "0813f235372263f4e52a43f38996bccb9081b1fcdf32ef4a1dc0138b380f6444",
+          "consumer_lines": [
+            {
+              "line": 194,
+              "source": "assert!(cadence::validate(&sec.schedule).is_ok());"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-swarm/src/runtime/scheduler.rs",
+          "sha256": "30833c65831f93b6eca743b39a6d56f7c56259826a09b6c0e43c70102fef1e87",
+          "consumer_lines": [
+            {
+              "line": 635,
+              "source": "let last = otto_core::cadence::effective_cursor("
+            },
+            {
+              "line": 641,
+              "source": "otto_core::cadence::task_tz(spec.get(\"timezone\").and_then(Value::as_str).unwrap_or(\"\"));"
+            },
+            {
+              "line": 642,
+              "source": "otto_core::cadence::is_due_since(&spec, last, created, now, tz)"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-workflows/src/triggers.rs",
+          "sha256": "229736553ee25b9259cd805263ea05eede8f3da31f6b6fe93fdbe977acb631cd",
+          "consumer_lines": [
+            {
+              "line": 89,
+              "source": "\"schedule\" => otto_core::cadence::validate(spec),"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-workflows/src/triggers/schedule.rs",
+          "sha256": "6a5f475edaa96a7184ff6cbcb68d7e824abee8340e90f76db4d512f8df176526",
+          "consumer_lines": [
+            {
+              "line": 188,
+              "source": "let last = otto_core::cadence::effective_cursor(spec, last, armed);"
+            },
+            {
+              "line": 190,
+              "source": "otto_core::cadence::task_tz(spec.get(\"timezone\").and_then(Value::as_str).unwrap_or(\"\"));"
+            },
+            {
+              "line": 191,
+              "source": "otto_core::cadence::is_due_since(spec, last, created, now, tz)"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-assistant/src/ctx.rs",
+          "sha256": "8fefafd368928458ecd23bf44d0ee05758e2775cb718bd2f5b5aa13c7f961ea5",
+          "consumer_lines": [
+            {
+              "line": 144,
+              "source": "// ---- cadence (pure; `tz` is the IANA name, `cadence::task_tz` applied) --"
+            }
+          ]
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "sha256": "22f821a5d06272eda800bffa20a568d162fde09707ea38cb3446e7f949687d14",
+          "consumer_lines": []
+        },
+        {
+          "path": "ui/src/modules/personal-agents/cadence.ts",
+          "sha256": "f57f493ff0dca13cc22e5665468c50b4251cd1efdbbeea3c70f7ebe1b2f94fd1",
+          "consumer_lines": [
+            {
+              "line": 40,
+              "source": "/** The schedule_json the daemon validates (`cadence::validate`). */"
+            }
+          ]
+        }
+      ],
+      "direct_leaf_cases": [
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "interval_due_when_never_run",
+          "line": 812,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "interval_not_due_within_window",
+          "line": 818,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "interval_floor_is_enforced_in_is_due",
+          "line": 825,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "daily_utc_unchanged",
+          "line": 833,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "daily_in_timezone_offsets_the_fire_instant",
+          "line": 846,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "weekly_only_on_weekday_in_tz",
+          "line": 857,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "next_run_interval_is_last_plus_every",
+          "line": 866,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "validate_rejects_short_interval_and_bad_cadence",
+          "line": 873,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_validate",
+          "line": 884,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_next_after_daily_9am",
+          "line": 897,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_every_15_min",
+          "line": 908,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_weekday_monday_9am",
+          "line": 915,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_due_when_passed",
+          "line": 923,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_in_timezone",
+          "line": 942,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_list_and_range",
+          "line": 951,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_survives_the_fall_back_hour",
+          "line": 969,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_anchor_inside_the_repeated_hour",
+          "line": 988,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_fixed_time_in_the_repeated_hour_fires_once",
+          "line": 999,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_wildcard_hour_runs_in_real_time_through_fall_back",
+          "line": 1019,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_time_in_spring_forward_gap_fires_right_after_it",
+          "line": 1029,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_europe_and_us_both_directions",
+          "line": 1056,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_catches_up_once_after_downtime_across_dst",
+          "line": 1088,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_first_fire_catch_up_uses_creation_time",
+          "line": 1107,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "daily_fires_once_in_the_repeated_hour",
+          "line": 1135,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "daily_in_spring_forward_gap_fires_at_the_jump",
+          "line": 1154,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "daily_and_weekly_next_run_keep_wall_clock_across_dst",
+          "line": 1169,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "arming_moves_the_cursor_but_never_marks_a_once_as_fired",
+          "line": 1187,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_and_interval_share_the_minimum_spacing",
+          "line": 1223,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "only_a_resume_or_a_real_cadence_change_rearms",
+          "line": 1243,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "never_run_cron_lookback_survives_the_arm_instant",
+          "line": 1264,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "cron_in_flight_settles_the_served_slot_not_the_completion_clock",
+          "line": 1294,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "daily_and_weekly_catch_up_one_missed_slot_after_the_cursor",
+          "line": 1312,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "a_multi_slot_backlog_collapses_into_one_catch_up_run",
+          "line": 1338,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "a_huge_every_min_is_rejected_and_never_panics",
+          "line": 1393,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "once_fires_after_run_at_and_never_again",
+          "line": 1410,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "once_local_time_resolves_in_the_schedule_timezone",
+          "line": 1431,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "once_in_the_spring_forward_gap_fires_right_after_it",
+          "line": 1447,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "once_in_the_fall_back_overlap_takes_the_earlier_instant",
+          "line": 1456,
+          "status": "pending"
+        },
+        {
+          "path": "crates/otto-core/src/cadence.rs",
+          "name": "once_validates_run_at",
+          "line": 1465,
+          "status": "pending"
+        }
+      ],
+      "direct_assertion_lines": [
+        {
+          "line": 815,
+          "source": "assert!(is_due(&s, None, utc(2026, 6, 26, 0, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 822,
+          "source": "assert!(!is_due(&s, Some(last), utc(2026, 6, 26, 10, 30), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 829,
+          "source": "assert!(!is_due(&s, Some(last), utc(2026, 6, 26, 10, 2), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 830,
+          "source": "assert!(is_due(&s, Some(last), utc(2026, 6, 26, 10, 6), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 836,
+          "source": "assert!(!is_due(&s, None, utc(2026, 6, 26, 2, 30), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 837,
+          "source": "assert!(is_due(&s, None, utc(2026, 6, 26, 9, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 838,
+          "source": "assert!(!is_due(",
+          "status": "pending"
+        },
+        {
+          "line": 852,
+          "source": "assert!(!is_due(&s, None, utc(2026, 6, 26, 12, 30), tz));",
+          "status": "pending"
+        },
+        {
+          "line": 854,
+          "source": "assert!(is_due(&s, None, utc(2026, 6, 26, 13, 30), tz));",
+          "status": "pending"
+        },
+        {
+          "line": 861,
+          "source": "assert!(is_due(&fri, None, utc(2026, 6, 26, 9, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 863,
+          "source": "assert!(!is_due(&mon, None, utc(2026, 6, 26, 9, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 870,
+          "source": "assert_eq!(next_run(&s, from, Tz::UTC), Some(utc(2026, 6, 26, 11, 0)));",
+          "status": "pending"
+        },
+        {
+          "line": 875,
+          "source": "assert!(validate(&json!({\"cadence\":\"interval\",\"every_min\":1})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 876,
+          "source": "assert!(validate(&json!({\"cadence\":\"interval\",\"every_min\":60})).is_ok());",
+          "status": "pending"
+        },
+        {
+          "line": 877,
+          "source": "assert!(validate(&json!({\"cadence\":\"monthly\"})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 878,
+          "source": "assert!(validate(&json!({\"cadence\":\"daily\",\"at\":\"25:00\"})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 879,
+          "source": "assert!(validate(&json!({\"cadence\":\"weekly\",\"at\":\"03:00\",\"weekday\":9})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 886,
+          "source": "assert!(validate(&json!({\"cadence\":\"cron\",\"expr\":\"0 9 * * 1\"})).is_ok());",
+          "status": "pending"
+        },
+        {
+          "line": 887,
+          "source": "assert!(validate(&json!({\"cadence\":\"cron\",\"expr\":\"*/15 * * * *\"})).is_ok());",
+          "status": "pending"
+        },
+        {
+          "line": 888,
+          "source": "assert!(validate(&json!({\"cadence\":\"cron\",\"expr\":\"0 9 * *\"})).is_err()); // 4 fields",
+          "status": "pending"
+        },
+        {
+          "line": 889,
+          "source": "assert!(validate(&json!({\"cadence\":\"cron\",\"expr\":\"99 9 * * 1\"})).is_err()); // minute > 59",
+          "status": "pending"
+        },
+        {
+          "line": 890,
+          "source": "assert!(validate(&json!({\"cadence\":\"cron\",\"expr\":\"0 9 * * 9\"})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 893,
+          "source": "assert!(validate(&json!({\"cadence\":\"cron\",\"expr\":\"0 0 31 2 *\"})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 894,
+          "source": "assert!(validate(&json!({\"cadence\":\"cron\",\"expr\":\"0 0 29 2 *\"})).is_ok());",
+          "status": "pending"
+        },
+        {
+          "line": 902,
+          "source": "assert_eq!(next, utc(2026, 6, 26, 9, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 905,
+          "source": "assert_eq!(next2, utc(2026, 6, 27, 9, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 912,
+          "source": "assert_eq!(next, utc(2026, 6, 26, 9, 15));",
+          "status": "pending"
+        },
+        {
+          "line": 920,
+          "source": "assert_eq!(next, utc(2026, 6, 29, 9, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 927,
+          "source": "assert!(is_due(",
+          "status": "pending"
+        },
+        {
+          "line": 934,
+          "source": "assert!(!is_due(",
+          "status": "pending"
+        },
+        {
+          "line": 948,
+          "source": "assert_eq!(next, utc(2026, 6, 26, 13, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 955,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 974,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 980,
+          "source": "assert!(!is_due(&s, last, utc(2026, 10, 25, 6, 59), jlm()));",
+          "status": "pending"
+        },
+        {
+          "line": 981,
+          "source": "assert!(is_due(&s, last, utc(2026, 10, 25, 7, 1), jlm()));",
+          "status": "pending"
+        },
+        {
+          "line": 982,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 993,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1003,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1009,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1013,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1023,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1033,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1038,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1045,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1050,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1061,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1067,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1071,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1077,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1082,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1092,
+          "source": "assert!(is_due(",
+          "status": "pending"
+        },
+        {
+          "line": 1100,
+          "source": "assert!(!is_due(&s, ran, utc(2026, 10, 27, 18, 0), jlm()));",
+          "status": "pending"
+        },
+        {
+          "line": 1101,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1113,
+          "source": "assert!(!is_due(&s, None, now, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1114,
+          "source": "assert!(is_due_since(&s, None, created, now, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1116,
+          "source": "assert!(!is_due_since(",
+          "status": "pending"
+        },
+        {
+          "line": 1126,
+          "source": "assert!(!is_due_since(",
+          "status": "pending"
+        },
+        {
+          "line": 1139,
+          "source": "assert!(is_due(",
+          "status": "pending"
+        },
+        {
+          "line": 1146,
+          "source": "assert!(!is_due(",
+          "status": "pending"
+        },
+        {
+          "line": 1157,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1161,
+          "source": "assert!(is_due(",
+          "status": "pending"
+        },
+        {
+          "line": 1173,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1179,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1194,
+          "source": "assert!(!is_due(&daily, cur, utc(2026, 6, 1, 15, 1), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1195,
+          "source": "assert!(is_due(&daily, cur, utc(2026, 6, 2, 9, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1200,
+          "source": "assert!(!is_due(&daily, cur, utc(2026, 6, 8, 12, 1), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1201,
+          "source": "assert!(is_due(&daily, cur, utc(2026, 6, 9, 9, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1205,
+          "source": "assert!(!is_due(&every, cur, utc(2026, 6, 1, 15, 30), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1206,
+          "source": "assert!(is_due(&every, cur, utc(2026, 6, 1, 16, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1210,
+          "source": "assert!(!is_due(&cron, cur, utc(2026, 6, 8, 12, 1), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1211,
+          "source": "assert!(is_due(&cron, cur, utc(2026, 6, 9, 9, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1214,
+          "source": "assert_eq!(effective_cursor(&once, None, Some(created)), None);",
+          "status": "pending"
+        },
+        {
+          "line": 1217,
+          "source": "assert_eq!(effective_cursor(&cron, None, Some(created)), None);",
+          "status": "pending"
+        },
+        {
+          "line": 1218,
+          "source": "assert!(is_due(&once, None, utc(2026, 6, 1, 16, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1220,
+          "source": "assert_eq!(effective_cursor(&daily, last, None), last);",
+          "status": "pending"
+        },
+        {
+          "line": 1227,
+          "source": "assert!(e.to_string().contains(\"apart\"), \"{bad}: {e}\");",
+          "status": "pending"
+        },
+        {
+          "line": 1230,
+          "source": "assert!(",
+          "status": "pending"
+        },
+        {
+          "line": 1235,
+          "source": "assert!(validate(&json!({\"cadence\":\"interval\",\"every_min\":\"30\"})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1236,
+          "source": "assert!(validate(&json!({\"cadence\":\"interval\",\"every_min\":7.5})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1237,
+          "source": "assert!(",
+          "status": "pending"
+        },
+        {
+          "line": 1248,
+          "source": "assert!(!rearms(true, Some(true), &a, Some(&a), \"UTC\", Some(\"UTC\")));",
+          "status": "pending"
+        },
+        {
+          "line": 1249,
+          "source": "assert!(!rearms(true, None, &a, None, \"UTC\", None));",
+          "status": "pending"
+        },
+        {
+          "line": 1251,
+          "source": "assert!(!rearms(true, Some(false), &a, None, \"UTC\", None));",
+          "status": "pending"
+        },
+        {
+          "line": 1252,
+          "source": "assert!(rearms(false, Some(true), &a, None, \"UTC\", None));",
+          "status": "pending"
+        },
+        {
+          "line": 1253,
+          "source": "assert!(rearms(true, None, &a, Some(&b), \"UTC\", None));",
+          "status": "pending"
+        },
+        {
+          "line": 1254,
+          "source": "assert!(rearms(true, None, &a, None, \"UTC\", Some(\"Asia/Jerusalem\")));",
+          "status": "pending"
+        },
+        {
+          "line": 1258,
+          "source": "assert!(rearms_once(&o1, Some(&o2)));",
+          "status": "pending"
+        },
+        {
+          "line": 1259,
+          "source": "assert!(!rearms_once(&o1, Some(&o1)));",
+          "status": "pending"
+        },
+        {
+          "line": 1260,
+          "source": "assert!(!rearms_once(&o1, None));",
+          "status": "pending"
+        },
+        {
+          "line": 1261,
+          "source": "assert!(!rearms_once(&o1, Some(&a)));",
+          "status": "pending"
+        },
+        {
+          "line": 1272,
+          "source": "assert!(cursor.is_none());",
+          "status": "pending"
+        },
+        {
+          "line": 1273,
+          "source": "assert!(is_due_since(&s, cursor, Some(created), now, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1274,
+          "source": "assert!(!is_due_since(",
+          "status": "pending"
+        },
+        {
+          "line": 1285,
+          "source": "assert!(!is_due_since(",
+          "status": "pending"
+        },
+        {
+          "line": 1301,
+          "source": "assert_eq!(served, utc(2026, 6, 26, 9, 5));",
+          "status": "pending"
+        },
+        {
+          "line": 1303,
+          "source": "assert!(is_due(&s, Some(served), finished, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1304,
+          "source": "assert!(!is_due(&s, Some(finished), finished, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1306,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1319,
+          "source": "assert!(is_due(&daily, sunday, tuesday, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1321,
+          "source": "assert_eq!(served, utc(2026, 6, 8, 23, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 1322,
+          "source": "assert!(!is_due(&daily, Some(served), tuesday, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1328,
+          "source": "assert!(is_due(&weekly, last_monday, wednesday, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1330,
+          "source": "assert_eq!(served, utc(2026, 6, 8, 23, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 1331,
+          "source": "assert!(!is_due(&weekly, Some(served), wednesday, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1334,
+          "source": "assert!(!is_due(&daily, resumed, tuesday, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1335,
+          "source": "assert!(is_due(&daily, resumed, utc(2026, 6, 9, 23, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1345,
+          "source": "assert!(is_due(&cron, cursor, wake, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1347,
+          "source": "assert_eq!(served, utc(2026, 6, 26, 9, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 1348,
+          "source": "assert!(!is_due(&cron, Some(served), wake, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1349,
+          "source": "assert!(is_due(&cron, Some(served), utc(2026, 6, 26, 9, 5), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1354,
+          "source": "assert_eq!(served, utc(2026, 6, 26, 9, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 1355,
+          "source": "assert!(!is_due(&interval, Some(served), wake, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1357,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1366,
+          "source": "assert_eq!(served, utc(2026, 6, 26, 9, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 1367,
+          "source": "assert!(!is_due(&daily, Some(served), back, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1370,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1379,
+          "source": "assert_eq!(served, utc(2026, 6, 22, 9, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 1380,
+          "source": "assert!(!is_due(&weekly, Some(served), thursday, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1390,
+          "source": "assert_eq!(served, utc(2026, 6, 1, 9, 0));",
+          "status": "pending"
+        },
+        {
+          "line": 1396,
+          "source": "assert!(validate(&huge).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1397,
+          "source": "assert!(validate(&json!({\"cadence\":\"interval\",\"every_min\":MAX_INTERVAL_MIN})).is_ok());",
+          "status": "pending"
+        },
+        {
+          "line": 1398,
+          "source": "assert!(validate(&json!({\"cadence\":\"interval\",\"every_min\":MAX_INTERVAL_MIN + 1})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1401,
+          "source": "assert_eq!(next_run(&huge, now, Tz::UTC), None);",
+          "status": "pending"
+        },
+        {
+          "line": 1403,
+          "source": "assert_eq!(next_run(&max, now, Tz::UTC), None);",
+          "status": "pending"
+        },
+        {
+          "line": 1405,
+          "source": "assert_eq!(served_occurrence(&huge, cursor, None, now, Tz::UTC), now);",
+          "status": "pending"
+        },
+        {
+          "line": 1406,
+          "source": "assert_eq!(served_occurrence(&max, cursor, None, now, Tz::UTC), now);",
+          "status": "pending"
+        },
+        {
+          "line": 1407,
+          "source": "assert!(!is_due(&max, cursor, now, Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1413,
+          "source": "assert!(!is_due(&s, None, utc(2026, 9, 24, 16, 59), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1414,
+          "source": "assert!(is_due(&s, None, utc(2026, 9, 24, 17, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1416,
+          "source": "assert!(is_due(&s, None, utc(2026, 9, 25, 8, 0), Tz::UTC));",
+          "status": "pending"
+        },
+        {
+          "line": 1418,
+          "source": "assert!(!is_due(",
+          "status": "pending"
+        },
+        {
+          "line": 1424,
+          "source": "assert_eq!(",
+          "status": "pending"
+        },
+        {
+          "line": 1428,
+          "source": "assert_eq!(next_run(&s, utc(2026, 9, 24, 17, 0), Tz::UTC), None);",
+          "status": "pending"
+        },
+        {
+          "line": 1436,
+          "source": "assert_eq!(once_at(&s, tz), Some(utc(2026, 9, 24, 14, 0)));",
+          "status": "pending"
+        },
+        {
+          "line": 1437,
+          "source": "assert!(!is_due(&s, None, utc(2026, 9, 24, 13, 59), tz));",
+          "status": "pending"
+        },
+        {
+          "line": 1438,
+          "source": "assert!(is_due(&s, None, utc(2026, 9, 24, 14, 0), tz));",
+          "status": "pending"
+        },
+        {
+          "line": 1441,
+          "source": "assert_eq!(once_at(&abs, tz), Some(utc(2026, 9, 24, 17, 0)));",
+          "status": "pending"
+        },
+        {
+          "line": 1444,
+          "source": "assert_eq!(once_at(&spaced, tz), Some(utc(2026, 9, 24, 14, 0)));",
+          "status": "pending"
+        },
+        {
+          "line": 1453,
+          "source": "assert_eq!(once_at(&s, tz), Some(utc(2026, 3, 8, 7, 0)));",
+          "status": "pending"
+        },
+        {
+          "line": 1462,
+          "source": "assert_eq!(once_at(&s, tz), Some(utc(2026, 11, 1, 5, 30)));",
+          "status": "pending"
+        },
+        {
+          "line": 1467,
+          "source": "assert!(validate(&json!({\"cadence\":\"once\",\"run_at\":\"2026-09-24T17:00\"})).is_ok());",
+          "status": "pending"
+        },
+        {
+          "line": 1468,
+          "source": "assert!(validate(&json!({\"cadence\":\"once\",\"run_at\":\"2026-09-24T17:00:00Z\"})).is_ok());",
+          "status": "pending"
+        },
+        {
+          "line": 1469,
+          "source": "assert!(validate(&json!({\"cadence\":\"once\"})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1470,
+          "source": "assert!(validate(&json!({\"cadence\":\"once\",\"run_at\":\"tomorrow at 5\"})).is_err());",
+          "status": "pending"
+        },
+        {
+          "line": 1471,
+          "source": "assert!(describe(",
+          "status": "pending"
+        }
+      ],
+      "status": "inventory_only"
+    }
+  ]
+}

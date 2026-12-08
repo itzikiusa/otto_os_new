@@ -1,0 +1,55 @@
+{
+  "purpose": "Synthetic standalone Serde wire oracle; no original app linkage or execution.",
+  "source_root": "/Users/otto-dev/claude_ade",
+  "extractions": [
+    {
+      "source": "crates/otto-dbviewer/src/multirun/mod.rs",
+      "source_file_sha256": "686901fc7a81137fb3f4720408377888792544252d5d54e5f3339ce33286558a",
+      "start_line": 47,
+      "end_line_inclusive": 139,
+      "byte_start_inclusive": 1975,
+      "byte_end_exclusive": 5444,
+      "excerpt_sha256": "7c529b49da60df343270fd520408ccfbd9fd8dff7f51592176c9d93d8f09f955"
+    },
+    {
+      "source": "crates/otto-dbviewer/src/multirun/params.rs",
+      "source_file_sha256": "878e2dd8b6e939c5e4117b305240c8ddd1e13e0663795522180ad6505b4cdf6f",
+      "start_line": 26,
+      "end_line_inclusive": 36,
+      "byte_start_inclusive": 1161,
+      "byte_end_exclusive": 1564,
+      "excerpt_sha256": "84687ad59d65767ee27f47eae25ed1884f7403566cb46ac534e44ac2dac66e9a"
+    }
+  ],
+  "adapters": [
+    "Id = String exactly mirrors otto-core/src/id.rs.",
+    "Derive declarations and serde attributes are copied verbatim; VarType dependency is copied from source params.rs.",
+    "Existing oracle decode adds serde_path_to_error for HTTP-path evidence; Plain schemas call serde_json::from_slice directly.",
+    "No planning, authorization, target validation, database or engine execution is represented."
+  ],
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "target": "64-bit host usize (actual oracle binary)",
+  "compile_command": "CARGO_BUILD_JOBS=2 CARGO_TARGET_DIR=/Users/otto-dev/claude_ade_new/.cache/rust/sql-ast cargo build --offline --locked --manifest-path internal/serdejson/testdata/oracle/Cargo.toml --bin otto-serde-fixture-oracle",
+  "run_command": ".cache/rust/sql-ast/debug/otto-serde-fixture-oracle < internal/serdejson/testdata/multirun-vectors.jsonl > internal/serdejson/testdata/multirun-oracle.jsonl",
+  "vector_count": 628,
+  "categories": {
+    "ok": 180,
+    "data": 400,
+    "syntax": 26,
+    "eof": 22
+  },
+  "files_sha256": {
+    "oracle/src/main.rs": "ab91798120be56b6a23aea3e74642b6d46e14fdc8a6662555b04e3aaed26af42",
+    "oracle/Cargo.lock": "a04f573df0253ca86105cc36fa7d04233bae317c326d53c66d6b1d3513bab2c7",
+    "multirun_vectors.py": "a86f7c2b65960f055b7ff0d0436e4592b6c5d2776ee398b3aff4d8bfaa10723d",
+    "multirun-vectors.jsonl": "01f312e532a59bc154cb3aa10f7ba8d88938c0652096f76c531cf682ac3e1b60",
+    "multirun-oracle.jsonl": "7e57c5fbe0260c02592271cfac4c8d397fd67f00c7a98a6d554f7ae3d519f62c",
+    "multirun-oracle.json": "d7e1ec893a8f9fdd8fb6b2f56410009e9b482c102bab8ab049842026765db81a"
+  },
+  "serde_dependencies": {
+    "serde": "1.0.229",
+    "serde_json": "1.0.151",
+    "serde_path_to_error": "0.1.20"
+  },
+  "source_lock_sha256": "73e4af8535ef137444ab97a81650b624cbc3b217042049594d6b8b77b3e1924c"
+}

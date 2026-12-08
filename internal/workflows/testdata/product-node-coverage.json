@@ -1,0 +1,39 @@
+{
+  "source": "crates/otto-server/src/workflow_engine/nodes/product.rs",
+  "sha256": "94c97be987e6d0f0bd228bad0578cc0ec917f26c407e476ca9441828f7630164",
+  "range": "full module",
+  "status": "three concrete driver paths implemented; private pure prompts and real SQLite persistence verified; actual managed turn/root Product composition pending",
+  "pending": [
+    "actual managed owned turn for three kinds",
+    "actual root Product borrowed identity/application binding",
+    "all immutable source cases/assertions mapping",
+    "separate product_publish real publication executor"
+  ],
+  "pure_store_gate": {
+    "race_seconds": 1.908,
+    "red": "undefined WorkflowProductHost/ProductStoryID/BuildProductTurn/ServiceOptions.Product/productNodeReply",
+    "scope": "source story precedence incl empty string, default provider/model/cwd/preamble/skill/context caps; actual suggested/plan versions; analyze/defaultfalse/string-bool no persistence; real SQL abort preserves source failed-save error"
+  },
+  "native_fixture": {
+    "overlay": "/var/folders/6p/t4qb4qmd2jj3gvd85w0shhmc0000gn/T/otto-workflow-product-native-d1l7o8u5/overlay.json",
+    "guard_skip_seconds": 1.704,
+    "status": "compiled guard-skip only; root actual execution pending"
+  },
+  "source_case_map": [
+    {
+      "source": "crates/otto-server/tests/unit/workflow_canvas_persist.rs:a_failed_product_version_save_is_an_error",
+      "line": 3,
+      "assertion": "crates/otto-server/tests/unit/workflow_canvas_persist.rs:5:assert",
+      "source_full_sha256": "4a8d2f077193794a23c2ebe2d93cd6299e6ea166625bd05e2d7134dc335be126",
+      "destination": "TestWorkflowProductActualPersistenceOnlySourceKindsAndTrue",
+      "status": "original disk-full propagation assertion plus exact source prefix privately passed2.290s"
+    }
+  ],
+  "source_lines": 134,
+  "latest_full_ordinary_gate": {
+    "workflows_seconds": 40.515,
+    "workflowhttp_seconds": 8.861,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows ./internal/workflowhttp -count=1",
+    "native_flags": false
+  }
+}

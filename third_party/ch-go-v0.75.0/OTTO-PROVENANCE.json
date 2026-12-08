@@ -1,0 +1,65 @@
+{
+  "module": "github.com/ClickHouse/ch-go",
+  "version": "v0.75.0",
+  "upstream_downloads": [
+    {
+      "url": "https://proxy.golang.org/github.com/!click!house/ch-go/@v/v0.75.0.info",
+      "bytes": 194,
+      "sha256": "9fc3bc25413ff87bab9ab3705b8d5c4e38fc51c4def2c53fdc026ab8446f4813"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/!click!house/ch-go/@v/v0.75.0.mod",
+      "bytes": 1208,
+      "sha256": "1203911565554d68aa228675a7b157c19054f8dab56cbd947a568c5bdcb469ad"
+    },
+    {
+      "url": "https://proxy.golang.org/github.com/!click!house/ch-go/@v/v0.75.0.zip",
+      "bytes": 637707,
+      "sha256": "3db80ef43f0b3a9a81e490c5ae0dd23962e9ab5d534bf2f86516a24e45c06ef4"
+    }
+  ],
+  "zip_h1": "h1:GZ3gyLVK8VsgU5M3tjXthUqefgNf9dPAfosx1k+EJ0g=",
+  "go_mod_h1": "h1:ON7yTiWA2F/xQ5cxb7h9ef/nv8ziLNLKTs0B9CDuZsc=",
+  "sumdb_lookup_url": "https://sum.golang.org/lookup/github.com/!click!house/ch-go@v0.75.0",
+  "sumdb_record_sha256": "89f5ce1969207d8fe3d72f2c2127556c780aa5a9204ac5e1ec60f8d5635400c7",
+  "verification_limit": "Computed Go Hash1 matches HTTPS sum.golang.org lookup; independent signed-log inclusion verification not claimed. Root can reverify through standard Go module download.",
+  "all_upstream_files_preserved": 624,
+  "production_patch_files": [
+    {
+      "path": "client.go",
+      "upstream074_sha256": "aa4fecfffb5f256d358b3841b0a4d59fb98356f61e2b95099fb166e4b5c9ff8a",
+      "upstream075_sha256": "aa4fecfffb5f256d358b3841b0a4d59fb98356f61e2b95099fb166e4b5c9ff8a",
+      "rebased_sha256": "c897acfca221936e2fb8569421097dfbe47e6f75869a9eadfcb3b357d99d172c",
+      "old_and_new_upstream_identical": true
+    },
+    {
+      "path": "query.go",
+      "upstream074_sha256": "a00c230c7fef0ffa3ad9d63aa02314cbb47f051bda3bb1e5214c507343f9f96c",
+      "upstream075_sha256": "a00c230c7fef0ffa3ad9d63aa02314cbb47f051bda3bb1e5214c507343f9f96c",
+      "rebased_sha256": "bccb4c9f3443811d4d53d8b4b7fd56882eb1dd9e23cd3ba53009e9c87ab94075",
+      "old_and_new_upstream_identical": true
+    },
+    {
+      "path": "proto/reader.go",
+      "upstream074_sha256": "727f68e289bf093018b35863663165192c8483d10b1dd78530b1f887fdb66301",
+      "upstream075_sha256": "727f68e289bf093018b35863663165192c8483d10b1dd78530b1f887fdb66301",
+      "rebased_sha256": "d693dd2ec910633dbd98c58a502d1d351c90a1cd6abf27dd899f18c3a05b0ba2",
+      "old_and_new_upstream_identical": true
+    },
+    {
+      "path": "proto/col_str.go",
+      "upstream074_sha256": "8f47a93227c78b0ef50b7641950ec0394d35ce66f030dcc4ca8d842f1148b10a",
+      "upstream075_sha256": "8f47a93227c78b0ef50b7641950ec0394d35ce66f030dcc4ca8d842f1148b10a",
+      "rebased_sha256": "fd617e0cf91497f7beb258323dee683acec3fdcac3cd424721c0b223f17b70f4",
+      "old_and_new_upstream_identical": true
+    }
+  ],
+  "old_fork_production_deviations_exact": [
+    "client.go",
+    "query.go",
+    "proto/reader.go",
+    "proto/col_str.go"
+  ],
+  "upstream_tests_and_testdata": "Every official0.75 file is retained, including all tests and fixtures. No upstream tests edited or removed.",
+  "caller_types": "NativeColumn/Decimal(18,6), named Decimal tuple aliases, file budget opts, session detachment, columnar import/export code stays in Otto callers and is unchanged by this module task."
+}

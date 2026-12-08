@@ -1,0 +1,10 @@
+{
+  "source": "/Users/otto-dev/claude_ade/crates/otto-orchestrator/src/e2e_stub.rs",
+  "source_sha256": "18cdcf572d5b8b6832d273a0e178ff871f93d667c56300df664d019ad3a2b296",
+  "oracle": "internal/orchestrator/testdata/e2e-oracle.rs",
+  "oracle_sha256": "60d5a46effd043c840dc0ff4bc1fd9a5250bdea33e827e6638e2ea14de649b16",
+  "scope": "Original pure canned_reply called only to capture 15 exact source test prompts. No artifact publishing/app/daemon/provider runtime. Result corpus is private test-fixture input only, never a production agent fallback.",
+  "actual_source_output_sha256": "39a106e41e9891bccc9cfafd83593ad3cb657288139caaec74532396913af099",
+  "capture_owner": "coordinator, existing shared target, only pure canned_reply invoked",
+  "rows": 15
+}

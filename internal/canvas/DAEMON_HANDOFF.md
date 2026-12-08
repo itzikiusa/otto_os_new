@@ -1,0 +1,18 @@
+# Actual Canvas daemon composition
+
+Scoped helper extension is implemented and frozen in internal/daemon/canvas.go; application.go remains root-owned and was not edited by this worker. The existing six-argument composeCanvas call retains CRUD/ref-only behavior. Its additive optional value is `canvasBootOptions{Home string, Providers *meta.Registry, Assistant *databaseAssistantRuntime}`. Configured assist requires captured absolute HOME, the actual provider registry and the already-composed database assistant's nonnil `turns`. It derives the data directory from the actual Store, rejects the validation-only profile marker before constructing a live assist service, and never discovers a default HOME/profile.
+
+The helper builds the concrete provider resolver, scoped TrustStore, Roles, Workspaces and Canvas Assist around the same Repo/Manager/Bus/owned data directory. **No additional agentrun.Service is constructed:** Assist borrows `options.Assistant.turns`. Optional assist HTTP methods are delegated only when that real service exists. The existing exact8 CRUD/ref templates remain unchanged; configured assist adds the3 exact source POST templates. Unknown paths and trailing slash handling continue through the existing dispatch/fallback behavior.
+
+Root application patch at the existing composeCanvas call:
+
+```go
+canvas, err := composeCanvas(ctx, store, tokens, policy, manager, bus,
+    canvasBootOptions{Home: capturedHome, Providers: providers, Assistant: assistant})
+```
+
+No new imports, app fields, runner or dispatch layer are needed for that call. The existing `dispatchCanvas(handler, canvas)` reads the constructed runtime. Keep the existing shutdown wrapper `canvas.Close(); stopBeforeCanvas()` in its current position: it already precedes database.Close, which cancels/joins DB work and then invokes databaseAssistantRuntime.Close on the shared turn service. Canvas Close fences admission, cancels accepted HTTP body/resolver/service work, joins request callbacks/handlers and closes its owned Assist lifetime. It does **not** close the borrowed shared runner, manager, bus or state. Constructor failures cancel/close the owned runtime before root unwinds borrowed services.
+
+Focused helper RED: undefined canvasBootOptions/assist field/variadic constructor preceded implementation. One first helper run failed because its foreign-session fixture referenced a nonexistent owner (actual FK check); seeding a real separate private owner corrected that fixture only. Final bounded command `GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/daemon -run '^TestCanvasAssistComposition|^TestDaemonCanvas'` PASS2.108s. It exercises real tokens/auth/roles/store/manager/shared runner, optional source method binding, no placeholder routes, constructor/marker refusal, standard Json/bodyless Stop and joined body cancellation. After Canvas Close, a real shared owned-turn call still reaches its persisted foreign-resume gate before any PTY, proving Canvas did not close/replace the shared service. These helper tests perform no provider/native execution and do not replace the root application mount gate.
+
+Actual leaf private PTY gate was executed by root after correcting the fixture's malformed JSON generation: all4 tests PASS8.952s in reports/local/canvas-assist-private-pty-corrected.log (scene/resume2.82s, preview1.74s, live/Stop/manual-format2.75s, foreign-resume0.20s). Earlier timed-out fixture REDs and actual diagnostic cause remain recorded in ASSIST_HANDOFF.md. Worker performed no PTY/native/provider execution. Root still owns application mounted assist tests, shared-runner integration gates and the wider browser/consumer/scale/independent assertion certification.

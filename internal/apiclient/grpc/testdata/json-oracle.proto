@@ -1,0 +1,17 @@
+syntax = "proto3";
+package oracle;
+import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/struct.proto";
+enum Choice { ZERO=0; FIRST=1; }
+message Message {
+ string text=1; int32 n=2; int64 wide=3; uint64 unsigned_wide=4;
+ double double_value=5; float float_value=6; bool flag=7; bytes data=8;
+ Choice choice=9; repeated int32 list=10; map<string,int64> values=11;
+ optional int32 present=12; oneof selected { string a=13; int32 b=14; }
+ Message child=15; google.protobuf.Any any=16;
+ google.protobuf.Timestamp at=17; google.protobuf.Duration duration=18;
+ google.protobuf.Struct object=19;
+}
+service Service { rpc Call(Message) returns(Message); }

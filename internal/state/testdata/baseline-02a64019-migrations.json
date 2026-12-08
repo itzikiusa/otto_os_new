@@ -1,0 +1,979 @@
+{
+  "source_commit": "02a64019b9f6fb9e12838be3dba61e40fdea87c5",
+  "migration_count": 194,
+  "missing_versions": [
+    57
+  ],
+  "migrations": [
+    {
+      "version": 1,
+      "file": "0001_init.sql",
+      "sha384": "1cccb949e9a33d5b1c280dc408f35d5a4135c0632217245082ee5fedce6235bf70793a5814f89be41af282474376ab05"
+    },
+    {
+      "version": 2,
+      "file": "0002_session_archived.sql",
+      "sha384": "6e67d8686490f7843b6efdcc31bff94a27a6aeccb63d260b0d403c510b10c7cc684c3fb25a14d203b84a93a5892a32f6"
+    },
+    {
+      "version": 3,
+      "file": "0003_issue_accounts.sql",
+      "sha384": "db7e65cdc3635ba70d33c68391f9f3bff1eb9bddde7cf987bb75236c4f63974653ce2cf600c2604af01bda6645c598f5"
+    },
+    {
+      "version": 4,
+      "file": "0004_git_account_namespace.sql",
+      "sha384": "832320b7f87240edfe1c8ba10cea17593d19d60c73c4382e2bb8454bafd44591ba353480ee95561aed351af5c2c568c4"
+    },
+    {
+      "version": 5,
+      "file": "0005_workspace_integrations.sql",
+      "sha384": "08d50a5a4048383fb09b5aa4230d6af785b21cac2183c9e10b63bc4d7d1a2c11c6904d6a986eec73fc291e7dfcd8d99e"
+    },
+    {
+      "version": 6,
+      "file": "0006_pr_reviews.sql",
+      "sha384": "329ea1e5b8165cba80cc0420feed289c7f6f18b59eb25d2a74a92428c8339e083633cface8cf5bd969c1060141371199"
+    },
+    {
+      "version": 7,
+      "file": "0007_review_agents.sql",
+      "sha384": "3b36933f124587d242daeb7fa90b5de1a734e75c61148e48ccc4645faf906274d0bc9a4a805fd1d9539efd26d650e9a6"
+    },
+    {
+      "version": 8,
+      "file": "0008_connection_sections.sql",
+      "sha384": "7c9a5122d481c6ceabf0c3345400dba7bae2c2099c25896fd2fc075de6ba2002ccfa968877b87d27f8d82a675f233211"
+    },
+    {
+      "version": 9,
+      "file": "0009_self_improvement.sql",
+      "sha384": "8a2e92d8fa91e302cfa69126c3f1be52fc6d62feb73dda9f30001acfb5e3dfe9d5c8d1213a81bbf7229a12099dbb8fb5"
+    },
+    {
+      "version": 10,
+      "file": "0010_integration_preferred_cli.sql",
+      "sha384": "1b608e5e1577b4a93ca6f2b53baf1b36d9740d96878e13d5d4eb7db86e0b197ab988d612b90fdaf2125e7858b2a1485e"
+    },
+    {
+      "version": 11,
+      "file": "0011_notifications.sql",
+      "sha384": "8bd152718adbf8671c1e4294ce2b47a30a14786b6074a339b8d5974c5b885b2e101c87de4fd6196d2e174f929f65fb10"
+    },
+    {
+      "version": 12,
+      "file": "0012_account_token_expiry.sql",
+      "sha384": "13c40142c9b033f73057b101eaa6328189cffbb8fbb63981da578ba47f1c3017f9d26540a7d9dd4fb3c40a9b197227fd"
+    },
+    {
+      "version": 13,
+      "file": "0013_improvement_trigger_live.sql",
+      "sha384": "c7cc6b5fa93d5586470228d880e0c96492eb17ec77ca7175137bc908f793960f70519c64c071be542d9f4b6d47996022"
+    },
+    {
+      "version": 14,
+      "file": "0014_api_client.sql",
+      "sha384": "1aaea41e50e470e11f887ed2bbfbd58613bc6e10dbf94f8cae0ea1f4d38736591624f9c81141a2a28ae7908806c6372f"
+    },
+    {
+      "version": 15,
+      "file": "0015_api_automations.sql",
+      "sha384": "81f2e9e756dfc563f46dded48bd5519b3d21e2f4604acdbd00249c2466d581e8ae6f16142b72b108e64ac8c8a7e04cc2"
+    },
+    {
+      "version": 16,
+      "file": "0016_agent_activity.sql",
+      "sha384": "91d60876f41fa56251062129c8f2e0c92f7e69de85ab2a165fcf30b3a1ee8731aef25108e8e464d87dab3a543f45a453"
+    },
+    {
+      "version": 17,
+      "file": "0017_skill_evals.sql",
+      "sha384": "841893ff3ea3ccb34bf26bd7edd0046f582d7e6033bb7057fef7665727d05b187ea155bf2ddf1c608156723a266856e0"
+    },
+    {
+      "version": 18,
+      "file": "0018_agent_trail_level.sql",
+      "sha384": "14539e156936ced53396dbe4178a945f81b8f4bc366bc770b86d7eab2b3b3f0626a7fa94e21a8bbb0ba7e29c94f8c480"
+    },
+    {
+      "version": 19,
+      "file": "0019_skill_eval_config.sql",
+      "sha384": "ed53f7414521b32b58121c4370c9b723917ef5a463dcad57494b33f3c0e7ff99a39628457ba8904e41a6582364b54303"
+    },
+    {
+      "version": 20,
+      "file": "0020_workflows.sql",
+      "sha384": "3e4574e30fe1a00e6a93cb903eb7294e9520671fe0f8ceb56b1ebe0693fb60423ff7fca8850f593fc4c2b8037800958c"
+    },
+    {
+      "version": 21,
+      "file": "0021_db_explorer.sql",
+      "sha384": "df715417e5193c0c9af2c0df9ef5be4f1f517c942c73989791d4d946bc6e8aa9c571cfd4c3e015ef1d92d4072b934f83"
+    },
+    {
+      "version": 22,
+      "file": "0022_connection_section_scope.sql",
+      "sha384": "d9cc4ab845540f5e04277093814c228df3dd6d2a9b75f78ae3bcd101a869b12aca1c7dd6a67f85c70c0e2bf1f1073087"
+    },
+    {
+      "version": 23,
+      "file": "0023_global_connections.sql",
+      "sha384": "3fdef72f57c77d78e05120bf00dabb1ff1ab95d65d195972399119bf73e265cc71f036ff097fe0d78464cebaa5ed199a"
+    },
+    {
+      "version": 24,
+      "file": "0024_product.sql",
+      "sha384": "a0cf3fe6d209ce702416d213921b1ce928dcf0eb8f47b28466edc370a32fb88c0305d4a4d407dabdd2bd9e0d603f2903"
+    },
+    {
+      "version": 25,
+      "file": "0025_product_agent_session.sql",
+      "sha384": "ed6e735e775ac3135583135169a420ee00ecb4b1864236590ca1caafd45c9adf4ab2fbef5a5623ebf15e28a22292f8b4"
+    },
+    {
+      "version": 26,
+      "file": "0026_product_transcripts.sql",
+      "sha384": "8d18bf3dab4d5e0c20180c48f8be917ca76762b40d24d1c09f02b048e29a590198df63960c7cae42964b84a351121ba4"
+    },
+    {
+      "version": 27,
+      "file": "0027_product_story_tags.sql",
+      "sha384": "5064bad338059287eb7e356eb2d6aed44be21ab5dd3833207ba37a205830157bf5b180c8c12ecd24f2fe88fa5cf014fc"
+    },
+    {
+      "version": 28,
+      "file": "0028_product_agent_resume.sql",
+      "sha384": "b45c5cf0c6d7a7dadd53bc91ed4c8dd554323af5d33c2e73c2c10d892e5245ee10b23697ccd6014e7b5fc95663b0e52e"
+    },
+    {
+      "version": 29,
+      "file": "0029_agent_swarm.sql",
+      "sha384": "76c972c64e06a2ba6b4ea8ce37357f4a72a985a254be090ae7dbc6b0fcc1e0bb021b97a97ca180e487a9cc935cd52049"
+    },
+    {
+      "version": 30,
+      "file": "0030_api_tokens.sql",
+      "sha384": "644204e82c17e18f38ea2d275e2dcfda8dba602652d1f506a5d74225c87d18c2c4c97921d210568cb5a7d13051f6a33f"
+    },
+    {
+      "version": 31,
+      "file": "0031_notifications_user.sql",
+      "sha384": "15e0bed14f12aa336446723cd62bd46451b6ce14ce258a3ee415cffc0e3a533f7bf8af54a3fa9f4fc79bd21dfd900925"
+    },
+    {
+      "version": 32,
+      "file": "0032_connection_environment.sql",
+      "sha384": "074c5559e8242ce62ef7e1ca47b256ee836bc958231f0ed8cadf156d49798a36496be77a980635a691eafecf1d1c0398"
+    },
+    {
+      "version": 33,
+      "file": "0033_audit_log.sql",
+      "sha384": "f79b56d7aa1d29f37c6803280f78558ca5f7ab7b1a91f74d1eaf63462390f17b51aeabf7b7ddbf59abc64eac850aecb7"
+    },
+    {
+      "version": 34,
+      "file": "0034_swarm_budgets.sql",
+      "sha384": "179ef31a74ada7b68f8b2afff5b0b2a95888c0603b933aee16a2579ba16c7f1dc6299eb0de1f3358b7d803471827d8a1"
+    },
+    {
+      "version": 35,
+      "file": "0035_swarm_project_story_link.sql",
+      "sha384": "7d4a01c30b346e724b3e725ef4a810d7accc122e395ee5cc19f9fb93ecbfc8367a8f5df9c0599b93a4f21cd46358b1ac"
+    },
+    {
+      "version": 36,
+      "file": "0036_mcp_servers.sql",
+      "sha384": "be14cc1271d34727766d9cca8167f89ef714972bbf49df08a31e5df4cbfa2e12168fded495d780896980d9fc5e4b2a60"
+    },
+    {
+      "version": 37,
+      "file": "0037_swarm_project_story_unique.sql",
+      "sha384": "7adecacfd07777e2a701ee312e4b7dd11c9b9de31c26c179df7d55a8b15dec86f4c2f1fef6f743e822b21d69602e13e8"
+    },
+    {
+      "version": 38,
+      "file": "0038_memory.sql",
+      "sha384": "3ba061678a31facf22f70670814caf7d61df424153756c15ea932657a207e21bd4bdbd96542a92cc4b97a63cccf1a9cc"
+    },
+    {
+      "version": 39,
+      "file": "0039_memory_sharing.sql",
+      "sha384": "51bb0ce49330bc1c3408f6364677885d4d5a5a4b5248e9d159ffeba2f924b64bf29bdf1b215d4e536157bbe7bc517b99"
+    },
+    {
+      "version": 40,
+      "file": "0040_brokers.sql",
+      "sha384": "f1897f64481951474e141fbbec3bd22296dd921d323f0ef5f33dfceab5374a13b12f78fbf8a556b7f54ccf0ebffe0751"
+    },
+    {
+      "version": 41,
+      "file": "0041_user_feature_grants.sql",
+      "sha384": "26a49929220b6761c7112b44b30669f12354a7b05d79787f0d4ca54fcd4480b57c0782b5fd8e727e10c772f0f31c57e4"
+    },
+    {
+      "version": 42,
+      "file": "0042_session_data_ownership.sql",
+      "sha384": "13aef9686d98dcd20a9edaf190d119d2064761f30750eeb46bb45cb8848b493a24d5137a833f3c9acdf2c0f547ed9252"
+    },
+    {
+      "version": 43,
+      "file": "0043_impersonation.sql",
+      "sha384": "75a51196c079a75cdffd70ab447c7c5d514d1eb9aea7a62e405b5d527c6273b6bebb26c8098406be4718a47d61525518"
+    },
+    {
+      "version": 44,
+      "file": "0044_share_tokens.sql",
+      "sha384": "a6bdba13c34ad5f9703070ee55932d5b47e25e95fbae5cc07e0ed8137f9656ab211d8781d138a478f5c8b60b7bf6d3d2"
+    },
+    {
+      "version": 45,
+      "file": "0045_email_senders.sql",
+      "sha384": "2df455eac385fda9446b9b292c7d385b9570e5a66fdefcfe7c050f9737f9ce39fedf6c5de14666adf9cee7df3f26bc84"
+    },
+    {
+      "version": 46,
+      "file": "0046_share_otp.sql",
+      "sha384": "cd2c58f30576358311e7b904a2f95937987561ea72b4fc7b5ace0ecde9fcf08285299b9febf595ab96ebfee223d21e0f"
+    },
+    {
+      "version": 47,
+      "file": "0047_broker_ssh.sql",
+      "sha384": "ef7944446a5ea10990511b2d3b248210f0837eaccd3b4d55729562ce6e0772a0fd68254e0b0691a746bd11042a83d23b"
+    },
+    {
+      "version": 48,
+      "file": "0048_broker_cluster_sections.sql",
+      "sha384": "c08c3656c625915dc80ac391bf93440e527e3307a015453164c067ba097fcdb4cb88de79b11efdd1bf82f116ab8e9a94"
+    },
+    {
+      "version": 49,
+      "file": "0049_review_findings.sql",
+      "sha384": "205b890d2b4e062d2a5dd20cd7b227de6ff3d95a68efa43b351b5c9bdf07ef12e907da0d3e435dc078322ba2d77ea9de"
+    },
+    {
+      "version": 50,
+      "file": "0050_connection_recency.sql",
+      "sha384": "e45335f6ba4a60f0d4acaaf030837cb132a5e1be31c365ff2d4b0a5f28e8bf116beed6bc424fe48c9c5a0d98bd65429e"
+    },
+    {
+      "version": 51,
+      "file": "0051_workflow_node_cache.sql",
+      "sha384": "0d924d694f7e76f0f7f60b9199db3b50b04f62575d093d8ec7f67874d5a538d431c56d40da0da85cf3618f4b0756ee97"
+    },
+    {
+      "version": 52,
+      "file": "0052_broker_audit.sql",
+      "sha384": "252e17761ae684d3c28f38629cb065b8fd746c0af78f8b641d01a30e6a2cf899d38a6f8ac017d763a18437c450051bce"
+    },
+    {
+      "version": 53,
+      "file": "0053_share_listing_index.sql",
+      "sha384": "ed78ff74380a5b9c80504ea2206a20909655543760ef6e43101255a668caaff7e4d2aa66efb92ce7440e935bcd50acd7"
+    },
+    {
+      "version": 54,
+      "file": "0054_review_finding_state.sql",
+      "sha384": "896668e75af4200643a017dfa9b4352bd52d65c78f1ba6c1bf6e3d6e57ffe83e422c4a3174c1aad6cd1ecdf181e0f54c"
+    },
+    {
+      "version": 55,
+      "file": "0055_broker_ops.sql",
+      "sha384": "37130edb5a87fb97807ba528699920ad79fcf3f2b402bfd217df612f074a7ecc7516475c8d0b8cabfeecbfd97452d45b"
+    },
+    {
+      "version": 56,
+      "file": "0056_memory_lifecycle.sql",
+      "sha384": "37bff9be38716cc695dbdd394623cfcc64a2a90b0c2759861404d74b5d98390641c0024c81f813d7b90d4a762f78ed5e"
+    },
+    {
+      "version": 58,
+      "file": "0058_workflow_triggers.sql",
+      "sha384": "8b51946379e67e525c622714b6f1adf2c9008c8117f879a9a9a75dfdc00010ab63bd4cb0acbfb0bd166bf1c135099648"
+    },
+    {
+      "version": 59,
+      "file": "0059_saved_views.sql",
+      "sha384": "d2360905683c73687aacfeb25d95ec2f514eecd8bb07f21a659ec63a39c253960bee9d5d36e9cc4df5a76c2e0f2f0b43"
+    },
+    {
+      "version": 60,
+      "file": "0060_mcp_tool_audit.sql",
+      "sha384": "5b29667f8333effdbdc57070a74e4b3dd296adb2f9dde127be5a6d3c890c2ec7a53ff5e6a15228cbe93011972b82b4e4"
+    },
+    {
+      "version": 61,
+      "file": "0061_plugin_runtime.sql",
+      "sha384": "9fe0f93d7febd23d22833586aabba156ed272c98f1f63658f10e13140e100bcad8b83c44f8d09ad5139bdc4f87eeed37"
+    },
+    {
+      "version": 62,
+      "file": "0062_runtime_plugins.sql",
+      "sha384": "8f59b4f61f3b0081cc83cf13f5c64ee217eb7e813754b5bb037d4e4085c99766d23b517aea7a58b5203e74916a3c535b"
+    },
+    {
+      "version": 63,
+      "file": "0063_api_request_ssh.sql",
+      "sha384": "aa76202935ef2edc3d0dd58040c357d5633b06d81df48a87cc716678d2e1d02965065acc4886bda76974cf2fb25e38a0"
+    },
+    {
+      "version": 64,
+      "file": "0064_webhook_channel.sql",
+      "sha384": "74919a01efc5925381578b09b27029a51f790e7e826808bada514321437857a50965cf30b398e0774d961839154f2365"
+    },
+    {
+      "version": 65,
+      "file": "0065_goal_loops.sql",
+      "sha384": "24d5805498972be44f0a89e6044055a1a60ccda5b503ecd4c7b802f857b76787431336017b57acc12dcda3fa74ba73f1"
+    },
+    {
+      "version": 66,
+      "file": "0066_bump_swarm_run_default.sql",
+      "sha384": "349301ce57bcd75599caf4f4905bc3cb5c3dd59284ca7cafcf79189c7cf87d276ab034f16091c97fc4a79077838a6c2f"
+    },
+    {
+      "version": 67,
+      "file": "0067_product_attachments.sql",
+      "sha384": "da44a64c305bec56b84ab950eabfa30fcc8dfd65e6098654c5d8387469d87141ef86d3b53f152e4767caf9e1553be6ee"
+    },
+    {
+      "version": 68,
+      "file": "0068_product_discovery_runs.sql",
+      "sha384": "f49da350e3255ec408d164876ad69aebb5a59e8884e4e11b29e46f5194a11b308b94ed0ea06ba13257661e3660b89bda"
+    },
+    {
+      "version": 69,
+      "file": "0069_product_mockup_annotations.sql",
+      "sha384": "5aab78a16af6f96f7ce1d49d85c6bbf5703c211666f40383020871cb828390635fe38ca2c3464fcf38a7ec9e6ae78ed0"
+    },
+    {
+      "version": 70,
+      "file": "0070_product_refinement_threads.sql",
+      "sha384": "c5cc0c53a52e64b39395056527c8b938f20c814028fdd6adedf1174e5ab39c1e9d3272fb80ecedd9a3aee4da1b74884e"
+    },
+    {
+      "version": 71,
+      "file": "0071_product_refinement_messages.sql",
+      "sha384": "60d8e68eb8b8a3b803171ae0208205486e03f6afc4ac669024d145983e2046bb499626b9da507e5da781a5fec3be77a3"
+    },
+    {
+      "version": 72,
+      "file": "0072_canvas_scenes.sql",
+      "sha384": "ce683b69685cd82325a9ad6df84023e4bc167ad51f192b95a4a6813d75de45aedaf65b9182f859ebdac215fb2040bcc6"
+    },
+    {
+      "version": 73,
+      "file": "0073_product_discovery_chats.sql",
+      "sha384": "54db99fe6d0f9f47603a149285fba0e3b9f96b856399886061ceda93e06dbdf3e32a8addcf6a6eb77a288ce0c439ab2d"
+    },
+    {
+      "version": 74,
+      "file": "0074_session_links.sql",
+      "sha384": "05db4a8f31c1e05b706529e41ffca0a8a19e28b53fa1cad11e1900c50e955f8e0dfae520ec30d7b785eeeb60cdeea140"
+    },
+    {
+      "version": 75,
+      "file": "0075_canvas_scene_meta.sql",
+      "sha384": "1b43f056ccf00c7bc6e564489368a9995f9e8cdd97cd9589b57825c99222f52f646cdb9ce8b69a294af70f127604bb7a"
+    },
+    {
+      "version": 76,
+      "file": "0076_name_themes.sql",
+      "sha384": "fcadb07d93ebe545cdba977d03ed5bc3873ff930480d5e55c2d491c33adb454bbe458e4d1a821d1852b069391d26d139"
+    },
+    {
+      "version": 77,
+      "file": "0077_mcp_control_plane.sql",
+      "sha384": "579a5b50158b7a9c2bd6ee729a51ad31923f65825618f98d8f52cec166f0062c9fb7f9a87db7174d5f14769147abf7d7"
+    },
+    {
+      "version": 78,
+      "file": "0078_proof_packs.sql",
+      "sha384": "a787b6991f4dcea405fe121af4924221146c81642a8138bd51d26626238ed82c4d4cad9cff437331df21fada8e26b345"
+    },
+    {
+      "version": 79,
+      "file": "0079_swarm_goals.sql",
+      "sha384": "3e8f7f848560b587ad2400fcd28758f37433a7fab021a63029729b9e34a0a47336e619258dc3afc96fcb89d3179f9d1f"
+    },
+    {
+      "version": 80,
+      "file": "0080_swarm_project_cols.sql",
+      "sha384": "842b1ea68dce1b7f67a56e7b8a354c73e10bf259ce6bedeb8871fc06eae1c24bc464bb600cde9e9d0f710ef010f88ddb"
+    },
+    {
+      "version": 81,
+      "file": "0081_swarm_channel_triggers.sql",
+      "sha384": "39a9a5a38dcd70824803fa952887b72e2c3f37aba266d2428e9d1f977326db3e10dd25d3424a4bc7dcbdab1e32add039"
+    },
+    {
+      "version": 82,
+      "file": "0082_review_findings_workflow.sql",
+      "sha384": "6ad9a02a06d2676ecfe20a2024b35b33d2b4357026e994baa3239e034eb6d8934c8248054d9f424ea3499f4524e75ec0"
+    },
+    {
+      "version": 83,
+      "file": "0083_workgraph.sql",
+      "sha384": "10aeec86a1cd0bb1f06d459c5089af37fb5d1824c697de08c210622838183f81f687df26f0c07d86a6f8fab4d77ac4c6"
+    },
+    {
+      "version": 84,
+      "file": "0084_scheduled_tasks.sql",
+      "sha384": "5820dec22a6897c92d36f135c886d2a7f2a91da0b761177b3b3fedea95cde9572bcb8f5d086a7c21454cd26f89bd672c"
+    },
+    {
+      "version": 85,
+      "file": "0085_proof_packs_v2.sql",
+      "sha384": "14b59f60d306308b1362f17dabb2f3881d35ade128d42e2d35d5d610e633a6d180f66992ecb65f22dc10b9b87cf1efb8"
+    },
+    {
+      "version": 86,
+      "file": "0086_scheduled_tasks_v2.sql",
+      "sha384": "365e7fe99b14fd801c02e467f2be3c7689442eed68ac099a43d45c9441455aeabe48460b74a26132fbfdbcec413f4020"
+    },
+    {
+      "version": 87,
+      "file": "0087_run_with_otto.sql",
+      "sha384": "f2a0b17ad1e71a109ca89f147e0cd31da6489fd0b204ee1022503cbea61b3bcdf9a6181a2ca3ecf2cd574a9fd6038309"
+    },
+    {
+      "version": 88,
+      "file": "0088_eval_lab.sql",
+      "sha384": "0e2654580ca31d5fc596dd9245a00b67d316ac9671d25bfcdb87ef5910f3179ff44cae4dfcfa7c96d92935e6b0734264"
+    },
+    {
+      "version": 89,
+      "file": "0089_workflow_orchestrator.sql",
+      "sha384": "388440995fff170993f436b18e3b375c6fb1b6f193a34b3dbd9e1c308b9fe5fc33af77a18df2ec9d899559b15a2d5df1"
+    },
+    {
+      "version": 90,
+      "file": "0090_mcp_token_scope.sql",
+      "sha384": "72c77c8e03bd7ef36b759b7ac5fbbd3fc8e9eb34b058e042f7f4cd3913c2580e6ee65d699bcac4e7850e658b1d4501da"
+    },
+    {
+      "version": 91,
+      "file": "0091_vault_v2.sql",
+      "sha384": "00601dd14f823009e314fc8337fb1f947ac4e54a74ca9ee49a14e99b87dc7ffba801e87e370a71e9a3b256861b3f6cb0"
+    },
+    {
+      "version": 92,
+      "file": "0092_workflow_run_rev.sql",
+      "sha384": "e3c0498242db36bc07ae10e3a312d59666a733df981409f71747e745f5f25500b3fbb3e8d3f9006f401ccf0f27f192a5"
+    },
+    {
+      "version": 93,
+      "file": "0093_canvas_scene_refs.sql",
+      "sha384": "b71c93683d6ce666e6a5ecca5ec54f40e7562f731a9ab6edf97fb5c3bdf77dd552b91af7977fb14910925cb2334f5453"
+    },
+    {
+      "version": 94,
+      "file": "0094_postgres_kind.sql",
+      "sha384": "bf6518adf4d23b880c6becb6f6b7c06ac5ae2dde310156df54221861e21c71d9690aba709744716e9adf2c783ef2e358"
+    },
+    {
+      "version": 95,
+      "file": "0095_unified_connection_sections.sql",
+      "sha384": "a4905ba87a2ef749f867c42dd24e9082a337ac3abed7773f300e74e4918fc6e9e45f991d7ea7cde1ce7f3d1f7fe0c90b"
+    },
+    {
+      "version": 96,
+      "file": "0096_workflow_instructions.sql",
+      "sha384": "b875347ec388ff56a42f26f8d130abf5250c273b25917f1e7ceeae7b6944f26c5373f1b53ad540f3593bcb515cbc8a92"
+    },
+    {
+      "version": 97,
+      "file": "0097_workflow_trigger_chat_kind.sql",
+      "sha384": "c5e2973aea6b50b9d36cab819474e73b66efd030c3348a0bcfec41363da40b33241e82da12ad9002ea868fde461a6e9b"
+    },
+    {
+      "version": 98,
+      "file": "0098_run_model.sql",
+      "sha384": "9477f2198552b56b6b52f6bc6f4e81d12449a3bc18221db6829cfa3517124e428df343fdd243156ce14819010d0dd1be"
+    },
+    {
+      "version": 99,
+      "file": "0099_skill_reviews.sql",
+      "sha384": "78cbfb7dc812bd23aa42693f10c4a51a1fa9e236d10fc68280a2f335443fdcc76b5146a98660a105d1ad9785333d94f0"
+    },
+    {
+      "version": 100,
+      "file": "0100_review_agent_prompts.sql",
+      "sha384": "5be5d62b7a4a6f706ef21e4231806a80502fa2794a200d90318782d0ba17915f8f851b3d2436e0b4dfdebf1df4fbf149"
+    },
+    {
+      "version": 101,
+      "file": "0101_api_client_durability_secrets.sql",
+      "sha384": "8adfc6eae3f717cac9a21129941f668325b340f3a297202e13575f9083ca81526ecb4b8c99256ea6c30bfbcc7c667cfa"
+    },
+    {
+      "version": 102,
+      "file": "0102_skill_review_instructions_fix.sql",
+      "sha384": "a012280023cfd596b87486cd7015f5cde899e0339ed8f0898eba83317142c1da1bfa01ce74e601e50c82cde8b9910d5b"
+    },
+    {
+      "version": 103,
+      "file": "0103_external_app_kind.sql",
+      "sha384": "80ec8e8a5d7a16bfbe6053d82fc73d506e8d8eaa16b4d521008bafe2615d1118b73802f74a7212dec0c62be0481ef395"
+    },
+    {
+      "version": 104,
+      "file": "0104_web_logins.sql",
+      "sha384": "80431462f530c6341bd979664b05f9fcbc8ae48cab1fd0b4414c2786b55e61789fe63024d4e7b9786b485b89e3818a22"
+    },
+    {
+      "version": 105,
+      "file": "0105_vault_docs.sql",
+      "sha384": "621f89d3fcdc91c0958a267f30c1fcb6266e8d29a41bf67c1726a048247db1cc1cdec4d1d03d7c43ccff0a92aa2e7516"
+    },
+    {
+      "version": 106,
+      "file": "0106_vault_docs_runs.sql",
+      "sha384": "21b6eea6300b2ea141613cc465e8aaa3ac46ad940d7fa455af3f193972382f1bc572d2c7baa61bf39ba40b56c8911747"
+    },
+    {
+      "version": 107,
+      "file": "0107_repos_dedupe_unique_path.sql",
+      "sha384": "6d9bbbf07ecd8b4b450c8c9eee4c834dac74abe1a626751619a40be8595590b1e327460d467498ca630d49ee15c84da4"
+    },
+    {
+      "version": 108,
+      "file": "0108_workflow_resume.sql",
+      "sha384": "e8eddc167a3488b21616bd9412839c89aa31553adcab8094acd2cbde1642d609bd74658582fc28681ef5e8f256fbae15"
+    },
+    {
+      "version": 109,
+      "file": "0109_browser.sql",
+      "sha384": "bc0a45e6d78075ccf12060af3ca22b2d4ad3a808f0840afa6ad9150929e4396d4521c87e0c37d93fe688efc78431f1fd"
+    },
+    {
+      "version": 110,
+      "file": "0110_browser_credentials.sql",
+      "sha384": "06c71721b17d7a7b6240e1baf71c7762052aa4d220b28ddac8162444e36e413605cf2e21cb19b8d5e13f68ee55d8a4d5"
+    },
+    {
+      "version": 111,
+      "file": "0111_provider_models.sql",
+      "sha384": "cb132fbf674a9d5233eb9d4dc16f9f58ca24a8426d3da5849e4f305a945465d14deaf47806d8b40910deefa6e70f2120"
+    },
+    {
+      "version": 112,
+      "file": "0112_personal_agents.sql",
+      "sha384": "b533166f5fcf9246bd6404162a8580c3955839c7ac84f6b1a17aebbecc2593fc52e907c0eca3e43d6cc3ebdc8690cd6b"
+    },
+    {
+      "version": 113,
+      "file": "0113_aws_accounts.sql",
+      "sha384": "4e4901f602776a31c51760801505761c9919c1a52c3aae7e23b0e6908abea55576252c52d227b2cd1c394423c022c897"
+    },
+    {
+      "version": 114,
+      "file": "0114_k8s_clusters.sql",
+      "sha384": "2704f007c9baeada1c5a1da63a3d2c3e41a292c0edad43c4c1311287f86d2aa61bd63b550d3802bf9eb148499ae9fca2"
+    },
+    {
+      "version": 115,
+      "file": "0115_workflow_runs_created_by.sql",
+      "sha384": "105f0aec8ec89fc1a76b215e9f578d018ed504f25b03bbe05ee6862a6e32b2b00f2b7cef8c4c9684927f94019ac1e2f5"
+    },
+    {
+      "version": 116,
+      "file": "0116_k8s_monitor.sql",
+      "sha384": "0db30430d0d373a3f250c685b8beb6210114fdcadb3bb3ea85c27a671ca8d95266a5eef36a84cdb051f98fdfd9f52fbc"
+    },
+    {
+      "version": 117,
+      "file": "0117_k8s_monitor_series_cap.sql",
+      "sha384": "96cbfe81c8bc9964c089b6c2e39738202b60871af78daca8377afef3879ea745275c3115b56b5507b635d5958a1d94dc"
+    },
+    {
+      "version": 118,
+      "file": "0118_k8s_monitor_metrics_server.sql",
+      "sha384": "27107cdd8c40abe62752286970f38fe2056effa9181792fc292e96e8194e74a7e8c8bea8861d8a3738594242957b1ee7"
+    },
+    {
+      "version": 119,
+      "file": "0119_resource_access.sql",
+      "sha384": "2bb4ee6d5cde03bf7ef653d9cfab5e9e50bfd63942c70773a1698019e9b4cde84eaf72f2a17d770c0ee438af95c14460"
+    },
+    {
+      "version": 120,
+      "file": "0120_database_changes.sql",
+      "sha384": "233e2f54aa328aaddbb70963d94a3b80a0eee8554b709679dfc2021f8d190d819b42f39066bf92b2214b1a389270ddb8"
+    },
+    {
+      "version": 121,
+      "file": "0121_sessions_transcript_path.sql",
+      "sha384": "9c0fc372be3d35e41b739816c5f2754396e75bf872068b206335e0f60ec13b834dca22545ab054192eb204533d4d5b36"
+    },
+    {
+      "version": 122,
+      "file": "0122_agent_tasks_source.sql",
+      "sha384": "ab1a82820a8f4680660246f989cc58157e9a762bc577fe192da499667bb1b1ed3799ec4b1a5d6c7cfee6708f54739dd3"
+    },
+    {
+      "version": 123,
+      "file": "0123_transcript_index.sql",
+      "sha384": "e4291aa81b53cd7276f5cd56cd06a7aa742ce2bbce6215bf2450b40af761cdb0c2da30ea8b936513f93162d94154edee"
+    },
+    {
+      "version": 124,
+      "file": "0124_product_epic_tree.sql",
+      "sha384": "8c2856f2013b7ebe5d3b9fdeb53a02340f7874fa12340155ffc8764e26b931ca0e73b1b8195131e2a0782beb5958117d"
+    },
+    {
+      "version": 125,
+      "file": "0125_k8s_monitor_request_labels.sql",
+      "sha384": "3213e6b2347fdffac63628914611815420ccde3062aa48303d639a3e5237f81eac2d5fd5af985b7da0ed1f411e9454cf"
+    },
+    {
+      "version": 126,
+      "file": "0126_work_artifacts_nullref.sql",
+      "sha384": "db92b4461c0f4e870e2ec10a5bb10aa27a15d4083273ff4689a840e71ce2ebad94acecccf34b8c5c3aab92edf7ae340f"
+    },
+    {
+      "version": 127,
+      "file": "0127_workflow_checkpoints.sql",
+      "sha384": "2cdd337ec285614f2bb8a2a86f28e64778aadf41e58c1abb3dd59229cd397291eade5d1e7aebfe147a500f4352f405ff"
+    },
+    {
+      "version": 128,
+      "file": "0128_api_automation_runs.sql",
+      "sha384": "6a1f1c4f6418b94629a16d079b5fa8118d6bbcbba93d7e9718c203de56217155467cb1cf7fd7d7e132003a4f68ebd798"
+    },
+    {
+      "version": 129,
+      "file": "0129_history_page.sql",
+      "sha384": "392a62a48a877710dd9a87926de8975bbdf5f5ab7d788480308dc254dfba54d1709f817b6f256d3385a6cc5f92ed6194"
+    },
+    {
+      "version": 130,
+      "file": "0130_workflow_progress.sql",
+      "sha384": "e833441737fa8987aba40e8aef0503deb6a87306288437dca62f13d04bd87dfc7f5642f5ef4e79ab9eb8856d1c18bc88"
+    },
+    {
+      "version": 131,
+      "file": "0131_vault_content_indexing.sql",
+      "sha384": "2c152b2e060f017b0f1e42cbf038614aa05f826951cd511927b180cbc560c909cc21f3e098288e05bdae0953b3a8709a"
+    },
+    {
+      "version": 132,
+      "file": "0132_api_history_summaries.sql",
+      "sha384": "3b8dd94f3569f18ded5e150c415cd772dbce41e871c7619aab265fccc42632d27d829a74678f19873e61a88d38b93ffb"
+    },
+    {
+      "version": 133,
+      "file": "0133_goal_loop_ledger.sql",
+      "sha384": "b54ae6761d7291397775e4b4c12d8b9d0b5557a4d8168f51f3f61b2d5343c623c37f8d1d6222e5d8943f7430258624a1"
+    },
+    {
+      "version": 134,
+      "file": "0134_common_projects.sql",
+      "sha384": "8cfecf6307d1c9929dfb28a47a7ad82380e6767109110cb6a5355508c630757ee6acb880a28b6d549d28d30a01868029"
+    },
+    {
+      "version": 135,
+      "file": "0135_provider_accounts.sql",
+      "sha384": "a1b14533cbfe965cca0c7969c32a3a6da152c45908e5ea66c24aca7e79c72e6493f227865ff5460b54a00da5395e267b"
+    },
+    {
+      "version": 136,
+      "file": "0136_personal_agent_context.sql",
+      "sha384": "7e5389980ea01351607d06539ab6b84cd760ce030b2e8aad3487bf30b0b001cf586ca6d3e323e21b3c1be370689a0002"
+    },
+    {
+      "version": 137,
+      "file": "0137_session_network_profiles.sql",
+      "sha384": "90648b2234fd2d3529cccbd4a03fe02ed288634f77b576ac558943e78385899358b156a88fdd99ee0f8ba251b8ad5363"
+    },
+    {
+      "version": 138,
+      "file": "0138_learning_checkpoints.sql",
+      "sha384": "a2d0411e19c998fe410ec459b5fd670bc456131030c7decc2e95c065b10d6654e0fef98227805e2a51e0f96fd6091af9"
+    },
+    {
+      "version": 139,
+      "file": "0139_design_graph.sql",
+      "sha384": "2293d7207947f7e2388ac6b3e324620df1c289bf12ae678f7813388b3c67716e1f981622d89087a823c48cec5c29e977"
+    },
+    {
+      "version": 140,
+      "file": "0140_assistant.sql",
+      "sha384": "ac62e9cfc1619dd1072f8512f9ce82252d6b3fb8f53643566bef959c50a2e7f1436f3313508049c8f5482c7bd8c06fdb"
+    },
+    {
+      "version": 141,
+      "file": "0141_swarm_runs_swarm_enqueued_idx.sql",
+      "sha384": "9a62fd731868c7a54b1b9913facaee9550e116cef88e2b4cb54150c2feb1fe95f1240055ecc6405fba87567ad01d8975"
+    },
+    {
+      "version": 142,
+      "file": "0142_work_events_dedupe_retention.sql",
+      "sha384": "eda9a63400c0372aec9dee0a156481fc7df3fe777eb1bd577e5342fb27425dafbf50735374e52f201771ffa1e539d489"
+    },
+    {
+      "version": 143,
+      "file": "0143_canvas_scene_format.sql",
+      "sha384": "d58802b3c9d1415ea7530aec495078bbd717436b280234cb5fe3ba8de0f7a238f043848fa55d18b121a8ed573c892a04"
+    },
+    {
+      "version": 144,
+      "file": "0144_retention_ts_indexes.sql",
+      "sha384": "0b464e2d284f5edb2071733862021f054793226ad1026029d7684338c36abeeb2138797574fb8f088b57066eff4bbf47"
+    },
+    {
+      "version": 145,
+      "file": "0145_workspace_indexes_progress_trigger.sql",
+      "sha384": "ed88982bb725178a3f1f3ed4b7d21169b07007fd34d09a113bf1c339ce2efbcb581e7f4f22fa5c7ee9263191db3c9e44"
+    },
+    {
+      "version": 146,
+      "file": "0146_mcp_auto_approve_rules.sql",
+      "sha384": "5e9fcf5def7c4c5503e7cefd1281635609142e31dc927aeb381585bf585d0fa21b48f51e1640f7f39b6c00dbc8fa853c"
+    },
+    {
+      "version": 147,
+      "file": "0147_schedule_armed_at.sql",
+      "sha384": "5d38c2ccf182a322d309b7de7b8531d50b1e4345c9e3bf3e49097ffa87676ca4032a084720890b9e7bdef4199b1892de"
+    },
+    {
+      "version": 148,
+      "file": "0148_repair_session_last_active.sql",
+      "sha384": "6e182a206f5b0c1329b9a49cbd161236dc87765b42f9dc84fcef2182ee23c7b341ee869a922d1b7f1c79c71f38b414ad"
+    },
+    {
+      "version": 149,
+      "file": "0149_k8s_pod_actions.sql",
+      "sha384": "de429738a0e7f3f451c21cdb15bc497885ebc7b5123ed2038efb1ab323154caa3f3a913bc16aebe0d2c6364ad46cc416"
+    },
+    {
+      "version": 150,
+      "file": "0150_mcp_caller_session.sql",
+      "sha384": "5f92bb3840e0e252d41f0c3d1cc692d165650cbe0de408fb73ff3241f967f6d5345b456e598fa30a79914d709f336682"
+    },
+    {
+      "version": 151,
+      "file": "0151_workflow_trigger_armed_at.sql",
+      "sha384": "48f88aaa568040bdd22f4a484861f6090a750a0087aedba2119360c79cd54c6d483f2e6c13377b210dae488633d631b5"
+    },
+    {
+      "version": 152,
+      "file": "0152_canvas_scene_versions.sql",
+      "sha384": "11686465d9f11db778cee2261f75cd47159762fec3b20f5d244bdafc822b6c22124836b948959957782fcf07f125613d"
+    },
+    {
+      "version": 153,
+      "file": "0153_personal_agent_autonomy.sql",
+      "sha384": "99dafcb5d49f0233e4185637795750dac45936f0388eaacf56b6f609985ea9fc66d551393fa594ffaae6a343aef0c478"
+    },
+    {
+      "version": 154,
+      "file": "0154_db_history_conn_user_index.sql",
+      "sha384": "0d37312830cc03852dd9878cd9b7db5590b575498cffbe9b8f760a8496398255a6c61b940784e0e7e0f0b4e58eb26533"
+    },
+    {
+      "version": 155,
+      "file": "0155_swarm_workgraph_notification_indexes.sql",
+      "sha384": "218d8eb4f3a01015c2a9f8a05449b558ed83e9b85fd77aa2e9ff267364a5e8014c3fad6d013634270105d6e5c119be61"
+    },
+    {
+      "version": 156,
+      "file": "0156_agent_room_activity.sql",
+      "sha384": "9e88c98f183aae230ab3df5c4495ae352cb61dd8c209e48a52ef2278de10dfff6b902d24ef60919e84fdd0497605be43"
+    },
+    {
+      "version": 157,
+      "file": "0157_api_automation_run_steps.sql",
+      "sha384": "8518809c7e9b6d11ffad7845ba7825cb28e23685fea3c2c6eaf3fc8624f14f8c12c75035d54c04806cffb94cb5f4df05"
+    },
+    {
+      "version": 158,
+      "file": "0158_sessions_list_order_index.sql",
+      "sha384": "746bc985405056e00c81ac8551f6d9daf7eac62164b8c4ebc0223c5dff492ef0790515318d511e2b5f32d2c4ba6006ec"
+    },
+    {
+      "version": 159,
+      "file": "0159_canvas_perf.sql",
+      "sha384": "2d83005494de6e88437d7831fd36ce3c93751eeab8da856ddcbb0a84e8b2ff76effaa4adfb5fcdfc78340c0f1ca3ee76"
+    },
+    {
+      "version": 160,
+      "file": "0160_design_proof_perf.sql",
+      "sha384": "f3837998da0827d86bbfa4d05f44e62c057ba657d5746a227accdd7544a8f633794bd331d6acc947e14ba38c5b282c67"
+    },
+    {
+      "version": 161,
+      "file": "0161_run_history_retention.sql",
+      "sha384": "eab867087673538d65df327039e7685443351e168999c2ec972e9e1e2e2685b015f12e2e8362fcb03485496d66e05a05"
+    },
+    {
+      "version": 162,
+      "file": "0162_sessions_source_column.sql",
+      "sha384": "8ca9fc08ac12d03558d09b42eb7f33df4ed329c950fa7447b814c2406159e9e49b2ca051b2c5dff551e4d77c83b0978c"
+    },
+    {
+      "version": 163,
+      "file": "0163_canvas_live_files.sql",
+      "sha384": "2f3e92b253d79260c0b3f436ed66826d108f3d29997efc43df79de2e06315c876243c58cde636b728e043626dcdada29"
+    },
+    {
+      "version": 164,
+      "file": "0164_proof_pack_archive.sql",
+      "sha384": "d28599facb59762641fa461cb61e46edaf5a272fd787075e6e1da75a09b970d206ad9f227f9cbdb5bed646e072050659"
+    },
+    {
+      "version": 165,
+      "file": "0165_workbench.sql",
+      "sha384": "86ccad162ea20dcf2ef7ec289d6af00a4c170c48207ab66f3021b011f152c9f11053482f4ab44b42a256fce76a16e276"
+    },
+    {
+      "version": 166,
+      "file": "0166_drop_sessions_ws_archived.sql",
+      "sha384": "d01210544e443ff592e5e3e9b2cf9d008567bdc31c439c3743e4b80d7666588e7b8334236c344f47e89ca28df6874fac"
+    },
+    {
+      "version": 167,
+      "file": "0167_product_revision_summaries.sql",
+      "sha384": "8f5691c8ba0ba30ac102864b1344f07dba4ee11e5e44ff81a6daa1e8ee2c2792a864f20b749ebde675f61ff56a83c5c3"
+    },
+    {
+      "version": 168,
+      "file": "0168_assistant_task_execution.sql",
+      "sha384": "4d0d28fa1d556ffc5bbf459beaccbf416c6df8ca6c83d7c9cd05a7e6ea6dbfd6b8352cb8cd7c0423272612b1d884af31"
+    },
+    {
+      "version": 169,
+      "file": "0169_personal_agent_schedule_request.sql",
+      "sha384": "0405029906dd33c9647db5d906618995295c742012d882f90b79ca8550aa7e67183a25c5cb0a0874024c6965429bf1ed"
+    },
+    {
+      "version": 170,
+      "file": "0170_scheduled_task_generation.sql",
+      "sha384": "496af2b3ec52c156df2d6e86ef6324055794e463307251b8770198faccb9502137e7308c40be6469d67fe73bc570b9d7"
+    },
+    {
+      "version": 171,
+      "file": "0171_product_transcript_pages.sql",
+      "sha384": "0b4fa397998e81a73435b7c4594ac0b3f4a77bcd7096b99e8211dcd2d877cdc3c03f04a9a5797096d34bd596acb88353"
+    },
+    {
+      "version": 172,
+      "file": "0172_workflow_trigger_admission.sql",
+      "sha384": "12154dabc6bd18e1dc156e71965c38cd0d92f80da0e2f1ed8c64ee3c37a90bb640fce4100c8da3464c8adb052e38a8f4"
+    },
+    {
+      "version": 173,
+      "file": "0173_scheduled_task_admission.sql",
+      "sha384": "3ddfb692171e023db8dad6dbadeb400a794a7f7ed2e9b57256f2a688f0537a3b1334596fe575dd96fccd758f6cf15f9e"
+    },
+    {
+      "version": 174,
+      "file": "0174_scheduled_task_running_index.sql",
+      "sha384": "9f30ae03af4eed9855eadcce35c7cca0979181688446dda186562deaf5b1b583aee6474b2add48da3693048bf8d42451"
+    },
+    {
+      "version": 175,
+      "file": "0175_mcp2_channel_open_to_all.sql",
+      "sha384": "19d82432cc605c5216aae77ee42b3ee314de1226a4a8ee98cc69c702373a5c1c0b4506166c94234a128717b762fe453a"
+    },
+    {
+      "version": 176,
+      "file": "0176_git2_review_run_context.sql",
+      "sha384": "ee2cf12910024c6f241c82161239cebe5e3b15491254b79dc7f6144daa46a958b3799fac3dd469c8831e18ab9c9c09c4"
+    },
+    {
+      "version": 177,
+      "file": "0177_auth3_share_otp_failures.sql",
+      "sha384": "4b3b53585f0e3c52822171fcc26d40371852ab522f3da26c60fc43c57d39f0f53f2acdf3602bad2f26b3c44f322f4c6a"
+    },
+    {
+      "version": 178,
+      "file": "0178_scheduled_task_snapshot.sql",
+      "sha384": "289f75e6549eec7edf2361a61c11a0899831fc52f1774c31eb0df86b24f8d345d99fc92c9ccc32661b3fee17db817c33"
+    },
+    {
+      "version": 179,
+      "file": "0179_scheduled_report_ownership_index.sql",
+      "sha384": "4db84fb8f47ca9a4118065bc10c6efc8561611959137b41cfb51e7688759cb0fcfe1965726ecd7b6b9883473fc7550f2"
+    },
+    {
+      "version": 180,
+      "file": "0180_session_auto_archive_index.sql",
+      "sha384": "6b121c6044ca289a8abac0fbf66eba3ffc340c265004d165f7b636faea2b67d0359f626149fac0e626319021f646d9a1"
+    },
+    {
+      "version": 181,
+      "file": "0181_assistant_thread_paging_index.sql",
+      "sha384": "74e79ee5c66239bcf3236f53c1bd1bc4c94e29a4a51f159d4999c1ae32aa808c7ce3f0e49de4e27c6ea753fe1bf0825b"
+    },
+    {
+      "version": 182,
+      "file": "0182_personal_agent_dispatch_generations.sql",
+      "sha384": "0f16607c6af55b72652925389c60abe5aef59501801a12c8445ac09e3f226d1071fa81b3f606608bebd3052ac24b488e"
+    },
+    {
+      "version": 183,
+      "file": "0183_sandbox_exempt_existing_custom_providers.sql",
+      "sha384": "3c493dd1bcfeaf93910ee6d346192b7ade5e0e66adb2028645476fd8f032654deceb4be44b8eeac8f59ff9c4388bb0ee"
+    },
+    {
+      "version": 184,
+      "file": "0184_workbench_doc_scope.sql",
+      "sha384": "01429872a728fc3a76b724ad70e9737b01c7040e9270134f10aec4699adf10aa4c3499b0fdaf9190739f3cf8960fd80b"
+    },
+    {
+      "version": 185,
+      "file": "0185_issue_accounts_linear.sql",
+      "sha384": "9194861ad7990fdbd36dd83802bd19ef2a1ea9038024e90c5e6c9da20a07af77cd8d279388d14194be0e3798e5124088"
+    },
+    {
+      "version": 186,
+      "file": "0186_background_scan_indexes.sql",
+      "sha384": "ba0d5290f48b2a41598bc1803a79673c8e132023bec1d7393dfd76fffbd636b2a0380d6785086a39b0495ec220c2552b"
+    },
+    {
+      "version": 187,
+      "file": "0187_personal_agent_schedule_generation_on_change.sql",
+      "sha384": "eda27a2f253cd622846578f65ccc3d8622f8b05d5dd633cde067825bf961d1b4da75ca2f34bbdeba7da6e137013eee37"
+    },
+    {
+      "version": 188,
+      "file": "0188_palette_search_covering_indexes.sql",
+      "sha384": "9f6e11b2e8cf0cf48130ffb92d91769bc8431e74b380a70f219a7e2fea77d465bc8ac5a11fd35191c00e6a1992970de7"
+    },
+    {
+      "version": 189,
+      "file": "0189_workflow_trigger_updated_by.sql",
+      "sha384": "ee347d62688d204eb8f6e8ca04bb8770623a74a6ebfaaa1fc942dbf8f6f9110d98be3efffe2aac9520de74777e0ff2ab"
+    },
+    {
+      "version": 190,
+      "file": "0190_memory_prev_state.sql",
+      "sha384": "ecbd3f8ad464d1eab5df3c7e29bdb3a2e302f07c0c1d1c1d44ee79e95ab67922a345ff369f019d2effa582ba0397d2bb"
+    },
+    {
+      "version": 191,
+      "file": "0191_session_transcript_missing.sql",
+      "sha384": "fa872dd803585f9034baf0d72d0afcd66ba0226982e72cc1e506f78b4352a98ce3e5b382d7dcb4f0845d46919ad54a83"
+    },
+    {
+      "version": 192,
+      "file": "0192_memory_prev_active.sql",
+      "sha384": "c0ba6f489445bdd61ca2926d81ab5a64f2bdf2bbc9dc42aebbb7f39da26f94f33c91085eb1846dc9777a2ebeac703818"
+    },
+    {
+      "version": 193,
+      "file": "0193_broker_replay_status.sql",
+      "sha384": "d49ecdeaff59d5587e50a11d70ff0b58e5d4dd1ce561bdcc73a01335e282893b125ea3848a62349c6d6735cf1b9971ec"
+    },
+    {
+      "version": 194,
+      "file": "0194_mcp_profiles.sql",
+      "sha384": "6f5081f7a5efd1f534449b91bdc48cdb37ac44c85f3278a10848fc66afa3dd8f6bc5220dc2390c6d524b55090c01e80f"
+    },
+    {
+      "version": 195,
+      "file": "0195_swarm_prompt_editor.sql",
+      "sha384": "4b96f39eadddc8ca514f24f704b9773b08dec5d38dcf636461420b3aa5e636ac71e99dc017c00a66cc81d47010346b7e"
+    }
+  ]
+}

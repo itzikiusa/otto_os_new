@@ -1,0 +1,32 @@
+# Canvas actual HTTP handoff
+
+`NewHTTP(HTTPOptions) (http.Handler,error)` requires the real `Repo *Repo`, `Manager *sessionmanager.Manager`, `Events *events.Bus`, `Resolve func(*http.Request)(auth.Context,error)` and `Policy HTTPPolicy`. Any missing dependency, including a typed-nil policy interface, rejects construction. No fallback refs, empty success, agent launch or new database exists in this adapter. Authentication may use the root's existing real cached resolver. `NewHTTPPolicy(store, required HTTPRequestGuard)` supplies actual Canvas View/Edit feature grants and workspace roles. The guard must be the root's actual credential/read-only policy, not a production no-op. Credential Agent/RootWithheld flags are established before that guard; managed read-only sessions and root authority remain governed by it. MCP-only credentials are rejected first; the host credential/read-only guard runs next, followed by scoped-share denial, then Canvas grants, matching source feature_guard ordering.
+
+All paths below include `/api/v1`. Register each concrete source template, preserving the `{ws}` policy name. Source `Id` is a string; no ULID validation is added. This handler enforces exact paths/methods, including no trailing slash redirects. There are8 templates,12 explicit bindings and6 HEAD bindings (five CRUD/file/version reads plus refs list). Allowed method headers have the shown source order, without spaces.
+
+| Template | Methods / Allow |
+|---|---|
+| `/canvas/scenes` | GET,HEAD |
+| `/workspaces/{ws}/canvas/scenes` | GET,HEAD,POST |
+| `/canvas/scenes/{id}` | GET,HEAD,PUT,DELETE |
+| `/canvas/scenes/{id}/versions` | GET,HEAD |
+| `/canvas/scenes/{id}/versions/{vid}/restore` | POST |
+| `/canvas/files/{sha}` | GET,HEAD |
+| `/sessions/{sid}/canvas-refs` | GET,HEAD,POST |
+| `/sessions/{sid}/canvas-refs/{scene_id}` | DELETE |
+
+The3 source assist POST routes remain absent/404 until the actual assist service is implemented. Do not install broad successful placeholders. No lifecycle cleanup is necessary inside this synchronous borrowed handler, but root must wrap **admission before authentication/body extraction**, cancel accepted requests and join them before closing the manager, event bus or state. A request blocked in the resolver/guard/body is not yet protected by any repository admission; closing sockets alone is not proof of handler completion. Root owns body-close/deadline/cancellation and app mounting, just as the existing Issues/Vault wrappers do.
+
+Source behavior retained: create201, delete/ref mutations204, global summaries scoped only to creator, workspace-role gates, raw doc preservation and default/null/blank distinctions; query extraction before buffered body,25MiB Bytes limit before the scene handler's role gate, then custom media/Serde400 decoding after that gate. Ref POST uses existing standard2MiB Json extraction before its role gate, with typed422. Restore consumes no body and ignores Content-Type. Supplied doc triggers a best-effort throttled user snapshot; restore's snapshot is mandatory. Metadata PUT summary and WorkspaceOf checks avoid opaque doc reads. Default scene output rehydrates actual images; exact `files=ref` keeps stored refs. The source file hash is64 ASCII hex with original case retained, access is checked through live/history workspace references before ETag comparison, and invisible files return the same404 as missing. Ref add/remove emits actual CanvasRefsChanged after successful persistence even on idempotent noops. CRUD does not invent CanvasUpdated events.
+
+Error responses use `core.AsProblem`; extractor rejections preserve source plain-text status/body. HeaderValue::to_str validation is applied before media/ETag interpretation, preventing Go Unicode EqualFold from widening ASCII source matching. Invalid UTF8 paths name the actual source path parameter. Header-invalid fixtures call the handler directly; they do not assert that every malformed control byte can traverse Go's HTTP transport.
+
+Observed initial missing-API RED preceded production. Actual token/auth/role/manager/event/private migrated SQLite tests passed focused3.154s, then ten explicit source boundary REDs were repaired (header/ETag visibility and named path diagnostics). Final command `GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/canvas` PASS11.231s. It retains61 actual pure source golden comparisons and all DAO tests. Seventeen new HTTP/source/review cases cover the original3 crate decoder cases and4 server CRUD/ref/file cases, plus distinct extraction/transport/order/header/access/noop/version/constructor boundaries. The3MiB image fixture exercises the original small-ref/large-portable/summary autosave behavior using actual persisted images, without a performance-budget claim. Original per-assertion mappings are author-maintained, not independent review.
+
+Remaining gates: root lifetime/mount tests, actual assist and owner-resume cases, browser/UI/feature consumers, original tagged scale budgets and independent assertion reconciliation. No daemon/root manifest/schema/shared manager files changed in this phase. Phase4 must reconfirm the actual shared agentrun host before implementation; the existing accepted proposal is docs/plans/canvas-http-assist-next.md.
+
+
+Independent Phase3 review found two further concrete failures and retained tests in http_review_test.go: typed-nil policy acceptance could panic, and Scope preceded the host credential guard. Both were reproduced in the review's actual RED run0.829s. Source feature_guard.rs138–226 confirms MCP → credential/read-only → Scope → feature ordering. The concrete policy now follows that order and typed-nil policies reject construction. Focused review tests passed1.836s; subsequent full Canvas race passed11.231s. Production is frozen for independent replay/root composition. This bounded review does not certify the deferred assist/browser/scale families.
+
+
+Independent final replay: reviewer rbac_primitives ran both frozen review regressions and selected real refs/events, images/ETag privacy, extraction/media, HEAD/template/query and credential-separation cases; race PASS3.774s (/tmp/otto-canvas-http-independent-final.log). Read-only review verified8 templates/12 explicit bindings/6 HEAD and reported no remaining concrete Phase3 finding. Root lifecycle/mount gates and the deferred families above are not covered by that bounded replay. Production remains frozen for root integration.

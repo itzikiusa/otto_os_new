@@ -1,0 +1,85 @@
+{
+  "source_ref": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Existing full Site leaf + actual daemon subrouter/lifetime composition; no source execution or whole-feature certification",
+  "source_files": [
+    {
+      "path": "crates/otto-design/src/site/schema.rs",
+      "sha256": "bc81e506ad333ce1d8a81cd46f4bd72b14fffa2afc4170ccdb82c85f76322502"
+    },
+    {
+      "path": "crates/otto-design/src/site/theme.rs",
+      "sha256": "7e65d1ac83c408105963af5d9ebc0fbf42c6b46a7f7f3cb183680d9d95a36006"
+    },
+    {
+      "path": "crates/otto-design/src/site/render.rs",
+      "sha256": "e23ababb9d0c8f880cb7a87f19ce0d02b7d4db797bace79141314d54893794ae"
+    },
+    {
+      "path": "crates/otto-design/src/site/export.rs",
+      "sha256": "f7f9401bd4755978908fa0a68663f1697fd72cea3f2841679a7a676b8a9a05c9"
+    },
+    {
+      "path": "crates/otto-design/src/site/zip.rs",
+      "sha256": "8d1823e2b61b6621a31f3d5490f252737496392582f2baf5682f29b21a7aa37e"
+    },
+    {
+      "path": "crates/otto-design/src/site/http.rs",
+      "sha256": "d1f7b4cd6b96c2af26d9b28d127ea122f0fe84508b7e596988048e8a1c480793"
+    },
+    {
+      "path": "crates/otto-design/src/http.rs",
+      "sha256": "28ebe54011193dda784eeba17ff3e1d9bd70e555bbd7263cc57f5f0b3456b456"
+    },
+    {
+      "path": "crates/otto-server/src/feature_guard.rs",
+      "sha256": "484b3f3daea03b9cfffee7155a265f7857bbf68ad6272a818fbd7fbd24b9e9bd"
+    },
+    {
+      "path": "crates/otto-server/src/policy.rs",
+      "sha256": "0612425ba11d50ec4d521d07a09a7c50d24364abd97cbb1d6f94b3697c394efc"
+    }
+  ],
+  "go_files": [
+    {
+      "path": "internal/daemon/sites.go",
+      "sha256": "4088152419700dd4ca2288f34891d95e5f0b289a306702e8cc6a583773bce38c"
+    },
+    {
+      "path": "internal/daemon/sites_test.go",
+      "sha256": "47f9ee8a5adb7db641f2f55a5efb1dfd09c4d5a7e39cba7805d6101c9b2110d1"
+    }
+  ],
+  "retained_source_mapping": "internal/design/site/testdata/source.json",
+  "retained_independent_review": "docs/reviews/site-studio-review.md",
+  "helper_red": "missing composeSites/sitesRuntime/dispatchSites/sitesRoutes, observed exit1",
+  "helper_focused_race": {
+    "exit_code": 0,
+    "seconds": 3.883,
+    "staged_same_source_then_published": true
+  },
+  "pending": [
+    "root actual app mount",
+    "independent helper lifecycle review",
+    "full markup differential",
+    "scale",
+    "browser/UI preserved behavior"
+  ],
+  "physical_original_leaf_replay": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/design/site ./internal/design/brand ./internal/designhallhttp -count=1",
+    "exit_code": 0,
+    "seconds": {
+      "site": 3.602,
+      "brand": 1.257,
+      "designhallhttp": 8.343
+    }
+  },
+  "physical_host_replay": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/daemon -run '^(TestSitesHost|TestDesignHallHost)' -count=1",
+    "exit_code": 0,
+    "seconds": 5.81
+  },
+  "production_build": {
+    "command": "GOMAXPROCS=2 dev/go build -p 2 -tags sqlite_fts5 ./internal/daemon",
+    "exit_code": 0
+  }
+}

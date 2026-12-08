@@ -1,0 +1,58 @@
+{
+  "purpose": "Review-only exact pure source catalog emitter; no otto-mcp/core/daemon linkage or runtime delegation.",
+  "source_root": "/Users/otto-dev/claude_ade",
+  "extractions": [
+    {
+      "source": "crates/otto-mcp/src/outward/catalog.rs",
+      "start_line": 364,
+      "sha256": "9b6b7a36e84f1da305ad8fa972e644017b519f2dedb9a2b35406f785d5a20d1b",
+      "end_line_inclusive": 387,
+      "byte_start_inclusive": 13720,
+      "byte_end_exclusive": 15400
+    },
+    {
+      "source": "crates/otto-mcp/src/outward/catalog.rs",
+      "start_line": 400,
+      "sha256": "c578cb5af27dfd0526acc02dc6c1d601a91473a3b71bd3ed73e0c4d8a148a179",
+      "end_line_inclusive": 1114,
+      "byte_start_inclusive": 16084,
+      "byte_end_exclusive": 103540
+    },
+    {
+      "source": "crates/otto-mcp/src/outward/ui_commands.rs",
+      "start_line": 39,
+      "sha256": "011d71f3b172feb3d0fc74e4ec88c5b10072575ca075c0ed110e36b48a51e682",
+      "end_line_inclusive": 54,
+      "byte_start_inclusive": 1907,
+      "byte_end_exclusive": 2274
+    },
+    {
+      "source": "crates/otto-mcp/src/outward/ui_commands.rs",
+      "start_line": 92,
+      "sha256": "5af8dc44ecea56836dfa38895c5ec4a6bc86b3a4a8ef787d418144ca37162e62",
+      "end_line_inclusive": 131,
+      "byte_start_inclusive": 3180,
+      "byte_end_exclusive": 4375
+    },
+    {
+      "source": "crates/otto-mcp/src/outward/ui_commands.rs",
+      "start_line": 167,
+      "sha256": "3013a4c15a2937ab24d2fd07d9fa45178634491991ffb0976e702853b3c0ef35",
+      "end_line_inclusive": 195,
+      "byte_start_inclusive": 5582,
+      "byte_end_exclusive": 6501
+    }
+  ],
+  "whole_source_files": {
+    "crates/otto-mcp/src/outward/catalog.rs": "d811dca114ba66ae4c0336b9730e899f17d12d31f7e49bd4347aec20491a8a4c",
+    "crates/otto-mcp/src/outward/ui_commands.rs": "ec6f69732db39543a75e98351e5f32e79b16d0e2775093bc842c4cc16d0b7a1e",
+    "docs/contracts/ui-commands.json": "7634cde831f699f36416977468a91bbb2bbce2752398f200f4b41ac03e8d060f"
+  },
+  "adapters": [
+    "Imports serde/json/OnceLock only; TOOL_PREFIX and CATEGORY copied source constants.",
+    "UI catalog() uses exact source parse and immutable exact source JSON bytes through include_str, fails loudly with expect instead of tracing fallback on malformed source; unchanged specs and Risk bodies emit catalog.",
+    "main serializes exact otto_tool_specs return value to stdout; no policy filtering."
+  ],
+  "oracle_sha256": "dfe048b3334a7f1e25d98f17afd669baa6e288c07eaef2fe17201f49127542c1",
+  "extraction_algorithm": "Source UTF-8 byte slice [byte_start_inclusive:byte_end_exclusive], including every newline before end-exclusive. start_line/end_line_inclusive are 1-based inclusive lines. Earlier draft end_line field was the first excluded line, now corrected explicitly."
+}

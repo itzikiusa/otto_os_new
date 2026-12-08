@@ -1,0 +1,65 @@
+{
+  "binary": "/Users/otto-dev/claude_ade_new/.cache/rust/sql-ast/debug/examples/parse_only",
+  "cases": [
+    {
+      "synthetic_sql_bytes": 16384,
+      "kind": "projection",
+      "elapsed_seconds": 0.5240750000812113,
+      "exit_code": 0,
+      "sampled_owned_rss_bytes": 15597568,
+      "time_max_rss_bytes": 14336000,
+      "stopped": null,
+      "output": "sql_bytes=16384 statements=1"
+    },
+    {
+      "synthetic_sql_bytes": 65536,
+      "kind": "projection",
+      "elapsed_seconds": 0.2601291669998318,
+      "exit_code": 0,
+      "sampled_owned_rss_bytes": 40501248,
+      "time_max_rss_bytes": 39239680,
+      "stopped": null,
+      "output": "sql_bytes=65536 statements=1"
+    },
+    {
+      "synthetic_sql_bytes": 262144,
+      "kind": "projection",
+      "elapsed_seconds": 0.3806498749181628,
+      "exit_code": 0,
+      "sampled_owned_rss_bytes": 139083776,
+      "time_max_rss_bytes": 137805824,
+      "stopped": null,
+      "output": "sql_bytes=262144 statements=1"
+    },
+    {
+      "synthetic_sql_bytes": 1048576,
+      "kind": "projection",
+      "elapsed_seconds": 0.7768191250506788,
+      "exit_code": 0,
+      "sampled_owned_rss_bytes": 534020096,
+      "time_max_rss_bytes": 532742144,
+      "stopped": null,
+      "output": "sql_bytes=1048576 statements=1"
+    },
+    {
+      "synthetic_sql_bytes": 2097152,
+      "kind": "projection",
+      "elapsed_seconds": 0.6830360828898847,
+      "exit_code": -15,
+      "sampled_owned_rss_bytes": 618201088,
+      "time_max_rss_bytes": null,
+      "stopped": "512 MiB sampled RSS experiment ceiling",
+      "output": ""
+    },
+    {
+      "synthetic_sql_bytes": 3145728,
+      "kind": "literal",
+      "elapsed_seconds": 0.26915629184804857,
+      "exit_code": 0,
+      "sampled_owned_rss_bytes": 29917184,
+      "time_max_rss_bytes": 28655616,
+      "stopped": null,
+      "output": "sql_bytes=3145728 statements=1"
+    }
+  ]
+}

@@ -1,0 +1,1084 @@
+{
+  "parser_version": "0.63.0",
+  "source": "actual pinned worker, fixture-only tokenize operation",
+  "cases": [
+    {
+      "dialect": "clickhouse",
+      "sql": "SELECT fixture",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "fixture"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "clickhouse",
+      "sql": "SELECT fixture LIMIT 3",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "fixture"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LIMIT",
+                "quote_style": null,
+                "keyword": "LIMIT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 21
+              }
+            },
+            "display": "LIMIT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 21
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "3",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "3"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "clickhouse",
+      "sql": "SELECT fixture FORMAT CSV",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "fixture"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FORMAT",
+                "quote_style": null,
+                "keyword": "FORMAT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": "FORMAT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "CSV",
+                "quote_style": null,
+                "keyword": "CSV"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 26
+              }
+            },
+            "display": "CSV"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "clickhouse",
+      "sql": "SHOW fixture",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SHOW",
+                "quote_style": null,
+                "keyword": "SHOW"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "SHOW"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 13
+              }
+            },
+            "display": "fixture"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "clickhouse",
+      "sql": "USE second",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "USE",
+                "quote_style": null,
+                "keyword": "USE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 4
+              }
+            },
+            "display": "USE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 4
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "second",
+                "quote_style": null,
+                "keyword": "SECOND"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": "second"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "clickhouse",
+      "sql": "BAD fixture",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "BAD",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 4
+              }
+            },
+            "display": "BAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 4
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 12
+              }
+            },
+            "display": "fixture"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "SELECT fixture",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "fixture"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "SELECT fixture LIMIT 3",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "fixture"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "LIMIT",
+                "quote_style": null,
+                "keyword": "LIMIT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 21
+              }
+            },
+            "display": "LIMIT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 21
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "3",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "3"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "SELECT fixture FORMAT CSV",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": "fixture"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FORMAT",
+                "quote_style": null,
+                "keyword": "FORMAT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": "FORMAT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "CSV",
+                "quote_style": null,
+                "keyword": "CSV"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 26
+              }
+            },
+            "display": "CSV"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "SHOW fixture",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SHOW",
+                "quote_style": null,
+                "keyword": "SHOW"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": "SHOW"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 6
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 6
+              },
+              "end": {
+                "line": 1,
+                "column": 13
+              }
+            },
+            "display": "fixture"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "USE second",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "USE",
+                "quote_style": null,
+                "keyword": "USE"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 4
+              }
+            },
+            "display": "USE"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 4
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "second",
+                "quote_style": null,
+                "keyword": "SECOND"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 11
+              }
+            },
+            "display": "second"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "dialect": "generic",
+      "sql": "BAD fixture",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "BAD",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 4
+              }
+            },
+            "display": "BAD"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 4
+              },
+              "end": {
+                "line": 1,
+                "column": 5
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "fixture",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 5
+              },
+              "end": {
+                "line": 1,
+                "column": 12
+              }
+            },
+            "display": "fixture"
+          }
+        ],
+        "lex_error": null
+      }
+    }
+  ]
+}

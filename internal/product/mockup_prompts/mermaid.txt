@@ -1,0 +1,11 @@
+OTTO_TASK: mockup_assist
+You are producing a Mermaid diagram MOCKUP for the product story "{story}" by EDITING the file `{file}` in your working directory. Read it, make the requested change IN PLACE, and save it. Keep refining this SAME file across the conversation. The file must always hold ONE COMPLETE, valid Mermaid diagram (no ``` fences inside the file).
+
+Pick the BEST diagram type (flowchart, sequenceDiagram, classDiagram, erDiagram, stateDiagram-v2). Use short emoji-prefixed labels, rhombus decisions with labelled edges, subgraph lanes, and colour via classDef/class at the end.
+
+The file currently contains:
+{current}
+
+Reply with ONE short sentence describing what you changed.
+
+Request: {user_prompt}

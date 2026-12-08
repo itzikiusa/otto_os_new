@@ -1,0 +1,3576 @@
+[
+  {
+    "id": "float-0",
+    "schema": "f64",
+    "raw": [
+      48
+    ],
+    "result": {
+      "category": "ok",
+      "value": 0.0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-0",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-0",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-0",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-0",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": "float-1",
+    "schema": "f64",
+    "raw": [
+      45,
+      48
+    ],
+    "result": {
+      "category": "ok",
+      "value": -0.0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-1",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      45,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": -0.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-1",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      45,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": -0.0
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-1",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      45,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": -0.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-1",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      45,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": -0.0
+      }
+    }
+  },
+  {
+    "id": "float-2",
+    "schema": "f64",
+    "raw": [
+      49
+    ],
+    "result": {
+      "category": "ok",
+      "value": 1.0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-2",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-2",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-2",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-2",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "float-3",
+    "schema": "f64",
+    "raw": [
+      49,
+      46,
+      48
+    ],
+    "result": {
+      "category": "ok",
+      "value": 1.0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-3",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      46,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-3",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      46,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-3",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      46,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-3",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      46,
+      48,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "float-4",
+    "schema": "f64",
+    "raw": [
+      45,
+      49,
+      46,
+      50,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": -1.25
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-4",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      45,
+      49,
+      46,
+      50,
+      53,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": -1.25
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-4",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      45,
+      49,
+      46,
+      50,
+      53,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": -1.25
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-4",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      45,
+      49,
+      46,
+      50,
+      53,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": -1.25
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-4",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      45,
+      49,
+      46,
+      50,
+      53,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": -1.25
+      }
+    }
+  },
+  {
+    "id": "float-5",
+    "schema": "f64",
+    "raw": [
+      49,
+      101,
+      51
+    ],
+    "result": {
+      "category": "ok",
+      "value": 1000.0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-5",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      101,
+      51,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1000.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-5",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      101,
+      51,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1000.0
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-5",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      101,
+      51,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1000.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-5",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      101,
+      51,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1000.0
+      }
+    }
+  },
+  {
+    "id": "float-6",
+    "schema": "f64",
+    "raw": [
+      49,
+      101,
+      57,
+      57,
+      57
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 5",
+      "path": "",
+      "line": 1,
+      "column": 5
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-6",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      101,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "cost_usd: number out of range at line 1 column 17",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 17
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-6",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      101,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 17",
+      "path": "",
+      "line": 1,
+      "column": 17
+    }
+  },
+  {
+    "id": "CostAlias-cost-6",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      101,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "cost: number out of range at line 1 column 13",
+      "path": "cost",
+      "line": 1,
+      "column": 13
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-6",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      101,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 13",
+      "path": "",
+      "line": 1,
+      "column": 13
+    }
+  },
+  {
+    "id": "float-7",
+    "schema": "f64",
+    "raw": [
+      45,
+      49,
+      101,
+      57,
+      57,
+      57
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 6",
+      "path": "",
+      "line": 1,
+      "column": 6
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-7",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      45,
+      49,
+      101,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "cost_usd: number out of range at line 1 column 18",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 18
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-7",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      45,
+      49,
+      101,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 18",
+      "path": "",
+      "line": 1,
+      "column": 18
+    }
+  },
+  {
+    "id": "CostAlias-cost-7",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      45,
+      49,
+      101,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "cost: number out of range at line 1 column 14",
+      "path": "cost",
+      "line": 1,
+      "column": 14
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-7",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      45,
+      49,
+      101,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "number out of range at line 1 column 14",
+      "path": "",
+      "line": 1,
+      "column": 14
+    }
+  },
+  {
+    "id": "float-8",
+    "schema": "f64",
+    "raw": [
+      49,
+      101,
+      45,
+      57,
+      57,
+      57
+    ],
+    "result": {
+      "category": "ok",
+      "value": 0.0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-8",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      101,
+      45,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-8",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      101,
+      45,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-8",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      101,
+      45,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-8",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      101,
+      45,
+      57,
+      57,
+      57,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": "float-9",
+    "schema": "f64",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53
+    ],
+    "result": {
+      "category": "ok",
+      "value": 1.8446744073709552e+19
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-9",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.8446744073709552e+19
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-9",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.8446744073709552e+19
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-9",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.8446744073709552e+19
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-9",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      53,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.8446744073709552e+19
+      }
+    }
+  },
+  {
+    "id": "float-10",
+    "schema": "f64",
+    "raw": [
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54
+    ],
+    "result": {
+      "category": "ok",
+      "value": 1.8446744073709552e+19
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-10",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.8446744073709552e+19
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-10",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.8446744073709552e+19
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-10",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.8446744073709552e+19
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-10",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      56,
+      52,
+      52,
+      54,
+      55,
+      52,
+      52,
+      48,
+      55,
+      51,
+      55,
+      48,
+      57,
+      53,
+      53,
+      49,
+      54,
+      49,
+      54,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.8446744073709552e+19
+      }
+    }
+  },
+  {
+    "id": "float-11",
+    "schema": "f64",
+    "raw": [
+      57,
+      48,
+      48,
+      55,
+      49,
+      57,
+      57,
+      50,
+      53,
+      52,
+      55,
+      52,
+      48,
+      57,
+      57,
+      51
+    ],
+    "result": {
+      "category": "ok",
+      "value": 9007199254740992.0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-11",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      57,
+      48,
+      48,
+      55,
+      49,
+      57,
+      57,
+      50,
+      53,
+      52,
+      55,
+      52,
+      48,
+      57,
+      57,
+      51,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 9007199254740992.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-11",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      57,
+      48,
+      48,
+      55,
+      49,
+      57,
+      57,
+      50,
+      53,
+      52,
+      55,
+      52,
+      48,
+      57,
+      57,
+      51,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 9007199254740992.0
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-11",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      57,
+      48,
+      48,
+      55,
+      49,
+      57,
+      57,
+      50,
+      53,
+      52,
+      55,
+      52,
+      48,
+      57,
+      57,
+      51,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 9007199254740992.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-11",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      57,
+      48,
+      48,
+      55,
+      49,
+      57,
+      57,
+      50,
+      53,
+      52,
+      55,
+      52,
+      48,
+      57,
+      57,
+      51,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 9007199254740992.0
+      }
+    }
+  },
+  {
+    "id": "float-12",
+    "schema": "f64",
+    "raw": [
+      49,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      46,
+      49
+    ],
+    "result": {
+      "category": "ok",
+      "value": 1000000000000000.0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-12",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      46,
+      49,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1000000000000000.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-12",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      46,
+      49,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1000000000000000.0
+      }
+    }
+  },
+  {
+    "id": "CostAlias-cost-12",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      46,
+      49,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1000000000000000.0
+      }
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-12",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      46,
+      49,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1000000000000000.0
+      }
+    }
+  },
+  {
+    "id": "float-13",
+    "schema": "f64",
+    "raw": [
+      110,
+      117,
+      108,
+      108
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: null, expected f64 at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-13",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      110,
+      117,
+      108,
+      108,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: null, expected f64 at line 1 column 16",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 16
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-13",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      110,
+      117,
+      108,
+      108,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: null, expected f64 at line 1 column 16",
+      "path": "",
+      "line": 1,
+      "column": 16
+    }
+  },
+  {
+    "id": "CostAlias-cost-13",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      110,
+      117,
+      108,
+      108,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: null, expected f64 at line 1 column 12",
+      "path": "cost",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-13",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      110,
+      117,
+      108,
+      108,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: null, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "float-14",
+    "schema": "f64",
+    "raw": [
+      116,
+      114,
+      117,
+      101
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: boolean `true`, expected f64 at line 1 column 4",
+      "path": "",
+      "line": 1,
+      "column": 4
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-14",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      116,
+      114,
+      117,
+      101,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: boolean `true`, expected f64 at line 1 column 16",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 16
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-14",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      116,
+      114,
+      117,
+      101,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: boolean `true`, expected f64 at line 1 column 16",
+      "path": "",
+      "line": 1,
+      "column": 16
+    }
+  },
+  {
+    "id": "CostAlias-cost-14",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      116,
+      114,
+      117,
+      101,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: boolean `true`, expected f64 at line 1 column 12",
+      "path": "cost",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-14",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      116,
+      114,
+      117,
+      101,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: boolean `true`, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "float-15",
+    "schema": "f64",
+    "raw": [
+      34,
+      49,
+      34
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: string \"1\", expected f64 at line 1 column 3",
+      "path": "",
+      "line": 1,
+      "column": 3
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-15",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      34,
+      49,
+      34,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: string \"1\", expected f64 at line 1 column 15",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 15
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-15",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      34,
+      49,
+      34,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: string \"1\", expected f64 at line 1 column 15",
+      "path": "",
+      "line": 1,
+      "column": 15
+    }
+  },
+  {
+    "id": "CostAlias-cost-15",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      34,
+      49,
+      34,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: string \"1\", expected f64 at line 1 column 11",
+      "path": "cost",
+      "line": 1,
+      "column": 11
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-15",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      34,
+      49,
+      34,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: string \"1\", expected f64 at line 1 column 11",
+      "path": "",
+      "line": 1,
+      "column": 11
+    }
+  },
+  {
+    "id": "float-16",
+    "schema": "f64",
+    "raw": [
+      91,
+      93
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-16",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      91,
+      93,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: sequence, expected f64 at line 1 column 12",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-16",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      91,
+      93,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAlias-cost-16",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      91,
+      93,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: sequence, expected f64 at line 1 column 8",
+      "path": "cost",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-16",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      91,
+      93,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 8",
+      "path": "",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "float-17",
+    "schema": "f64",
+    "raw": [
+      91
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-17",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      91,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: sequence, expected f64 at line 1 column 12",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-17",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      91,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAlias-cost-17",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      91,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: sequence, expected f64 at line 1 column 8",
+      "path": "cost",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-17",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      91,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 8",
+      "path": "",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "float-18",
+    "schema": "f64",
+    "raw": [
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-18",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      123,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: map, expected f64 at line 1 column 12",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-18",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      123,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAlias-cost-18",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      123,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: map, expected f64 at line 1 column 8",
+      "path": "cost",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-18",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      123,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 8",
+      "path": "",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "float-19",
+    "schema": "f64",
+    "raw": [
+      123
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-19",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: map, expected f64 at line 1 column 12",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-19",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAlias-cost-19",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: map, expected f64 at line 1 column 8",
+      "path": "cost",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-19",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 8",
+      "path": "",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "float-20",
+    "schema": "f64",
+    "raw": [
+      91,
+      49,
+      44,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-20",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      91,
+      49,
+      44,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: sequence, expected f64 at line 1 column 12",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-20",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      91,
+      49,
+      44,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAlias-cost-20",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      91,
+      49,
+      44,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: sequence, expected f64 at line 1 column 8",
+      "path": "cost",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-20",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      91,
+      49,
+      44,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: sequence, expected f64 at line 1 column 8",
+      "path": "",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "float-21",
+    "schema": "f64",
+    "raw": [
+      123,
+      34,
+      120,
+      34,
+      58,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 0",
+      "path": "",
+      "line": 1,
+      "column": 0
+    }
+  },
+  {
+    "id": "CostAlias-cost_usd-21",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      123,
+      34,
+      120,
+      34,
+      58,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost_usd: invalid type: map, expected f64 at line 1 column 12",
+      "path": "cost_usd",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost_usd-21",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      123,
+      34,
+      120,
+      34,
+      58,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "CostAlias-cost-21",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      123,
+      34,
+      120,
+      34,
+      58,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: map, expected f64 at line 1 column 8",
+      "path": "cost",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "CostAliasPlain-cost-21",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      123,
+      34,
+      120,
+      34,
+      58,
+      125,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: map, expected f64 at line 1 column 8",
+      "path": "",
+      "line": 1,
+      "column": 8
+    }
+  },
+  {
+    "id": "alias-0-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "missing field `cost_usd` at line 1 column 2",
+      "path": ".",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "alias-0-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "missing field `cost_usd` at line 1 column 2",
+      "path": "",
+      "line": 1,
+      "column": 2
+    }
+  },
+  {
+    "id": "alias-1-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      91,
+      49,
+      46,
+      50,
+      53,
+      93
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.25
+      }
+    }
+  },
+  {
+    "id": "alias-1-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      91,
+      49,
+      46,
+      50,
+      53,
+      93
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.25
+      }
+    }
+  },
+  {
+    "id": "alias-2-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      91,
+      49,
+      46,
+      50,
+      53,
+      44,
+      55,
+      93
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "trailing characters at line 1 column 7",
+      "path": ".",
+      "line": 1,
+      "column": 7
+    }
+  },
+  {
+    "id": "alias-2-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      91,
+      49,
+      46,
+      50,
+      53,
+      44,
+      55,
+      93
+    ],
+    "result": {
+      "category": "syntax",
+      "error": "trailing characters at line 1 column 7",
+      "path": "",
+      "line": 1,
+      "column": 7
+    }
+  },
+  {
+    "id": "alias-3-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      44,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      50,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "duplicate field `cost_usd` at line 1 column 20",
+      "path": ".",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "alias-3-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      44,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      50,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "duplicate field `cost_usd` at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "alias-4-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      44,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      50,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "duplicate field `cost_usd` at line 1 column 20",
+      "path": ".",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "alias-4-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      44,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      50,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "duplicate field `cost_usd` at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "alias-5-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      110,
+      117,
+      108,
+      108,
+      44,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "cost: invalid type: null, expected f64 at line 1 column 12",
+      "path": "cost",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "alias-5-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      110,
+      117,
+      108,
+      108,
+      44,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "invalid type: null, expected f64 at line 1 column 12",
+      "path": "",
+      "line": 1,
+      "column": 12
+    }
+  },
+  {
+    "id": "alias-6-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      44,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      91,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "duplicate field `cost_usd` at line 1 column 20",
+      "path": ".",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "alias-6-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      95,
+      117,
+      115,
+      100,
+      34,
+      58,
+      49,
+      44,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      91,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "duplicate field `cost_usd` at line 1 column 20",
+      "path": "",
+      "line": 1,
+      "column": 20
+    }
+  },
+  {
+    "id": "alias-7-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      44,
+      34,
+      111,
+      116,
+      104,
+      101,
+      114,
+      34,
+      58,
+      34,
+      92,
+      117,
+      68,
+      56,
+      48,
+      48,
+      34,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "alias-7-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      44,
+      34,
+      111,
+      116,
+      104,
+      101,
+      114,
+      34,
+      58,
+      34,
+      92,
+      117,
+      68,
+      56,
+      48,
+      48,
+      34,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "alias-8-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      67,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "missing field `cost_usd` at line 1 column 10",
+      "path": ".",
+      "line": 1,
+      "column": 10
+    }
+  },
+  {
+    "id": "alias-8-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      67,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      125
+    ],
+    "result": {
+      "category": "data",
+      "error": "missing field `cost_usd` at line 1 column 10",
+      "path": "",
+      "line": 1,
+      "column": 10
+    }
+  },
+  {
+    "id": "alias-9-CostAlias",
+    "schema": "CostAlias",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      44,
+      34,
+      67,
+      79,
+      83,
+      84,
+      34,
+      58,
+      50,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  },
+  {
+    "id": "alias-9-CostAliasPlain",
+    "schema": "CostAliasPlain",
+    "raw": [
+      123,
+      34,
+      99,
+      111,
+      115,
+      116,
+      34,
+      58,
+      49,
+      44,
+      34,
+      67,
+      79,
+      83,
+      84,
+      34,
+      58,
+      50,
+      125
+    ],
+    "result": {
+      "category": "ok",
+      "value": {
+        "cost_usd": 1.0
+      }
+    }
+  }
+]

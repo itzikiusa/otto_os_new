@@ -1,0 +1,77 @@
+{
+  "$schema": "otto-brand/1",
+  "name": "Acme",
+  "color": {
+    "primary": {
+      "$value": "#5b3df5",
+      "$description": "CTAs"
+    },
+    "accent": {
+      "$value": "#FFB547"
+    },
+    "ink": {
+      "$value": "#14122B"
+    },
+    "surfaceAlt": {
+      "$value": "#fff",
+      "$type": "color"
+    }
+  },
+  "font": {
+    "display": {
+      "$value": "\"Inter\", system-ui, sans-serif",
+      "weights": [
+        700,
+        800
+      ]
+    }
+  },
+  "type": {
+    "display": {
+      "size": 64,
+      "line": 72,
+      "weight": 800
+    },
+    "body": {
+      "size": 17,
+      "line": 28,
+      "weight": 400
+    }
+  },
+  "radius": {
+    "card": {
+      "$value": 14
+    },
+    "pill": {
+      "$value": 999
+    }
+  },
+  "space": {
+    "4": {
+      "$value": 16
+    }
+  },
+  "logos": [
+    {
+      "name": "Acme",
+      "kind": "full",
+      "asset": "otto://design/LOGO1"
+    },
+    {
+      "name": "Mark",
+      "kind": "mark"
+    }
+  ],
+  "voice": {
+    "summary": "Warm, confident, never salesy.",
+    "do": [
+      "Join free"
+    ],
+    "dont": [
+      "Submit"
+    ]
+  },
+  "imagery": {
+    "summary": "Product renders over stock photos"
+  }
+}

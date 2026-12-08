@@ -1,0 +1,51 @@
+{
+  "folders": {},
+  "connections": {
+    "mysql-1": {
+      "provider": "mysql",
+      "driver": "mysql8",
+      "name": "Prod MySQL",
+      "save-password": true,
+      "configuration": {
+        "host": "mysql.example.com",
+        "port": "3306",
+        "url": "jdbc:mysql://mysql.example.com:3306",
+        "auth-model": "native",
+        "handlers": {
+          "ssh_tunnel": {
+            "type": "tunnel",
+            "enabled": true,
+            "properties": {
+              "host": "bastion.example.com",
+              "port": "22",
+              "authType": "PUBLIC_KEY",
+              "keyPath": "/home/me/.ssh/id_rsa",
+              "userName": "deploy"
+            }
+          }
+        }
+      }
+    },
+    "ch-1": {
+      "provider": "clickhouse",
+      "driver": "com_clickhouse",
+      "name": "Analytics CH",
+      "configuration": {
+        "host": "ch.example.com",
+        "port": "8443",
+        "database": "metrics",
+        "url": "jdbc:clickhouse://ch.example.com:8443/metrics",
+        "handlers": { "clickhouse-ssl": { "enabled": true } }
+      }
+    },
+    "pg-1": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Reporting PG",
+      "configuration": {
+        "host": "pg.example.com", "port": "5432",
+        "url": "jdbc:postgresql://pg.example.com:5432/reports"
+      }
+    }
+  }
+}

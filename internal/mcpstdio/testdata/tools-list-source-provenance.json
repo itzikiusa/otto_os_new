@@ -1,0 +1,6 @@
+{
+  "source": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/ottod/src/mcp_tools/tests/tools_list_snapshot.json",
+  "source_sha256": "1c42c8f3c0cb45c60c1ff7387a0a65c4efe81632100ab3c35cc923f520f49388",
+  "copied_sha256": "1c42c8f3c0cb45c60c1ff7387a0a65c4efe81632100ab3c35cc923f520f49388",
+  "kind": "unchanged original source characterization fixture; no new Rust execution"
+}

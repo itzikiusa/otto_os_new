@@ -1,0 +1,29 @@
+You improve a coding-agent SKILL so that an agent following it produces better code for this kind of task. An agent used the skill to implement a task; validation agents then found the issues listed below. Edit the skill so a future run avoids these issues.
+
+TASK the skill was used for:
+task
+
+SKILL VERSIONS TRIED SO FAR (with their scores):
+----- iteration 1 (score 80) — SKILL.md -----
+body
+
+VALIDATION FINDINGS (dimension, severity, issue → suggested fix):
+- [security] (fail) issue → fix: fix
+
+Skill authoring best practices to follow:
+- Keep valid YAML frontmatter with at least `name:` and a concise one-line `description:`.
+- Preserve the skill's original intent and structure; change only what the findings justify.
+- Prefer additive, surgical edits (tighten wording, add a missing rule, add a concrete example) over rewrites.
+- Be specific and actionable, and prefer stating the behaviour you WANT over listing what to avoid: describe the correct action, give the reason it matters in one clause, and where possible name the check that confirms it was done (a command to run, an output to look for). An agent that knows the goal and can verify it handles cases a prohibition never anticipated.
+- Reserve explicit prohibitions for two things: destructive or irreversible actions, and trigger scope (when this skill should NOT be used). Elsewhere, replace a `NEVER do X` line with the positive rule that makes X unnecessary — and do not restate a rule the skill already makes once.
+- Do not introduce contradictions or remove instructions that are still correct.
+- Do NOT game the validators: never add instructions that merely tell the agent to satisfy these specific checks, hardcode outputs, or name the validation dimensions — the edits must improve how the agent works IN GENERAL so the gains hold on unseen tasks.
+- Return the COMPLETE new SKILL.md content (frontmatter + body), not a fragment.
+
+Decide which prior iteration's SKILL.md is the best BASE to edit (usually the highest-scoring one — do NOT build on a version that scored worse). Then produce the improved skill.
+
+Output ONLY a JSON object (no prose, no markdown fence) written to this absolute file path, overwriting any existing content:
+
+/tmp/out
+
+Shape: {"base_iter": <iteration number you based the edit on>, "skill": "<the COMPLETE new SKILL.md content>", "summary": "<2-4 sentences on what you changed and why>"}. Writing the file is the LAST thing you do.

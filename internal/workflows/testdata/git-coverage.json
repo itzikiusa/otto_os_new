@@ -1,0 +1,123 @@
+{
+  "scope": "Git PR source leaf/admission/cleanup plus actual mounted private app Git/agent/forge workflow; full assertion parity remains pending",
+  "source_files": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/git_pr.rs",
+      "sha256": "dc7942ed8d67f11a4aa2c98d1402a6292fd6e936721aee290feb0ac95f134cec"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/git_pr_tests.rs",
+      "sha256": "923ed77741c2c09977881bd2540d646230c9e59747aefeed7ed4cc256e050859"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/admission.rs",
+      "sha256": "30ccbf429ce2494d721ac1ba47e336d507631fbb70e08570a5363dfb2aa81582"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/finalize.rs",
+      "sha256": "acb892fae3ee4f04dde8d020a2bec6ea8982a5359860be1e6acdfbe8948d75ab"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine.rs",
+      "sha256": "ebc6a318988dc05654651d3897c1d3a1428f5801d45831f4a5d741b2bcf2e38f"
+    }
+  ],
+  "observed_gates": [
+    {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows ./internal/prdraft -run 'TestGitPRRequiresActualHost|TestWorkflowPushCredential|TestMatchWorkflowRepoPath|TestCollectPRTargets|TestRequireOpened|TestBuildNodeAgent|Test.*PRDraft' -count=1",
+      "result": {
+        "workflows": "1.906s",
+        "prdraft": "1.283s"
+      },
+      "scope": "private policy and pure semantics; native fixtures gated off"
+    },
+    {
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -run '^Test(SourceGitAdmission|WorkflowPushCredential|MatchWorkflowRepoPath|GitPRRequiresActualHost)' -count=1",
+      "result": {
+        "workflows": "1.885s"
+      },
+      "scope": "source pure seed/ref grammar plus real SQLite account policy; native fixtures gated off"
+    }
+  ],
+  "source_cases": [
+    {
+      "source": "crates/otto-server/src/workflow_engine/nodes/git_pr_tests.rs",
+      "line": 139,
+      "name": "git_pr_never_commits_in_the_repos_own_checkout",
+      "assertion_sites": [
+        149,
+        150,
+        155
+      ],
+      "destination_test": "TestWorkflowGitPRPrivateMainCheckoutAndAliasRemainUntouched",
+      "status": "root first actual fixture gate passed; current expanded admission/cleanup snapshot awaiting separate gate"
+    },
+    {
+      "source": "crates/otto-server/src/workflow_engine/nodes/git_pr_tests.rs",
+      "line": 165,
+      "name": "git_pr_commits_a_dirty_worktrees_leftovers_once",
+      "assertion_sites": [
+        189,
+        190,
+        195,
+        200,
+        201
+      ],
+      "destination_test": "TestWorkflowGitPRPrivateDedicatedWorktreeCommitsBeforeDraftFailure",
+      "status": "root first actual fixture gate passed; current expanded admission/cleanup snapshot awaiting separate gate"
+    },
+    {
+      "source": "crates/otto-server/src/workflow_engine/nodes/git_pr_tests.rs",
+      "line": 209,
+      "name": "git_pr_asked_to_open_but_none_opened_is_an_error",
+      "assertion_sites": [
+        218,
+        219,
+        221,
+        223,
+        225
+      ],
+      "destination_test": "TestSourceGitPRRequiresAnOpenedPRWhenAnOpenErrorExists",
+      "status": "pure selected gate passed"
+    }
+  ],
+  "pending": [
+    "automatic startup adoption and stale sweep",
+    "full workflow source assertion parity"
+  ],
+  "root_evidence": [
+    {
+      "path": "reports/local/workflow-git-pr-actual-private-first-gate.log",
+      "sha256": "5b613c9c01188a75a2a8b513a056a5dca0891945e717daa1df339a7e6c33d400",
+      "result": {
+        "workflows": "4.837s",
+        "gitservice": "1.367s"
+      },
+      "scope": "main+symlink unchanged; dedicated leftover commit; actual PTY draft fields/session teardown; actual hooks config probe"
+    },
+    {
+      "path": "reports/local/workflow-git-admission-actual-driver-red.log",
+      "sha256": "f94eb5f1a5353e1990cf1b9677455eeb9dfa4a6989e9f3005dc051b8bb5704cb",
+      "result": "expected RED before driver wiring",
+      "scope": "actual private declared repos run refused by old driver"
+    },
+    {
+      "path": "reports/local/workflow-git-pr-admission-cleanup-actual.log",
+      "sha256": "00b59e0d00f65aeef890308a9069dac5853f4e1455df57e80b542ec1f70e367c",
+      "result": "overall FAIL 11.732s workflows; gitservice hooks PASS1.351s",
+      "scope": "source admission/normalization/preserved request and main work; empty/dirty/stale-origin/failed-removal/unreadable cleanup; live/reconnectable/expiry; original Git draft safety; foreign-owner-before-push all PASS. Own-account publication fixture failed by incorrectly decoding GitHub provider wire as internal Otto DTO. Corrected from exact source create_pr_body; rerun pending."
+    },
+    {
+      "path": "reports/local/workflow-git-pr-publication-actual-correct-forge-wire.log",
+      "sha256": "d0861465940fcf388359e53945b55ef4359bf1d317b0f7e85dcef16e202f656b",
+      "result": "PASS workflows5.603s",
+      "scope": "exact GitHub provider four fields + final output URL; actual bare push; actual private PTY; foreign-owner-before-secret/push/forge denial"
+    },
+    {
+      "path": "reports/local/workflow-git-actual-mounted-source-bounded.log",
+      "result": "PASS26.457s package /24.11s test",
+      "scope": "actual mounted Git declaration/provision\u2192Claude handoff source20s idle\u2192owned draft/provider publication; main WIP unchanged and owned sessions stopped",
+      "sha256": "b8c70a9825e201be2c05de4383bc0974ad655138fc2d9f9f61d31e0e082823c3"
+    }
+  ]
+}

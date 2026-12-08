@@ -1,0 +1,1912 @@
+{
+  "schema_version": 1,
+  "scope": "Receive mirror/transcript/attachment source inventory. Authored vectors are not independent certification; per-assertion reconciliation is explicit. Sender/Bridge are borrowed and separately owned.",
+  "production_snapshot": {
+    "internal/channels/receive_mirror_format.go": "b8e1fc2cc7e9898100d86e69db3e97c238d2db0b8dae952eefee0dd56c457444",
+    "internal/channels/receive_mirror.go": "c6b9f2a9870b894f7a990c66524c0fb68e3459ab9e138d8d9d0bd0ce9c16e04c",
+    "internal/channels/receive_mirror_delivery.go": "1293168052f62e88d121347437de8e9449c6397c8453cc26a254f37632264a15",
+    "internal/channels/receive_mirror_status.go": "d3450cd1f4bf0f4b15e6a69561b3d74353a4c276479edee59c7dc4bd3d504302",
+    "internal/channels/receive_attach_guard.go": "d6a2fd70a7a4d3826fdadee62b04a44aab325007994c613c400cb645cf5278da",
+    "internal/channels/receive_transcript.go": "fd94e30a36cffeb237fcf3a2e7f2a5578b1164dde321e87659ff71fdedd8ec8c"
+  },
+  "source": [
+    {
+      "source_path": "crates/otto-channels/src/attach_guard.rs",
+      "source_sha256": "a24e68bb346faad30ecd08acb38a61ebc49332aec5b868c8a50d46bd35cd59f1",
+      "source_lines": 387,
+      "cases": [
+        {
+          "source_name": "allows_files_under_cwd_tmp_and_artifact_dirs",
+          "source_line": 256,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_attach_guard_test.go",
+            "line": 15
+          },
+          "go_test": "TestSourceAttachmentsAllowCWDTempArtifacts",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 259,
+              "macro": "assert",
+              "source_line_sha256": "af6591f3b066c9ce51643488ca19684ca825aa3ce0a1f01e718ca853e24723ec",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 262,
+              "macro": "assert",
+              "source_line_sha256": "af6591f3b066c9ce51643488ca19684ca825aa3ce0a1f01e718ca853e24723ec",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 265,
+              "macro": "assert",
+              "source_line_sha256": "af6591f3b066c9ce51643488ca19684ca825aa3ce0a1f01e718ca853e24723ec",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "refuses_secrets_and_paths_outside_roots",
+          "source_line": 272,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_attach_guard_test.go",
+            "line": 23
+          },
+          "go_test": "TestSourceAttachmentsRefuseSecretsOutsideRoots",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 286,
+              "macro": "assert",
+              "source_line_sha256": "991382e8a14c53a97aac3c1d01fee036bce7579fbdc1b7d77826f5891dc5a297",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "home_or_root_cwd_is_not_a_root",
+          "source_line": 290,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_attach_guard_test.go",
+            "line": 31
+          },
+          "go_test": "TestSourceAttachmentsHomeRootCWDNotRoot",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 294,
+              "macro": "assert",
+              "source_line_sha256": "252e3f280a4cbe763e8c0e4ddbdc66eadfe591e14de309d5cea4848b5da86ca6",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 302,
+              "macro": "assert",
+              "source_line_sha256": "af6591f3b066c9ce51643488ca19684ca825aa3ce0a1f01e718ca853e24723ec",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "protected_dirs_win_even_inside_a_root",
+          "source_line": 309,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_attach_guard_test.go",
+            "line": 41
+          },
+          "go_test": "TestSourceAttachmentsProtectedDirsWin",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 314,
+              "macro": "assert",
+              "source_line_sha256": "af6591f3b066c9ce51643488ca19684ca825aa3ce0a1f01e718ca853e24723ec",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 320,
+              "macro": "assert",
+              "source_line_sha256": "af6591f3b066c9ce51643488ca19684ca825aa3ce0a1f01e718ca853e24723ec",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "sensitive_names",
+          "source_line": 327,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_attach_guard_test.go",
+            "line": 51
+          },
+          "go_test": "TestSourceAttachmentsSensitiveNames",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 338,
+              "macro": "assert",
+              "source_line_sha256": "8446a4ff5c6c684323675ae32b10a67a61ac51982be4faf9413f84dde463b20a",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 341,
+              "macro": "assert",
+              "source_line_sha256": "139c4a98907668f1e7665754e7074d63c69837760c1dddf3d0cfaa5368e6d078",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "vet_follows_symlinks_and_checks_links",
+          "source_line": 349,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_attach_guard_test.go",
+            "line": 63
+          },
+          "go_test": "TestSourceAttachmentsVetFollowsSymlinksChecksLinks",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 373,
+              "macro": "assert",
+              "source_line_sha256": "e74cb42f35cb59fe5a88994aa75e09251a487697946fa3b625e174e7a99626ea",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 374,
+              "macro": "assert",
+              "source_line_sha256": "2ff99995991343e2b3076466fc504b28a2f66c43053c95582c8055f816a04a4b",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 375,
+              "macro": "assert",
+              "source_line_sha256": "af6591f3b066c9ce51643488ca19684ca825aa3ce0a1f01e718ca853e24723ec",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 378,
+              "macro": "assert",
+              "source_line_sha256": "419be29769bac89025d3b7e962173a6a04635b3752b4df0af851b4c1e75d9735",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 379,
+              "macro": "assert",
+              "source_line_sha256": "0979d8791d704511b1fbf6fd11ec1683ccb7aba2a73e4a91172d8026fd6f261e",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 380,
+              "macro": "assert",
+              "source_line_sha256": "af6591f3b066c9ce51643488ca19684ca825aa3ce0a1f01e718ca853e24723ec",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 383,
+              "macro": "assert",
+              "source_line_sha256": "7c6a19c5d65ad068156da193423e1bdeb3b22e712464fb24304b04981ecc24cc",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_path": "crates/otto-channels/src/transcript.rs",
+      "source_sha256": "7aa77fbff5f29cf001d920495e5cc10567a26f50e98d99928ae16a31b4ffeba6",
+      "source_lines": 1130,
+      "cases": [
+        {
+          "source_name": "codex_final_waits_for_completion_and_uses_shared_message_parser",
+          "source_line": 683,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_source_cases_test.go",
+            "line": 16
+          },
+          "go_test": "TestSourceRelayCodexOriginalTurnVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 686,
+              "macro": "assert",
+              "source_line_sha256": "6b80f201710752d683b61c12fcc79c6cde24fcb7567b28ac124bb769adec5fbf",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 689,
+              "macro": "assert",
+              "source_line_sha256": "431107b31363af2523c07b0c646373e96b8af6f0a715c93a50408016e490faed",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 690,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 697,
+              "macro": "assert",
+              "source_line_sha256": "6b80f201710752d683b61c12fcc79c6cde24fcb7567b28ac124bb769adec5fbf",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 701,
+              "macro": "assert",
+              "source_line_sha256": "7e979b00d4507caf0f2cd0ffb59b8870ac415bdb81a0fc1e627123b81df29bd3",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 702,
+              "macro": "assert_eq",
+              "source_line_sha256": "6c917d80fc03cd40d7e808eff059d98b8d1b3c9b3638cf2250810832ded93eb0",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "codex_tail_delivers_a_completed_rollout_and_ignores_partial_lines",
+          "source_line": 705,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 127
+          },
+          "go_test": "TestSourceRelayAdaptivePartialAppend",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 733,
+              "macro": "assert",
+              "source_line_sha256": "15ef4bbf4cf451d54679085e5768a4f78b3d0f040dec69f07845ae4ca94097c0",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 742,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "codex_old_messages_and_aborted_turns_do_not_leak_a_reply",
+          "source_line": 756,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_source_cases_test.go",
+            "line": 16
+          },
+          "go_test": "TestSourceRelayCodexOriginalTurnVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 760,
+              "macro": "assert",
+              "source_line_sha256": "d93caaf914007a81f7900830bb08ab83dc01a7ed8b824ea2e526896fabf71fa0",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 761,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 773,
+              "macro": "assert",
+              "source_line_sha256": "6b80f201710752d683b61c12fcc79c6cde24fcb7567b28ac124bb769adec5fbf",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 776,
+              "macro": "assert",
+              "source_line_sha256": "6b80f201710752d683b61c12fcc79c6cde24fcb7567b28ac124bb769adec5fbf",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "abbreviate_home_replaces_prefix_with_tilde",
+          "source_line": 797,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 28
+          },
+          "go_test": "TestSourceRelayHomeAbbreviation",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 799,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "abbreviate_home_handles_exact_home_and_no_match_and_empty",
+          "source_line": 805,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 28
+          },
+          "go_test": "TestSourceRelayHomeAbbreviation",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 808,
+              "macro": "assert_eq",
+              "source_line_sha256": "4e8f1cf31f5b3f5001ab36e9ab5f877e1592f323b9940a78031350eae332d760",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 810,
+              "macro": "assert_eq",
+              "source_line_sha256": "7274f647a8525ba96d02f2c5851a8cf210019aa537d01ea3e197816c1866a1f3",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 812,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "abbreviate_home_does_not_mangle_sibling_prefix",
+          "source_line": 818,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 28
+          },
+          "go_test": "TestSourceRelayHomeAbbreviation",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 823,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "abbreviate_home_replaces_every_occurrence_in_a_command",
+          "source_line": 829,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 28
+          },
+          "go_test": "TestSourceRelayHomeAbbreviation",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 832,
+              "macro": "assert_eq",
+              "source_line_sha256": "24bec0d7d871535c581111a86c5735538f629534eff8ae182b7eb5350154123e",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "read_summary_abbreviates_home",
+          "source_line": 835,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 35
+          },
+          "go_test": "TestSourceRelayReadBashAndNonpathTools",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 842,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "bash_call_becomes_terminal_label_plus_code_block_preview",
+          "source_line": 852,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 35
+          },
+          "go_test": "TestSourceRelayReadBashAndNonpathTools",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 865,
+              "macro": "assert_eq",
+              "source_line_sha256": "85a7b05f9302f8dd65afba438ad619b06e33a06c065331340c0fa13c7b682402",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 867,
+              "macro": "assert_eq",
+              "source_line_sha256": "9057cee35854de7782fe89f6e05530c30e338202e0f7d81dc22ae7c4e1742a12",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 869,
+              "macro": "assert_eq",
+              "source_line_sha256": "b95664e8d2761a320a7e0812576c721ff4954a4edc31e5f445202a25cfa6a297",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "terminal_preview_caps_long_multiline_commands",
+          "source_line": 875,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 35
+          },
+          "go_test": "TestSourceRelayReadBashAndNonpathTools",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 882,
+              "macro": "assert",
+              "source_line_sha256": "46f7aaffe2b73e7e8fe116a3344fe5d3a1e5d0365a4cfbf72f5d69056cd6542c",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 883,
+              "macro": "assert",
+              "source_line_sha256": "5fc931f138624d4c34dd49721d07c2edf19d06e411fce48aec1a62c28cedbc88",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 884,
+              "macro": "assert",
+              "source_line_sha256": "14eae27c87a8c6d90066ea04ca264c7e99be58711156c6d30100711164f011cc",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 885,
+              "macro": "assert",
+              "source_line_sha256": "b54f96e8c147e0472d353267ce597c5bb2ffc81f5d6561069141a37493d4779d",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "non_path_tools_are_unchanged",
+          "source_line": 888,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 35
+          },
+          "go_test": "TestSourceRelayReadBashAndNonpathTools",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 892,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "complete_lines_leaves_a_partial_trailing_line_unconsumed",
+          "source_line": 902,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 55
+          },
+          "go_test": "TestSourceRelayCompleteLinesAndFinal",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 907,
+              "macro": "assert_eq",
+              "source_line_sha256": "4278d56d5e301dbf953b5b554afcac8074693365f354f59a2f4b003f732a2ca2",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 908,
+              "macro": "assert_eq",
+              "source_line_sha256": "b0516a888e74f53732ea638a2de11d62a70bf377ce17527c1cbd1f2d5b92e6ab",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 910,
+              "macro": "assert_eq",
+              "source_line_sha256": "234a09413f722156c95332827a5770df67a6eee832af7b5024002e8dc83ad285",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "history_start_skips_only_lines_that_cannot_be_at_or_after_since",
+          "source_line": 913,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_source_cases_test.go",
+            "line": 49
+          },
+          "go_test": "TestSourceRelayOriginalHistoryAndTimestampVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 940,
+              "macro": "assert",
+              "source_line_sha256": "6c3de8e1b499166119f73377d8842e4a57ed5fc4736ebdb57e7118fb01268466",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 941,
+              "macro": "assert",
+              "source_line_sha256": "c5373abf644339ea481581bbe26eeafaf8210f854a37bf8903ffef362fd11fa3",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 944,
+              "macro": "assert",
+              "source_line_sha256": "f7ff1e05e4a9b24ca17bf074d5c6de93f0f4425821fa4df9d196fdd2b8602e33",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 948,
+              "macro": "assert_eq",
+              "source_line_sha256": "d935f6df2ff4ac7e47e547a1fe646621bc3154ddf3482601fd6d041968549e51",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 952,
+              "macro": "assert_eq",
+              "source_line_sha256": "158d0931ca7ddc060cbcd5e6db0048cdd6ce45ef4324df6f745cb5ef713ae1a4",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 954,
+              "macro": "assert_eq",
+              "source_line_sha256": "bec927bf2d1147d282c6512431910947fe15fbbc3113e157a6e5f71f3a478fd6",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "line_at_or_after_compares_the_jsonl_timestamp",
+          "source_line": 958,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_source_cases_test.go",
+            "line": 49
+          },
+          "go_test": "TestSourceRelayOriginalHistoryAndTimestampVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 966,
+              "macro": "assert",
+              "source_line_sha256": "1a5cb1ac4bb1ef244461cde7aaaeac651d5a87729bbe898c70b8affe99f1d457",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 967,
+              "macro": "assert",
+              "source_line_sha256": "7b81059714a67c85fc3ed8cc56617e860286c10c2cbe3c8775ad0dca1439c1a5",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 968,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 972,
+              "macro": "assert",
+              "source_line_sha256": "31a78970fba551b3c2eb11ea31d538392728f67f5dcb5107b69f36bc08cf9127",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "reattached_tail_skips_history_and_waits_for_whole_lines",
+          "source_line": 977,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_source_cases_test.go",
+            "line": 99
+          },
+          "go_test": "TestSourceRelayReattachSkipsHistoryWaitsWholeLines",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1033,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1041,
+              "macro": "assert",
+              "source_line_sha256": "f2ad47dd297772e6e3eeb52eca80bb7d1f2090b659de195aaf5bd34f1b14c8db",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "poll_delay_backs_off_only_between_turns",
+          "source_line": 1045,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_lifecycle_test.go",
+            "line": 49
+          },
+          "go_test": "TestSourceRelayCadenceLiteralAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1047,
+              "macro": "assert_eq",
+              "source_line_sha256": "7e16f21c0f7a611d2b04473dd68c218b065f465b1336cd33fa32e02b5d5794a6",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1048,
+              "macro": "assert_eq",
+              "source_line_sha256": "58e1dcdfa95ccc1905df8b97b464a83d3df8b486ffecd36fffcd66cee6efc0fe",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1049,
+              "macro": "assert_eq",
+              "source_line_sha256": "d49e509d58084a92597916abd69151dfb8e657dd8ac90554dc62dfd2a6239a0e",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1050,
+              "macro": "assert_eq",
+              "source_line_sha256": "ef808f8de33b172875d31ca68a5cc283fe7ecb3d4c11e53f94f8c708276856b1",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1051,
+              "macro": "assert_eq",
+              "source_line_sha256": "60fd0bc96e4a86ae42bf7babd7fa17d321124ffc9702de510942ed22a5b3f4c2",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1052,
+              "macro": "assert_eq",
+              "source_line_sha256": "f8ba8dbecdf954cc002a6674ac9468678165f3fdb78962d7f53e9ded4aeee593",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "idle_tailer_backs_off_and_wakes_on_a_new_turn",
+          "source_line": 1060,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_source_cases_test.go",
+            "line": 147
+          },
+          "go_test": "TestSourceRelayIdleBackoffAndImmediateTurnWake",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1092,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1102,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "final_event_still_parses",
+          "source_line": 1113,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_transcript_test.go",
+            "line": 55
+          },
+          "go_test": "TestSourceRelayCompleteLinesAndFinal",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1123,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_path": "crates/otto-channels/src/mirror.rs",
+      "source_sha256": "81c4fbeb13befe19596c490b54e1dd98cb47c7861eedbfd15890c90023f5bfd1",
+      "source_lines": 1987,
+      "cases": [
+        {
+          "source_name": "attach_after_cancel_replaces_the_dying_tailer",
+          "source_line": 1254,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_test.go",
+            "line": 63
+          },
+          "go_test": "TestSourceMirrorAttachAfterCancelReplacesDyingTailer",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1282,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1290,
+              "macro": "assert",
+              "source_line_sha256": "75b09348485c38ca8607aeb8c8eeb7af41dc7431c11535e5c4708c926c1c7a3e",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1291,
+              "macro": "assert",
+              "source_line_sha256": "d99d86abb626088024d06e6f36da5ce005200c6b8a4d13066b24b1c185b494c7",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "reply_delay_never_shortens_server_cooldown",
+          "source_line": 1296,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1298,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1302,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "failed_long_reply_upload_retains_state_without_a_false_attachment_claim",
+          "source_line": 1343,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_mock_cases_test.go",
+            "line": 49
+          },
+          "go_test": "TestSourceMirrorOriginalReplyPartsRetainedVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1348,
+              "macro": "assert",
+              "source_line_sha256": "b1de4870c668826537da6e99bb7c4213156b780bcba122ce63b2860b734e1c11",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1349,
+              "macro": "assert",
+              "source_line_sha256": "8cb8c194736496e53254e1ba9119476117882c0da4bf1a7586b3ee90406f2135",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1350,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1355,
+              "macro": "assert",
+              "source_line_sha256": "26d6833e63b4ea69d78cea80b3dc327b1450e0502cc8ca4bbcfa2fb61fa83022",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1356,
+              "macro": "assert_eq",
+              "source_line_sha256": "121f7fa13f54a34ac4c61e6de86e94fdb06b731989951345bbbcf06945882e8c",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1357,
+              "macro": "assert_eq",
+              "source_line_sha256": "a4c8d751d5badfb1d44396726f0895aa97e92cbfd0a43ea9dc14c6da7ddce0be",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1359,
+              "macro": "assert_eq",
+              "source_line_sha256": "121f7fa13f54a34ac4c61e6de86e94fdb06b731989951345bbbcf06945882e8c",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1360,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "accepted_upload_is_not_repeated_when_the_head_is_rate_limited",
+          "source_line": 1367,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_mock_cases_test.go",
+            "line": 49
+          },
+          "go_test": "TestSourceMirrorOriginalReplyPartsRetainedVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1374,
+              "macro": "assert",
+              "source_line_sha256": "b1de4870c668826537da6e99bb7c4213156b780bcba122ce63b2860b734e1c11",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1375,
+              "macro": "assert",
+              "source_line_sha256": "26d6833e63b4ea69d78cea80b3dc327b1450e0502cc8ca4bbcfa2fb61fa83022",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1377,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1382,
+              "macro": "assert_eq",
+              "source_line_sha256": "a4c8d751d5badfb1d44396726f0895aa97e92cbfd0a43ea9dc14c6da7ddce0be",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "a_permanently_refused_upload_still_posts_the_head_with_a_note",
+          "source_line": 1387,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_mock_cases_test.go",
+            "line": 49
+          },
+          "go_test": "TestSourceMirrorOriginalReplyPartsRetainedVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1424,
+              "macro": "assert_eq",
+              "source_line_sha256": "13bae1a50119504cbd26de36bc31b4b4a805e5294b0dca9e2d182b82e85fd451",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1426,
+              "macro": "assert_eq",
+              "source_line_sha256": "754104032bfbfef21670a4d343f2dd8f52a5e9835721c115780146f8bcc2ac34",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1427,
+              "macro": "assert",
+              "source_line_sha256": "bf3e31bbd21b2f97dbf67f9f6f42abbbba4374b227047556d49768994eb74136",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1428,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1433,
+              "macro": "assert",
+              "source_line_sha256": "08f4657438011b302b2379bda50a213af07257d733c54be367a0d8eb22cf50a8",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "rate_limited_upload_is_retried_once",
+          "source_line": 1477,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_mock_cases_test.go",
+            "line": 90
+          },
+          "go_test": "TestSourceMirrorOriginalAttachmentRetryNoteVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1480,
+              "macro": "assert",
+              "source_line_sha256": "6598fe816f9c0c33c46c737d4158ae781ae67344e75cb0677c5866c17d507fed",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1481,
+              "macro": "assert_eq",
+              "source_line_sha256": "121f7fa13f54a34ac4c61e6de86e94fdb06b731989951345bbbcf06945882e8c",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1482,
+              "macro": "assert",
+              "source_line_sha256": "4cd9264f4ded93a143526f6484c61775fd2277e06f4245d3c0f986ae734e03c5",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "failed_upload_posts_a_thread_note",
+          "source_line": 1487,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_mock_cases_test.go",
+            "line": 90
+          },
+          "go_test": "TestSourceMirrorOriginalAttachmentRetryNoteVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1490,
+              "macro": "assert",
+              "source_line_sha256": "5537df74fae00474c4b19aabb5c2190e6de7b1bdfaccb1fa63f79d3e4c3358f5",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1491,
+              "macro": "assert_eq",
+              "source_line_sha256": "3df09c0a9fa5fd35a4de7db8189f5b4226e1abf873edbd50029d80ea0bf55c2f",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1493,
+              "macro": "assert_eq",
+              "source_line_sha256": "d476ab5f78c689d1278e902fb94b71f34fceb80a4f4e43eedd2adf4a94c48ac5",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1494,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1499,
+              "macro": "assert",
+              "source_line_sha256": "2ce6517edd2c4f5f87dabf62ff4408f2bf7991ad8ba86c09e6d5c67d4cea3ad0",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1502,
+              "macro": "assert",
+              "source_line_sha256": "a1a316e8f56e0d1abfdf4cab1054af631d8fcdebc43060548b288a0a5f336592",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1503,
+              "macro": "assert_eq",
+              "source_line_sha256": "754a3fd89bfaa6461023e569094ace83ed579eba00172b2b1de51da01b4ee3a9",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1504,
+              "macro": "assert_eq",
+              "source_line_sha256": "5b9045a9ceeec7ec69a88e7942905fe8f521ad8f54853ff5e6f14ea05da2042f",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "typing_loop_parks_between_turns_and_resumes_on_begin_turn",
+          "source_line": 1580,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_timing_test.go",
+            "line": 48
+          },
+          "go_test": "TestSourceMirrorTypingParksAndResumes",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1595,
+              "macro": "assert_eq",
+              "source_line_sha256": "f3cc907f1a671b028be5b8bc043db4d4ebe3b7bfa7a23d6d4d085ed1722095c0",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1599,
+              "macro": "assert_eq",
+              "source_line_sha256": "f308e242b7bd0ea6de76c0f5e5461d26e3d96701d9ba325b6d8585fe9be2ea1a",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1602,
+              "macro": "assert",
+              "source_line_sha256": "7b24e4cc7a9128d01bae3a87c1e4bbd244f2bd8846c7dd336a1707cd2baf5822",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1608,
+              "macro": "assert_eq",
+              "source_line_sha256": "bdb462bc7b535aaee01dad7ce4019503c83a1c8514057fe499fc508cc7768a32",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1613,
+              "macro": "assert_eq",
+              "source_line_sha256": "e048c449933f495e517d2c90730fceae2826bfbd9286d7fc3b7aad8c98ead362",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "a_turn_hold_waits_for_the_final",
+          "source_line": 1621,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_test.go",
+            "line": 164
+          },
+          "go_test": "TestSourceMirrorTurnHoldFinalStopAndCap",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1627,
+              "macro": "assert",
+              "source_line_sha256": "56b448d7e536de83005636fd31ab0b7c1c2258f7fccfd4ed827fa14216125a0d",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1647,
+              "macro": "assert",
+              "source_line_sha256": "d879e44373e29eb78b354b2d9b7d07c357f2e53da3dc7d3dd8386ec9cc3ec8fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "status_wakes_park_between_turns",
+          "source_line": 1650,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_status_test.go",
+            "line": 8
+          },
+          "go_test": "TestSourceMirrorStatusWakesParkBetweenTurns",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1664,
+              "macro": "assert_eq",
+              "source_line_sha256": "3df0c131af629872ba9ed3f52c4f303ca68802a89f102f7045ccfc3675f96d97",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1665,
+              "macro": "assert_eq",
+              "source_line_sha256": "434d68a29d26b58aa75cc89302bcab4e5c0694e23bc7575c05add37e420ca061",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1674,
+              "macro": "assert",
+              "source_line_sha256": "609200e22e776c83e89350f945179c84ae9e783b447581ac00a5c6219a82a5a5",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "a_silent_turn_stalls_after_the_timeout",
+          "source_line": 1679,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_timing_test.go",
+            "line": 13
+          },
+          "go_test": "TestSourceMirrorWatchdogStallAndToolRearm",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1684,
+              "macro": "assert",
+              "source_line_sha256": "844ad30e4dad08e4ac84f0cd7871455565b426e493cbbc9e72f5e6ecc5f813ce",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1685,
+              "macro": "assert",
+              "source_line_sha256": "2e6ec0435ba826765d60c182138cfa48a926f2bb63324eb63f7ede2d447d2074",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1686,
+              "macro": "assert",
+              "source_line_sha256": "ee7c5264cb538baac22a8b408c89a0ca7f181902cdf15761212ac7598dd18bfc",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1689,
+              "macro": "assert",
+              "source_line_sha256": "2dbe592f59291f04b6a649f78f70c7ff21636cedf84a7e229ac1f8fc21dc5f69",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1690,
+              "macro": "assert",
+              "source_line_sha256": "33f7fbc18be7bdfa45100df131458fd06fe2f2a2ec4e9af5b9f634a93094a42f",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1691,
+              "macro": "assert",
+              "source_line_sha256": "0433635ffb18fecb783dcd982b08d114b06724e7366477a763281c3b8af5700a",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "a_stalled_turn_re_arms_on_new_tool_activity",
+          "source_line": 1700,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_timing_test.go",
+            "line": 13
+          },
+          "go_test": "TestSourceMirrorWatchdogStallAndToolRearm",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1710,
+              "macro": "assert",
+              "source_line_sha256": "b1a5fd2436ab630c28c195afa767abc63d75171923ccf96b9003e886742b46be",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1711,
+              "macro": "assert",
+              "source_line_sha256": "18a4328570fe0fba10129dfdcd85b7fd224cfd51b39ee417cb439778d7f93082",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1715,
+              "macro": "assert",
+              "source_line_sha256": "3d5fd8a04e7880dbd4a81aa2e05f154152ef654ec1207df48931e780416257b2",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1716,
+              "macro": "assert",
+              "source_line_sha256": "c4b89001814a432f1ee3dc508764129ed16eb8d2904c4c6279c7c47709c207ce",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1717,
+              "macro": "assert",
+              "source_line_sha256": "fe2b10dd303a6e1fa9a37fd86f37eb81d92b2792f39eccc3d0ac1e72be40671f",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1722,
+              "macro": "assert",
+              "source_line_sha256": "ae16dcbba2c0e6bacb333c52c6463ccbbe1b25952e3abb6f11560c6949a803c0",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1723,
+              "macro": "assert",
+              "source_line_sha256": "bb2c2922e800bbd55575b70071c49dbd8c4dc138a36410232ef98528a122f759",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1725,
+              "macro": "assert",
+              "source_line_sha256": "acde62dc977a1cc76c42e43bde3d7c9410969fa5a27d8730a3031051e97cc941",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1726,
+              "macro": "assert",
+              "source_line_sha256": "7de2fe59163cdd9c8bafd6e3424ce5ad29d341de07dd975930c1bb29f36e3074",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1727,
+              "macro": "assert",
+              "source_line_sha256": "1b412d9dba4dcb6fbf17adad18f941ff096185268406b9a9abec574811b7e0ce",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1731,
+              "macro": "assert",
+              "source_line_sha256": "3ac53b090c9ed41e26c76584ae9d06675e758e596a5bdd1a8a194e503e003f5a",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1734,
+              "macro": "assert",
+              "source_line_sha256": "fc1d9516a165cfcb0179a7081a8cdfdc735c4a35b7b12ad71b839ef96e88646e",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1742,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "a_rate_limited_final_reply_is_re_posted",
+          "source_line": 1748,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_mock_cases_test.go",
+            "line": 107
+          },
+          "go_test": "TestSourceMirrorOriginalReplyRetryVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1758,
+              "macro": "assert_eq",
+              "source_line_sha256": "a41741c53f17d7e9b62fca3263f6fbe999bfeb064ba05468b935d29dfeeee880",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "retries_are_bounded_and_only_for_rate_limits",
+          "source_line": 1761,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_mock_cases_test.go",
+            "line": 107
+          },
+          "go_test": "TestSourceMirrorOriginalReplyRetryVectors",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1766,
+              "macro": "assert",
+              "source_line_sha256": "47696a52c2cc1e0045b480929f530f4e381df979abec51ce4952f65b6e7d246e",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1767,
+              "macro": "assert_eq",
+              "source_line_sha256": "52985143ff23f2626c8f79d59ac403503b895f82bf59330d8e423b157df12376",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1775,
+              "macro": "assert",
+              "source_line_sha256": "b31e8370b699479889e2e43b63a2e2fd10931a81feae56411b6e6f9de4ed20ef",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1776,
+              "macro": "assert_eq",
+              "source_line_sha256": "12b699ff834ed4bd580d494333ae6c0d6f0ae62b2c1b6c3863288fff54350304",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "retry_after_hint_reads_the_adapter_wording",
+          "source_line": 1780,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 61
+          },
+          "go_test": "TestSourceMirrorLiteralClassifierAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1783,
+              "macro": "assert_eq",
+              "source_line_sha256": "f3645506ef8fff80b977d55f4d32b0bebff5e1eed88d86fa66a713b1ed0540ae",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1785,
+              "macro": "assert_eq",
+              "source_line_sha256": "d7f5635e6f643ecc5958554836bac658885642a94da93e0a910c8c9735e73537",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1786,
+              "macro": "assert_eq",
+              "source_line_sha256": "276a16a81b619fcd2380cee6a6d5b2fce503e86ecf034450dd6b625010ab83a6",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "render_feed_short_is_verbatim",
+          "source_line": 1789,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1792,
+              "macro": "assert_eq",
+              "source_line_sha256": "d4dfee70f56d7077a99d087ff092b77a8982a7bca135277e351843100123f32e",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "status_header_cycles_through_phrases",
+          "source_line": 1795,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1798,
+              "macro": "assert_eq",
+              "source_line_sha256": "620c3b734c2d7f3fbab391f1b3e4a04f46d977398ff6ffbcae6498914fe52069",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1799,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1803,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "render_tool_line_plain_step_is_just_the_display",
+          "source_line": 1809,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1811,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "render_tool_line_terminal_uses_fenced_block_on_slack",
+          "source_line": 1817,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1821,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "render_tool_line_terminal_indents_on_plain_channel",
+          "source_line": 1827,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1830,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "extract_send_blocks_parses_marked_replies",
+          "source_line": 1836,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1840,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1845,
+              "macro": "assert",
+              "source_line_sha256": "0088150dea857ca7b27028ab3d298e967639c799c66fe6921a30d071c32188e2",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1847,
+              "macro": "assert",
+              "source_line_sha256": "0657ca04a3ff10579608392004757477dd5b3cf4de63329eb1ff5b701dfef991",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1849,
+              "macro": "assert",
+              "source_line_sha256": "b47fca75f7633766d846e33841372ca127a091128b2f3ac1267801e0ca5816a4",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "extract_file_paths_parses_marked_attachments",
+          "source_line": 1852,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1857,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1862,
+              "macro": "assert",
+              "source_line_sha256": "e384de937d6355d7f1128380c4f5330e5d93570ee816bbec1b8637ed982f5714",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1863,
+              "macro": "assert",
+              "source_line_sha256": "9d19fb0a75468685a67a7d48df494ebfa6a30d7767da322d31f848d6147f4641",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1864,
+              "macro": "assert",
+              "source_line_sha256": "c9fee2803b02195dc47a8d129954c35e4f628bdfcbf7fabd0399bf13124f2034",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "strip_file_directives_removes_markup_keeps_prose",
+          "source_line": 1867,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1869,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1874,
+              "macro": "assert_eq",
+              "source_line_sha256": "08f4e37f88d702a31311974ed65ef338e5c78a9620ed07d7a866ba86f525fa40",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1876,
+              "macro": "assert_eq",
+              "source_line_sha256": "e84266e9b6b275973659a2efae8eee0a15758e77e07465fd31d11354429e44fa",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "classify_send_error_matches_slack_error_codes",
+          "source_line": 1882,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 61
+          },
+          "go_test": "TestSourceMirrorLiteralClassifierAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1892,
+              "macro": "assert_eq",
+              "source_line_sha256": "5ba9dc0715427e00ec2f3971a4c1e8837c0d7722455243badcfb226111f83ec3",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1898,
+              "macro": "assert_eq",
+              "source_line_sha256": "276a16a81b619fcd2380cee6a6d5b2fce503e86ecf034450dd6b625010ab83a6",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1900,
+              "macro": "assert_eq",
+              "source_line_sha256": "276a16a81b619fcd2380cee6a6d5b2fce503e86ecf034450dd6b625010ab83a6",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1903,
+              "macro": "assert_eq",
+              "source_line_sha256": "a78db4d8eb6ca165cb111cfc99d72e1a922d5f088c239275037af9e2bc1c9327",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "classify_send_error_matches_telegram_descriptions",
+          "source_line": 1906,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 61
+          },
+          "go_test": "TestSourceMirrorLiteralClassifierAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1916,
+              "macro": "assert_eq",
+              "source_line_sha256": "52f3a879ca3186f0963164f0271a19750a485873a3ef9330271d4ca7d6204cab",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1920,
+              "macro": "assert_eq",
+              "source_line_sha256": "276a16a81b619fcd2380cee6a6d5b2fce503e86ecf034450dd6b625010ab83a6",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1925,
+              "macro": "assert_eq",
+              "source_line_sha256": "699f18d62dfa4b7a4d4863522b0279fe5e20e490caefa51b3adaeb066f1eba66",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "feed_health_trips_on_permanent_error",
+          "source_line": 1928,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_format_test.go",
+            "line": 48
+          },
+          "go_test": "TestSourceMirrorFeedHealthAndCooldown",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1931,
+              "macro": "assert",
+              "source_line_sha256": "22aef02e55298113f3c32f78cf1e948c048797096789a512322fb68ab9a4dd91",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1933,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "feed_health_trips_after_max_consecutive_failures",
+          "source_line": 1939,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 61
+          },
+          "go_test": "TestSourceMirrorLiteralClassifierAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1947,
+              "macro": "assert",
+              "source_line_sha256": "22aef02e55298113f3c32f78cf1e948c048797096789a512322fb68ab9a4dd91",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1951,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "feed_health_backs_off_on_rate_limit",
+          "source_line": 1957,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 61
+          },
+          "go_test": "TestSourceMirrorLiteralClassifierAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1961,
+              "macro": "assert",
+              "source_line_sha256": "e08ac95d3e1df2ca90d0f6c1f4acafc8599d2ceb7349165e8c1e5969e586dffd",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1962,
+              "macro": "assert",
+              "source_line_sha256": "ca9435f9c1cacc99cff0e06c02cf6161b75a523388a3cf9175043923120ef3f8",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1965,
+              "macro": "assert",
+              "source_line_sha256": "22aef02e55298113f3c32f78cf1e948c048797096789a512322fb68ab9a4dd91",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        },
+        {
+          "source_name": "render_feed_trims_oldest_to_fit_budget",
+          "source_line": 1968,
+          "status": "mapped_authored_literal_vectors",
+          "destination": {
+            "path": "internal/channels/receive_mirror_source_cases_test.go",
+            "line": 12
+          },
+          "go_test": "TestSourceMirrorLiteralFormattingAssertions",
+          "gap": null,
+          "assertion_candidates": [
+            {
+              "line": 1976,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1980,
+              "macro": "assert",
+              "source_line_sha256": "dc9c52e35b14fcebd4a232814909f861ecdd6619c5b0bfe6497032f455773d93",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1984,
+              "macro": "assert",
+              "source_line_sha256": "857c6ffb3ae36c9c74440fbb5db288a9764e82ec71775edc7af620d619971871",
+              "status": "pending_individual_reconciliation"
+            },
+            {
+              "line": 1985,
+              "macro": "assert",
+              "source_line_sha256": "ed4f4ed443e2c2a8d62a5b6fb2e1ac6c9e586cbfd0f01ab6170aef5e5260b6f9",
+              "status": "pending_individual_reconciliation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/otto-channel-mirror-source-green.log",
+      "kind": "scoped_race",
+      "seconds": 2.551,
+      "scope": "prior initial concrete runtime plus literal/helper/guard/truncation assertions; later tests pending rerun"
+    },
+    {
+      "path": "/tmp/otto-channel-mirror-source-expanded-race.log",
+      "sha256": "5e021fcf72d735639ae3be2854087c63763879aa0702fe5081eadaee744d43e8",
+      "kind": "scoped_race",
+      "seconds": 8.432,
+      "scope": "All authored mirror/transcript/attachment original-vector and private runtime/ownership tests; source bridge/sender outside leaf filter."
+    },
+    {
+      "path": "/tmp/otto-channel-mirror-final-source-race.log",
+      "sha256": "e2b6395120e747d59639541771538ae8e95d99391be5fca08d25ebcfa8de3ec7",
+      "seconds": 8.968,
+      "kind": "scoped_race",
+      "scope": "All53 authored named-case vectors and private runtime/lifetime tests; latest additionally preserves independent3MCPorder regression predicates. No CLI/native."
+    },
+    {
+      "path": "/tmp/otto-channel-mirror-final-reviewed-source-race.log",
+      "sha256": "50acac4a99ad2297a2bee62dd3cfba4761bfad6148cc746bb96d985b6e75a6bf",
+      "seconds": 9.207,
+      "kind": "scoped_race",
+      "scope": "All53 authored named-case vectors and private runtime/lifetime tests; latest additionally preserves independent3MCPorder regression predicates. No CLI/native."
+    },
+    {
+      "path": "/tmp/otto-channel-mirror-original-retry-vectors.log",
+      "sha256": "1fbb6d221bd809aaa4a315acb189c97b977ff8c62bfb226dd3f7992daa2d0e05",
+      "kind": "focused_race",
+      "scope": "Additional exact original fault-adapter replyretry errors/callcount vectors after finalcombinedsnapshot; production unchanged."
+    },
+    {
+      "path": "/tmp/otto-channel-mirror-final-fixes-source-race.log",
+      "sha256": "6064508dddd5ac7b1578aa14ee7865e641ea8271292cccce9f070fda879cad46",
+      "seconds": 9.164,
+      "kind": "scoped_race",
+      "scope": "All53 authored named-case vectors; private runtime/lifecycle; unchanged independent MCP order, short-resume phase and actualTelegram attachment errno/pathprivacy predicates. Independent postfix replay separately pending."
+    }
+  ],
+  "independent_certifications": 0,
+  "counts": {
+    "mapped_authored_literal_vectors": 53,
+    "partial_source_vectors": 0,
+    "unmapped_original_case": 0
+  },
+  "source_feature_provenance": {
+    "crates/ottod/Cargo.toml": "f7bca2e036d4dd37af1b8edd15b755b3e2a375f4958b21cf3fefb7811a744df0",
+    "crates/otto-server/Cargo.toml": "ff4c72da6a24b09602bce334d693cf28042498abb7771869b8b8b8ff7b66aeb7",
+    "crates/otto-design/Cargo.toml": "7de3b1c28a88afec71624a019da791629dc2907a382f3c529ae92dcd528a5093"
+  },
+  "additional_regressions": [
+    {
+      "go_test": "TestAttachmentRawNonexistentParentComponentsRemainLiteral",
+      "path": "internal/channels/receive_attach_guard_test.go",
+      "line": 113
+    },
+    {
+      "go_test": "TestAttachmentRelativeJoinPreservesSymlinkParentResolution",
+      "path": "internal/channels/receive_attach_guard_test.go",
+      "line": 120
+    },
+    {
+      "go_test": "TestRelayTruncationResetsCodexActiveTurn",
+      "path": "internal/channels/receive_transcript_lifecycle_test.go",
+      "line": 14
+    },
+    {
+      "go_test": "TestRelayHistoryMarginUsesChronoLeapArithmetic",
+      "path": "internal/channels/receive_transcript_lifecycle_test.go",
+      "line": 62
+    },
+    {
+      "go_test": "TestMirrorCloseRetainsAdmittedOwnershipAcrossCallerTimeout",
+      "path": "internal/channels/receive_mirror_test.go",
+      "line": 205
+    },
+    {
+      "go_test": "TestIndependentMirrorMCPFirstParameterUsesProductionInsertionOrder",
+      "path": "internal/channels/receive_transcript_order_review_test.go",
+      "line": 8
+    },
+    {
+      "go_test": "TestIndependentMirrorShortTurnResumeKeepsSourceStatusDeadline",
+      "path": "internal/channels/receive_mirror_status_review_test.go",
+      "line": 12
+    },
+    {
+      "go_test": "TestMirrorStatusBeginTurnDoesNotResetExistingPhase",
+      "path": "internal/channels/receive_mirror_status_test.go",
+      "line": 37
+    },
+    {
+      "go_test": "TestMirrorSourceSkipDeadlineAndLateGrace",
+      "path": "internal/channels/receive_mirror_status_test.go",
+      "line": 49
+    },
+    {
+      "go_test": "TestIndependentMirrorMissingAttachmentNoteDoesNotDiscloseFullLocalPath",
+      "path": "internal/channels/receive_mirror_attachment_review_test.go",
+      "line": 14
+    },
+    {
+      "go_test": "TestAttachmentSourceErrnoOmitsWrappedPath",
+      "path": "internal/channels/receive_attach_guard_errno_test.go",
+      "line": 11
+    }
+  ],
+  "historical_production_snapshots": [
+    {
+      "scope": "Prior authored9.207 gate, before independent phase/privacy corrections",
+      "files": {
+        "internal/channels/receive_mirror_format.go": "b8e1fc2cc7e9898100d86e69db3e97c238d2db0b8dae952eefee0dd56c457444",
+        "internal/channels/receive_mirror.go": "c6b9f2a9870b894f7a990c66524c0fb68e3459ab9e138d8d9d0bd0ce9c16e04c",
+        "internal/channels/receive_mirror_delivery.go": "6bf05d82dcb9fd3fa9d75576c1d4314cdab04b7d2c1b1c35b6895c3ef416ea17",
+        "internal/channels/receive_mirror_status.go": "5d67ed80528cda984d91523c885e644b389c109b923d3c83c60ff54a4f3306f5",
+        "internal/channels/receive_attach_guard.go": "b955f416b81ed72ab04b702beb5bada31e42c3e1b0eb1ae165abf16243918088",
+        "internal/channels/receive_transcript.go": "fd94e30a36cffeb237fcf3a2e7f2a5578b1164dde321e87659ff71fdedd8ec8c"
+      }
+    }
+  ],
+  "independent_review_findings": [
+    {
+      "id": "mcp-ordered-first-param",
+      "red": "/tmp/otto-channel-mirror-independent-order-red.log",
+      "status": "independently_closed",
+      "receipt": "/tmp/otto-channel-mirror-independent-final-corrected.log",
+      "scope": "Immutable three raw-order vectors and private shutdown/borrowed-state control; prior production snapshot."
+    },
+    {
+      "id": "persistent-status-interval-phase",
+      "red": "/tmp/otto-channel-mirror-independent-status-red.log",
+      "status": "author_fixed_independent_replay_pending",
+      "source": "Tokio1.53.1 interval.rs poll_tick5ms grace andSkip modulo anchor; no reset on begin_turn/resume."
+    },
+    {
+      "id": "attachment-errno-reason-private-path",
+      "red": "/tmp/otto-channel-mirror-independent-error-red.log",
+      "status": "author_fixed_independent_replay_pending",
+      "source": "Rust std::io::Error displays errno without Go PathError context; basename-only outward refusal."
+    }
+  ]
+}

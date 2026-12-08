@@ -1,0 +1,40 @@
+#!/bin/sh
+# otto-product — publish a feature DRAFT to the Product page for the user/PO to
+# review. It lands under this project's epic on the Product page.
+# Usage: otto-product --title "Feature title" [--folder Design] [--kind doc|story] "draft markdown body"
+BASE="${OTTO_INGEST_BASE:-http://127.0.0.1:7700}"
+TITLE=""; FOLDER=""; KIND=""; BODY=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --title) TITLE="$2"; shift 2 ;;
+    --folder) FOLDER="$2"; shift 2 ;;
+    --kind) KIND="$2"; shift 2 ;;
+    --) shift; BODY="$*"; break ;;
+    --*) # An unknown flag ONLY while no body has started and the arg is a single
+         # token; a body that begins with `---` front-matter or an hrule (it has
+         # whitespace/newlines) is body, never a flag.
+         if [ -z "$BODY" ] && [ "$1" = "${1%%[[:space:]]*}" ]; then
+           echo "otto-product: unknown flag $1 (known: --title --folder --kind)" >&2; exit 2
+         fi
+         if [ -z "$BODY" ]; then BODY="$1"; else BODY="$BODY $1"; fi; shift ;;
+    *) if [ -z "$BODY" ]; then BODY="$1"; else BODY="$BODY $1"; fi; shift ;;
+  esac
+done
+if [ -z "$BODY" ]; then echo "usage: otto-product --title \"Title\" [--folder F] [--kind doc|story] \"markdown body\"" >&2; exit 1; fi
+PAYLOAD=$(TITLE="$TITLE" FOLDER="$FOLDER" KIND="$KIND" BODY="$BODY" python3 - <<'PY'
+import json, os
+d = {"title": os.environ.get("TITLE",""), "body_md": os.environ.get("BODY","")}
+if os.environ.get("FOLDER"): d["folder"] = os.environ["FOLDER"]
+if os.environ.get("KIND"): d["tree_kind"] = os.environ["KIND"]
+print(json.dumps(d))
+PY
+)
+STATUS=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$BASE/api/v1/ingest/swarm/product" \
+  -H "Content-Type: application/json" \
+  -H "X-Otto-Session: $OTTO_SESSION_ID" \
+  -H "X-Otto-Token: $OTTO_INGEST_TOKEN" \
+  -d "$PAYLOAD") || { echo "otto-product: could not reach $BASE" >&2; exit 1; }
+case "$STATUS" in
+  2*) echo "otto-product: published \"$TITLE\"${FOLDER:+ in folder $FOLDER}" ;;
+  *) echo "otto-product: failed with HTTP $STATUS (bad --kind? not a swarm session?)" >&2; exit 1 ;;
+esac

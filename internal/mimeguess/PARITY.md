@@ -1,0 +1,7 @@
+# Shared MIME lookup
+
+The single generated 1,408-entry primary table was moved from SPA without changing its entries, and the original MIT license was moved alongside it. Source dependency is mime_guess2.0.5; src/mime_types.rs SHA256 `1e89c58024547606d78e71488f0e027b740613fc22ac5877e24e3851e0f0628b`. A text comparison of every Rust primary tuple versus every Go entry passed (1,408/1,408); this checks table values, not a native Rust lookup oracle. The initial comparison regex omitted 32 multiline tuples; the corrected whitespace-aware extraction includes all 1,408 and matches exactly.
+
+`ForPath` preserves the existing SPA basename/extension handling, Unicode case folding, lowercase type/subtype output, dotfile and unknown-extension behavior. `ExtensionCount` exposes only an immutable inventory count. The table map is private and is not copied per consumer. SPA delegates to the leaf and retains all pre-existing assertions, including mixed-case media types and independence from host MIME registrations; Vault assets use the same source-derived mapping after engine path canonicalization.
+
+Observed RED undefined ExtensionCount/ForPath, then combined race PASS mimeguess1.237s/SPA1.153s/Vault16.731s/secretpaths1.171s. A new SMI fixture expectation was corrected against the authoritative table (SMI is application/octet-stream; SMIL is application/smil+xml), without changing the table or existing SPA assertions. No manifests/dependencies changed.

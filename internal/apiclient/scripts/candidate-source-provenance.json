@@ -1,0 +1,80 @@
+{
+  "source_path": "/Users/otto-dev/claude_ade/crates/otto-apiclient/src/scripts.rs",
+  "source_sha256": "182febc8ca50d2fd5da420120b7a66ade56df1d4d38fb1ee282a597941fcc753",
+  "candidate_path": "support/sql-ast/src/apiclient_script.rs",
+  "candidate_sha256": "df52efae093065e9aa14550910b184ddd14a3e635d729dd6d83f5c7069935a54",
+  "regions": [
+    {
+      "name": "engine",
+      "bytes": 8099,
+      "sha256": "8151f3ae6b3c6b63e3fe44d36bfdd413c107c26dddd58c1f2fca8704e163080e"
+    },
+    {
+      "name": "child_arg_timeout",
+      "bytes": 253,
+      "sha256": "9e7dcc0ff1f7ed977e63467f78a8b4b183b2700862b27da97217bc43f81d1205"
+    },
+    {
+      "name": "memory_constants",
+      "bytes": 739,
+      "sha256": "f327425169fabfc085504175172f823db9f405f68b416a5490955f53d15e26c4"
+    },
+    {
+      "name": "child_protocol_and_limits",
+      "bytes": 2801,
+      "sha256": "57c1685d2b0f0e0da75ef9612d153709d90209281db82195a62eeb21a12d3aae"
+    }
+  ],
+  "whole_functions": [
+    {
+      "name": "epilogue",
+      "source_start_line": 172,
+      "bytes": 345,
+      "sha256": "62157fa2d83d41bc90ecb885a0ae47ab650074aebaab0f4e69fc1914a01ca06e"
+    },
+    {
+      "name": "run",
+      "source_start_line": 184,
+      "bytes": 1669,
+      "sha256": "e4beed4bc687a97cd88f9b230b67ede59e176220acccabf1a0fe8cb8ce81ea42"
+    },
+    {
+      "name": "run_pre_request",
+      "source_start_line": 232,
+      "bytes": 412,
+      "sha256": "df3fe4bd4a400e2c7e1240183dd772806f79e3a02ad806a73826ea51bf295b18"
+    },
+    {
+      "name": "run_post_response",
+      "source_start_line": 249,
+      "bytes": 375,
+      "sha256": "1c71add802ca43c7d391c3b22c7a7db47cb3af6d2603d4153d23013c46199eb0"
+    },
+    {
+      "name": "child_main",
+      "source_start_line": 304,
+      "bytes": 571,
+      "sha256": "e8dfd1818cccb4cca298ec4c66741617ddd03d8d4e1dcec6df32f7fafda0ab18"
+    },
+    {
+      "name": "peak_rss_bytes",
+      "source_start_line": 324,
+      "bytes": 417,
+      "sha256": "6ea5efe701230b3cd962adf2109da74d7ba5ddff83bf039c86074746966125f8"
+    },
+    {
+      "name": "spawn_memory_watchdog",
+      "source_start_line": 343,
+      "bytes": 330,
+      "sha256": "81e1df3570c392935d6cb95c22cca66677aa7be17b2db1a24ab2bb2612eff565"
+    },
+    {
+      "name": "limit_child_resources",
+      "source_start_line": 358,
+      "bytes": 546,
+      "sha256": "2ab8955c4f9fa5b8bee482ac34e333260fbc1c94b0935d2f3bde59eb7cee555e"
+    }
+  ],
+  "wrapper": "run_child applies source best-effort limits before source child_main; source parent pre_exec is not copied",
+  "verification_scope": "code-only; no compiler or VM execution"
+}

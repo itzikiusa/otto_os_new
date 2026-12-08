@@ -1,0 +1,13 @@
+Captured failing command (cwd /Users/otto-dev/claude_ade_new):
+GOMAXPROCS=2 OTTO_SQL_AST_TEST_BINARY=/Users/otto-dev/claude_ade_new/.cache/rust/sql-ast/debug/otto-sql-ast dev/go test -p 2 -race ./internal/clickhousetransfer
+
+exec session 90115, completion chunk 01957a, exit_code 1:
+# otto/internal/aws/metrics
+internal/aws/metrics/serde.go:5:1: could not import errors (open : no such file or directory)
+FAIL otto/internal/clickhousetransfer [build failed]
+FAIL
+
+The wrapper has no per-command durable stdout/stderr log. The adjacent receipt
+is a read-only snapshot of shared last-command.json taken later, and cannot be
+attributed to this command because the receipt has no command or session identity.
+No cache artifacts were changed or removed. Go execution paused pending root.

@@ -1,0 +1,9 @@
+JSON mapping/visitor behavior is adapted from prost-reflect 0.16.5
+(https://github.com/andrewhickman/prost-reflect), using its MIT license.
+Timestamp/duration grammar behavior follows prost-types 0.14.4
+(https://github.com/tokio-rs/prost), under Apache-2.0.
+
+This implementation uses Go protobuf reflection and dynamicpb, the existing
+shared Serde-compatible JSON parser, and Go serializers instead of Rust
+prost/serde. No Rust runtime or handwritten protobuf wire codec is included.
+The accompanying upstream license texts are retained in this directory.

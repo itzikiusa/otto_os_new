@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Actual popout command fixture</title><body>Owned popout provider fixture<script>
+window.popoutFirstBridge = typeof window.__OTTO_NATIVE__ === 'object';
+window.popoutFirstTitle = window.__OTTO_POPOUT__?.title;
+window.__OTTO_NATIVE__.context().then(context => window.popoutContext = context);
+</script>

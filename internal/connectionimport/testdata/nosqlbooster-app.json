@@ -1,0 +1,36 @@
+{
+  "connections": [
+    {
+      "name": "Atlas SRV",
+      "uri": {
+        "scheme": "mongodb+srv",
+        "hosts": [ { "host": "cluster0.abcde.mongodb.net" } ],
+        "database": "prod",
+        "username": "svcuser",
+        "options": { "authSource": "admin", "ssl": true }
+      }
+    },
+    {
+      "name": "Replica Set",
+      "uri": {
+        "scheme": "mongodb",
+        "hosts": [
+          { "host": "m1.example.com", "port": 27017, "role": "primary" },
+          { "host": "m2.example.com", "port": 27017, "role": "secondary" },
+          { "host": "m3.example.com", "port": 27017, "role": "secondary" }
+        ],
+        "username": "rsadmin",
+        "options": { "authSource": "admin", "replicaSet": "rs0" }
+      }
+    },
+    {
+      "name": "Local No Auth",
+      "uri": {
+        "scheme": "mongodb",
+        "hosts": [ { "host": "127.0.0.1", "port": 27017 } ],
+        "database": "test",
+        "options": {}
+      }
+    }
+  ]
+}

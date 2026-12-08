@@ -1,0 +1,512 @@
+{
+  "schema": 1,
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_file": "crates/otto-server/src/routes/backup_git.rs",
+  "source_sha256": "0cae2176dcf16af023854f1eff4650379e0c07c402995609355a767c4f49edc6",
+  "expected_inventory_sha256": "0cae2176dcf16af023854f1eff4650379e0c07c402995609355a767c4f49edc6",
+  "status": "authored_10_cases_33_assertion_correspondences_execution_passed_pending_independent_review",
+  "new_source_certifications": 0,
+  "source_cases": [
+    {
+      "name": "export_is_stable_preserves_unrelated_and_round_trips",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:859",
+      "source_slice_sha256": "2b7bcaa42fdbd85528d6518a9f89d6924688e63cdbee24018bb02b4d8c121757",
+      "assertions": [
+        {
+          "source_line": 872,
+          "source_text": "assert!(preview.changes.iter().all(|c| c.action == \"unchanged\"));",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:71",
+          "destination_predicate": "if change.Action != \"unchanged\" {",
+          "destination_assertion_context": "\t\tif change.Action != \"unchanged\" {\n\t\t\tt.Fatal(change)\n\t\t}",
+          "destination_context_sha256": "e173435d30e39aec1a8a64c5b369cb408b5922ff9936d8eb20cab2fa3166cee6",
+          "source_assertion": "assert!(preview.changes.iter().all(|c| c.action == \"unchanged\"))",
+          "source_assertion_sha256": "b912bc35cd7b9012eafed26cd12627b833737605b8bd9282448011ab91ff0009"
+        },
+        {
+          "source_line": 876,
+          "source_text": "assert_eq!(first, std::fs::read(dir.path().join(MANIFEST)).unwrap());",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:79",
+          "destination_predicate": "if e != nil || !bytes.Equal(first, second) {",
+          "destination_assertion_context": "\tif e != nil || !bytes.Equal(first, second) {\n\t\tt.Fatal(\"manifest changed\", e)\n\t}",
+          "destination_context_sha256": "42e29275b1a8b99abffcb12b8fd236993a9442f51734833096a4b1b3051c5515",
+          "source_assertion": "assert_eq!(first, std::fs::read(dir.path().join(MANIFEST)).unwrap())",
+          "source_assertion_sha256": "6a5deed277317c7a4c8630ed564a0c38b57732ff69b43fb04b32e40ba1b6409f"
+        },
+        {
+          "source_line": 877,
+          "source_text": "assert_eq!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:83",
+          "destination_predicate": "if e != nil || string(foreign) != \"keep\" {",
+          "destination_assertion_context": "\tif e != nil || string(foreign) != \"keep\" {\n\t\tt.Fatal(\"foreign file changed\", e)\n\t}",
+          "destination_context_sha256": "67dd5eaa4631398469facf3570f4c2f28a7a21605ee62ee15801e0f9967704b5",
+          "source_assertion": "assert_eq!(\n            std::fs::read_to_string(dir.path().join(\"personal.txt\")).unwrap(),\n            \"keep\"\n        )",
+          "source_assertion_sha256": "abc760dadc6f3a3133d1f7119f37a2a73a932e71a491e0478b081ba3919f3869"
+        },
+        {
+          "source_line": 882,
+          "source_text": "assert_eq!(restored[\"records\"], archive()[\"records\"]);",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:91",
+          "destination_predicate": "equalValue(t, field(restored, \"records\"), field(expected, \"records\"))",
+          "destination_assertion_context": "\tequalValue(t, field(restored, \"records\"), field(expected, \"records\"))\n\tequalValue(t, field(restored, \"files\"), field(expected, \"files\"))\n}",
+          "destination_context_sha256": "11f60dc5536fd8d4f3a7f0d7d1cedbdbe2c43a3ec4e1a67cb43953ca8c2554ad",
+          "shared_assertion_helper": "internal/backup/git/source_cases_optin_test.go:33 (equalValue compares complete materialized values)",
+          "source_assertion": "assert_eq!(restored[\"records\"], archive()[\"records\"])",
+          "source_assertion_sha256": "f22ff640dc2cbd11795dc6f456f02c13745f6f6025b66968c151a14ac20863a3"
+        },
+        {
+          "source_line": 883,
+          "source_text": "assert_eq!(restored[\"files\"], archive()[\"files\"]);",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:92",
+          "destination_predicate": "equalValue(t, field(restored, \"files\"), field(expected, \"files\"))",
+          "destination_assertion_context": "\tequalValue(t, field(restored, \"files\"), field(expected, \"files\"))\n}\nfunc TestRootOnlyGitSourceStalePreviewAndManagedEdit(t *testing.T) {",
+          "destination_context_sha256": "ffaf883e0d8eae4958b840247c186012e14d0f05b423b0f4bbe35b9f3f0008a0",
+          "shared_assertion_helper": "internal/backup/git/source_cases_optin_test.go:33 (equalValue compares complete materialized values)",
+          "source_assertion": "assert_eq!(restored[\"files\"], archive()[\"files\"])",
+          "source_assertion_sha256": "471a655fa256cd3a7799327891cd72735436ba3503e77653b876b5ecddccad99"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "stale_preview_and_edited_managed_files_are_rejected",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:886",
+      "source_slice_sha256": "0f108191a6c859b1588c7c96617e52b460a4103761eecb94102d8253224cc3de",
+      "assertions": [
+        {
+          "source_line": 892,
+          "source_text": "assert!(export_snapshot(dir.path(), &snapshot, &preview.token)",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:106",
+          "destination_predicate": "if _, e = r.Export(ctx, s, p.Token); e == nil {",
+          "destination_assertion_context": "\tif _, e = r.Export(ctx, s, p.Token); e == nil {\n\t\tt.Fatal(\"source stale directory accepted\")\n\t}",
+          "destination_context_sha256": "2464f56971160f10b15f17a8aedb528e3a573d8177376e4cfbe75c0a819fe0ec",
+          "source_assertion": "assert!(export_snapshot(dir.path(), &snapshot, &preview.token)\n            .await\n            .is_err())",
+          "source_assertion_sha256": "106f56529e443de573b78c1247b30bfbfd6b9f0a73951610b3091122b52583da"
+        },
+        {
+          "source_line": 906,
+          "source_text": "assert!(preview_snapshot(dir.path(), &snapshot).await.is_err());",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:120",
+          "destination_predicate": "if _, e = r.Preview(ctx, s); e == nil {",
+          "destination_assertion_context": "\tif _, e = r.Preview(ctx, s); e == nil {\n\t\tt.Fatal(\"source edited managed file accepted\")\n\t}",
+          "destination_context_sha256": "6b1a0caec8961ea6e1f4662ae6ead22b209dcdb3ec7b78ca8a21f9de0a8bf755",
+          "source_assertion": "assert!(preview_snapshot(dir.path(), &snapshot).await.is_err())",
+          "source_assertion_sha256": "9dedcf515be49f4175ea3d1409f0a99e6815bbc6826271ce40784602980fcd79"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "commit_only_snapshot_preserves_unrelated_staging",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:909",
+      "source_slice_sha256": "67b852ced4de8c88395462fa85031b865bd162ca689b1d1d2a49ca714a70f26d",
+      "assertions": [
+        {
+          "source_line": 926,
+          "source_text": "assert!(git(dir.path(), &[\"show\", \"HEAD:personal.txt\"])",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/git_optin_test.go:98",
+          "destination_predicate": "if paths := rootGit(t, r.Path(), \"ls-tree\", \"-r\", \"--name-only\", \"HEAD\"); strings.Contains(paths, \"personal.txt\") {",
+          "destination_assertion_context": "\tif paths := rootGit(t, r.Path(), \"ls-tree\", \"-r\", \"--name-only\", \"HEAD\"); strings.Contains(paths, \"personal.txt\") {\n\t\tt.Fatal(paths)\n\t}",
+          "destination_context_sha256": "7006dec052a9547a6f2d2cbb81541d6832b5b9faae08b78219d664c4564391ac",
+          "source_assertion": "assert!(git(dir.path(), &[\"show\", \"HEAD:personal.txt\"])\n            .await\n            .is_err())",
+          "source_assertion_sha256": "02f38b7bb04eb7661c8d97c2b9c9d940b6ba23e40b193d7d8f2220e13bff85dd"
+        },
+        {
+          "source_line": 929,
+          "source_text": "assert_eq!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/git_optin_test.go:95",
+          "destination_predicate": "if staged := strings.TrimSpace(rootGit(t, r.Path(), \"diff\", \"--cached\", \"--name-only\")); staged != \"personal.txt\" {",
+          "destination_assertion_context": "\tif staged := strings.TrimSpace(rootGit(t, r.Path(), \"diff\", \"--cached\", \"--name-only\")); staged != \"personal.txt\" {\n\t\tt.Fatal(staged)\n\t}",
+          "destination_context_sha256": "8ca2b96a59d7643f823aca3b9977ad26b792fa6640e4f382efdf08e46bbef2ba",
+          "source_assertion": "assert_eq!(\n            git(dir.path(), &[\"diff\", \"--cached\", \"--name-only\"])\n                .await\n                .unwrap()\n                .trim(),\n            \"personal.txt\"\n        )",
+          "source_assertion_sha256": "9f16ccc76ab75445ada0124daa3503f35a3e6971393d704a37d1be1c8b9d12b6"
+        },
+        {
+          "source_line": 936,
+          "source_text": "assert_eq!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/git_optin_test.go:101",
+          "destination_predicate": "if content := rootGit(t, r.Path(), \"show\", \"HEAD:.otto-sync/files/vault/note.md\"); content != \"hello\" {",
+          "destination_assertion_context": "\tif content := rootGit(t, r.Path(), \"show\", \"HEAD:.otto-sync/files/vault/note.md\"); content != \"hello\" {\n\t\tt.Fatal(content)\n\t}",
+          "destination_context_sha256": "3ac6fcdf4519e46c8dd974192011cb5f25146411c3fe532e6db3880eb5cc0b13",
+          "source_assertion": "assert_eq!(\n            git(dir.path(), &[\"show\", \"HEAD:.otto-sync/files/vault/note.md\"])\n                .await\n                .unwrap(),\n            \"hello\"\n        )",
+          "source_assertion_sha256": "7f6740a83a240e73922d92c55e0fa7b668c76da67be8bfcf1088c927cc9d1eb0"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "symlink_destination_and_parent_traversal_are_rejected",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:945",
+      "source_slice_sha256": "8e1656aee5153d585aa896065e09b66066a02711337dca4d2236d2d94eb6fad7",
+      "assertions": [
+        {
+          "source_line": 950,
+          "source_text": "assert!(preview_snapshot(dir.path(), &snapshot).await.is_err());",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:131",
+          "destination_predicate": "if _, e := r.Preview(context.Background(), s); e == nil {",
+          "destination_assertion_context": "\tif _, e := r.Preview(context.Background(), s); e == nil {\n\t\tt.Fatal(\"source symlink accepted\")\n\t}",
+          "destination_context_sha256": "4a1a5c4ef592e91d6b2954fe51c063ad3aaef4f536d3f564cf817af03b993f60",
+          "source_assertion": "assert!(preview_snapshot(dir.path(), &snapshot).await.is_err())",
+          "source_assertion_sha256": "9dedcf515be49f4175ea3d1409f0a99e6815bbc6826271ce40784602980fcd79"
+        },
+        {
+          "source_line": 953,
+          "source_text": "assert!(Snapshot::from_archive(invalid).is_err());",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:137",
+          "destination_predicate": "if _, e := SnapshotFromArchive(a); e == nil {",
+          "destination_assertion_context": "\tif _, e := SnapshotFromArchive(a); e == nil {\n\t\tt.Fatal(\"source traversal accepted\")\n\t}",
+          "destination_context_sha256": "7a94eee3a01f0f5450e3908696fc3b5cc132cb3b2d881696cde4fe0339b2f8ae",
+          "source_assertion": "assert!(Snapshot::from_archive(invalid).is_err())",
+          "source_assertion_sha256": "421010ba2706648d1603dd6ca1a90c24f6393b3f5b1b411acabd0e0d2d3978c1"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "remote_sync_fast_forwards_and_refuses_divergence",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:971",
+      "source_slice_sha256": "f2d10c8796bf5bfc18ba6f901b5e0aa75168ababe0342d1619c0b9ea92ee673f",
+      "assertions": [
+        {
+          "source_line": 1013,
+          "source_text": "assert_eq!(pulled.head, second.head);",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:166",
+          "destination_predicate": "if e != nil || !sameHead(pulled.Head, second.Head) {",
+          "destination_assertion_context": "\tif e != nil || !sameHead(pulled.Head, second.Head) {\n\t\tt.Fatal(\"source fast forward differs\", pulled, e)\n\t}",
+          "destination_context_sha256": "772e6c711f3c70599d502d59a8ef295b8bf86f11871ab613459283b934bcc817",
+          "source_assertion": "assert_eq!(pulled.head, second.head)",
+          "source_assertion_sha256": "eca67b1b5d0db01117a93eb8e43a06574d9acaa21917c81bb0c31372a4d4eff5"
+        },
+        {
+          "source_line": 1014,
+          "source_text": "assert_eq!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:173",
+          "destination_predicate": "equalValue(t, field(restored, \"records\"), field(changed, \"records\"))",
+          "destination_assertion_context": "\tequalValue(t, field(restored, \"records\"), field(changed, \"records\"))\n\tlocal := filepath.Join(other.Path(), \"local.txt\")\n\tos.WriteFile(local, []byte(\"local\"), 0600)",
+          "destination_context_sha256": "ac167dd510af9adffd4c8ee99be2f0e4bed7199532a389de47485dca44655629",
+          "shared_assertion_helper": "internal/backup/git/source_cases_optin_test.go:33 (equalValue compares complete materialized values)",
+          "source_assertion": "assert_eq!(\n            read_snapshot(&checkout).unwrap()[\"records\"],\n            changed[\"records\"]\n        )",
+          "source_assertion_sha256": "b6cfafc309826afcbd165b884b74e086e456aed42ee8a3fa06add09b06d3a5c8"
+        },
+        {
+          "source_line": 1032,
+          "source_text": "assert!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:187",
+          "destination_predicate": "if _, e = other.Sync(ctx, divergent.Head, \"pull\", \"origin\"); e == nil {",
+          "destination_assertion_context": "\tif _, e = other.Sync(ctx, divergent.Head, \"pull\", \"origin\"); e == nil {\n\t\tt.Fatal(\"source divergence accepted\")\n\t}",
+          "destination_context_sha256": "14400d6a90fc0e1e2daac959428bbab3645303bf4de42466eda096f9c7f58e0f",
+          "source_assertion": "assert!(\n            sync_repo(&checkout, divergent.head.as_deref(), \"pull\", \"origin\")\n                .await\n                .is_err()\n        )",
+          "source_assertion_sha256": "1851db32fad77ba5ad362c7bd329308b4304ae197537ab1faeebcb2e4c1a1dff"
+        },
+        {
+          "source_line": 1037,
+          "source_text": "assert_eq!(status(&checkout).await.unwrap().head, divergent.head);",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:191",
+          "destination_predicate": "if e != nil || !sameHead(after.Head, divergent.Head) {",
+          "destination_assertion_context": "\tif e != nil || !sameHead(after.Head, divergent.Head) {\n\t\tt.Fatal(\"divergent HEAD moved\", after, e)\n\t}",
+          "destination_context_sha256": "c8ad43badb9c486777c3b5b39728c93d61de885a08a039eb8bc898f29ea4e713",
+          "source_assertion": "assert_eq!(status(&checkout).await.unwrap().head, divergent.head)",
+          "source_assertion_sha256": "e68b4b782d6e6fb9ec36678092bf8f1a8151d5612b6a6ae9beb57a15582d6a93"
+        },
+        {
+          "source_line": 1038,
+          "source_text": "assert!(git(&checkout, &[\"for-each-ref\", \"refs/otto-sync/\"])",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:194",
+          "destination_predicate": "if refs := rootGit(t, other.Path(), \"for-each-ref\", \"refs/otto-sync/\"); refs != \"\" {",
+          "destination_assertion_context": "\tif refs := rootGit(t, other.Path(), \"for-each-ref\", \"refs/otto-sync/\"); refs != \"\" {\n\t\tt.Fatal(\"private ref retained\", refs)\n\t}",
+          "destination_context_sha256": "68f9c740fd2d1cbea4861e05919a68247bf0c3625fc0ebded786297669c86e57",
+          "source_assertion": "assert!(git(&checkout, &[\"for-each-ref\", \"refs/otto-sync/\"])\n            .await\n            .unwrap()\n            .is_empty())",
+          "source_assertion_sha256": "4cdb49ded27e9c8f430dfeaf7892476651ada49956508e273361256dc1e5318b"
+        },
+        {
+          "source_line": 1042,
+          "source_text": "assert_eq!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:198",
+          "destination_predicate": "if e != nil || string(b) != \"local\" {",
+          "destination_assertion_context": "\tif e != nil || string(b) != \"local\" {\n\t\tt.Fatal(\"local file changed\", e)\n\t}",
+          "destination_context_sha256": "aa711d3c334d6a0deed2aede3ebceec383ab64c1b9b1f3241bfeea535055c82c",
+          "source_assertion": "assert_eq!(\n            std::fs::read_to_string(checkout.join(\"local.txt\")).unwrap(),\n            \"local\"\n        )",
+          "source_assertion_sha256": "fd9013cc39b31107d9fb5e39a525bd573481f22b05d4c0a6b73306e668cc67cd"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "removed_owned_files_commit_but_unlisted_files_survive",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:1048",
+      "source_slice_sha256": "e7db5c69f28e49864176f381937ca48a3dd0c2e43f4e5569fb41a0e63a46ac4c",
+      "assertions": [
+        {
+          "source_line": 1059,
+          "source_text": "assert!(!dir.path().join(\".otto-sync/files/vault/note.md\").exists());",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:210",
+          "destination_predicate": "if _, e := os.Stat(filepath.Join(r.Path(), \".otto-sync/files/vault/note.md\")); !os.IsNotExist(e) {",
+          "destination_assertion_context": "\tif _, e := os.Stat(filepath.Join(r.Path(), \".otto-sync/files/vault/note.md\")); !os.IsNotExist(e) {\n\t\tt.Fatal(\"owned removal missing\", e)\n\t}",
+          "destination_context_sha256": "8b5f69879a4a10403aac0535204b048693f15ec7fc6d7963e2683d47c3183021",
+          "source_assertion": "assert!(!dir.path().join(\".otto-sync/files/vault/note.md\").exists())",
+          "source_assertion_sha256": "124a5870516faffe03643e5edc4d93d6724a4e95fd02a10b060e19c97c5e3eb6"
+        },
+        {
+          "source_line": 1060,
+          "source_text": "assert_eq!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:213",
+          "destination_predicate": "if b, e := os.ReadFile(personal); e != nil || string(b) != \"personal\" {",
+          "destination_assertion_context": "\tif b, e := os.ReadFile(personal); e != nil || string(b) != \"personal\" {\n\t\tt.Fatal(\"unlisted file changed\", e)\n\t}",
+          "destination_context_sha256": "e4ba57c881af7ffdb15ab68ddd68370085a207b768ad2a797dfe7d496e4a3f8e",
+          "source_assertion": "assert_eq!(\n            std::fs::read_to_string(dir.path().join(\".otto-sync/files/vault/personal.md\")).unwrap(),\n            \"personal\"\n        )",
+          "source_assertion_sha256": "73b1765a506c4cccd864e319919d1ccdaef16377d440b3826b9b6f30e4bc3934"
+        },
+        {
+          "source_line": 1064,
+          "source_text": "assert!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:217",
+          "destination_predicate": "if strings.Contains(tracked, \".otto-sync/files/vault/note.md\") {",
+          "destination_assertion_context": "\tif strings.Contains(tracked, \".otto-sync/files/vault/note.md\") {\n\t\tt.Fatal(\"removed file still committed\", tracked)\n\t}",
+          "destination_context_sha256": "a828a1549366c2eb038effa3a4895da7603f2440066a8de5122b7099b35fa29a",
+          "source_assertion": "assert!(\n            git(dir.path(), &[\"show\", \"HEAD:.otto-sync/files/vault/note.md\"])\n                .await\n                .is_err()\n        )",
+          "source_assertion_sha256": "16292601f00161c5d0a27e1e771db4eb5950ec44ea44ee1fbf30ea54b70878e6"
+        },
+        {
+          "source_line": 1069,
+          "source_text": "assert!(git(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:220",
+          "destination_predicate": "if strings.Contains(tracked, \".otto-sync/files/vault/personal.md\") {",
+          "destination_assertion_context": "\tif strings.Contains(tracked, \".otto-sync/files/vault/personal.md\") {\n\t\tt.Fatal(\"unlisted file committed\", tracked)\n\t}",
+          "destination_context_sha256": "ca1cd91e3813bddff326825d9709460130b2fcdad59a45ced32ba8e1588cf325",
+          "source_assertion": "assert!(git(\n            dir.path(),\n            &[\"show\", \"HEAD:.otto-sync/files/vault/personal.md\"]\n        )\n        .await\n        .is_err())",
+          "source_assertion_sha256": "ae7a8081c17cec9190d3d1499d4ca8a6417d991e423df29f40d64a782d5f8917"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "head_change_invalidates_export_and_commit",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:1077",
+      "source_slice_sha256": "2eec5bd37dec00c16e11dad1967515dad62699827a7fee84d5fdf84b59fc5c40",
+      "assertions": [
+        {
+          "source_line": 1082,
+          "source_text": "assert!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:233",
+          "destination_predicate": "if _, e = other.Export(ctx, s, p.Token); e == nil {",
+          "destination_assertion_context": "\tif _, e = other.Export(ctx, s, p.Token); e == nil {\n\t\tt.Fatal(\"cross repo token accepted\")\n\t}",
+          "destination_context_sha256": "b1db6ad17e6988519b244cbc82e2f0bd7e985da95d25583c8bca11863eb92d6c",
+          "source_assertion": "assert!(\n            export_snapshot(different_repo.path(), &snapshot, &preview.token)\n                .await\n                .is_err()\n        )",
+          "source_assertion_sha256": "f65a03eb576c8df50cdfac969bc21935b222ec0ca47f3d7a2b73009ce0237a51"
+        },
+        {
+          "source_line": 1087,
+          "source_text": "assert!(!different_repo.path().join(DIRECTORY).exists());",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:236",
+          "destination_predicate": "if _, e = os.Stat(filepath.Join(other.Path(), Directory)); !os.IsNotExist(e) {",
+          "destination_assertion_context": "\tif _, e = os.Stat(filepath.Join(other.Path(), Directory)); !os.IsNotExist(e) {\n\t\tt.Fatal(\"stale export created snapshot\", e)\n\t}",
+          "destination_context_sha256": "792541f355ad27748b6929df9718505353b4ef19dacbacca8448d50a7b588bf6",
+          "source_assertion": "assert!(!different_repo.path().join(DIRECTORY).exists())",
+          "source_assertion_sha256": "b4945d96a64a7dcfaf18466f0609f3fba68f4b22fd06a41e9bde38b07991db74"
+        },
+        {
+          "source_line": 1094,
+          "source_text": "assert!(export_snapshot(dir.path(), &snapshot, &preview.token)",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:240",
+          "destination_predicate": "if _, e = r.Export(ctx, s, p.Token); e == nil {",
+          "destination_assertion_context": "\tif _, e = r.Export(ctx, s, p.Token); e == nil {\n\t\tt.Fatal(\"changed HEAD export accepted\")\n\t}",
+          "destination_context_sha256": "864d2f9fbabdc3a813d8fd7ed17495081f3c27d05394526258a2407da0fde639",
+          "source_assertion": "assert!(export_snapshot(dir.path(), &snapshot, &preview.token)\n            .await\n            .is_err())",
+          "source_assertion_sha256": "106f56529e443de573b78c1247b30bfbfd6b9f0a73951610b3091122b52583da"
+        },
+        {
+          "source_line": 1101,
+          "source_text": "assert!(commit_snapshot(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/source_cases_optin_test.go:250",
+          "destination_predicate": "if _, e = r.Commit(ctx, nil, \"test: stale snapshot\", p.SnapshotDigest); e == nil {",
+          "destination_assertion_context": "\tif _, e = r.Commit(ctx, nil, \"test: stale snapshot\", p.SnapshotDigest); e == nil {\n\t\tt.Fatal(\"changed HEAD commit accepted\")\n\t}",
+          "destination_context_sha256": "d255a81e703a6555d9a5ea02dfcae4fdc2c8cf12ca597aab26f77c5f3a64ddbb",
+          "source_assertion": "assert!(commit_snapshot(\n            dir.path(),\n            None,\n            \"test: stale snapshot\",\n            &preview.snapshot_digest\n        )\n        .await\n        .is_err())",
+          "source_assertion_sha256": "a2d39dd521bdd4bedd4809b23790a7022157a831b9ae0d178879f07183632516"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "registered_vault_git_export_does_not_capture_itself",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:1111",
+      "source_slice_sha256": "2b4dcc4a39a376e2ec9afac053ee8a00fea6be6a053f0305f8c735bcb76c67ec",
+      "assertions": [
+        {
+          "source_line": 1126,
+          "source_text": "assert!(first.files.iter().any(|f| f.path == \"guide.md\"));",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/bridge_optin_test.go:61",
+          "destination_predicate": "if !found {",
+          "destination_assertion_context": "\tif !found {\n\t\tt.Fatal(\"registered Vault guide omitted\")\n\t}",
+          "destination_context_sha256": "5adc0df723a06d2f2cb0891ba8b5376ebffcccffbeea3b81719cdf93e7ce1e41",
+          "source_assertion": "assert!(first.files.iter().any(|f| f.path == \"guide.md\"))",
+          "source_assertion_sha256": "1940fb84effd1d50e5c26bfed60abb055fd5819a9c14a3f74c88f0c82a1a6189"
+        },
+        {
+          "source_line": 1136,
+          "source_text": "assert!(!second.files.iter().any(|f| f.path.contains(\".otto-sync\")));",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/bridge_optin_test.go:89",
+          "destination_predicate": "if strings.Contains(file.Path, \".otto-sync\") {",
+          "destination_assertion_context": "\t\tif strings.Contains(file.Path, \".otto-sync\") {\n\t\t\tt.Fatal(\"snapshot captured itself\", file.Path)\n\t\t}",
+          "destination_context_sha256": "72ee11d5de1ed8109fcc886c1e5d064f332b5a1afbc1a27c0c77c52f2df98154",
+          "source_assertion": "assert!(!second.files.iter().any(|f| f.path.contains(\".otto-sync\")))",
+          "source_assertion_sha256": "72ccd44a7decc618c8fff53c2785607cf8c9133d348be3bb00d4b375287b7869"
+        },
+        {
+          "source_line": 1138,
+          "source_text": "assert_eq!(first.manifest_bytes, second.manifest_bytes);",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/bridge_optin_test.go:97",
+          "destination_predicate": "if !reflect.DeepEqual(initial.AllFiles(), next.AllFiles()) {",
+          "destination_assertion_context": "\tif !reflect.DeepEqual(initial.AllFiles(), next.AllFiles()) {\n\t\tt.Fatal(\"registered Vault export changed its own next snapshot\")\n\t}",
+          "destination_context_sha256": "2627d0f01851f987f420b892cc0db7b98993cd013cd4ab62934306af23803692",
+          "correspondence_note": "Full AllFiles map equality jointly checks manifest byte equality and every file byte entry; does not certify other original cases.",
+          "source_assertion": "assert_eq!(first.manifest_bytes, second.manifest_bytes)",
+          "source_assertion_sha256": "6555ee93ca33d07fd80f8b24aa3612122627b061ee7ae46dbc5e86e7b7c92be0"
+        },
+        {
+          "source_line": 1139,
+          "source_text": "assert_eq!(first.files, second.files);",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/bridge_optin_test.go:97",
+          "destination_predicate": "if !reflect.DeepEqual(initial.AllFiles(), next.AllFiles()) {",
+          "destination_assertion_context": "\tif !reflect.DeepEqual(initial.AllFiles(), next.AllFiles()) {\n\t\tt.Fatal(\"registered Vault export changed its own next snapshot\")\n\t}",
+          "destination_context_sha256": "2627d0f01851f987f420b892cc0db7b98993cd013cd4ab62934306af23803692",
+          "correspondence_note": "Full AllFiles map equality jointly checks manifest byte equality and every file byte entry; does not certify other original cases.",
+          "source_assertion": "assert_eq!(first.files, second.files)",
+          "source_assertion_sha256": "3d4e615c5302c0bcb385b948377cc9e666b5b05bd311a3052052fbf65ab581a0"
+        },
+        {
+          "source_line": 1141,
+          "source_text": "assert!(preview.changes.iter().all(|f| f.action == \"unchanged\"));",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/bridge_optin_test.go:105",
+          "destination_predicate": "if change.Action != \"unchanged\" {",
+          "destination_assertion_context": "\t\tif change.Action != \"unchanged\" {\n\t\t\tt.Fatal(change)\n\t\t}",
+          "destination_context_sha256": "e173435d30e39aec1a8a64c5b369cb408b5922ff9936d8eb20cab2fa3166cee6",
+          "source_assertion": "assert!(preview.changes.iter().all(|f| f.action == \"unchanged\"))",
+          "source_assertion_sha256": "f4230bd3f7d7aea88e22ee85eb6d5123ad733cf3463ab6b2b71888ab93c3c197"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "malformed_manifest_returns_an_error_instead_of_panicking",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:1147",
+      "source_slice_sha256": "2448ebd0b282b223fe4b07c4e6f4c333cf686c46ee9c84e8266c8c94481f4d8a",
+      "assertions": [
+        {
+          "source_line": 1156,
+          "source_text": "assert!(read_snapshot(dir.path()).is_err());",
+          "status": "mapped_worker_pure_assertion_observed_no_independent_certification",
+          "destination_assertion_ref": "internal/backup/git/snapshot_test.go:130",
+          "destination_predicate": "if _, e := ReadSnapshot(dir); e == nil {",
+          "destination_assertion_context": "\tif _, e := ReadSnapshot(dir); e == nil {\n\t\tt.Fatal(\"malformed metadata accepted\")\n\t}",
+          "destination_context_sha256": "403c0eddff49dff713d6635b65d8d208a0d772833a8ae2a6b2f504b705e581e3",
+          "source_assertion": "assert!(read_snapshot(dir.path()).is_err())",
+          "source_assertion_sha256": "c7819c720de1e45f211be1655b1480b96f29971ced08d22a565340556e96f535"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    },
+    {
+      "name": "git_attributes_cannot_transform_snapshot_bytes",
+      "source_ref": "crates/otto-server/src/routes/backup_git.rs:1159",
+      "source_slice_sha256": "698fc1926c5a4ec0a63dfee5fff5d4b3258e1ad6f81bb4e93ac50294fe8ce2ea",
+      "assertions": [
+        {
+          "source_line": 1167,
+          "source_text": "assert_eq!(",
+          "status": "authored_exact_correspondence_root_execution_passed_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/git/git_optin_test.go:190",
+          "destination_predicate": "if got := rootGit(t, r.Path(), \"show\", \"HEAD:.otto-sync/files/vault/note.md\"); !bytes.Equal([]byte(got), contents) {",
+          "destination_assertion_context": "\tif got := rootGit(t, r.Path(), \"show\", \"HEAD:.otto-sync/files/vault/note.md\"); !bytes.Equal([]byte(got), contents) {\n\t\tt.Fatal(\"attributes transformed snapshot\", []byte(got))\n\t}",
+          "destination_context_sha256": "fd80d981c5040443bed035f3800581cd8599381096ac3d08e4b4a68f0ef553f7",
+          "source_assertion": "assert_eq!(\n            git(dir.path(), &[\"show\", \"HEAD:.otto-sync/files/vault/note.md\"])\n                .await\n                .unwrap()\n                .as_bytes(),\n            bytes\n        )",
+          "source_assertion_sha256": "6f1d1da1e9a4a86adf9b6209e9d060b348005e73790ed8aa7f22317331f61adb"
+        }
+      ],
+      "status": "authored_exact_correspondence_observed_execution_pending_independent_review"
+    }
+  ],
+  "source_assertion_sites": 33,
+  "snapshot": {
+    "internal/backup/git/bridge_optin_test.go": "5b488b5384f056a68794888fd670d981a34b031d5062c5da7541bd58d5d2463f",
+    "internal/backup/git/git_optin_test.go": "083c625708ec6b1e5feb2bf940eba4aa7a0c6aefe1b7b50a20c86da0b3eeb705",
+    "internal/backup/git/ownership_test.go": "8c5318ad90a3851b63dcb015ce489da677fa5880bc0e9db07ce2b76c050d336e",
+    "internal/backup/git/repository.go": "f38cd38ec89df2fc3ae1a6161ea568e8ecbc901789e1680eec5922203eac9b9e",
+    "internal/backup/git/snapshot.go": "5fac8deb3cb7aaa80a30d138835fd95571b456d2e633284afa872ec0025ae5fc",
+    "internal/backup/git/snapshot_test.go": "61ab3956d23eb0334e9559d73ee30127e6d9f50a9d3e5c62bf7d75a4b1f6b126",
+    "internal/backup/git/source_cases_optin_test.go": "e6574ba590eaa2bbb2d903f5d66d570c3b8e0636cf702017db3db4831f7b581b",
+    "internal/backup/git/transport.go": "8a258bb252b0e0289e24fb8b0ca857fde7c6a2bff5894788320f78b29aa95290",
+    "internal/backup/git/transport_test.go": "076a28c3f585d48dc9912d6d5baaeec3b4dbe60c529c6469320bd5e8ee0bd78e",
+    "internal/backup/git/audit_test.go": "3843d585624d49568c9f8f8717c401b0fcbb5be7b805c6123484d6930518738f"
+  },
+  "worker_evidence": [
+    {
+      "log": "/tmp/otto-backup-git-snapshot-red.log",
+      "sha256": "4b74555ab1e40851cfd015f8b64074f07337cd29311676f5229bac10c5ca2381"
+    },
+    {
+      "log": "/tmp/otto-backup-git-snapshot-green.log",
+      "sha256": "1cc8d167c8b6a9d417d20bb058ea9b1fade0818eb5bbb8c519938bc30d49b4ec"
+    },
+    {
+      "log": "/tmp/otto-backup-git-repository-red.log",
+      "sha256": "6f895cc7218a600d6ce6553e0ae58c29e5b2df158bd1c9f35595873483b68ed2"
+    },
+    {
+      "log": "/tmp/otto-backup-git-pathspec-red.log",
+      "sha256": "a27b2dd0efbb8927454874aca794f08bce496b7568d46229f7b1eca202a8dd92"
+    },
+    {
+      "log": "/tmp/otto-backup-git-transport-red.log",
+      "sha256": "7e401fa2285cf3f3be559e3808f913943224365f6dcf04f4d45b755db3d3d9f6"
+    },
+    {
+      "log": "/tmp/otto-backup-git-leaf-final-race.log",
+      "sha256": "ac0fdf0e32542a7724c4b26dd8dc82a3aec6578d8e3c6155d5e3618138a9d4b1"
+    }
+  ],
+  "root_git_execution": {
+    "status": "reported_all_ten_selected_tests_passed_no_selected_skips",
+    "reported_by": "root",
+    "exit_code": 0,
+    "duration": "9.159s",
+    "log": "reports/local/backup-actual-private-git-source-vectors.log",
+    "log_sha256": "8a6846bb6743b955d5b32b7a00027d1f7f898e3705ad729bd20426f095972e7c",
+    "scope": "six exact original source-vector tests +three grouped privateGit controls +actual archive/Vault/selfcapture/typed restore bridge; no user repositories or cloud/network remote"
+  },
+  "pending": [
+    "independent assertion/source/security/lifecycle review",
+    "accepted-mutation clientdisconnect during actual Git/host work beyond pure lifetime controls",
+    "caller HTTP root/human/audit and daemon mount"
+  ]
+}

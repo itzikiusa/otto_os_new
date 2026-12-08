@@ -1,0 +1,988 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "source-faithful saved replay/step/durable runtime work; root shared edits pending plan approval",
+  "files": [
+    {
+      "source": "crates/otto-apiclient/src/scripts.rs",
+      "sha256": "182febc8ca50d2fd5da420120b7a66ade56df1d4d38fb1ee282a597941fcc753",
+      "lines": 689,
+      "functions": [
+        {
+          "name": "epilogue",
+          "line": 172
+        },
+        {
+          "name": "run",
+          "line": 183
+        },
+        {
+          "name": "run_pre_request",
+          "line": 232
+        },
+        {
+          "name": "run_post_response",
+          "line": 249
+        },
+        {
+          "name": "set_script_host",
+          "line": 290
+        },
+        {
+          "name": "child_main",
+          "line": 304
+        },
+        {
+          "name": "peak_rss_bytes",
+          "line": 324
+        },
+        {
+          "name": "spawn_memory_watchdog",
+          "line": 343
+        },
+        {
+          "name": "limit_child_resources",
+          "line": 358
+        },
+        {
+          "name": "set",
+          "line": 359
+        },
+        {
+          "name": "failed",
+          "line": 374
+        },
+        {
+          "name": "run_in_child",
+          "line": 384
+        },
+        {
+          "name": "run_isolated",
+          "line": 445
+        },
+        {
+          "name": "run_pre_request_isolated",
+          "line": 465
+        },
+        {
+          "name": "run_post_response_isolated",
+          "line": 478
+        },
+        {
+          "name": "job",
+          "line": 494
+        },
+        {
+          "name": "hung_script_child_is_killed_at_the_timeout",
+          "line": 506
+        },
+        {
+          "name": "crashed_script_child_is_a_script_error",
+          "line": 522
+        },
+        {
+          "name": "script_child_gets_no_env_and_a_cpu_and_data_limit",
+          "line": 539
+        },
+        {
+          "name": "memory_watchdog_exit_is_reported_as_a_memory_failure",
+          "line": 575
+        },
+        {
+          "name": "peak_rss_is_measured",
+          "line": 588
+        },
+        {
+          "name": "outcome_round_trips_over_the_child_protocol",
+          "line": 597
+        },
+        {
+          "name": "isolated_runner_falls_back_in_process",
+          "line": 608
+        },
+        {
+          "name": "req",
+          "line": 615
+        },
+        {
+          "name": "pre_mutates_request_and_vars",
+          "line": 626
+        },
+        {
+          "name": "post_tests_and_extraction",
+          "line": 647
+        },
+        {
+          "name": "syntax_error_is_captured_not_panicking",
+          "line": 671
+        },
+        {
+          "name": "runaway_loop_hits_limit",
+          "line": 677
+        },
+        {
+          "name": "empty_script_passes_through",
+          "line": 683
+        }
+      ],
+      "declared_tests": [
+        {
+          "name": "hung_script_child_is_killed_at_the_timeout",
+          "line": 506,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "crashed_script_child_is_a_script_error",
+          "line": 522,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "script_child_gets_no_env_and_a_cpu_and_data_limit",
+          "line": 539,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "memory_watchdog_exit_is_reported_as_a_memory_failure",
+          "line": 575,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "peak_rss_is_measured",
+          "line": 588,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "outcome_round_trips_over_the_child_protocol",
+          "line": 597,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "isolated_runner_falls_back_in_process",
+          "line": 608,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "pre_mutates_request_and_vars",
+          "line": 626,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "post_tests_and_extraction",
+          "line": 647,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "syntax_error_is_captured_not_panicking",
+          "line": 671,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "runaway_loop_hits_limit",
+          "line": 677,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "empty_script_passes_through",
+          "line": 683,
+          "mapping": "pending_literal_assertion_mapping"
+        }
+      ],
+      "static_assertion_macro_sites": 28,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/execute.rs",
+      "sha256": "a95c6d7560038006e8bfc59984eeaf154c91dbfc9fffed2c602345ef230e6460",
+      "lines": 530,
+      "functions": [],
+      "declared_tests": [],
+      "static_assertion_macro_sites": 0,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/steps.rs",
+      "sha256": "f5c2e0609fda0afc0332c1cca35228cc8ef6a56067f0840649b9dcf227c28c3c",
+      "lines": 565,
+      "functions": [
+        {
+          "name": "for_caller",
+          "line": 23
+        },
+        {
+          "name": "apply_extras_settings",
+          "line": 386
+        },
+        {
+          "name": "parse_graphql_variables",
+          "line": 403
+        },
+        {
+          "name": "load_step_request",
+          "line": 421
+        },
+        {
+          "name": "request_to_execute",
+          "line": 441
+        },
+        {
+          "name": "eval_step_assertions",
+          "line": 464
+        },
+        {
+          "name": "apply_extractions",
+          "line": 483
+        },
+        {
+          "name": "unresolved_placeholders",
+          "line": 517
+        },
+        {
+          "name": "scan",
+          "line": 521
+        },
+        {
+          "name": "scan_value",
+          "line": 539
+        }
+      ],
+      "declared_tests": [],
+      "static_assertion_macro_sites": 0,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/vars.rs",
+      "sha256": "fd96e380569adba98b0c62c4f82b2031f4cdb66507eb61f38181ac844f22be13",
+      "lines": 135,
+      "functions": [
+        {
+          "name": "substitute",
+          "line": 12
+        },
+        {
+          "name": "substitute_once",
+          "line": 28
+        },
+        {
+          "name": "value_to_string",
+          "line": 58
+        },
+        {
+          "name": "resolve_dynamic_var",
+          "line": 69
+        },
+        {
+          "name": "enabled_kv",
+          "line": 88
+        },
+        {
+          "name": "check_override_vars",
+          "line": 108
+        },
+        {
+          "name": "string_vars",
+          "line": 120
+        },
+        {
+          "name": "merge_string_vars",
+          "line": 127
+        }
+      ],
+      "declared_tests": [],
+      "static_assertion_macro_sites": 0,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/binding.rs",
+      "sha256": "822b0cd91835badfeb0576e3de098025ce125bf6c823cb9df55622c1e2b966d9",
+      "lines": 365,
+      "functions": [
+        {
+          "name": "is_safe_method",
+          "line": 7
+        },
+        {
+          "name": "host_of",
+          "line": 15
+        },
+        {
+          "name": "is_agent_authored",
+          "line": 23
+        },
+        {
+          "name": "known_hosts",
+          "line": 35
+        },
+        {
+          "name": "hosts_from_urls",
+          "line": 62
+        },
+        {
+          "name": "shape_agent",
+          "line": 82
+        },
+        {
+          "name": "collect_secrets",
+          "line": 91
+        },
+        {
+          "name": "is_agent_caller",
+          "line": 133
+        },
+        {
+          "name": "uses_env_secret",
+          "line": 150
+        },
+        {
+          "name": "env_secret_hosts",
+          "line": 184
+        },
+        {
+          "name": "bound_env_secret_hosts",
+          "line": 195
+        },
+        {
+          "name": "unbound_secret_host",
+          "line": 215
+        },
+        {
+          "name": "unbound_secret_host_with",
+          "line": 231
+        },
+        {
+          "name": "new_host_conflict",
+          "line": 284
+        },
+        {
+          "name": "unbound_oauth_secret_host",
+          "line": 299
+        },
+        {
+          "name": "oauth_token_url_bound",
+          "line": 332
+        },
+        {
+          "name": "caller_source",
+          "line": 345
+        }
+      ],
+      "declared_tests": [],
+      "static_assertion_macro_sites": 0,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/tunnel.rs",
+      "sha256": "8fe6ea326b4c410f93a944583ed57e76f94ae1a4a9e9ba410801a591db9280ff",
+      "lines": 147,
+      "functions": [
+        {
+          "name": "tunnel_cache",
+          "line": 21
+        },
+        {
+          "name": "ssh_config_from_conn",
+          "line": 30
+        },
+        {
+          "name": "socks_proxy_url",
+          "line": 79
+        }
+      ],
+      "declared_tests": [],
+      "static_assertion_macro_sites": 0,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-apiclient/src/engine/tests.rs",
+      "sha256": "b402daed03b45abe11d3b4a5c28d1eb351e203e521419520eadb80604516d67c",
+      "lines": 718,
+      "functions": [
+        {
+          "name": "script_variable_unset_survives_server_replay",
+          "line": 9
+        },
+        {
+          "name": "substitute_replaces_known_and_keeps_unknown",
+          "line": 36
+        },
+        {
+          "name": "cookie_jars_are_workspace_isolated",
+          "line": 51
+        },
+        {
+          "name": "cookie_jars_are_per_user_within_a_workspace",
+          "line": 78
+        },
+        {
+          "name": "idle_cookie_jars_are_swept_unless_held",
+          "line": 110
+        },
+        {
+          "name": "apply_extras_settings_maps_onto_exec",
+          "line": 127
+        },
+        {
+          "name": "enabled_kv_filters_disabled_and_empty",
+          "line": 159
+        },
+        {
+          "name": "check_override_vars_rejects_braces",
+          "line": 173
+        },
+        {
+          "name": "safe_methods_need_no_confirm",
+          "line": 188
+        },
+        {
+          "name": "domain_request",
+          "line": 196
+        },
+        {
+          "name": "history_entry",
+          "line": 217
+        },
+        {
+          "name": "known_hosts_collects_human_requests_and_history",
+          "line": 233
+        },
+        {
+          "name": "api_response",
+          "line": 266
+        },
+        {
+          "name": "shape_agent_caps_body_and_drops_base64",
+          "line": 285
+        },
+        {
+          "name": "attach_body_ships_only_what_the_viewer_needs",
+          "line": 295
+        },
+        {
+          "name": "caller_source_reads_session_header",
+          "line": 334
+        },
+        {
+          "name": "exec_req",
+          "line": 361
+        },
+        {
+          "name": "history_rows_keep_only_a_body_preview",
+          "line": 382
+        },
+        {
+          "name": "env_secret_probe_sees_nested_and_ignores_replaced_keys",
+          "line": 401
+        },
+        {
+          "name": "oauth_secrets_bind_to_the_saved_token_endpoint",
+          "line": 428
+        },
+        {
+          "name": "agent_callers_are_recognised_for_new_host_confirmation",
+          "line": 446
+        },
+        {
+          "name": "timeouts_report_the_limit_that_applied",
+          "line": 479
+        },
+        {
+          "name": "repeated_request_headers_are_all_sent",
+          "line": 490
+        },
+        {
+          "name": "one_shot_server",
+          "line": 516
+        },
+        {
+          "name": "non_ascii_response_headers_are_kept",
+          "line": 536
+        },
+        {
+          "name": "a_timeout_names_the_requests_own_limit",
+          "line": 560
+        },
+        {
+          "name": "an_invalid_tunnel_proxy_fails_instead_of_going_direct",
+          "line": 574
+        },
+        {
+          "name": "extraction_misses_are_reported_and_headers_status_extract",
+          "line": 596
+        },
+        {
+          "name": "unresolved_placeholders_are_found_where_the_step_would_send_them",
+          "line": 622
+        },
+        {
+          "name": "form_variables_are_decoded_substituted_then_encoded",
+          "line": 647
+        },
+        {
+          "name": "malformed_or_missing_multipart_content_is_not_sent",
+          "line": 665
+        },
+        {
+          "name": "history_marks_stripped_file_content_even_for_small_requests",
+          "line": 689
+        },
+        {
+          "name": "encoded_form_variables_keep_secret_binding_and_missing_variable_checks",
+          "line": 705
+        }
+      ],
+      "declared_tests": [
+        {
+          "name": "script_variable_unset_survives_server_replay",
+          "line": 9,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "substitute_replaces_known_and_keeps_unknown",
+          "line": 36,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "cookie_jars_are_workspace_isolated",
+          "line": 51,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "cookie_jars_are_per_user_within_a_workspace",
+          "line": 78,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "idle_cookie_jars_are_swept_unless_held",
+          "line": 110,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "apply_extras_settings_maps_onto_exec",
+          "line": 127,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "enabled_kv_filters_disabled_and_empty",
+          "line": 159,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "check_override_vars_rejects_braces",
+          "line": 173,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "safe_methods_need_no_confirm",
+          "line": 188,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "known_hosts_collects_human_requests_and_history",
+          "line": 233,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "shape_agent_caps_body_and_drops_base64",
+          "line": 285,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "attach_body_ships_only_what_the_viewer_needs",
+          "line": 295,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "caller_source_reads_session_header",
+          "line": 334,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "history_rows_keep_only_a_body_preview",
+          "line": 382,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "env_secret_probe_sees_nested_and_ignores_replaced_keys",
+          "line": 401,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "oauth_secrets_bind_to_the_saved_token_endpoint",
+          "line": 428,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "agent_callers_are_recognised_for_new_host_confirmation",
+          "line": 446,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "timeouts_report_the_limit_that_applied",
+          "line": 479,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "repeated_request_headers_are_all_sent",
+          "line": 490,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "non_ascii_response_headers_are_kept",
+          "line": 536,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "a_timeout_names_the_requests_own_limit",
+          "line": 560,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "an_invalid_tunnel_proxy_fails_instead_of_going_direct",
+          "line": 574,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "extraction_misses_are_reported_and_headers_status_extract",
+          "line": 596,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "unresolved_placeholders_are_found_where_the_step_would_send_them",
+          "line": 622,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "form_variables_are_decoded_substituted_then_encoded",
+          "line": 647,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "malformed_or_missing_multipart_content_is_not_sent",
+          "line": 665,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "history_marks_stripped_file_content_even_for_small_requests",
+          "line": 689,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "encoded_form_variables_keep_secret_binding_and_missing_variable_checks",
+          "line": 705,
+          "mapping": "pending_literal_assertion_mapping"
+        }
+      ],
+      "static_assertion_macro_sites": 93,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-server/src/routes/api_client/requests.rs",
+      "sha256": "5afd3f792fcf397dfa5ab9bffe39cd06bfdc37d61bcc8fa2159a6e28c265019e",
+      "lines": 255,
+      "functions": [
+        {
+          "name": "list_requests",
+          "line": 16
+        },
+        {
+          "name": "list_request_summaries",
+          "line": 33
+        },
+        {
+          "name": "get_request",
+          "line": 48
+        },
+        {
+          "name": "shape_request_agent",
+          "line": 67
+        },
+        {
+          "name": "create_request",
+          "line": 79
+        },
+        {
+          "name": "update_request",
+          "line": 125
+        },
+        {
+          "name": "merged_auth_for_update",
+          "line": 192
+        },
+        {
+          "name": "delete_request",
+          "line": 197
+        },
+        {
+          "name": "validate_extras",
+          "line": 215
+        },
+        {
+          "name": "req_to_new",
+          "line": 232
+        }
+      ],
+      "declared_tests": [],
+      "static_assertion_macro_sites": 0,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-server/src/routes/api_client/automations.rs",
+      "sha256": "20cb9ba75288ecdf7f4a63e8ed53becf02b21f17cdef167a6e2fcc71c7416f2a",
+      "lines": 268,
+      "functions": [
+        {
+          "name": "list_automations",
+          "line": 7
+        },
+        {
+          "name": "create_automation",
+          "line": 17
+        },
+        {
+          "name": "update_automation",
+          "line": 45
+        },
+        {
+          "name": "delete_automation",
+          "line": 63
+        },
+        {
+          "name": "run_automation",
+          "line": 83
+        },
+        {
+          "name": "saved_retargeting_request",
+          "line": 135
+        },
+        {
+          "name": "agent_run_step_refuses_a_script_retargeted_secret_and_a_person_run_sends_it",
+          "line": 168
+        }
+      ],
+      "declared_tests": [
+        {
+          "name": "agent_run_step_refuses_a_script_retargeted_secret_and_a_person_run_sends_it",
+          "line": 168,
+          "mapping": "pending_literal_assertion_mapping"
+        }
+      ],
+      "static_assertion_macro_sites": 8,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-server/src/routes/api_automation_runs.rs",
+      "sha256": "5ac96bd7c7d3860ca745352fe01437bee72b73eb5742282e155f94baefb51729",
+      "lines": 392,
+      "functions": [
+        {
+          "name": "live",
+          "line": 35
+        },
+        {
+          "name": "subscribe",
+          "line": 45
+        },
+        {
+          "name": "publish_progress",
+          "line": 52
+        },
+        {
+          "name": "db_error",
+          "line": 62
+        },
+        {
+          "name": "validate",
+          "line": 69
+        },
+        {
+          "name": "start",
+          "line": 85
+        },
+        {
+          "name": "runs_keep",
+          "line": 297
+        },
+        {
+          "name": "prune_history",
+          "line": 311
+        },
+        {
+          "name": "list",
+          "line": 328
+        },
+        {
+          "name": "get",
+          "line": 348
+        },
+        {
+          "name": "cancel",
+          "line": 363
+        },
+        {
+          "name": "bounds_dataset_work_and_rejects_empty_automation",
+          "line": 383
+        }
+      ],
+      "declared_tests": [
+        {
+          "name": "bounds_dataset_work_and_rejects_empty_automation",
+          "line": 383,
+          "mapping": "pending_literal_assertion_mapping"
+        }
+      ],
+      "static_assertion_macro_sites": 3,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    },
+    {
+      "source": "crates/otto-state/src/api_runs.rs",
+      "sha256": "63ab4a9bdc835b526b7920f79ee1202cd4be3311e57aeeb2a83b7b56c9fce1a6",
+      "lines": 510,
+      "functions": [
+        {
+          "name": "save",
+          "line": 16
+        },
+        {
+          "name": "save_header",
+          "line": 28
+        },
+        {
+          "name": "append_step",
+          "line": 44
+        },
+        {
+          "name": "get",
+          "line": 66
+        },
+        {
+          "name": "get_after",
+          "line": 73
+        },
+        {
+          "name": "get_from",
+          "line": 83
+        },
+        {
+          "name": "list",
+          "line": 128
+        },
+        {
+          "name": "prune_runs",
+          "line": 162
+        },
+        {
+          "name": "recover_interrupted",
+          "line": 196
+        },
+        {
+          "name": "clone_header",
+          "line": 216
+        },
+        {
+          "name": "clone_header",
+          "line": 220
+        },
+        {
+          "name": "decode",
+          "line": 246
+        },
+        {
+          "name": "skip_steps",
+          "line": 252
+        },
+        {
+          "name": "reports_are_workspace_scoped_and_restart_retains_completed_steps",
+          "line": 269
+        },
+        {
+          "name": "pool",
+          "line": 339
+        },
+        {
+          "name": "header",
+          "line": 358
+        },
+        {
+          "name": "step",
+          "line": 384
+        },
+        {
+          "name": "thousand_step_run_writes_linear_bytes_and_reads_deltas",
+          "line": 401
+        },
+        {
+          "name": "legacy_inline_runs_stay_readable",
+          "line": 456
+        },
+        {
+          "name": "prune_runs_is_opt_in_and_keeps_the_newest_finished",
+          "line": 476
+        }
+      ],
+      "declared_tests": [
+        {
+          "name": "reports_are_workspace_scoped_and_restart_retains_completed_steps",
+          "line": 269,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "thousand_step_run_writes_linear_bytes_and_reads_deltas",
+          "line": 401,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "legacy_inline_runs_stay_readable",
+          "line": 456,
+          "mapping": "pending_literal_assertion_mapping"
+        },
+        {
+          "name": "prune_runs_is_opt_in_and_keeps_the_newest_finished",
+          "line": 476,
+          "mapping": "pending_literal_assertion_mapping"
+        }
+      ],
+      "static_assertion_macro_sites": 33,
+      "count_scope": "lexical inventory; not an AST/per-assertion parity certificate"
+    }
+  ],
+  "route_prefix": "/api/v1/workspaces/{wid}/api-client/",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "requests/{id}/execute",
+      "status": "missing_saved_engine_and_handler"
+    },
+    {
+      "method": "POST",
+      "path": "automations/{id}/run",
+      "status": "missing_sync_progress_wait_and_engine"
+    },
+    {
+      "method": "POST",
+      "path": "automations/{id}/runs",
+      "status": "missing_durable_start_engine"
+    },
+    {
+      "method": "GET",
+      "path": "automation-runs",
+      "status": "existing_repository_HTTP_read_only"
+    },
+    {
+      "method": "GET",
+      "path": "automation-runs/{id}?after=",
+      "status": "existing_repository_HTTP_read_only"
+    },
+    {
+      "method": "POST",
+      "path": "automation-runs/{id}/cancel",
+      "status": "missing_owned_cancel_engine"
+    }
+  ],
+  "method_gaps": [
+    "Executor.ExecuteSaved",
+    "Executor.RunStep with pinned request",
+    "StepSecretBinding.ForCaller",
+    "source extras settings/GraphQL/unresolved/extractions/agent-shape/JWT response semantics",
+    "durable start/progress/cancel/finalize/retention owner",
+    "boot RecoverInterruptedRuns composition (repository primitive exists)",
+    "direct ottod apiclient-script compatibility entry; actual retained helper already supports protocol"
+  ]
+}

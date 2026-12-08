@@ -1,0 +1,2416 @@
+{
+  "schema": 1,
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "status": "authored_all_property_correspondences_pending_independent_review",
+  "certified_complete": false,
+  "git_map": "internal/backup/git/source-assertions.json",
+  "source_case_count_excluding_git": 29,
+  "lexical_assertion_sites_excluding_git": 153,
+  "notes": [
+    "Source macro sites include loops; counts are not runtime assertion totals.",
+    "Destination assertion refs are authored property correspondences, not independently certified source equivalence.",
+    "Git owner maintains a separate 10-case/33-site exact correspondence map.",
+    "Workbench round-trip uses actual connectionimport.ParseMySQLWorkbench; its 3 source cases/14 macro sites are separately indexed in internal/connectionimport/source-assertions.json."
+  ],
+  "cases": [
+    {
+      "name": "secret_key_filter",
+      "source_ref": "crates/otto-server/src/routes/backup.rs:444",
+      "source_file_sha256": "52d071f39a651a56b800c0520b66b33e14477ec95dfa3fad6b94d54915df2979",
+      "source_slice_sha256": "0423370b1177c6515f99202140d8a2fa482346666ab6efbf3f85aede5dd7e209",
+      "destination_case": "TestSourceSecretKeyFilter",
+      "destination_ref": "internal/backup/settings_test.go:49",
+      "destination_case_sha256": "0933c794c5492702d585fa9bb0a98be961e878fa6ad43f118df057a80dddfd54",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/settings_test.go:51",
+          "text": "if !IsSecretKey(k) {"
+        },
+        {
+          "ref": "internal/backup/settings_test.go:56",
+          "text": "if IsSecretKey(k) {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 445,
+          "source_assertion": "assert!(is_secret_key(\"github_token\"))",
+          "source_assertion_sha256": "ec5d638686769eee396daca9dc6a71bc0eed36ff3fa325833be62e2164270dac",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:51",
+          "destination_predicate": "if !IsSecretKey(k) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 446,
+          "source_assertion": "assert!(is_secret_key(\"api_key\"))",
+          "source_assertion_sha256": "35aed7b8f8df779c875f77b597f4b8aad60c070b9ff946ffe4e019dcb1d2e22c",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:51",
+          "destination_predicate": "if !IsSecretKey(k) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 447,
+          "source_assertion": "assert!(is_secret_key(\"password\"))",
+          "source_assertion_sha256": "b25afe512c7059355791c75c88acff596304ff1bd16bffc3b509427dd9d49aff",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:51",
+          "destination_predicate": "if !IsSecretKey(k) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 448,
+          "source_assertion": "assert!(is_secret_key(\"client_secret\"))",
+          "source_assertion_sha256": "684f27b9a66c81b5e065a7a9fe4d74475bee472dde6330e3ae3dfd548ad9c44c",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:51",
+          "destination_predicate": "if !IsSecretKey(k) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 449,
+          "source_assertion": "assert!(is_secret_key(\"KEYCHAIN_REF\"))",
+          "source_assertion_sha256": "cc9aebd0d56d4bf90bd573ecd9e28c35e85619525a3ee1bb7fcbb7dbfc9ba98a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:51",
+          "destination_predicate": "if !IsSecretKey(k) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 450,
+          "source_assertion": "assert!(!is_secret_key(\"default_provider\"))",
+          "source_assertion_sha256": "8632a1b4b4e7ab698c29bcdcae867a27e077043687665186420d65c4c2b8bd53",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:56",
+          "destination_predicate": "if IsSecretKey(k) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 451,
+          "source_assertion": "assert!(!is_secret_key(\"pr_review\"))",
+          "source_assertion_sha256": "987a593fbff82f58d52ba68ea3854dd1d21949b96de986f50a6b61aac7c10b6a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:56",
+          "destination_predicate": "if IsSecretKey(k) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 452,
+          "source_assertion": "assert!(!is_secret_key(\"network_listener\"))",
+          "source_assertion_sha256": "38a6a2819e0e5190ec68e0a7ba70cada451ee9ff0812c384c802c9cb5990abe5",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:56",
+          "destination_predicate": "if IsSecretKey(k) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "scrub_removes_secret_keys_and_redacts_values",
+      "source_ref": "crates/otto-server/src/routes/backup.rs:456",
+      "source_file_sha256": "52d071f39a651a56b800c0520b66b33e14477ec95dfa3fad6b94d54915df2979",
+      "source_slice_sha256": "f4e38b58a3c48a2e5e2bfadef1ac908bf0c04d623bd558f5acb34cf849fcd2f2",
+      "destination_case": "TestSourceScrubRemovesSecretKeysAndRedactsValues",
+      "destination_ref": "internal/backup/settings_test.go:63",
+      "destination_case_sha256": "eb5464862946d5fb594db1d30784e364a0300006456acdd340822ef4318ee06a",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/settings_test.go:65",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/settings_test.go:69",
+          "text": "if _, ok := out.Get(\"github_token\"); ok {"
+        },
+        {
+          "ref": "internal/backup/settings_test.go:72",
+          "text": "if !reflect.DeepEqual(excluded, []string{\"github_token\"}) {"
+        },
+        {
+          "ref": "internal/backup/settings_test.go:75",
+          "text": "if x, _ := out.Get(\"default_provider\"); x != \"claude\" {"
+        },
+        {
+          "ref": "internal/backup/settings_test.go:79",
+          "text": "if x, _ := nested.(*orderedjson.Object).Get(\"password\"); x != \"[redacted]\" {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 470,
+          "source_assertion": "assert!(scrubbed.get(\"github_token\").is_none())",
+          "source_assertion_sha256": "747b7a79f7ef6e442e28847735fe08735efe0e705034e9b6baea18e106a0ff4c",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:69",
+          "destination_predicate": "if _, ok := out.Get(\"github_token\"); ok {"
+        },
+        {
+          "source_line": 471,
+          "source_assertion": "assert_eq!(excluded, vec![\"github_token\"])",
+          "source_assertion_sha256": "9f0b6ce2ae2b4d9664dfdc87cd636062efb8f0677a1d992c87d98347c105ff2c",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:72",
+          "destination_predicate": "if !reflect.DeepEqual(excluded, []string{\"github_token\"}) {"
+        },
+        {
+          "source_line": 474,
+          "source_assertion": "assert_eq!(scrubbed[\"default_provider\"], json!(\"claude\"))",
+          "source_assertion_sha256": "549e9ec4352f545dba77c78bd3db68cfc60929cc7ce95d1e6b31f012acfc598e",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:75",
+          "destination_predicate": "if x, _ := out.Get(\"default_provider\"); x != \"claude\" {"
+        },
+        {
+          "source_line": 478,
+          "source_assertion": "assert_eq!(pr[\"password\"], json!(\"[redacted]\"))",
+          "source_assertion_sha256": "b7969eedd186fdbdf1e61a284b40ea83f8abb0312a4e1c5247549ea92ac602db",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/settings_test.go:79",
+          "destination_predicate": "if x, _ := nested.(*orderedjson.Object).Get(\"password\"); x != \"[redacted]\" {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "anchored_parent_does_not_follow_a_replacement_symlink",
+      "source_ref": "crates/otto-server/src/routes/backup_git/files.rs:140",
+      "source_file_sha256": "2a2bb8b5c37396e5cf47c67ae181e72e8eb2a19d9f8ca8fdbc8f02395293a7a6",
+      "source_slice_sha256": "3c31d4239d7cbfcdb5e7dabe3b1f3ce18804f2b9dfac3bb8c43e7c09a869882e",
+      "destination_case": "TestSourceGitAnchoredParentDoesNotFollowReplacementSymlink",
+      "destination_ref": "internal/backup/archivefs/files_test.go:88",
+      "destination_case_sha256": "571b241ee98e5bb2d593aaf427db04a61017440999825ea0a2844d44fdab84bd",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archivefs/files_test.go:90",
+          "text": "if e := os.Mkdir(filepath.Join(dir, \"child\"), 0700); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:94",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:98",
+          "text": "if e = os.Rename(filepath.Join(dir, \"child\"), filepath.Join(dir, \"original\")); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:101",
+          "text": "if e = os.Symlink(outside, filepath.Join(dir, \"child\")); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:105",
+          "text": "if e != nil || b != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:108",
+          "text": "if e = GitPublish(dir, \"child/note\", []byte(\"secret\"), nil); e == nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:111",
+          "text": "if _, e = os.Stat(filepath.Join(outside, \"note\")); !os.IsNotExist(e) {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 148,
+          "source_assertion": "assert!(read_at(&fd, \"note\").unwrap().is_none())",
+          "source_assertion_sha256": "89d9aedb34dc18a0db1255cdc5c7a8b048453ba834055d0f67f4a317a4203bd7",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:105",
+          "destination_predicate": "if e != nil || b != nil {"
+        },
+        {
+          "source_line": 149,
+          "source_assertion": "assert!(publish(root.path(), \"child/note\", b\"secret\", None).is_err())",
+          "source_assertion_sha256": "a5c960fb4dd2b35caa30e0bef5862df056cf3838d0d3b80920bc675179cf6c83",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:108",
+          "destination_predicate": "if e = GitPublish(dir, \"child/note\", []byte(\"secret\"), nil); e == nil {"
+        },
+        {
+          "source_line": 150,
+          "source_assertion": "assert!(!outside.path().join(\"note\").exists())",
+          "source_assertion_sha256": "cb749e716a36d72894ca04960856ae84b63a2a2b0613b724f5aee0441aeefc0f",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:111",
+          "destination_predicate": "if _, e = os.Stat(filepath.Join(outside, \"note\")); !os.IsNotExist(e) {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "stale_leaf_and_oversized_files_are_rejected",
+      "source_ref": "crates/otto-server/src/routes/backup_git/files.rs:153",
+      "source_file_sha256": "2a2bb8b5c37396e5cf47c67ae181e72e8eb2a19d9f8ca8fdbc8f02395293a7a6",
+      "source_slice_sha256": "354cc97597d06b595d95175295f1cd1f9fc553eb404758ef1579a3d9d001d237",
+      "destination_case": "TestSourceGitStaleLeafAndOversizedFilesRejected",
+      "destination_ref": "internal/backup/archivefs/files_test.go:115",
+      "destination_case_sha256": "0697e9d86fc8759b520ab08f0a22689cec571a4e09973014faa7f6a309172ace",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archivefs/files_test.go:117",
+          "text": "if e := GitPublish(dir, \"note\", []byte(\"first\"), nil); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:121",
+          "text": "if e := GitPublish(dir, \"note\", []byte(\"replace\"), &old); e == nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:124",
+          "text": "if e := GitRemove(dir, \"note\", old); e == nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:128",
+          "text": "if e != nil || string(b) != \"first\" {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:132",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:137",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:140",
+          "text": "if _, e = Read(dir, \"large\"); e == nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 156,
+          "source_assertion": "assert!(publish(root.path(), \"note\", b\"replace\", Some(&digest(b\"old\"))).is_err())",
+          "source_assertion_sha256": "eb9e39c24b74e870a1f916026fb2b056cf4470381b31650564b8c5a22a2cd835",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:121",
+          "destination_predicate": "if e := GitPublish(dir, \"note\", []byte(\"replace\"), &old); e == nil {"
+        },
+        {
+          "source_line": 157,
+          "source_assertion": "assert!(remove(root.path(), \"note\", &digest(b\"old\")).is_err())",
+          "source_assertion_sha256": "8d2a0ba056b9af6573e3dad1badfc09c05d7e18cf3945ebfc08549a0630a4e67",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:124",
+          "destination_predicate": "if e := GitRemove(dir, \"note\", old); e == nil {"
+        },
+        {
+          "source_line": 158,
+          "source_assertion": "assert_eq!(read(root.path(), \"note\").unwrap().unwrap(), b\"first\")",
+          "source_assertion_sha256": "fcca9a7bb8a65279a36476e57fcff6b080f261e2bdbc7d396d17bff0b53daa0c",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:128",
+          "destination_predicate": "if e != nil || string(b) != \"first\" {"
+        },
+        {
+          "source_line": 161,
+          "source_assertion": "assert!(read(root.path(), \"large\").is_err())",
+          "source_assertion_sha256": "5f73206b2d8d2e357290ea6ac7451c5e812c1607a4c5a377c58b968f032f50ad",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:140",
+          "destination_predicate": "if _, e = Read(dir, \"large\"); e == nil {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "selected_workspaces_include_globals_but_never_other_workspaces",
+      "source_ref": "crates/otto-server/src/routes/connection_export.rs:149",
+      "source_file_sha256": "fb80469a4cc407f98b3ab05f9e61873404ab4d9d53d730fa1f6382ffe19fb2ef",
+      "source_slice_sha256": "f5a7f59525aa601e998acdea6e83fb83ebb757c0d5e684fa019728aa142a15c0",
+      "destination_case": "TestSourceSelectedWorkspacesIncludeGlobalsButNeverOtherWorkspaces",
+      "destination_ref": "internal/backuphttp/source_scope_test.go:9",
+      "destination_case_sha256": "40b5e777b5ae4ca84ef6ac25e0a3f3d3a8b5d4ec83264282e05ff9797ae50456",
+      "destination_predicates": [
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:12",
+          "text": "if _, err := f.store.Writer.Exec(`INSERT INTO workspaces(id,name,root_path,created_at) VALUES(?,?,?,'2026-10-24T00:00:00Z')`, id, id, \"/private/\"+id); err != nil {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:20",
+          "text": "if _, err := f.store.Writer.Exec(`INSERT INTO connections(id,name,kind,params_json,workspace_id,created_by,created_at) VALUES(?,?,'mysql','{\"host\":\"fixture.example.test\"}',?,?,'2026-10-24T00:00:00Z')`, c.id, c.id, c.workspace, f.root.ID); err != nil {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:25",
+          "text": "if w.Code != 200 {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:29",
+          "text": "if err := json.Unmarshal(w.Body.Bytes(), &result); err != nil {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:32",
+          "text": "if result.ExportedConnections != 2 || len(result.Files) != 1 {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:40",
+          "text": "if err := json.Unmarshal([]byte(result.Files[0].Content), &exported); err != nil {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:48",
+          "text": "if !ids[id] {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:52",
+          "text": "if ids[\"other\"] {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:55",
+          "text": "if w = request(t, f, \"POST\", \"/state/connections/export\", `{\"format\":\"json\",\"scope\":\"all\",\"workspace_ids\":[\"a\"]}`); w.Code != 400 {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 156,
+          "source_assertion": "assert!(validate_scope(&req).is_ok())",
+          "source_assertion_sha256": "4a2d0a59b058b8cb0427f43082a3a3d5828bfca29879f2d4353da6ce4900ad91",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backuphttp/source_scope_test.go:25",
+          "destination_predicate": "if w.Code != 200 {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 157,
+          "source_assertion": "assert!(in_scope(&req, None))",
+          "source_assertion_sha256": "f42d7902b68e9a9b25fa4fdd29176ca0387c6cf7c844635ed57c9859616be1c9",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backuphttp/source_scope_test.go:48",
+          "destination_predicate": "if !ids[id] {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 158,
+          "source_assertion": "assert!(in_scope(&req, Some(\"a\")))",
+          "source_assertion_sha256": "1355cf4bb942cbfbbc15379ca4ed1914d28b92fd04114b85446d37756cc0d4c3",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backuphttp/source_scope_test.go:48",
+          "destination_predicate": "if !ids[id] {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 159,
+          "source_assertion": "assert!(!in_scope(&req, Some(\"b\")))",
+          "source_assertion_sha256": "8f3fbbbcddbca06aa80a4573b4ecd3f23bc5fbf1292086c6984dabe80195e575",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backuphttp/source_scope_test.go:52",
+          "destination_predicate": "if ids[\"other\"] {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 160,
+          "source_assertion": "assert!(validate_scope(&ExportRequest {\n            scope: \"all\".into(),\n            ..req\n        })\n        .is_err())",
+          "source_assertion_sha256": "9ed72adea300200281a7ecee0c387a88d7a38f3203f33b57db925e2582cf9e4b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backuphttp/source_scope_test.go:55",
+          "destination_predicate": "if w = request(t, f, \"POST\", \"/state/connections/export\", `{\"format\":\"json\",\"scope\":\"all\",\"workspace_ids\":[\"a\"]}`); w.Code != 400 {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "password_export_is_explicit_and_unknown_options_rejected",
+      "source_ref": "crates/otto-server/src/routes/connection_export.rs:167",
+      "source_file_sha256": "fb80469a4cc407f98b3ab05f9e61873404ab4d9d53d730fa1f6382ffe19fb2ef",
+      "source_slice_sha256": "ae38592df89ee55ea545820bf63c92f2a2ffea0bb095e56af1180ac06b67a8b8",
+      "destination_case": "TestSourcePasswordExportIsExplicitAndUnknownOptionsRejected",
+      "destination_ref": "internal/backuphttp/source_scope_test.go:60",
+      "destination_case_sha256": "e5c072882f047c19a08005f51d552e169c4614d261e46d02fbfb02d13361926f",
+      "destination_predicates": [
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:62",
+          "text": "if err := f.secret.Put(\"scope-default-fixture\", \"default-option-fixture-password\"); err != nil {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:65",
+          "text": "if _, err := f.store.Writer.Exec(`INSERT INTO connections(id,name,kind,params_json,secret_ref,created_by,created_at) VALUES('default-option','Default option','mysql','{\"host\":\"fixture.example.test\"}','scope-default-fixture',?,'2026-10-24T00:00:00Z')`, f.root.ID); err != nil {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:69",
+          "text": "if w.Code != 200 {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:73",
+          "text": "if err := json.Unmarshal(w.Body.Bytes(), &result); err != nil {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:76",
+          "text": "if result.ContainsPasswords {"
+        },
+        {
+          "ref": "internal/backuphttp/source_scope_test.go:79",
+          "text": "if w = request(t, f, \"POST\", \"/state/connections/export\", `{\"format\":\"json\",\"scope\":\"all\",\"passwords\":true}`); w.Code != 422 {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 170,
+          "source_assertion": "assert!(!req.include_passwords)",
+          "source_assertion_sha256": "998f4c6cb9c6c73f8c86e29b61ce97bd768ff218f084107711c459b63ad65d67",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backuphttp/source_scope_test.go:76",
+          "destination_predicate": "if result.ContainsPasswords {"
+        },
+        {
+          "source_line": 171,
+          "source_assertion": "assert!(validate_scope(&req).is_ok())",
+          "source_assertion_sha256": "4a2d0a59b058b8cb0427f43082a3a3d5828bfca29879f2d4353da6ce4900ad91",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backuphttp/source_scope_test.go:69",
+          "destination_predicate": "if w.Code != 200 {"
+        },
+        {
+          "source_line": 172,
+          "source_assertion": "assert!(serde_json::from_value::<ExportRequest>(\n            serde_json::json!({\"format\":\"json\",\"scope\":\"all\",\"passwords\":true})\n        )\n        .is_err())",
+          "source_assertion_sha256": "575c9ae4b067408859982458f4614880ea1e53c836316eb4f0920d563908aeb0",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backuphttp/source_scope_test.go:79",
+          "destination_predicate": "if w = request(t, f, \"POST\", \"/state/connections/export\", `{\"format\":\"json\",\"scope\":\"all\",\"passwords\":true}`); w.Code != 422 {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "staged_files_are_renamed_into_place_without_replacing",
+      "source_ref": "crates/otto-server/src/state_archive.rs:944",
+      "source_file_sha256": "6517851275fa189f095b27a64d02aa6727849d2ad044ea0cc725f862a5d707f4",
+      "source_slice_sha256": "5f9e48753b326959960343aa9436e730f1e04ec7a75f91cfb31c5eeb9979abcc",
+      "destination_case": "TestSourceStagedFilesMovedWithoutReplacing",
+      "destination_ref": "internal/backup/archivefs/files_test.go:144",
+      "destination_case_sha256": "d79a125fbdb21b2bbfeffe800f42c7cac0ae6f2c39285e34d10cf1ad3015ffc1",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archivefs/files_test.go:147",
+          "text": "if e := os.Mkdir(stage, 0700); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:151",
+          "text": "if e := os.WriteFile(filepath.Join(stage, v[0]), []byte(v[1]), 0600); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:156",
+          "text": "if e != nil || !supported || !wrote {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:160",
+          "text": "if e != nil || string(b) != \"new\" {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:163",
+          "text": "if _, e = os.Stat(filepath.Join(stage, \"0\")); !os.IsNotExist(e) {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:167",
+          "text": "if e != nil || !supported || wrote {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:171",
+          "text": "if string(b) != \"new\" {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:174",
+          "text": "if e = os.Symlink(filepath.Join(data, \"a\"), filepath.Join(data, \"link\")); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:177",
+          "text": "if _, _, e = PublishRenamed(data, stage, \"1\", \"link/f.txt\"); e == nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 951,
+          "source_assertion": "assert_eq!(\n            publish_renamed(data.path(), &stage_fd, \"0\", \"a/b/f.txt\").unwrap(),\n            Some(true)\n        )",
+          "source_assertion_sha256": "9048a00f9b50dbfd1b76a961fd67594aee98b6655d4ffbbecc9c3d46146db074",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:156",
+          "destination_predicate": "if e != nil || !supported || !wrote {"
+        },
+        {
+          "source_line": 955,
+          "source_assertion": "assert_eq!(\n            std::fs::read(data.path().join(\"a/b/f.txt\")).unwrap(),\n            b\"new\"\n        )",
+          "source_assertion_sha256": "f57fb3c32771315164a0d4f956b51303ae555480ae466551da5eba298acb4b04",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:160",
+          "destination_predicate": "if e != nil || string(b) != \"new\" {"
+        },
+        {
+          "source_line": 959,
+          "source_assertion": "assert!(!stage.join(\"0\").exists(), \"moved, not copied\")",
+          "source_assertion_sha256": "bd3b6085c01485f2db06abdb97ce99fc6e20ab3fe71706eaec610b7f8bad41b6",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:163",
+          "destination_predicate": "if _, e = os.Stat(filepath.Join(stage, \"0\")); !os.IsNotExist(e) {"
+        },
+        {
+          "source_line": 960,
+          "source_assertion": "assert_eq!(\n            publish_renamed(data.path(), &stage_fd, \"1\", \"a/b/f.txt\").unwrap(),\n            Some(false)\n        )",
+          "source_assertion_sha256": "286e6f3bc8d9bbdcff2773c02d9987c061a63aaaa0c5eacbdeb02959f1bf19b5",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:167",
+          "destination_predicate": "if e != nil || !supported || wrote {"
+        },
+        {
+          "source_line": 964,
+          "source_assertion": "assert_eq!(\n            std::fs::read(data.path().join(\"a/b/f.txt\")).unwrap(),\n            b\"new\"\n        )",
+          "source_assertion_sha256": "f57fb3c32771315164a0d4f956b51303ae555480ae466551da5eba298acb4b04",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:171",
+          "destination_predicate": "if string(b) != \"new\" {"
+        },
+        {
+          "source_line": 969,
+          "source_assertion": "assert!(publish_renamed(data.path(), &stage_fd, \"1\", \"link/f.txt\").is_err())",
+          "source_assertion_sha256": "b24564d13e068bd74d1163378716aedd18fcc0cd07b6cdb08f7693d8c79d5245",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:177",
+          "destination_predicate": "if _, _, e = PublishRenamed(data, stage, \"1\", \"link/f.txt\"); e == nil {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "cross_profile_rows_restore_with_real_constraints_and_inert_runtime",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:43",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "95793cbc7b17b9c0144b9e4d5e89e7c24eca6fe5abb2bc4df369cb97b7fcd518",
+      "destination_case": "TestSourceCrossProfileRowsRestoreWithRealConstraintsAndInertRuntime",
+      "destination_ref": "internal/backup/archive/engine_test.go:38",
+      "destination_case_sha256": "2bff7d3b896dd4fb8c3f4231826abdf8714fc2f983031250cd4e9c2854ff1e95",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archive/engine_test.go:44",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:48",
+          "text": "if _, ok := a.Records[table]; ok {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:53",
+          "text": "if e != nil || strings.Contains(string(raw), \"do-not-export\") {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:61",
+          "text": "if _, e = target.Writer.Exec(`INSERT INTO users(id,username,password_hash,is_root,created_at) VALUES('local-user','same-name','retained',1,'now')`); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:66",
+          "text": "if e != nil || !p.CanRestore {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:70",
+          "text": "if e != nil || r.RecordsInserted <= 8 {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:75",
+          "text": "if e = target.Reader.QueryRow(\"SELECT created_by FROM sessions WHERE id='session'\").Scan(&createdBy); e != nil || createdBy != \"local-user\" {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:78",
+          "text": "if e = target.Reader.QueryRow(\"SELECT password_hash FROM users WHERE id='local-user'\").Scan(&hash); e != nil || hash != \"retained\" {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:81",
+          "text": "if e = target.Reader.QueryRow(\"SELECT count(*) FROM workspace_members\").Scan(&memberships); e != nil || memberships != 0 {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:86",
+          "text": "if e = target.Reader.QueryRow(\"SELECT status FROM \"+quote(v[0])+\" WHERE id=?\", v[1]).Scan(&status); e != nil || status != v[2] {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:90",
+          "text": "if e = target.Reader.QueryRow(\"SELECT enabled FROM scheduled_tasks WHERE id='schedule'\").Scan(&enabled); e != nil || enabled != 0 {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:94",
+          "text": "if e = target.Reader.QueryRow(\"SELECT root_path FROM vaults WHERE id=300\").Scan(&root); e != nil || !strings.HasPrefix(root, filepath.Join(dir, \"restored\")) {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:98",
+          "text": "if e != nil || string(b) != string(document) {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:102",
+          "text": "if e != nil || note.Raw != string(document) {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 47,
+          "source_assertion": "assert!(!archive.records.contains_key(\"workspace_members\"))",
+          "source_assertion_sha256": "ca3f957b4ade88239c82adc540059f8d689ad689b4a075fd7ee31d7d52d11a72",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:48",
+          "destination_predicate": "if _, ok := a.Records[table]; ok {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 48,
+          "source_assertion": "assert!(!archive.records.contains_key(\"auth_sessions\"))",
+          "source_assertion_sha256": "ae70b3efdc47405977786e180703d5b46d39199b5858be2bc4a531754bd9d57d",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:48",
+          "destination_predicate": "if _, ok := a.Records[table]; ok {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 50,
+          "source_assertion": "assert!(!text.contains(\"do-not-export\"))",
+          "source_assertion_sha256": "f3509564ee991e550a108285a842a765676284ccd9ef268d7c515881b44c165d",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:53",
+          "destination_predicate": "if e != nil || strings.Contains(string(raw), \"do-not-export\") {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 64,
+          "source_assertion": "assert!(applied.inserted > 8)",
+          "source_assertion_sha256": "b3c8349d2e3a7e6b2c8fbecbecd1c078ccbfe68e473fac6819b7abde1035d384",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:70",
+          "destination_predicate": "if e != nil || r.RecordsInserted <= 8 {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 66,
+          "source_assertion": "assert_eq!(\n        sqlx::query_scalar::<_, String>(\"SELECT created_by FROM sessions WHERE id='session'\")\n            .fetch_one(&target)\n            .await\n            .unwrap(),\n        \"local-user\"\n    )",
+          "source_assertion_sha256": "4d6bf11b5c6fb7bc1b99226cc0f1d6ed2ae88e6f8ee2e9f5da2fd432c02fa420",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:75",
+          "destination_predicate": "if e = target.Reader.QueryRow(\"SELECT created_by FROM sessions WHERE id='session'\").Scan(&createdBy); e != nil || createdBy != \"local-user\" {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 73,
+          "source_assertion": "assert_eq!(\n        sqlx::query_scalar::<_, String>(\"SELECT password_hash FROM users WHERE id='local-user'\")\n            .fetch_one(&target)\n            .await\n            .unwrap(),\n        \"retained\"\n    )",
+          "source_assertion_sha256": "e5054355144943e2aed964fc9a7ff70a89b390d3303be4a6412f02ece106fef8",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:78",
+          "destination_predicate": "if e = target.Reader.QueryRow(\"SELECT password_hash FROM users WHERE id='local-user'\").Scan(&hash); e != nil || hash != \"retained\" {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 80,
+          "source_assertion": "assert_eq!(\n        sqlx::query_scalar::<_, i64>(\"SELECT COUNT(*) FROM workspace_members\")\n            .fetch_one(&target)\n            .await\n            .unwrap(),\n        0\n    )",
+          "source_assertion_sha256": "c9a868230fb797323e6bb5c294af5c74541579389ea3bb83c98abb59fac40123",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:81",
+          "destination_predicate": "if e = target.Reader.QueryRow(\"SELECT count(*) FROM workspace_members\").Scan(&memberships); e != nil || memberships != 0 {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 94,
+          "source_assertion": "assert_eq!(\n            sqlx::query_scalar::<_, String>(sqlx::AssertSqlSafe(format!(\n                \"SELECT status FROM {table} WHERE id=?\"\n            )))\n            .bind(id)\n            .fetch_one(&target)\n            .await\n            .unwrap(),\n            status\n        )",
+          "source_assertion_sha256": "6d67010a63019a6ed6898acd316b1bac4c7e57173d5ab066119d5473c79991ef",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:86",
+          "destination_predicate": "if e = target.Reader.QueryRow(\"SELECT status FROM \"+quote(v[0])+\" WHERE id=?\", v[1]).Scan(&status); e != nil || status != v[2] {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 105,
+          "source_assertion": "assert_eq!(\n        sqlx::query_scalar::<_, i64>(\"SELECT enabled FROM scheduled_tasks WHERE id='schedule'\")\n            .fetch_one(&target)\n            .await\n            .unwrap(),\n        0\n    )",
+          "source_assertion_sha256": "45a52c62dc6b1d5ccbecd14c3baf0106cef95b69007e67fa2785795dced892dc",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:90",
+          "destination_predicate": "if e = target.Reader.QueryRow(\"SELECT enabled FROM scheduled_tasks WHERE id='schedule'\").Scan(&enabled); e != nil || enabled != 0 {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 121,
+          "source_assertion": "assert_eq!(note.raw, \"# Restored\\nExact user document\\n\")",
+          "source_assertion_sha256": "1eadb36d026812e56981f41c8a0a9f7c1a86b2ac157e5f4f12e11828d59a54ab",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:102",
+          "destination_predicate": "if e != nil || note.Raw != string(document) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "preview_binding_ignores_unrelated_rows_but_changes_on_import_conflict",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:125",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "49f2365d64ecaafb65b2d749d6925853d9ff724dc74d13a1fc78b44ad1f80c82",
+      "destination_case": "TestSourcePreviewBindingIgnoresUnrelatedRowsButChangesOnImportConflict",
+      "destination_ref": "internal/backup/archive/engine_test.go:106",
+      "destination_case_sha256": "4ca24f775db2dae7cbdf3cb8f7ae5f0cbfd0868d336e25405c68c65ad3941eaa",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archive/engine_test.go:109",
+          "text": "if _, err := source.Writer.Exec(`INSERT INTO settings VALUES('archive-fixture','{\"value\":1}')`); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:114",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:121",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:124",
+          "text": "if _, err := target.Writer.Exec(`INSERT INTO settings VALUES('unrelated-background-update','1')`); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:128",
+          "text": "if e != nil || p.PreviewToken != same.PreviewToken {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:131",
+          "text": "if _, err := target.Writer.Exec(`INSERT INTO settings VALUES('archive-fixture','2')`); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:135",
+          "text": "if e != nil || changed.PreviewToken == p.PreviewToken {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:138",
+          "text": "if _, e = dst.RestoreSnapshot(ctx, a, RestoreOptions{Abort, p.PreviewToken, true}); e == nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:142",
+          "text": "if err := target.Reader.QueryRow(\"SELECT value_json FROM settings WHERE key='archive-fixture'\").Scan(&raw); err != nil || raw != \"2\" {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 153,
+          "source_assertion": "assert_eq!(signature(&target, dir.path(), &archive).await, before)",
+          "source_assertion_sha256": "c8af092b356a858f56027e1c091b77a076955e906da0066e0f55c04c311cda02",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:128",
+          "destination_predicate": "if e != nil || p.PreviewToken != same.PreviewToken {"
+        },
+        {
+          "source_line": 158,
+          "source_assertion": "assert_ne!(signature(&target, dir.path(), &archive).await, before)",
+          "source_assertion_sha256": "cf814355646897f0d6fad5d337150acf32a058745973422c23317cbba83e1c2b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:135",
+          "destination_predicate": "if e != nil || changed.PreviewToken == p.PreviewToken {"
+        },
+        {
+          "source_line": 159,
+          "source_assertion": "assert_eq!(\n        sqlx::query_scalar::<_, String>(\n            \"SELECT value_json FROM settings WHERE key='archive-fixture'\"\n        )\n        .fetch_one(&target)\n        .await\n        .unwrap(),\n        \"2\"\n    )",
+          "source_assertion_sha256": "ffd122ec919cf71c895b080eabe8618d0f7af202da9348fb96d0a12c4e6f9284",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:142",
+          "destination_predicate": "if err := target.Reader.QueryRow(\"SELECT value_json FROM settings WHERE key='archive-fixture'\").Scan(&raw); err != nil || raw != \"2\" {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "invalid_foreign_keys_roll_back_every_insert_and_permissions_are_rejected",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:171",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "1f72f512d65a190418590bf61f0b1d068ccbd0f978e8d58e61c54b64999d70af",
+      "destination_case": "TestSourceInvalidForeignKeysRollbackEveryInsertAndPermissionsRejected",
+      "destination_ref": "internal/backup/archive/engine_test.go:146",
+      "destination_case_sha256": "3a98fd62df859f41ed60628cb5d2573fb6645021666186df802ec58846034811",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archive/engine_test.go:151",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:156",
+          "text": "if e != nil || preview.CanRestore || preview.PreviewToken != \"\" {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:160",
+          "text": "if e = s.Reader.QueryRow(\"SELECT count(*) FROM sessions WHERE id='bad'\").Scan(&n); e != nil || n != 0 {"
+        },
+        {
+          "ref": "internal/backup/archive/engine_test.go:164",
+          "text": "if _, e = a.PreviewRestore(ctx, snapshot, Abort); e == nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 179,
+          "source_assertion": "assert!(apply_rows(&mut tx, dir.path(), &archive, &tables, \"test\")\n        .await\n        .is_err())",
+          "source_assertion_sha256": "eb08f4e6b55252a43e16e0f55c4a2a24b05acb0ac289e5b059d39b611d32e1fe",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:156",
+          "destination_predicate": "if e != nil || preview.CanRestore || preview.PreviewToken != \"\" {"
+        },
+        {
+          "source_line": 183,
+          "source_assertion": "assert_eq!(\n        sqlx::query_scalar::<_, i64>(\"SELECT COUNT(*) FROM sessions WHERE id='bad'\")\n            .fetch_one(&pool)\n            .await\n            .unwrap(),\n        0\n    )",
+          "source_assertion_sha256": "f34d730b2e531c175081e4956e252ba1c83cbc4d99c568420ff903ae8f4b5cc0",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:160",
+          "destination_predicate": "if e = s.Reader.QueryRow(\"SELECT count(*) FROM sessions WHERE id='bad'\").Scan(&n); e != nil || n != 0 {"
+        },
+        {
+          "source_line": 192,
+          "source_assertion": "assert!(validate_archive(&mut conn, &archive).await.is_err())",
+          "source_assertion_sha256": "63ef2f0d020a5a14380206f56cb27f67781e6ec4bfcba9b8089bad0ccf9cc344",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/engine_test.go:164",
+          "destination_predicate": "if _, e = a.PreviewRestore(ctx, snapshot, Abort); e == nil {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "credentials_are_removed_by_structure_and_declared_secret_names",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:196",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "def6df0dcf4f3093aa186b1a777da81f96c45353ef0f7484d870cd182d86b6b0",
+      "destination_case": "TestSourceCredentialsRemovedByStructureAndDeclaredNames",
+      "destination_ref": "internal/backup/archive/schema_test.go:58",
+      "destination_case_sha256": "825a81bb5bb16064a3c9b6201a2867f80e7a1e8895e8299295bc6c9dd0666519",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archive/schema_test.go:62",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:67",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:73",
+          "text": "if strings.Contains(string(raw), \"env-secret\") || strings.Contains(string(raw), \"header-secret\") || !strings.Contains(string(raw), \"keep\") {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:80",
+          "text": "if !strings.Contains(string(raw), text) {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:84",
+          "text": "if strings.Contains(string(raw), \"workflow-secret\") {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:91",
+          "text": "if strings.Contains(string(raw), secret) {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:95",
+          "text": "if !strings.Contains(string(raw), \"public=yes\") || !strings.Contains(string(raw), \"replicaSet=r\") {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 210,
+          "source_assertion": "assert!(!output.contains(\"env-secret\"))",
+          "source_assertion_sha256": "67fe3fb647254a225a13005ad537c3b5b557dabb2cbd4743229040b67940ab5a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:73",
+          "destination_predicate": "if strings.Contains(string(raw), \"env-secret\") || strings.Contains(string(raw), \"header-secret\") || !strings.Contains(string(raw), \"keep\") {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 211,
+          "source_assertion": "assert!(!output.contains(\"header-secret\"))",
+          "source_assertion_sha256": "4cb46f72028e12b9147839eb02ba0bd4008eb6453aa98e91e26f6a743a2243b5",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:73",
+          "destination_predicate": "if strings.Contains(string(raw), \"env-secret\") || strings.Contains(string(raw), \"header-secret\") || !strings.Contains(string(raw), \"keep\") {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 212,
+          "source_assertion": "assert!(output.contains(\"keep\"))",
+          "source_assertion_sha256": "f7cd62de88b28675ee10b55ed75384e2b86645b68f399f5907e3416e7cf8ea4d",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:73",
+          "destination_predicate": "if strings.Contains(string(raw), \"env-secret\") || strings.Contains(string(raw), \"header-secret\") || !strings.Contains(string(raw), \"keep\") {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 223,
+          "source_assertion": "assert!(!output.contains(\"workflow-secret\"))",
+          "source_assertion_sha256": "04920746bd4e791869096525b5084c7056af5cac73c1f997045d17b9610c650b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:84",
+          "destination_predicate": "if strings.Contains(string(raw), \"workflow-secret\") {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 224,
+          "source_assertion": "assert!(output.contains(\"Keep the complete prompt\"))",
+          "source_assertion_sha256": "e6c456b5f1af99269f6469a597a5b0b4734b298ed51728e38d01496fc6284c49",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:80",
+          "destination_predicate": "if !strings.Contains(string(raw), text) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 225,
+          "source_assertion": "assert!(output.contains(\"max_tokens\"))",
+          "source_assertion_sha256": "85dbda91711b7aaef64ded17cafdefba2b36130dbcb219104599989c86fa36bf",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:80",
+          "destination_predicate": "if !strings.Contains(string(raw), text) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 226,
+          "source_assertion": "assert!(output.contains(\"token_budget\"))",
+          "source_assertion_sha256": "4ca398a3084189a3244247bd745b1d95de229269a09524f6b52d1a4327d1e51a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:80",
+          "destination_predicate": "if !strings.Contains(string(raw), text) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 239,
+          "source_assertion": "assert!(!output.contains(secret), \"{output}\")",
+          "source_assertion_sha256": "2f51080c176aa4d57f0cbfbdf7228a7f29591ea9bd29a523e7bf01d833d3d21d",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:91",
+          "destination_predicate": "if strings.Contains(string(raw), secret) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 241,
+          "source_assertion": "assert!(output.contains(\"public=yes\"))",
+          "source_assertion_sha256": "1c89d056b768c6218299d031dc2180a625f2280a638b5916b40e1e823720c57c",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:95",
+          "destination_predicate": "if !strings.Contains(string(raw), \"public=yes\") || !strings.Contains(string(raw), \"replicaSet=r\") {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 242,
+          "source_assertion": "assert!(output.contains(\"replicaSet=r\"))",
+          "source_assertion_sha256": "5cd7d58cbf60a322c77a3f3dc2f1b03076bacfbd3bba4ec021db1a3b3efe22ac",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:95",
+          "destination_predicate": "if !strings.Contains(string(raw), \"public=yes\") || !strings.Contains(string(raw), \"replicaSet=r\") {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "assets_are_exclusive_and_symlinks_cannot_redirect_publish_or_rollback",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:246",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "443033788cca56ff188456481a87971794b73732d2908b87a0cb9fc9d912fd79",
+      "destination_case": "TestSourceAssetsExclusiveSymlinksCannotRedirectPublishOrRollback",
+      "destination_ref": "internal/backup/archivefs/files_test.go:13",
+      "destination_case_sha256": "2287f74f819b0755f2fbaaef0367e010a6cba5fb22e96cdf06627e3b1b82d27c",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archivefs/files_test.go:16",
+          "text": "if e != nil || !ok {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:20",
+          "text": "if e != nil || ok {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:24",
+          "text": "if e != nil || string(b) != \"a -> b\" {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:27",
+          "text": "if e = RemoveMatching(dir, \"canvas/scene/canvas.d2\", Digest([]byte(\"different\"))); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:30",
+          "text": "if _, e = os.Stat(filepath.Join(dir, \"canvas/scene/canvas.d2\")); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:33",
+          "text": "if e = os.Symlink(outside, filepath.Join(dir, \"linked\")); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:36",
+          "text": "if _, e = Publish(dir, \"linked/private\", []byte(\"bad\")); e == nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:39",
+          "text": "if e = RemoveMatching(dir, \"linked/private\", Digest([]byte(\"bad\"))); e == nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:42",
+          "text": "if _, e = os.Stat(filepath.Join(outside, \"private\")); !os.IsNotExist(e) {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:45",
+          "text": "if e = RemoveMatching(dir, \"canvas/scene/canvas.d2\", Digest([]byte(\"a -> b\"))); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:48",
+          "text": "if _, e = os.Stat(filepath.Join(dir, \"canvas/scene/canvas.d2\")); !os.IsNotExist(e) {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:52",
+          "text": "if _, e = Relative(p); e == nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 249,
+          "source_assertion": "assert!(files::publish(dir.path(), \"canvas/scene/canvas.d2\", b\"a -> b\").unwrap())",
+          "source_assertion_sha256": "3395fff8395d1b9da35ff437035e57fdd273506972a88c32a17a500a36b659b2",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:16",
+          "destination_predicate": "if e != nil || !ok {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 250,
+          "source_assertion": "assert!(!files::publish(dir.path(), \"canvas/scene/canvas.d2\", b\"replacement\").unwrap())",
+          "source_assertion_sha256": "34f25bf16ccaa99b4c8a69c1c86d562bf9cb13fadbf3febfe6b2fbce9409e503",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:20",
+          "destination_predicate": "if e != nil || ok {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 251,
+          "source_assertion": "assert_eq!(\n        std::fs::read(dir.path().join(\"canvas/scene/canvas.d2\")).unwrap(),\n        b\"a -> b\"\n    )",
+          "source_assertion_sha256": "5ab38b821b90d8de6b1642680410b397659af4fc1a59fb97b801124c255c5052",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:24",
+          "destination_predicate": "if e != nil || string(b) != \"a -> b\" {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 256,
+          "source_assertion": "assert!(dir.path().join(\"canvas/scene/canvas.d2\").exists())",
+          "source_assertion_sha256": "d68432ceafebcdce2435ac4fc12a7d502d480c848b7daf4da13760aaf6b57566",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:30",
+          "destination_predicate": "if _, e = os.Stat(filepath.Join(dir, \"canvas/scene/canvas.d2\")); e != nil {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 258,
+          "source_assertion": "assert!(files::publish(dir.path(), \"linked/private\", b\"bad\").is_err())",
+          "source_assertion_sha256": "e5866925a0f0a5785c0168ee9a7747f79985c15a0269f6d8c3bde6590197cc6a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:36",
+          "destination_predicate": "if _, e = Publish(dir, \"linked/private\", []byte(\"bad\")); e == nil {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 259,
+          "source_assertion": "assert!(files::remove_matching(dir.path(), \"linked/private\", &digest(b\"bad\")).is_err())",
+          "source_assertion_sha256": "9788a57f04c3edc1486c9cc0fa7c78eb14d2c08436020cc734fe89d4500a6981",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:39",
+          "destination_predicate": "if e = RemoveMatching(dir, \"linked/private\", Digest([]byte(\"bad\"))); e == nil {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 260,
+          "source_assertion": "assert!(!outside.path().join(\"private\").exists())",
+          "source_assertion_sha256": "55d40554693070a8399c7408e0b3535a4c2e607a59fbbb5318ce74bf1f3da56b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:42",
+          "destination_predicate": "if _, e = os.Stat(filepath.Join(outside, \"private\")); !os.IsNotExist(e) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 262,
+          "source_assertion": "assert!(!dir.path().join(\"canvas/scene/canvas.d2\").exists())",
+          "source_assertion_sha256": "90b8bda0b7d413fe91f6e2b87364a1fe52d6e698dea2a561458ee3f8ba688748",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:48",
+          "destination_predicate": "if _, e = os.Stat(filepath.Join(dir, \"canvas/scene/canvas.d2\")); !os.IsNotExist(e) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 263,
+          "source_assertion": "assert!(files::relative(\"../escape\").is_err())",
+          "source_assertion_sha256": "5e30ece87b80e987c70545593e8d973f9bedef8898061270ef097833a51b89fb",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:52",
+          "destination_predicate": "if _, e = Relative(p); e == nil {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 264,
+          "source_assertion": "assert!(files::relative(\"a//b\").is_err())",
+          "source_assertion_sha256": "c441674f59beb39d33d8fc31db6677fc45fc0399f2bc093c84ea4632d8bde88d",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:52",
+          "destination_predicate": "if _, e = Relative(p); e == nil {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "partial_publication_is_removed_and_manifest_rejects_unsafe_assets",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:268",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "83ceea54bb5e80dae6af0c6f878ec9f5b9468bdab2818405d3ded7e82907fe19",
+      "destination_case": "TestSourcePartialPublicationRemovedAndManifestRejectsUnsafeAssets",
+      "destination_ref": "internal/backup/archivefs/files_test.go:57",
+      "destination_case_sha256": "1288ea171e1c91ce4c1f312c4e34a5ad40ff44c7a62713349605842c1edf3164",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archivefs/files_test.go:59",
+          "text": "if _, e := PublishUsing(dir, \"product/partial\", func(f *os.File) error {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:60",
+          "text": "if _, e := f.Write([]byte(\"partial\")); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:67",
+          "text": "if _, e := os.Stat(filepath.Join(dir, \"product/partial\")); !os.IsNotExist(e) {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:73",
+          "text": "if e := ValidateFiles(roots, files); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:78",
+          "text": "if e := ValidateFiles(roots, files); e == nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:84",
+          "text": "if e := ValidateFiles(roots, files); e == nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 271,
+          "source_assertion": "assert!(files::publish_using(dir.path(), \"product/partial\", |file| {\n        file.write_all(b\"partial\")?;\n        Err(std::io::Error::other(\"simulated sync failure\"))\n    })\n    .is_err())",
+          "source_assertion_sha256": "f904f6603dc410b55be5adf131c946141236bee611e7b81338d31c3a46027619",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:59",
+          "destination_predicate": "if _, e := PublishUsing(dir, \"product/partial\", func(f *os.File) error {"
+        },
+        {
+          "source_line": 276,
+          "source_assertion": "assert!(!dir.path().join(\"product/partial\").exists())",
+          "source_assertion_sha256": "cdf33e4a8519f9dabb5dd89a45b093f36543b2dc57c1d9b4a8b9b47061d28cb3",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:67",
+          "destination_predicate": "if _, e := os.Stat(filepath.Join(dir, \"product/partial\")); !os.IsNotExist(e) {"
+        },
+        {
+          "source_line": 297,
+          "source_assertion": "assert!(files::validate_files(&archive).is_ok())",
+          "source_assertion_sha256": "357b74da5b4ecabdbccbe3722c23a01cf672e0cd38c01e591df3d7fb052d18d8",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:73",
+          "destination_predicate": "if e := ValidateFiles(roots, files); e != nil {"
+        },
+        {
+          "source_line": 306,
+          "source_assertion": "assert!(files::validate_files(&archive).is_err(), \"{path}\")",
+          "source_assertion_sha256": "c4fb21801127a949b45f4e0a525a0d2efc44e26d52c94ab38246b7318d2ca96b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:78",
+          "destination_predicate": "if e := ValidateFiles(roots, files); e == nil {"
+        },
+        {
+          "source_line": 310,
+          "source_assertion": "assert!(files::validate_files(&archive).is_err())",
+          "source_assertion_sha256": "930feb6f750c4ad2b59eea9ae5aef054351c7a195a60c8017710bd42cf9472b2",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:84",
+          "destination_predicate": "if e := ValidateFiles(roots, files); e == nil {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "design_blobs_are_archived_best_effort_and_restore_by_hash",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:314",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "8ecf318d1363a6d097df1500e4048c7304e7b611d9b42fa09655f078e994456d",
+      "destination_case": "TestSourceDesignBlobsBestEffortAndRestoreByHash",
+      "destination_ref": "internal/backup/archivefs/files_test.go:182",
+      "destination_case_sha256": "14e154326d98d9fdeb1d6135c3a7ef92d9d98da94d15c2d3718ae0ed9e6c3e0c",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archivefs/files_test.go:185",
+          "text": "if e := os.MkdirAll(blobs, 0700); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:190",
+          "text": "if e := os.WriteFile(filepath.Join(blobs, Digest(b)), b, 0600); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:194",
+          "text": "if e := os.WriteFile(filepath.Join(blobs, \".tmp-partial\"), []byte(\"partial\"), 0600); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:202",
+          "text": "if e != nil || n != 2 {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:206",
+          "text": "if f.Root != DesignBlobsRootID || f.Path != f.SHA256 {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:210",
+          "text": "if !strings.Contains(strings.Join(excluded, \" \"), \"missing\") || total <= 0 {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:217",
+          "text": "if e != nil || n != 0 || len(out2) != 0 || total2 != MaxArchiveBytes-1 || !strings.Contains(strings.Join(excluded2, \" \"), \"archive cap\") {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:223",
+          "text": "if e != nil || n != 0 || len(excluded3) == 0 {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:227",
+          "text": "if e = ValidateFiles(roots, out); e != nil {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:231",
+          "text": "if e != nil || relative != \"design/blobs\" {"
+        },
+        {
+          "ref": "internal/backup/archivefs/files_test.go:235",
+          "text": "if e = ValidateFiles(roots, out); e == nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 340,
+          "source_assertion": "assert_eq!(refs.len(), 3)",
+          "source_assertion_sha256": "60f3bd5cb1fc18a96abf22277ca82bb4fe7e642f0b62dd4f558a1a02a9ddf9f5",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:23",
+          "destination_predicate": "if len(refs) != 3 {"
+        },
+        {
+          "source_line": 345,
+          "source_assertion": "assert_eq!(n, 2)",
+          "source_assertion_sha256": "062ab55c12ba09e20e587cd26fed64a9d25c9f05443b48d9ac1583ecef13244e",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:202",
+          "destination_predicate": "if e != nil || n != 2 {"
+        },
+        {
+          "source_line": 346,
+          "source_assertion": "assert!(out\n        .iter()\n        .all(|f| f.root == files::DESIGN_BLOBS_ROOT_ID && f.path == f.sha256))",
+          "source_assertion_sha256": "7c7a86211dbf492da66b834b8ec3a945a657297cff489dcffe950a70263b54c9",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:206",
+          "destination_predicate": "if f.Root != DesignBlobsRootID || f.Path != f.SHA256 {"
+        },
+        {
+          "source_line": 349,
+          "source_assertion": "assert!(\n        excluded.iter().any(|e| e.contains(\"missing\")),\n        \"{excluded:?}\"\n    )",
+          "source_assertion_sha256": "643584f8006b8935cc4102489183e122276993785ed99e80145f40cbe6d096dc",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:210",
+          "destination_predicate": "if !strings.Contains(strings.Join(excluded, \" \"), \"missing\") || total <= 0 {"
+        },
+        {
+          "source_line": 353,
+          "source_assertion": "assert!(total > 0)",
+          "source_assertion_sha256": "009ddcd9ef755b8e244d77775fac1151f8e0a6af7fa57acbb12b32084542ea06",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:210",
+          "destination_predicate": "if !strings.Contains(strings.Join(excluded, \" \"), \"missing\") || total <= 0 {"
+        },
+        {
+          "source_line": 359,
+          "source_assertion": "assert_eq!(n, 0)",
+          "source_assertion_sha256": "d5f300e2130bf5e4d47abc855d5a7bb6720390e3fdf1b719ca977944c5f1ce5e",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:217",
+          "destination_predicate": "if e != nil || n != 0 || len(out2) != 0 || total2 != MaxArchiveBytes-1 || !strings.Contains(strings.Join(excluded2, \" \"), \"archive cap\") {"
+        },
+        {
+          "source_line": 360,
+          "source_assertion": "assert!(out2.is_empty())",
+          "source_assertion_sha256": "84ada7b0c0e68eed84dc90d1462d9e21a4c177ecb32cb4a4ee2678b59fbc2a8e",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:217",
+          "destination_predicate": "if e != nil || n != 0 || len(out2) != 0 || total2 != MaxArchiveBytes-1 || !strings.Contains(strings.Join(excluded2, \" \"), \"archive cap\") {"
+        },
+        {
+          "source_line": 361,
+          "source_assertion": "assert_eq!(total2, MAX_ARCHIVE_BYTES - 1)",
+          "source_assertion_sha256": "085fea6d4cb9141f87e7c7f82e277e0d45c3dfbc128ecc048d18bfa5cb03d070",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:217",
+          "destination_predicate": "if e != nil || n != 0 || len(out2) != 0 || total2 != MaxArchiveBytes-1 || !strings.Contains(strings.Join(excluded2, \" \"), \"archive cap\") {"
+        },
+        {
+          "source_line": 362,
+          "source_assertion": "assert!(\n        excluded2.iter().any(|e| e.contains(\"archive cap\")),\n        \"{excluded2:?}\"\n    )",
+          "source_assertion_sha256": "37571d2a92a6d1583bb41e19f21d9e438a94f0e846c34467437b53a33b0fe191",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:217",
+          "destination_predicate": "if e != nil || n != 0 || len(out2) != 0 || total2 != MaxArchiveBytes-1 || !strings.Contains(strings.Join(excluded2, \" \"), \"archive cap\") {"
+        },
+        {
+          "source_line": 372,
+          "source_assertion": "assert_eq!(n, 0)",
+          "source_assertion_sha256": "d5f300e2130bf5e4d47abc855d5a7bb6720390e3fdf1b719ca977944c5f1ce5e",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:223",
+          "destination_predicate": "if e != nil || n != 0 || len(excluded3) == 0 {"
+        },
+        {
+          "source_line": 373,
+          "source_assertion": "assert!(!excluded3.is_empty())",
+          "source_assertion_sha256": "bbd020f4fd8627c8cac7f2901c68251438e1b731580eab80faf03b71648ae608",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:223",
+          "destination_predicate": "if e != nil || n != 0 || len(excluded3) == 0 {"
+        },
+        {
+          "source_line": 387,
+          "source_assertion": "assert!(files::validate_files(&archive).is_ok())",
+          "source_assertion_sha256": "357b74da5b4ecabdbccbe3722c23a01cf672e0cd38c01e591df3d7fb052d18d8",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:227",
+          "destination_predicate": "if e = ValidateFiles(roots, out); e != nil {"
+        },
+        {
+          "source_line": 388,
+          "source_assertion": "assert_eq!(\n        files::root_relative(&archive.roots[0], \"r\").unwrap(),\n        \"design/blobs\"\n    )",
+          "source_assertion_sha256": "fc962cf0044b4e521524c71382dd6c6c9ba4033b4a1337050865de044f3e97ec",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:231",
+          "destination_predicate": "if e != nil || relative != \"design/blobs\" {"
+        },
+        {
+          "source_line": 393,
+          "source_assertion": "assert!(files::validate_files(&archive).is_err())",
+          "source_assertion_sha256": "930feb6f750c4ad2b59eea9ae5aef054351c7a195a60c8017710bd42cf9472b2",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archivefs/files_test.go:235",
+          "destination_predicate": "if e = ValidateFiles(roots, out); e == nil {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "imported_terminal_history_keeps_its_status",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:397",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "d1b59386bf2bd4422bcd043691c629a8ef950d44c96303105e1c379202e60cac",
+      "destination_case": "TestSourceImportedTerminalHistoryKeepsItsStatus",
+      "destination_ref": "internal/backup/archive/schema_test.go:37",
+      "destination_case_sha256": "fb05f7ac568f5289270ce6d11a0e8bf3f1d143483b5a63551857af6e89ffdfa1",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archive/schema_test.go:41",
+          "text": "if r[\"status\"] != status {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:47",
+          "text": "if r[\"status\"] != \"aborted\" {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:53",
+          "text": "if r[\"status\"] != \"paused\" {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 409,
+          "source_assertion": "assert_eq!(\n            record[\"status\"],\n            json!(status),\n            \"historical goal-loop status {status} must survive restore\"\n        )",
+          "source_assertion_sha256": "d62ef09e908b421292ecb8aee65d6bc9a07f99f8196d0ae5bd9fc5f3b4109d9a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:41",
+          "destination_predicate": "if r[\"status\"] != status {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 417,
+          "source_assertion": "assert_eq!(aborted[\"status\"], \"aborted\")",
+          "source_assertion_sha256": "aec149ef889ded2807707a8411fcc84c106d691f9fe6f20882c84289880f9217",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:47",
+          "destination_predicate": "if r[\"status\"] != \"aborted\" {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 425,
+          "source_assertion": "assert_eq!(record[\"status\"], \"paused\")",
+          "source_assertion_sha256": "f1b94ea491ef860d24ea34526f363a5b9916b87758f442967c4b326057155d44",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:53",
+          "destination_predicate": "if r[\"status\"] != \"paused\" {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "export_drops_secret_settings_hashes_and_tokens_portable_or_not",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:430",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "4d4ed08bc477e9141e1324638219f71261540ae42eb11a12178fb68ea2e89825",
+      "destination_case": "TestSourceExportDropsSecretSettingsHashesAndTokensPortableOrNot",
+      "destination_ref": "internal/backup/archive/source_export_test.go:35",
+      "destination_case_sha256": "630b39d62b2efed4a3d7ced5e1bd286c700eed0688091c74d85d5991aee6b8f3",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archive/source_export_test.go:46",
+          "text": "if _, err := s.Writer.Exec(q); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:53",
+          "text": "if err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:57",
+          "text": "if err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:61",
+          "text": "if strings.Contains(string(raw), secret) {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:65",
+          "text": "if !strings.Contains(string(raw), \"codex-harmless\") {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:68",
+          "text": "if _, exists := a.Records[\"auth_sessions\"]; exists {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 454,
+          "source_assertion": "assert!(!text.contains(raw), \"portable={portable}: {raw} leaked\")",
+          "source_assertion_sha256": "0a9215d1edbfe5e931c7264010fd992b76ea339349f1b2ae2b8e4a26e5711f67",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:61",
+          "destination_predicate": "if strings.Contains(string(raw), secret) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 456,
+          "source_assertion": "assert!(\n            text.contains(\"codex-harmless\"),\n            \"portable={portable}: a harmless setting must survive\"\n        )",
+          "source_assertion_sha256": "b565d9e215cd2f0e4fa3fad4824d074e0e6d492643f5e0636a5eba51ffd2def6",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:65",
+          "destination_predicate": "if !strings.Contains(string(raw), \"codex-harmless\") {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 460,
+          "source_assertion": "assert!(!archive.records.contains_key(\"auth_sessions\"))",
+          "source_assertion_sha256": "ae70b3efdc47405977786e180703d5b46d39199b5858be2bc4a531754bd9d57d",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:68",
+          "destination_predicate": "if _, exists := a.Records[\"auth_sessions\"]; exists {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "exported_rows_follow_the_primary_key",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:467",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "be5d781b25c74d22a24c547c768494783d3d4fa468898fef1ebf0a1b98fc34f1",
+      "destination_case": "TestSourceExportedRowsFollowPrimaryKeyAndStoredColumns",
+      "destination_ref": "internal/backup/archive/schema_test.go:99",
+      "destination_case_sha256": "efa1fd62d029ebb0ec9376189a9ae67858c5d4072d12f89618911011bbb87362",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archive/schema_test.go:103",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:107",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:112",
+          "text": "if e != nil || len(rows) != 2 {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:115",
+          "text": "if !reflect.DeepEqual([]any{rows[0][\"id\"], rows[1][\"id\"]}, []any{int64(2), int64(10)}) {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:118",
+          "text": "if _, ok := rows[0][\"generated\"]; ok {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:121",
+          "text": "if rows[0][\"v\"] != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/schema_test.go:125",
+          "text": "if string(raw) != `{\"$base64\":\"AP8=\"}` {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 481,
+          "source_assertion": "assert_eq!(ids, vec![2, 10])",
+          "source_assertion_sha256": "c82a24030feda6e208c4c5b7a640808c5fb3e9a0aa449c1b9476230519917923",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/schema_test.go:115",
+          "destination_predicate": "if !reflect.DeepEqual([]any{rows[0][\"id\"], rows[1][\"id\"]}, []any{int64(2), int64(10)}) {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "mcp_profiles_restore_onto_a_fresh_install_with_their_default",
+      "source_ref": "crates/otto-server/src/state_archive/tests.rs:489",
+      "source_file_sha256": "1a2049ae62e7f70a5940053da0f5a53df6754e007a696fa4d301e355b4eabdef",
+      "source_slice_sha256": "66f1ee3ed541844ecf0178dd8c7d2fba544eb27f3b9071fbce3cd85a45aae5f0",
+      "destination_case": "TestSourceMCPProfilesRestoreOntoFreshInstallWithTheirDefault",
+      "destination_ref": "internal/backup/archive/source_export_test.go:74",
+      "destination_case_sha256": "94b4d534a0c9131826b6b18cc6b52425113e4eecc344f73d422b922e6fe020e8",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/archive/source_export_test.go:81",
+          "text": "if err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:84",
+          "text": "if _, err = profiles.SetDefault(ctx, custom.ID); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:87",
+          "text": "if _, err = profiles.Update(ctx, \"cloud\", mcp.ProfileFields{Name: \"Cloud\", Description: \"AWS only here\", Groups: []string{\"aws\"}, IncludeTools: []string{}, ExcludeTools: []string{}}); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:90",
+          "text": "if _, err = source.Writer.Exec(`UPDATE sessions SET meta_json=json_object('mcp_profiles',json_array(?)) WHERE id='session'`, custom.ID); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:95",
+          "text": "if err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:98",
+          "text": "if _, exists := a.Records[\"mcp_profiles\"]; !exists {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:104",
+          "text": "if err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:108",
+          "text": "if strings.HasPrefix(conflict.Location, \"mcp_profiles/\") {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:112",
+          "text": "if !p.CanRestore {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:115",
+          "text": "if _, err = dst.RestoreSnapshot(ctx, a, RestoreOptions{Abort, p.PreviewToken, true}); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:120",
+          "text": "if err != nil || got.Name != \"Reviewers\" {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:124",
+          "text": "if err != nil || def.ID != custom.ID {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:128",
+          "text": "if err = target.Reader.QueryRow(`SELECT COUNT(*) FROM mcp_profiles WHERE is_default=1`).Scan(&defaults); err != nil || defaults != 1 {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:132",
+          "text": "if err != nil || cloud.Description != \"AWS only here\" {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:136",
+          "text": "if err = target.Reader.QueryRow(`SELECT meta_json FROM sessions WHERE id='session'`).Scan(&raw); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:142",
+          "text": "if err = json.Unmarshal([]byte(raw), &meta); err != nil {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:146",
+          "text": "if err != nil || len(resolved) != 1 {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:149",
+          "text": "if resolved[0].ID != custom.ID {"
+        },
+        {
+          "ref": "internal/backup/archive/source_export_test.go:152",
+          "text": "if resolved[0].AllTools {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 528,
+          "source_assertion": "assert!(archive.records.contains_key(\"mcp_profiles\"))",
+          "source_assertion_sha256": "c3e5ba2907e16edff24641d88c18403f1a5a8198bbc7bcaa2fb242ff31c7fdf3",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:98",
+          "destination_predicate": "if _, exists := a.Records[\"mcp_profiles\"]; !exists {"
+        },
+        {
+          "source_line": 537,
+          "source_assertion": "assert!(\n        !applied\n            .conflicts\n            .iter()\n            .any(|c| c.location.starts_with(\"mcp_profiles/\")),\n        \"seeded presets merge, never conflict: {:?}\",\n        applied.conflicts\n    )",
+          "source_assertion_sha256": "2ac7bbba6f647a417c3215750cf2f7388fd016f8b6dd69078a97999b81601cad",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:108",
+          "destination_predicate": "if strings.HasPrefix(conflict.Location, \"mcp_profiles/\") {"
+        },
+        {
+          "source_line": 548,
+          "source_assertion": "assert_eq!(restored.get(&custom.id).await.unwrap().name, \"Reviewers\")",
+          "source_assertion_sha256": "209e4adf7d13cc9b481524e92efae693960543046010c34780fd64e24e90a20b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:120",
+          "destination_predicate": "if err != nil || got.Name != \"Reviewers\" {"
+        },
+        {
+          "source_line": 549,
+          "source_assertion": "assert_eq!(restored.default_profile().await.unwrap().id, custom.id)",
+          "source_assertion_sha256": "c6d3fe16cbdafd154c39b0437fa25bbaf3dff57af7f8074c899bce2306c35269",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:124",
+          "destination_predicate": "if err != nil || def.ID != custom.ID {"
+        },
+        {
+          "source_line": 555,
+          "source_assertion": "assert_eq!(defaults, 1, \"exactly one default\")",
+          "source_assertion_sha256": "b9c113612c535331cf430c1bbcb005ebd8b93596a323167cf61e715ade191a3e",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:128",
+          "destination_predicate": "if err = target.Reader.QueryRow(`SELECT COUNT(*) FROM mcp_profiles WHERE is_default=1`).Scan(&defaults); err != nil || defaults != 1 {"
+        },
+        {
+          "source_line": 556,
+          "source_assertion": "assert_eq!(\n        restored.get(\"cloud\").await.unwrap().description,\n        \"AWS only here\",\n        \"the edit to an untouched preset is restored\"\n    )",
+          "source_assertion_sha256": "ce3efeba04e9be52301283abd665c6801fa4449d0374880540b5a5dd40bd3006",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:132",
+          "destination_predicate": "if err != nil || cloud.Description != \"AWS only here\" {"
+        },
+        {
+          "source_line": 572,
+          "source_assertion": "assert_eq!(resolved.len(), 1)",
+          "source_assertion_sha256": "181b26fe4456d53eb59593e301d903a53282636c8775fbd40bc13a339ce0cdb6",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:146",
+          "destination_predicate": "if err != nil || len(resolved) != 1 {"
+        },
+        {
+          "source_line": 573,
+          "source_assertion": "assert_eq!(resolved[0].id, custom.id, \"the session keeps its narrowing\")",
+          "source_assertion_sha256": "c610a6461d90e254f933cd38e9e584346d6e629fa27a7fb44b967b30d54a6540",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:149",
+          "destination_predicate": "if resolved[0].ID != custom.ID {"
+        },
+        {
+          "source_line": 574,
+          "source_assertion": "assert!(!resolved[0].all_tools)",
+          "source_assertion_sha256": "49f47dcd3faa3f83f003bdb5da1fb0c0ada0b9fc605316bd94ddc4218a5dedba",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/archive/source_export_test.go:152",
+          "destination_predicate": "if resolved[0].AllTools {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "json_preserves_all_kinds_and_advanced_fields_but_default_never_leaks_credentials",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:695",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "4730515d42fb155097901414718b9a73c30fd32e98a7d750a6cadb422a25b4db",
+      "destination_case": "TestSourceJSONPreservesAllKindsAndAdvancedFieldsButDefaultNeverLeaksCredentials",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:45",
+      "destination_case_sha256": "5a2c1731878eba58290f2b63338559dd0632a6ad601b1f39e9cf4bd38e8d0c7e",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:53",
+          "text": "if r.ExportedConnections != 7 {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:57",
+          "text": "if strings.Contains(r.Files[0].Content, secret) {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:62",
+          "text": "if len(rows) != 7 || rows[0].(map[string]any)[\"params\"].(map[string]any)[\"advanced\"].(map[string]any)[\"retained\"] != true || r.ContainsPasswords {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 712,
+          "source_assertion": "assert_eq!(result.exported_connections, 7)",
+          "source_assertion_sha256": "3e99c86b46972f45c605ba735d6aca432513618c9d3cc1dfdb0de861ac1e8c06",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:53",
+          "destination_predicate": "if r.ExportedConnections != 7 {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 722,
+          "source_assertion": "assert!(!text.contains(secret), \"leaked {secret}\")",
+          "source_assertion_sha256": "82dc1f0cf198584cdb45a5a061a163b530e08ae5a02af4a8ca731f7880f79798",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:57",
+          "destination_predicate": "if strings.Contains(r.Files[0].Content, secret) {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 725,
+          "source_assertion": "assert_eq!(doc[\"connections\"].as_array().unwrap().len(), 7)",
+          "source_assertion_sha256": "8abab5db414778084a2419436150fe6f030b7d19bb4e0d37b48a4bc32f664889",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:62",
+          "destination_predicate": "if len(rows) != 7 || rows[0].(map[string]any)[\"params\"].(map[string]any)[\"advanced\"].(map[string]any)[\"retained\"] != true || r.ContainsPasswords {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 726,
+          "source_assertion": "assert_eq!(\n            doc[\"connections\"][0][\"params\"][\"advanced\"][\"retained\"],\n            true\n        )",
+          "source_assertion_sha256": "1a3494548ee470cf5851e7edcb2f1db1c375c34300d1438948a50edf71fad3ea",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:62",
+          "destination_predicate": "if len(rows) != 7 || rows[0].(map[string]any)[\"params\"].(map[string]any)[\"advanced\"].(map[string]any)[\"retained\"] != true || r.ContainsPasswords {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        },
+        {
+          "source_line": 730,
+          "source_assertion": "assert!(!result.contains_passwords)",
+          "source_assertion_sha256": "965db706477921825cd978fadbf3145c8d36702baf6186e1bf92ee04eed7a4ff",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:62",
+          "destination_predicate": "if len(rows) != 7 || rows[0].(map[string]any)[\"params\"].(map[string]any)[\"advanced\"].(map[string]any)[\"retained\"] != true || r.ContainsPasswords {",
+          "note": "Predicate may be shared by source-equivalent loop values or a grouped disjunction; inspect complete destination case, not the single printed line."
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "explicit_json_and_csv_preserve_password_and_json_cells_losslessly",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:733",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "d426bc657088b98e6fb9a188f2f9297b56c7d0f1c92b4d59d0099b6f093072a2",
+      "destination_case": "TestSourceExplicitJSONAndCSVPreservePasswordAndJSONCellsLosslessly",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:66",
+      "destination_case_sha256": "acbaa6949b60202fff5d5e83a6f2fe8177929050a014b15dec0b6c63e7dadce1",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:70",
+          "text": "if row[\"password\"] != *p.Password {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:75",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:78",
+          "text": "if !reflect.DeepEqual(doc(t, rows[1][4]), row) || !c.ContainsPasswords {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 737,
+          "source_assertion": "assert_eq!(\n            doc[\"connections\"][0][\"password\"],\n            p.password.as_deref().unwrap()\n        )",
+          "source_assertion_sha256": "ce9e6c966868f458eb186f102a55372cc61109c642be54ab1ddc986dec65d4f1",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:70",
+          "destination_predicate": "if row[\"password\"] != *p.Password {"
+        },
+        {
+          "source_line": 745,
+          "source_assertion": "assert_eq!(record, doc[\"connections\"][0])",
+          "source_assertion_sha256": "60dbf92ed0b3dcc824f792a23259deb7df1fb1967eb953d3b393aeff2ae5d687",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:78",
+          "destination_predicate": "if !reflect.DeepEqual(doc(t, rows[1][4]), row) || !c.ContainsPasswords {"
+        },
+        {
+          "source_line": 746,
+          "source_assertion": "assert!(csv.contains_passwords)",
+          "source_assertion_sha256": "3ca011e53b0bd7a1c9e04fbbfb913d29e0c984f3bc0bd734b047f90198a67f23",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:78",
+          "destination_predicate": "if !reflect.DeepEqual(doc(t, rows[1][4]), row) || !c.ContainsPasswords {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "workbench_xml_is_parseable_and_password_goes_only_in_opt_in_sidecar",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:749",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "0c27abfe4d407f5462ba09bf917ce400b2d7f491fcbe72527037491781c21e40",
+      "destination_case": "TestSourceWorkbenchXMLIsParseableAndPasswordGoesOnlyInOptInSidecar",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:82",
+      "destination_case_sha256": "1bcd6b600aa8f516909709ac677f0f70656f0d8e7e83dd168d6184887d2e8e00",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:86",
+          "text": "if len(plain.Files) != 1 {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:92",
+          "text": "if e != nil {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:93",
+          "text": "if e.Error() != \"EOF\" {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:99",
+          "text": "if !strings.Contains(plain.Files[0].Content, `key=\"useSSL\">4</value>`) || !strings.Contains(plain.Files[0].Content, \"Example &quot;quoted&quot;, café\") {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:103",
+          "text": "if len(warnings) != 0 {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:106",
+          "text": "if len(parsed) != 1 {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:109",
+          "text": "if name, _ := p.Record.Get(\"name\"); parsed[0].Name != name {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:113",
+          "text": "if !ok {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:116",
+          "text": "if verify, _ := tls.(*orderedjson.Object).Get(\"verify\"); verify != true {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:120",
+          "text": "if len(s.Files) != 2 || strings.Contains(s.Files[0].Content, \"p@ss\") {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:123",
+          "text": "if doc(t, s.Files[1].Content).(map[string]any)[\"connections\"].([]any)[0].(map[string]any)[\"password\"] != *p.Password {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 754,
+          "source_assertion": "assert_eq!(plain.files.len(), 1)",
+          "source_assertion_sha256": "f68805b4d3e41ddc13ddfe59443e6cf099dd918d2a97f47c60582fa3d85825dc",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:86",
+          "destination_predicate": "if len(plain.Files) != 1 {"
+        },
+        {
+          "source_line": 756,
+          "source_assertion": "assert!(warnings.is_empty())",
+          "source_assertion_sha256": "0a9dd10461119bb229036bc9c9c691821781de77f1edc63e75c7f87b6ecc56f6",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:103",
+          "destination_predicate": "if len(warnings) != 0 {"
+        },
+        {
+          "source_line": 757,
+          "source_assertion": "assert_eq!(parsed.len(), 1)",
+          "source_assertion_sha256": "544995592fd64f3cac555a147d44f8cc455ff96e985c846c63b06f2e8fb05b0f",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:106",
+          "destination_predicate": "if len(parsed) != 1 {"
+        },
+        {
+          "source_line": 758,
+          "source_assertion": "assert_eq!(parsed[0].name, p.record[\"name\"].as_str().unwrap())",
+          "source_assertion_sha256": "c2d50eceec1a2dfa1cc48c6619b6f7210d75d14581cb0394a3916ec63ce08a4a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:109",
+          "destination_predicate": "if name, _ := p.Record.Get(\"name\"); parsed[0].Name != name {"
+        },
+        {
+          "source_line": 759,
+          "source_assertion": "assert_eq!(parsed[0].params[\"tls\"][\"verify\"], true)",
+          "source_assertion_sha256": "15c333d9ad1fbb41b6a4d9b3533d3217537afd758818b33294b860667ef8bb53",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:116",
+          "destination_predicate": "if verify, _ := tls.(*orderedjson.Object).Get(\"verify\"); verify != true {"
+        },
+        {
+          "source_line": 761,
+          "source_assertion": "assert_eq!(secret.files.len(), 2)",
+          "source_assertion_sha256": "42a29f47b2bdd6f12de93705d5a82f1461cb6def81f466dcf125243dd98776ad",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:120",
+          "destination_predicate": "if len(s.Files) != 2 || strings.Contains(s.Files[0].Content, \"p@ss\") {"
+        },
+        {
+          "source_line": 762,
+          "source_assertion": "assert!(!secret.files[0].content.contains(\"p@ss\"))",
+          "source_assertion_sha256": "9b221d67498e1035328c6449493b4c6244639d93ad646b71f79edfccab403065",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:120",
+          "destination_predicate": "if len(s.Files) != 2 || strings.Contains(s.Files[0].Content, \"p@ss\") {"
+        },
+        {
+          "source_line": 764,
+          "source_assertion": "assert_eq!(sidecar[\"connections\"][0][\"password\"], p.password.unwrap())",
+          "source_assertion_sha256": "615e0be23f26533cba17538709255c5c45f63a4ce498909b29e2eb9a9bbd41f8",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:123",
+          "destination_predicate": "if doc(t, s.Files[1].Content).(map[string]any)[\"connections\"].([]any)[0].(map[string]any)[\"password\"] != *p.Password {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "nosqlbooster_uri_keeps_replica_topology_and_encodes_password",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:767",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "8c0bc5eedd85e04cb92e51da0899093b76e8613458f54f62651d3a7eba15f690",
+      "destination_case": "TestSourceNoSQLBoosterURIKeepsReplicaTopologyAndEncodesPassword",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:127",
+      "destination_case_sha256": "b1616a73cfc30a4eef1cd230627aad4f059a92d1c571105c856f1b533dd43b54",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:131",
+          "text": "if !strings.Contains(s.Files[0].Content, \"alice:p%40ss%3A%2F%25%22%E9%9B%AA@one:27017,two:27018\") {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:135",
+          "text": "if strings.Contains(plain.Files[0].Content, \"{secret}\") || !strings.Contains(plain.Files[0].Content, \"mongodb://alice@one:27017,two:27018/db?authSource=admin&tls=true\") {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 772,
+          "source_assertion": "assert!(secret.files[0]\n            .content\n            .contains(\"alice:p%40ss%3A%2F%25%22%E9%9B%AA@one:27017,two:27018\"))",
+          "source_assertion_sha256": "3a4f107c8583cbec6983fbbb58fd92317765daa2eacd5889bac743f952a8eb52",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:131",
+          "destination_predicate": "if !strings.Contains(s.Files[0].Content, \"alice:p%40ss%3A%2F%25%22%E9%9B%AA@one:27017,two:27018\") {"
+        },
+        {
+          "source_line": 776,
+          "source_assertion": "assert!(!plain.files[0].content.contains(\"{secret}\"))",
+          "source_assertion_sha256": "58b499b0a9465b7a60d5ae21ddaa2b1e7f2496a661fd7dc8e98fd187d610d166",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:135",
+          "destination_predicate": "if strings.Contains(plain.Files[0].Content, \"{secret}\") || !strings.Contains(plain.Files[0].Content, \"mongodb://alice@one:27017,two:27018/db?authSource=admin&tls=true\") {"
+        },
+        {
+          "source_line": 777,
+          "source_assertion": "assert!(plain.files[0]\n            .content\n            .contains(\"mongodb://alice@one:27017,two:27018/db?authSource=admin&tls=true\"))",
+          "source_assertion_sha256": "9ce2a7aec71acd0f4a3eeafd3dcfcaaa3edc0199e697f135223f0acf0f8023cc",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:135",
+          "destination_predicate": "if strings.Contains(plain.Files[0].Content, \"{secret}\") || !strings.Contains(plain.Files[0].Content, \"mongodb://alice@one:27017,two:27018/db?authSource=admin&tls=true\") {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "dbeaver_csv_round_trips_quotes_newlines_passwords_and_driver_specific_uri",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:782",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "fe30e5a4a775804e3c86355c6732b5681031ab5bd9f2715e293a2b1dc24712b7",
+      "destination_case": "TestSourceDBeaverCSVRoundTripsQuotesNewlinesPasswordsAndDriverSpecificURI",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:139",
+      "destination_case_sha256": "6f8b1049c002ec72e7f837a6810166f670c248c0d7e70f49a16cbad8544d7a3f",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:144",
+          "text": "if e != nil || rows[1][0] != \"quoted,\\\"name\\\"\\nnext\" || rows[1][7] != *p.Password || !strings.HasPrefix(rows[1][5], \"jdbc:mysql://\") {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 787,
+          "source_assertion": "assert_eq!(rows[1][0], p.record[\"name\"].as_str().unwrap())",
+          "source_assertion_sha256": "363522aeef24e21193ac20a0d92d7e3571f3c6198f4e3cceae99fd387ba48e27",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:144",
+          "destination_predicate": "if e != nil || rows[1][0] != \"quoted,\\\"name\\\"\\nnext\" || rows[1][7] != *p.Password || !strings.HasPrefix(rows[1][5], \"jdbc:mysql://\") {"
+        },
+        {
+          "source_line": 788,
+          "source_assertion": "assert_eq!(rows[1][7], p.password.unwrap())",
+          "source_assertion_sha256": "3750e23fcc255d1ee9d8e0bdd52cd9b65c65396bada7e0854ecbb4786b1ebbd6",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:144",
+          "destination_predicate": "if e != nil || rows[1][0] != \"quoted,\\\"name\\\"\\nnext\" || rows[1][7] != *p.Password || !strings.HasPrefix(rows[1][5], \"jdbc:mysql://\") {"
+        },
+        {
+          "source_line": 789,
+          "source_assertion": "assert!(rows[1][5].starts_with(\"jdbc:mysql://\"))",
+          "source_assertion_sha256": "8a8dcafa8e4f1d8e73e62f3a7600231015e5d5eea5e01b5f96a4940a64a1bb7b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:144",
+          "destination_predicate": "if e != nil || rows[1][0] != \"quoted,\\\"name\\\"\\nnext\" || rows[1][7] != *p.Password || !strings.HasPrefix(rows[1][5], \"jdbc:mysql://\") {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "redisinsight_native_json_carries_auth_tls_and_db_without_secrets_by_default",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:792",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "c5e578a741da89ffbe2fa24331d133ad7db00aa3af9a32aad27652b3c723ae46",
+      "destination_case": "TestSourceRedisInsightNativeJSONCarriesAuthTLSAndDBWithoutSecretsByDefault",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:148",
+      "destination_case_sha256": "7639dffdb1f3a349015e567a9ef502a1dd99ce36867e84f2bd5ba3694414ed1a",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:153",
+          "text": "if v[\"connectionType\"] != \"STANDALONE\" || v[\"db\"] != float64(2) || v[\"tls\"] != true || v[\"username\"] != \"acl\" {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:156",
+          "text": "if _, ok := v[\"password\"]; ok {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:160",
+          "text": "if doc(t, s.Files[0].Content).([]any)[0].(map[string]any)[\"password\"] != *p.Password {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 797,
+          "source_assertion": "assert_eq!(doc[0][\"connectionType\"], \"STANDALONE\")",
+          "source_assertion_sha256": "7427fa16ef1769b340f69958184dc00973ef5f3952437c94dc56286b1ea4a94f",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:153",
+          "destination_predicate": "if v[\"connectionType\"] != \"STANDALONE\" || v[\"db\"] != float64(2) || v[\"tls\"] != true || v[\"username\"] != \"acl\" {"
+        },
+        {
+          "source_line": 798,
+          "source_assertion": "assert_eq!(doc[0][\"db\"], 2)",
+          "source_assertion_sha256": "cdde44a61d7b82e90fb61a906daa3874c6406cf1b73e18bae34bd83707c270e7",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:153",
+          "destination_predicate": "if v[\"connectionType\"] != \"STANDALONE\" || v[\"db\"] != float64(2) || v[\"tls\"] != true || v[\"username\"] != \"acl\" {"
+        },
+        {
+          "source_line": 799,
+          "source_assertion": "assert_eq!(doc[0][\"tls\"], true)",
+          "source_assertion_sha256": "c71f4476e92265b4aad293881ef41d25bd6ce313ee08420bcd86562fc6c7b6f3",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:153",
+          "destination_predicate": "if v[\"connectionType\"] != \"STANDALONE\" || v[\"db\"] != float64(2) || v[\"tls\"] != true || v[\"username\"] != \"acl\" {"
+        },
+        {
+          "source_line": 800,
+          "source_assertion": "assert_eq!(doc[0][\"username\"], \"acl\")",
+          "source_assertion_sha256": "52a490730704a7e25fd17928416587220111142383f46aa18243ca36e2c91aad",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:153",
+          "destination_predicate": "if v[\"connectionType\"] != \"STANDALONE\" || v[\"db\"] != float64(2) || v[\"tls\"] != true || v[\"username\"] != \"acl\" {"
+        },
+        {
+          "source_line": 801,
+          "source_assertion": "assert!(doc[0].get(\"password\").is_none())",
+          "source_assertion_sha256": "85c59b169f4e47c8c61cc61362c35c1fdad5ed537c683ebecb336691b07ccada",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:156",
+          "destination_predicate": "if _, ok := v[\"password\"]; ok {"
+        },
+        {
+          "source_line": 804,
+          "source_assertion": "assert_eq!(doc[0][\"password\"], p.password.unwrap())",
+          "source_assertion_sha256": "9860266e58ecc14dbf8f3ecb4dfe1fff9b6fc2994c5e86247f15bc4e89416c23",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:160",
+          "destination_predicate": "if doc(t, s.Files[0].Content).([]any)[0].(map[string]any)[\"password\"] != *p.Password {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "native_skips_incompatible_kinds_and_unsupported_transport_explicitly",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:807",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "e6d98aad92b01d9d235fbec0cf9f9a164c77135935021ceeaf0d9315f5cc3e5d",
+      "destination_case": "TestSourceNativeSkipsIncompatibleKindsAndUnsupportedTransportExplicitly",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:164",
+      "destination_case_sha256": "886e178696a625e925d9196b08aae1305235c6151e81b3faf7ffe4a2c948dc47",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:168",
+          "text": "if r.TotalConnections != 2 || r.ExportedConnections != 0 || len(r.Skipped) != 2 || r.ContainsPasswords {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:171",
+          "text": "if _, e := Render(\"unknown\", nil, false); e == nil {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 811,
+          "source_assertion": "assert_eq!(result.total_connections, 2)",
+          "source_assertion_sha256": "ceed17a7c9cbcf2f8e9ec13b14a02958a3ebe80b6cb6367f4b8e1a9289c23d6b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:168",
+          "destination_predicate": "if r.TotalConnections != 2 || r.ExportedConnections != 0 || len(r.Skipped) != 2 || r.ContainsPasswords {"
+        },
+        {
+          "source_line": 812,
+          "source_assertion": "assert_eq!(result.exported_connections, 0)",
+          "source_assertion_sha256": "42f3ad7c214d951bc9413ec302a1aaaa263da569f13b98d14b92d6ec6313b02b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:168",
+          "destination_predicate": "if r.TotalConnections != 2 || r.ExportedConnections != 0 || len(r.Skipped) != 2 || r.ContainsPasswords {"
+        },
+        {
+          "source_line": 813,
+          "source_assertion": "assert_eq!(result.skipped.len(), 2)",
+          "source_assertion_sha256": "e6fb5eb006ae216266cb618652ec3fcaaef3af9882882dcf207f7ee4dd41bb96",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:168",
+          "destination_predicate": "if r.TotalConnections != 2 || r.ExportedConnections != 0 || len(r.Skipped) != 2 || r.ContainsPasswords {"
+        },
+        {
+          "source_line": 814,
+          "source_assertion": "assert!(!result.contains_passwords)",
+          "source_assertion_sha256": "965db706477921825cd978fadbf3145c8d36702baf6186e1bf92ee04eed7a4ff",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:168",
+          "destination_predicate": "if r.TotalConnections != 2 || r.ExportedConnections != 0 || len(r.Skipped) != 2 || r.ContainsPasswords {"
+        },
+        {
+          "source_line": 815,
+          "source_assertion": "assert!(render(\"unknown\", vec![], false).is_err())",
+          "source_assertion_sha256": "93f2aff9b6de0ddfbaf15b9db2a3e39e3b1e64a8940e29e4928748b7e8f619a6",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:171",
+          "destination_predicate": "if _, e := Render(\"unknown\", nil, false); e == nil {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "native_database_alias_tls_shorthand_and_ipv6_preserve_effective_config",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:818",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "1570c3418e90a93137b2759db488f04b115ce528abf2825b70d77c7e76b55291",
+      "destination_case": "TestSourceNativeDatabaseAliasTLSShorthandAndIPv6PreserveEffectiveConfig",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:175",
+      "destination_case_sha256": "6dd46c4a8f909d6359714b8754948670a0f007dff5c2ab67fe6b8d01a3312498",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:180",
+          "text": "if v[\"host\"] != \"::1\" || v[\"port\"] != float64(6379) || v[\"db\"] != float64(4) || v[\"tls\"] != true {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:186",
+          "text": "if csv[1][4] != \"schema one\" || csv[1][5] != \"jdbc:mysql://[::1]:3306/schema%20one?sslMode=VERIFY_IDENTITY\" {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:190",
+          "text": "if len(render(t, \"dbeaver_mysql\", []Profile{m}, false).Skipped) != 1 {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 823,
+          "source_assertion": "assert_eq!(rows[0][\"host\"], \"::1\")",
+          "source_assertion_sha256": "3b84d84aa53c475b9e1c9bec84928d3585eb5c5772f4ad0a936ac407265dd327",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:180",
+          "destination_predicate": "if v[\"host\"] != \"::1\" || v[\"port\"] != float64(6379) || v[\"db\"] != float64(4) || v[\"tls\"] != true {"
+        },
+        {
+          "source_line": 824,
+          "source_assertion": "assert_eq!(rows[0][\"port\"], 6379)",
+          "source_assertion_sha256": "c4388eb40631eec91a67a6d4f32e1a55faad7f61a8837a949e030e0b1c9a70e3",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:180",
+          "destination_predicate": "if v[\"host\"] != \"::1\" || v[\"port\"] != float64(6379) || v[\"db\"] != float64(4) || v[\"tls\"] != true {"
+        },
+        {
+          "source_line": 825,
+          "source_assertion": "assert_eq!(rows[0][\"db\"], 4)",
+          "source_assertion_sha256": "652628433e70fa10ef6e5d592ad6a05aa5a1afef2515185c09b023fee9679bcf",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:180",
+          "destination_predicate": "if v[\"host\"] != \"::1\" || v[\"port\"] != float64(6379) || v[\"db\"] != float64(4) || v[\"tls\"] != true {"
+        },
+        {
+          "source_line": 826,
+          "source_assertion": "assert_eq!(rows[0][\"tls\"], true)",
+          "source_assertion_sha256": "1496ee60db9f7025464aeaa39e9aa4bbf802aa4cf3b09a74e5e6c75ad0755509",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:180",
+          "destination_predicate": "if v[\"host\"] != \"::1\" || v[\"port\"] != float64(6379) || v[\"db\"] != float64(4) || v[\"tls\"] != true {"
+        },
+        {
+          "source_line": 831,
+          "source_assertion": "assert_eq!(rows[1][4], \"schema one\")",
+          "source_assertion_sha256": "84c6ffa8ffb24b120d2e8867f7fcd11d783a0c61010e5c96abdda11702f51b37",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:186",
+          "destination_predicate": "if csv[1][4] != \"schema one\" || csv[1][5] != \"jdbc:mysql://[::1]:3306/schema%20one?sslMode=VERIFY_IDENTITY\" {"
+        },
+        {
+          "source_line": 832,
+          "source_assertion": "assert_eq!(\n            rows[1][5],\n            \"jdbc:mysql://[::1]:3306/schema%20one?sslMode=VERIFY_IDENTITY\"\n        )",
+          "source_assertion_sha256": "57d8367350c250b3c598052837a0f1f0018408c86fc1969886cf2cc20a608728",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:186",
+          "destination_predicate": "if csv[1][4] != \"schema one\" || csv[1][5] != \"jdbc:mysql://[::1]:3306/schema%20one?sslMode=VERIFY_IDENTITY\" {"
+        },
+        {
+          "source_line": 838,
+          "source_assertion": "assert_eq!(\n            render(\"dbeaver_mysql\", vec![unsupported], false)\n                .unwrap()\n                .skipped\n                .len(),\n            1\n        )",
+          "source_assertion_sha256": "658cfd670c47d31b66b43af89300ae4731a4ce20bb7b71d12e9763a32d8623b0",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:190",
+          "destination_predicate": "if len(render(t, \"dbeaver_mysql\", []Profile{m}, false).Skipped) != 1 {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "native_uri_list_uses_documented_comments_and_csv_never_changes_formula_like_passwords",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:847",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "16db687e47af11b67053dc28a8f501f0166a656b24ac7e7fea845f042a444510",
+      "destination_case": "TestSourceNativeURIListUsesDocumentedCommentsAndCSVNeverChangesFormulaLikePasswords",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:194",
+      "destination_case_sha256": "656e4d9577855b4cc7e542f3efe12c4a74ed05be515d527234b93497708464bb",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:197",
+          "text": "if !strings.HasPrefix(render(t, \"nosqlbooster\", []Profile{p}, false).Files[0].Content, \"// \") {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:204",
+          "text": "if rows[1][7] != pw {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 850,
+          "source_assertion": "assert!(render(\"nosqlbooster\", vec![p], false).unwrap().files[0]\n            .content\n            .starts_with(\"// \"))",
+          "source_assertion_sha256": "28cf51ffd750ed5e55ae08c9321045cc705bc8d1b9c33fa1247716a8f4389484",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:197",
+          "destination_predicate": "if !strings.HasPrefix(render(t, \"nosqlbooster\", []Profile{p}, false).Files[0].Content, \"// \") {"
+        },
+        {
+          "source_line": 856,
+          "source_assertion": "assert_eq!(\n            parse_csv(&result.files[0].content).unwrap()[1][7],\n            p.password.unwrap()\n        )",
+          "source_assertion_sha256": "26262d76aff002c504c69c9c555e18be0d97abe7b45ab06f4de8b0ef437683c8",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:204",
+          "destination_predicate": "if rows[1][7] != pw {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "mongo_uri_precedence_and_discrete_auth_options_match_runtime",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:862",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "0fbaa05e2bd9b6b2af54dec471d4dfac181c0d124c3c5c8e78020210fa690aa8",
+      "destination_case": "TestSourceMongoURIPrecedenceAndDiscreteAuthOptionsMatchRuntime",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:208",
+      "destination_case_sha256": "e411ab685233bc58427e6afda6f76d447738f19573ed861757e49f04370033db",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:211",
+          "text": "if !strings.Contains(render(t, \"nosqlbooster\", []Profile{p}, false).Files[0].Content, \"mongodb://host.test/app?tls=false\\n\") {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:215",
+          "text": "if !strings.Contains(render(t, \"nosqlbooster\", []Profile{p}, true).Files[0].Content, \"mongo.test:27017/app?tls=true&authSource=auth%20db&replicaSet=set%20one\") {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 867,
+          "source_assertion": "assert!(output.files[0]\n            .content\n            .contains(\"mongodb://host.test/app?tls=false\\n\"))",
+          "source_assertion_sha256": "cc3e3b050195e3ad887b9ec737502a358bd264f4085468e435cef7782948e84a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:211",
+          "destination_predicate": "if !strings.Contains(render(t, \"nosqlbooster\", []Profile{p}, false).Files[0].Content, \"mongodb://host.test/app?tls=false\\n\") {"
+        },
+        {
+          "source_line": 873,
+          "source_assertion": "assert!(text\n            .contains(\"mongo.test:27017/app?tls=true&authSource=auth%20db&replicaSet=set%20one\"))",
+          "source_assertion_sha256": "0bfff9f60d1c461fdd1536d328dab446b1b596028b66e52b02d29320f7443e8a",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:215",
+          "destination_predicate": "if !strings.Contains(render(t, \"nosqlbooster\", []Profile{p}, true).Files[0].Content, \"mongo.test:27017/app?tls=true&authSource=auth%20db&replicaSet=set%20one\") {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    },
+    {
+      "name": "opaque_markers_never_export_and_inline_private_keys_require_opt_in",
+      "source_ref": "crates/otto-connections/src/conn_export.rs:877",
+      "source_file_sha256": "deb0ba0bf1fbd5bde52508dfaf806d94945a25f2f9f295c8fa74e1d9c4919130",
+      "source_slice_sha256": "8017f8c334a31809b9db8519e25b59793aaab384d74fc2c9bfd9fae366721783",
+      "destination_case": "TestSourceOpaqueMarkersNeverExportAndInlinePrivateKeysRequireOptIn",
+      "destination_ref": "internal/backup/connectionexport/render_test.go:219",
+      "destination_case_sha256": "765a517ad7b5207128c6282e0e94aa5b62d3a3a258fde0b6e39f3d090adc048e",
+      "destination_predicates": [
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:225",
+          "text": "if !strings.Contains(plain.Files[0].Content, \"public certificate\") || strings.Contains(plain.Files[0].Content, \"private fixture key\") {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:228",
+          "text": "if strings.Contains(render(t, \"json\", []Profile{p}, true).Files[0].Content, \"opaque-marker-reference\") {"
+        },
+        {
+          "ref": "internal/backup/connectionexport/render_test.go:232",
+          "text": "if r.ExportedConnections != 1 || doc(t, r.Files[0].Content).([]any)[0].(map[string]any)[\"clientCert\"].(map[string]any)[\"key\"] != \"private fixture key\" {"
+        }
+      ],
+      "assertions": [
+        {
+          "source_line": 883,
+          "source_assertion": "assert!(default.files[0].content.contains(\"public certificate\"))",
+          "source_assertion_sha256": "310ca44299d4ef2bb5dc00f5f38d9cc7933954a69d72ebda8b88733e9ba14af1",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:225",
+          "destination_predicate": "if !strings.Contains(plain.Files[0].Content, \"public certificate\") || strings.Contains(plain.Files[0].Content, \"private fixture key\") {"
+        },
+        {
+          "source_line": 884,
+          "source_assertion": "assert!(!default.files[0].content.contains(\"private fixture key\"))",
+          "source_assertion_sha256": "919ea78314d02fa088735e84c265e69b40ed34940070e7f5e706bccd0384071b",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:225",
+          "destination_predicate": "if !strings.Contains(plain.Files[0].Content, \"public certificate\") || strings.Contains(plain.Files[0].Content, \"private fixture key\") {"
+        },
+        {
+          "source_line": 886,
+          "source_assertion": "assert!(!explicit.files[0]\n            .content\n            .contains(\"opaque-marker-reference\"))",
+          "source_assertion_sha256": "8974b7453ef84de605078caa63b87c050ff6b153eb572b33072e20a7057c0162",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:228",
+          "destination_predicate": "if strings.Contains(render(t, \"json\", []Profile{p}, true).Files[0].Content, \"opaque-marker-reference\") {"
+        },
+        {
+          "source_line": 890,
+          "source_assertion": "assert_eq!(native.exported_connections, 1)",
+          "source_assertion_sha256": "1dee03db5e9289529219afff92b6034593088301f6dbd9bdb67915734a81e080",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:232",
+          "destination_predicate": "if r.ExportedConnections != 1 || doc(t, r.Files[0].Content).([]any)[0].(map[string]any)[\"clientCert\"].(map[string]any)[\"key\"] != \"private fixture key\" {"
+        },
+        {
+          "source_line": 892,
+          "source_assertion": "assert_eq!(doc[0][\"clientCert\"][\"key\"], \"private fixture key\")",
+          "source_assertion_sha256": "51b1e61c1aad4de90ac2741dbe8485bd6d229c0a7afd6a6292e98ccb994675e9",
+          "correspondence": "authored_property_correspondence_pending_independent_review",
+          "destination_assertion_ref": "internal/backup/connectionexport/render_test.go:232",
+          "destination_predicate": "if r.ExportedConnections != 1 || doc(t, r.Files[0].Content).([]any)[0].(map[string]any)[\"clientCert\"].(map[string]any)[\"key\"] != \"private fixture key\" {"
+        }
+      ],
+      "status": "case_ported_with_explicit_source_assertion_correspondences_pending_independent_review"
+    }
+  ],
+  "assertion_status_counts": {
+    "authored_property_correspondence_pending_independent_review": 153
+  }
+}

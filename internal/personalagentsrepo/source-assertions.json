@@ -1,0 +1,1960 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_file": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-state/src/personal_agents.rs",
+  "source_sha256": "8529e1bf06f76707343305edf1754cd8fbee4b5669c6d9f156cbdc210861f720",
+  "source_public_async_methods": 56,
+  "source_named_test_cases": 25,
+  "source_assertion_macro_sites": 173,
+  "certified_complete": false,
+  "count_definition": "Static named tokio tests and assert!/assert_eq!/assert_ne! invocation sites; loop vectors execute more predicates. Go links are authored semantic case mapping, not a numeric parity certificate.",
+  "methods": [
+    {
+      "source": "create",
+      "receiver": "Repo",
+      "source_line": 535,
+      "go_method": "Create",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/repository.go",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "source": "get",
+      "receiver": "Repo",
+      "source_line": 563,
+      "go_method": "Get",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/repository.go",
+          "line": 118
+        }
+      ]
+    },
+    {
+      "source": "list_by_workspace",
+      "receiver": "Repo",
+      "source_line": 572,
+      "go_method": "ListByWorkspace",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/repository.go",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "source": "context",
+      "receiver": "Repo",
+      "source_line": 584,
+      "go_method": "Context",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/repository.go",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "source": "save_context",
+      "receiver": "Repo",
+      "source_line": 597,
+      "go_method": "SaveContext",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/repository.go",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "source": "update",
+      "receiver": "Repo",
+      "source_line": 621,
+      "go_method": "Update",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/repository.go",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "source": "delete",
+      "receiver": "Repo",
+      "source_line": 653,
+      "go_method": "Delete",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/repository.go",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "source": "set_chat_session",
+      "receiver": "Repo",
+      "source_line": 665,
+      "go_method": "SetChatSession",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/repository.go",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "source": "create_schedule",
+      "receiver": "Repo",
+      "source_line": 678,
+      "go_method": "CreateSchedule",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "source": "create_schedule_once",
+      "receiver": "Repo",
+      "source_line": 683,
+      "go_method": "CreateScheduleOnce",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "source": "get_schedule",
+      "receiver": "Repo",
+      "source_line": 741,
+      "go_method": "GetSchedule",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "source": "list_schedules",
+      "receiver": "Repo",
+      "source_line": 750,
+      "go_method": "ListSchedules",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 131
+        }
+      ]
+    },
+    {
+      "source": "list_enabled_schedules",
+      "receiver": "Repo",
+      "source_line": 763,
+      "go_method": "ListEnabledSchedules",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "source": "update_schedule",
+      "receiver": "Repo",
+      "source_line": 799,
+      "go_method": "UpdateSchedule",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "source": "delete_schedule",
+      "receiver": "Repo",
+      "source_line": 829,
+      "go_method": "DeleteSchedule",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 208
+        }
+      ]
+    },
+    {
+      "source": "rearm_schedule",
+      "receiver": "Repo",
+      "source_line": 840,
+      "go_method": "RearmSchedule",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 212
+        }
+      ]
+    },
+    {
+      "source": "rearm_agent_schedules",
+      "receiver": "Repo",
+      "source_line": 856,
+      "go_method": "RearmAgentSchedules",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 216
+        }
+      ]
+    },
+    {
+      "source": "set_schedule_runtime",
+      "receiver": "Repo",
+      "source_line": 867,
+      "go_method": "SetScheduleRuntime",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 220
+        }
+      ]
+    },
+    {
+      "source": "settle_captured_schedule",
+      "receiver": "Repo",
+      "source_line": 888,
+      "go_method": "SettleCapturedSchedule",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 224
+        }
+      ]
+    },
+    {
+      "source": "admit_captured_run",
+      "receiver": "Repo",
+      "source_line": 904,
+      "go_method": "AdmitCapturedRun",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/admission.go",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "source": "release_unstarted_proactive_goal",
+      "receiver": "Repo",
+      "source_line": 1047,
+      "go_method": "ReleaseUnstartedProactiveGoal",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/admission.go",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "source": "create_run",
+      "receiver": "Repo",
+      "source_line": 1122,
+      "go_method": "CreateRun",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "source": "create_run_configured",
+      "receiver": "Repo",
+      "source_line": 1128,
+      "go_method": "CreateRunConfigured",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "source": "finish_run",
+      "receiver": "Repo",
+      "source_line": 1185,
+      "go_method": "FinishRun",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "source": "set_run_session",
+      "receiver": "Repo",
+      "source_line": 1213,
+      "go_method": "SetRunSession",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "source": "set_run_mode",
+      "receiver": "Repo",
+      "source_line": 1224,
+      "go_method": "SetRunMode",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "source": "count_proactive_runs_since",
+      "receiver": "Repo",
+      "source_line": 1248,
+      "go_method": "CountProactiveRunsSince",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "source": "count_runs_since",
+      "receiver": "Repo",
+      "source_line": 1281,
+      "go_method": "CountRunsSince",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "source": "set_schedule_permission",
+      "receiver": "Repo",
+      "source_line": 1296,
+      "go_method": "SetSchedulePermission",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/schedules.go",
+          "line": 238
+        }
+      ]
+    },
+    {
+      "source": "list_proactive",
+      "receiver": "Repo",
+      "source_line": 1313,
+      "go_method": "ListProactive",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/autonomy.go",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "source": "autonomy",
+      "receiver": "Repo",
+      "source_line": 1339,
+      "go_method": "Autonomy",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/autonomy.go",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "source": "save_autonomy",
+      "receiver": "Repo",
+      "source_line": 1358,
+      "go_method": "SaveAutonomy",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/autonomy.go",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "source": "reset_agent",
+      "receiver": "Repo",
+      "source_line": 1379,
+      "go_method": "ResetAgent",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 195
+        }
+      ]
+    },
+    {
+      "source": "get_run",
+      "receiver": "Repo",
+      "source_line": 1410,
+      "go_method": "GetRun",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "source": "running_run",
+      "receiver": "Repo",
+      "source_line": 1423,
+      "go_method": "RunningRun",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "source": "list_runs_for_feed",
+      "receiver": "Repo",
+      "source_line": 1438,
+      "go_method": "ListRunsForFeed",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "source": "list_runs",
+      "receiver": "Repo",
+      "source_line": 1455,
+      "go_method": "ListRuns",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "source": "last_ok_report_hash",
+      "receiver": "Repo",
+      "source_line": 1471,
+      "go_method": "LastOKReportHash",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "source": "prune_runs",
+      "receiver": "Repo",
+      "source_line": 1492,
+      "go_method": "PruneRuns",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "source": "reap_running",
+      "receiver": "Repo",
+      "source_line": 1519,
+      "go_method": "ReapRunning",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/runs.go",
+          "line": 187
+        }
+      ]
+    },
+    {
+      "source": "create",
+      "receiver": "RoomsRepo",
+      "source_line": 1545,
+      "go_method": "Create",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "source": "get",
+      "receiver": "RoomsRepo",
+      "source_line": 1569,
+      "go_method": "Get",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "source": "list_by_workspace",
+      "receiver": "RoomsRepo",
+      "source_line": 1578,
+      "go_method": "ListByWorkspace",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "source": "list_for_agent",
+      "receiver": "RoomsRepo",
+      "source_line": 1590,
+      "go_method": "ListForAgent",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "source": "members_by_workspace",
+      "receiver": "RoomsRepo",
+      "source_line": 1606,
+      "go_method": "MembersByWorkspace",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "source": "activity_by_workspace",
+      "receiver": "RoomsRepo",
+      "source_line": 1629,
+      "go_method": "ActivityByWorkspace",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "source": "recount_activity",
+      "receiver": "RoomsRepo",
+      "source_line": 1656,
+      "go_method": "RecountActivity",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "source": "rename",
+      "receiver": "RoomsRepo",
+      "source_line": 1672,
+      "go_method": "Rename",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "source": "delete",
+      "receiver": "RoomsRepo",
+      "source_line": 1683,
+      "go_method": "Delete",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "source": "add_member",
+      "receiver": "RoomsRepo",
+      "source_line": 1695,
+      "go_method": "AddMember",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "source": "remove_member",
+      "receiver": "RoomsRepo",
+      "source_line": 1708,
+      "go_method": "RemoveMember",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "source": "list_members",
+      "receiver": "RoomsRepo",
+      "source_line": 1718,
+      "go_method": "ListMembers",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "source": "is_member",
+      "receiver": "RoomsRepo",
+      "source_line": 1730,
+      "go_method": "IsMember",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "source": "add_message",
+      "receiver": "RoomsRepo",
+      "source_line": 1746,
+      "go_method": "AddMessage",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "source": "list_messages",
+      "receiver": "RoomsRepo",
+      "source_line": 1812,
+      "go_method": "ListMessages",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 211
+        }
+      ]
+    },
+    {
+      "source": "list_messages_before",
+      "receiver": "RoomsRepo",
+      "source_line": 1840,
+      "go_method": "ListMessagesBefore",
+      "implementation": [
+        {
+          "file": "internal/personalagentsrepo/rooms.go",
+          "line": 214
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "source_case": "recovery_old_occurrence_does_not_consume_retimed_schedule",
+      "source_line": 1923,
+      "source_macro_sites": [
+        {
+          "source_line": 1942,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1947,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1948,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1949,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceRecoveryStaleScansAndRetimeMatrix",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 12
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "scheduled_admit_leaves_the_occurrence_unfired",
+      "source_line": 1957,
+      "source_macro_sites": [
+        {
+          "source_line": 1972,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1973,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1975,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1976,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1977,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1979,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 1980,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceConcurrentScheduleRetryAndAdmission",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 74
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "unstarted_proactive_goal_restores_its_previous_stamp",
+      "source_line": 1987,
+      "source_macro_sites": [
+        {
+          "source_line": 2035,
+          "macro": "assert_ne!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2036,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2040,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2051,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2052,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2057,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2058,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2059,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2064,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2065,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2066,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2072,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2098,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2132,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2137,
+          "macro": "assert_ne!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2138,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceProactiveCaptureBeforeEditSiblingAndResetPersistence",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 145
+        },
+        {
+          "name": "TestSourceProactiveClaimReleaseBudgetAndNewerGoalStamp",
+          "file": "internal/personalagentsrepo/phase3_test.go",
+          "line": 147
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "proactive_release_keeps_a_newer_stamp_and_counts_null_errors",
+      "source_line": 2146,
+      "source_macro_sites": [
+        {
+          "source_line": 2188,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2192,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2216,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2217,
+          "macro": "assert_ne!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2218,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2224,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2228,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2253,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2257,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2261,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2267,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2290,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2309,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2325,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2329,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceProactiveCaptureBeforeEditSiblingAndResetPersistence",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 145
+        },
+        {
+          "name": "TestSourceProactiveClaimReleaseBudgetAndNewerGoalStamp",
+          "file": "internal/personalagentsrepo/phase3_test.go",
+          "line": 147
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "a_directive_edit_mid_run_still_settles_the_occurrence",
+      "source_line": 2340,
+      "source_macro_sites": [
+        {
+          "source_line": 2374,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2380,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceCapturedScheduleAdmissionConsumesWithoutFiringAndFencesStaleScans",
+          "file": "internal/personalagentsrepo/phase3_test.go",
+          "line": 83
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "manual_run_of_a_paused_schedule_is_admitted",
+      "source_line": 2397,
+      "source_macro_sites": [
+        {
+          "source_line": 2410,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2436,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2438,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2439,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceCapturedScheduleAdmissionConsumesWithoutFiringAndFencesStaleScans",
+          "file": "internal/personalagentsrepo/phase3_test.go",
+          "line": 83
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "update_schedule_rearms_in_the_same_write",
+      "source_line": 2444,
+      "source_macro_sites": [
+        {
+          "source_line": 2462,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2463,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2484,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2485,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceSchedulesIndependentCursorsRearmingAndRetry",
+          "file": "internal/personalagentsrepo/phase2_test.go",
+          "line": 19
+        },
+        {
+          "name": "TestSourceRearmStrayResetAndActualDefaults",
+          "file": "internal/personalagentsrepo/source_edges_test.go",
+          "line": 125
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "recovery_stale_personal_schedule_and_agent_cannot_dispatch",
+      "source_line": 2488,
+      "source_macro_sites": [
+        {
+          "source_line": 2555,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2571,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2572,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceRecoveryStaleScansAndRetimeMatrix",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 12
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "recovery_consumed_personal_dispatch_cannot_replay_before_settlement",
+      "source_line": 2581,
+      "source_macro_sites": [
+        {
+          "source_line": 2605,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2618,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2623,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2624,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceConcurrentScheduleRetryAndAdmission",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 74
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "schedule_create_retry_after_lost_response_is_idempotent",
+      "source_line": 2627,
+      "source_macro_sites": [
+        {
+          "source_line": 2646,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2647,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2648,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2651,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2655,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceConcurrentScheduleRetryAndAdmission",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 74
+        },
+        {
+          "name": "TestSourceSchedulesIndependentCursorsRearmingAndRetry",
+          "file": "internal/personalagentsrepo/phase2_test.go",
+          "line": 19
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "user_context_compare_and_swap_preserves_concurrent_edits",
+      "source_line": 2658,
+      "source_macro_sites": [
+        {
+          "source_line": 2667,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2675,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2679,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceUserContextCASPreservesConcurrentEdits",
+          "file": "internal/personalagentsrepo/phase1_test.go",
+          "line": 93
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "agent_crud_roundtrip",
+      "source_line": 2685,
+      "source_macro_sites": [
+        {
+          "source_line": 2691,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2692,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2693,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2707,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2708,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2709,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2710,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2711,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2713,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2718,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceAgentCRUDRoundTripAndHiddenGeneration",
+          "file": "internal/personalagentsrepo/phase1_test.go",
+          "line": 34
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "schedules_have_independent_cursors",
+      "source_line": 2721,
+      "source_macro_sites": [
+        {
+          "source_line": 2756,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2757,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2758,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2760,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2770,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceSchedulesIndependentCursorsRearmingAndRetry",
+          "file": "internal/personalagentsrepo/phase2_test.go",
+          "line": 19
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "schedule_scan_is_two_queries_for_any_n",
+      "source_line": 2776,
+      "source_macro_sites": [
+        {
+          "source_line": 2801,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2802,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2804,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2811,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2812,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceSchedulerAndBudgetConstantQueryCounts",
+          "file": "internal/personalagentsrepo/performance_test.go",
+          "line": 88
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "autonomy_is_cached_and_invalidated_on_save_and_delete",
+      "source_line": 2817,
+      "source_macro_sites": [
+        {
+          "source_line": 2824,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2829,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2841,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2843,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2846,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceAutonomyDefaultsTypedDecodeCacheAndIsolation",
+          "file": "internal/personalagentsrepo/phase3_test.go",
+          "line": 11
+        },
+        {
+          "name": "TestSourceAutonomyCacheQueryBudgetAndRacedRead",
+          "file": "internal/personalagentsrepo/performance_test.go",
+          "line": 168
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "proactive_counts_are_one_query_for_any_n",
+      "source_line": 2856,
+      "source_macro_sites": [
+        {
+          "source_line": 2890,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2893,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2894,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2903,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2908,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceSchedulerAndBudgetConstantQueryCounts",
+          "file": "internal/personalagentsrepo/performance_test.go",
+          "line": 88
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "feed_projection_cuts_the_summary_in_sql",
+      "source_line": 2917,
+      "source_macro_sites": [
+        {
+          "source_line": 2938,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2940,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2942,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2944,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2948,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceRunSettlementFeedPruningAndDeliveryBaseline",
+          "file": "internal/personalagentsrepo/phase2_test.go",
+          "line": 108
+        },
+        {
+          "name": "TestSourceDeliveryBaselineFullMatrixAndFeedProjection",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 221
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "schedules_are_armed_at_creation_and_rearmable",
+      "source_line": 2955,
+      "source_macro_sites": [
+        {
+          "source_line": 2971,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2979,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2980,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 2985,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceRearmStrayResetAndActualDefaults",
+          "file": "internal/personalagentsrepo/source_edges_test.go",
+          "line": 125
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "failed_run_keeps_its_live_session",
+      "source_line": 2991,
+      "source_macro_sites": [
+        {
+          "source_line": 3018,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3019,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceRunSettlementFeedPruningAndDeliveryBaseline",
+          "file": "internal/personalagentsrepo/phase2_test.go",
+          "line": 108
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "notification_baseline_requires_successful_delivery",
+      "source_line": 3022,
+      "source_macro_sites": [
+        {
+          "source_line": 3074,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceDeliveryBaselineFullMatrixAndFeedProjection",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 221
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "runs_finish_prune_reap",
+      "source_line": 3082,
+      "source_macro_sites": [
+        {
+          "source_line": 3098,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3115,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3117,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3118,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3129,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3130,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceRunsFinishPruneKeepTwoAndReap",
+          "file": "internal/personalagentsrepo/source_edges_test.go",
+          "line": 190
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "rooms_membership_and_messages",
+      "source_line": 3133,
+      "source_macro_sites": [
+        {
+          "source_line": 3144,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3145,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3146,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3170,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3171,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3176,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3177,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3181,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3186,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3194,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3198,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3216,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3225,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3235,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3236,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3239,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3240,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3244,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3245,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3248,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3253,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3254,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3259,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3260,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3266,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceAgentRoomsMembershipActivityAndInsertionCursor",
+          "file": "internal/personalagentsrepo/phase4_test.go",
+          "line": 10
+        },
+        {
+          "name": "TestSourceRoomAggregationCascadeAndAllReadIndexes",
+          "file": "internal/personalagentsrepo/source_edges_test.go",
+          "line": 11
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "autonomy_permissions_modes_and_reset_round_trip",
+      "source_line": 3269,
+      "source_macro_sites": [
+        {
+          "source_line": 3278,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3279,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3280,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3298,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3300,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3301,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3302,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3314,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3318,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3322,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3333,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3338,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3339,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3340,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3342,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3348,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3357,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3358,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3359,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceAutonomyDefaultsTypedDecodeCacheAndIsolation",
+          "file": "internal/personalagentsrepo/phase3_test.go",
+          "line": 11
+        },
+        {
+          "name": "TestSourceSchedulesIndependentCursorsRearmingAndRetry",
+          "file": "internal/personalagentsrepo/phase2_test.go",
+          "line": 19
+        },
+        {
+          "name": "TestSourceProactiveCaptureBeforeEditSiblingAndResetPersistence",
+          "file": "internal/personalagentsrepo/recovery_test.go",
+          "line": 145
+        },
+        {
+          "name": "TestSourceRunSettlementFeedPruningAndDeliveryBaseline",
+          "file": "internal/personalagentsrepo/phase2_test.go",
+          "line": 108
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "room_activity_is_denormalized_and_recountable",
+      "source_line": 3364,
+      "source_macro_sites": [
+        {
+          "source_line": 3388,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3389,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3391,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3392,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3396,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3397,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3403,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3405,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3406,
+          "macro": "assert_eq!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceRoomAggregationCascadeAndAllReadIndexes",
+          "file": "internal/personalagentsrepo/source_edges_test.go",
+          "line": 11
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    },
+    {
+      "source_case": "room_reads_use_the_rowid_index",
+      "source_line": 3427,
+      "source_macro_sites": [
+        {
+          "source_line": 3437,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3438,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3445,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3455,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        },
+        {
+          "source_line": 3456,
+          "macro": "assert!",
+          "mapping": "case-level authored predicates below; not individually certified"
+        }
+      ],
+      "go_tests": [
+        {
+          "name": "TestSourceRoomAggregationCascadeAndAllReadIndexes",
+          "file": "internal/personalagentsrepo/source_edges_test.go",
+          "line": 11
+        }
+      ],
+      "status": "authored behavioral correspondence; independent review pending"
+    }
+  ],
+  "verification": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 -race ./internal/personalagentsrepo -count=1 -timeout 50s",
+    "result": "PASS",
+    "package_seconds": 7.748,
+    "log": "/tmp/otto-personalagents-handoff.log",
+    "go_named_tests": 22,
+    "external_processes_executed": false,
+    "independent_review": "pending"
+  }
+}

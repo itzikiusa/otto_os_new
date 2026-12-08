@@ -1,0 +1,600 @@
+{
+  "sources": [
+    {
+      "path": "crates/otto-server/src/workflow_product_publish.rs",
+      "sha256": "1be63e6097236598d95f3da8d5c4f7e6440405c1a7855feea8caeb33572b28ed",
+      "bytes": 10030
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs",
+      "sha256": "89d63dddd0a6ca35018fb47af15c532e9732745eb83f84941f9977fe5f2d246a",
+      "bytes": 22184
+    }
+  ],
+  "source_cases": [
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:review4_product_publish_dry_run_captures_complete_review_and_destination",
+      "language": "rust",
+      "name": "review4_product_publish_dry_run_captures_complete_review_and_destination",
+      "path": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs",
+      "line": 260,
+      "end_line": 273,
+      "attribute_line": 259,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "e657c2c87c9ad60572dfc6332c7d66ed88d2d8e28ee13ef5997e7c9aeac8ffb0",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:263:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:267:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:268:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:272:assert"
+      ],
+      "port_status": "private actual SQLite + Jira/RFC peer behavior verified",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire",
+      "evidence": "promoted whole-package race39.344s and tightened scoped3.242s"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:review4_product_publish_gate_forwards_snapshot_and_publishes_frozen_destination",
+      "language": "rust",
+      "name": "review4_product_publish_gate_forwards_snapshot_and_publishes_frozen_destination",
+      "path": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs",
+      "line": 276,
+      "end_line": 298,
+      "attribute_line": 275,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "8333b50e2415464d4f453b5047e49694715dd7e529692abb4d33c57e7ec10f40",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:281:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:286:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:290:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:291:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:293:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:294:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:295:assert_eq"
+      ],
+      "port_status": "private actual SQLite + Jira/RFC peer behavior verified",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire",
+      "evidence": "promoted whole-package race39.344s and tightened scoped3.242s"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:review4_product_publish_forged_missing_or_denied_approval_cannot_publish",
+      "language": "rust",
+      "name": "review4_product_publish_forged_missing_or_denied_approval_cannot_publish",
+      "path": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs",
+      "line": 301,
+      "end_line": 310,
+      "attribute_line": 300,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "f7bbe401ab873648ad7474194929d674771e1560ea9726ccf7bf30b4d3643b44",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:306:assert",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:307:assert",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:308:assert",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:309:assert"
+      ],
+      "port_status": "private actual SQLite + Jira/RFC peer behavior verified",
+      "go_test": "TestWorkflowPublicationActualForgedMissingAndDeniedNeverPublish",
+      "evidence": "promoted whole-package race39.344s and tightened scoped3.242s"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:review4_product_publish_stale_content_and_config_override_require_new_review",
+      "language": "rust",
+      "name": "review4_product_publish_stale_content_and_config_override_require_new_review",
+      "path": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs",
+      "line": 313,
+      "end_line": 339,
+      "attribute_line": 312,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "bb6bb62ee5ede9f0ed95c6e9385d061e85515f61d29bbe4f6f9bd30b132beedc",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:324:assert",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:331:assert",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:337:assert",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:338:assert"
+      ],
+      "port_status": "private actual SQLite + Jira/RFC peer behavior verified",
+      "go_test": "TestWorkflowPublicationActualChangedConfigurationAndBodyRequireReview",
+      "evidence": "promoted whole-package race39.344s and tightened scoped3.242s"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:review4_product_publish_real_api_rejects_stale_same_run_gate_after_retry",
+      "language": "rust",
+      "name": "review4_product_publish_real_api_rejects_stale_same_run_gate_after_retry",
+      "path": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs",
+      "line": 438,
+      "end_line": 539,
+      "attribute_line": 437,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "7cf9b1489d9d1ad92cd86791e5793e84ffc6f3a306c9590729f4fc2134309d7e",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:454:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:463:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:464:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:484:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:488:assert_ne",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:501:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:506:assert",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:507:assert",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:511:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:519:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:520:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:524:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:525:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:526:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:531:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:532:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:533:assert_eq"
+      ],
+      "port_status": "all original source assertions mapped through actual mounted app and private peer",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry",
+      "evidence": "actual mounted overlay race2.626s, Jira+RFC"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:review4_product_publish_ordinary_approval_api_keeps_legacy_shape",
+      "language": "rust",
+      "name": "review4_product_publish_ordinary_approval_api_keeps_legacy_shape",
+      "path": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs",
+      "line": 542,
+      "end_line": 550,
+      "attribute_line": 541,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "ed593324745d8ef7a48db1bb20ee16165cd270963a73657a19983621098d888b",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:549:assert_eq"
+      ],
+      "port_status": "original OK assertion mapped to actual ordinary human HTTP gate",
+      "go_test": "workflowhttp.TestLiveHumanGateRequiresActualHumanHTTPDecision",
+      "evidence": "actual shared HTTP gate race1.922s; no preview keeps legacy request shape"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:agent_session_token_cannot_approve_a_workflow_human_gate",
+      "language": "rust",
+      "name": "agent_session_token_cannot_approve_a_workflow_human_gate",
+      "path": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs",
+      "line": 555,
+      "end_line": 573,
+      "attribute_line": 554,
+      "ignored": false,
+      "scope": "primary",
+      "body_sha256": "7dd3787511720fb88db172870048b525c3af3df23d6f8a8b06c518bc4238a9dc",
+      "assertions": [
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:567:assert_eq",
+        "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:572:assert"
+      ],
+      "port_status": "all original source assertions mapped through actual mounted app and private peer",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry",
+      "evidence": "actual mounted overlay race2.626s, Jira+RFC"
+    }
+  ],
+  "all_source_assertion_sites": [
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:31:assert_eq",
+      "line": 31,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:41:assert",
+      "line": 41,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:48:assert_eq",
+      "line": 48,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:52:assert_eq",
+      "line": 52,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:65:assert_eq",
+      "line": 65,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:227:assert",
+      "line": 227,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "workflowActualPublicationFixture.approve"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:263:assert_eq",
+      "line": 263,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:267:assert_eq",
+      "line": 267,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:268:assert_eq",
+      "line": 268,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:272:assert",
+      "line": 272,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:281:assert_eq",
+      "line": 281,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:286:assert_eq",
+      "line": 286,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:290:assert_eq",
+      "line": 290,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:291:assert_eq",
+      "line": 291,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:293:assert_eq",
+      "line": 293,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:294:assert_eq",
+      "line": 294,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:295:assert_eq",
+      "line": 295,
+      "macro": "assert_eq",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualDryRunAndApprovedJiraRFCWire"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:306:assert",
+      "line": 306,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualForgedMissingAndDeniedNeverPublish"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:307:assert",
+      "line": 307,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualForgedMissingAndDeniedNeverPublish"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:308:assert",
+      "line": 308,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualForgedMissingAndDeniedNeverPublish"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:309:assert",
+      "line": 309,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualForgedMissingAndDeniedNeverPublish"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:324:assert",
+      "line": 324,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualChangedConfigurationAndBodyRequireReview"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:331:assert",
+      "line": 331,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualChangedConfigurationAndBodyRequireReview"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:337:assert",
+      "line": 337,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualChangedConfigurationAndBodyRequireReview"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:338:assert",
+      "line": 338,
+      "macro": "assert",
+      "status": "private source assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "TestWorkflowPublicationActualChangedConfigurationAndBodyRequireReview"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:454:assert_eq",
+      "line": 454,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:463:assert_eq",
+      "line": 463,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:464:assert_eq",
+      "line": 464,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:484:assert_eq",
+      "line": 484,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:488:assert_ne",
+      "line": 488,
+      "macro": "assert_ne",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:501:assert_eq",
+      "line": 501,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:506:assert",
+      "line": 506,
+      "macro": "assert",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:507:assert",
+      "line": 507,
+      "macro": "assert",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:511:assert_eq",
+      "line": 511,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:519:assert_eq",
+      "line": 519,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:520:assert_eq",
+      "line": 520,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:524:assert_eq",
+      "line": 524,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:525:assert_eq",
+      "line": 525,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:526:assert_eq",
+      "line": 526,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:531:assert_eq",
+      "line": 531,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:532:assert_eq",
+      "line": 532,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:533:assert_eq",
+      "line": 533,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:549:assert_eq",
+      "line": 549,
+      "macro": "assert_eq",
+      "status": "actual ordinary legacy human HTTP gate assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "workflowhttp.TestLiveHumanGateRequiresActualHumanHTTPDecision"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:567:assert_eq",
+      "line": 567,
+      "macro": "assert_eq",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    },
+    {
+      "id": "crates/otto-server/tests/unit/workflow_product_publish_tests.rs:572:assert",
+      "line": 572,
+      "macro": "assert",
+      "status": "actual mounted HTTP/private-peer assertion mapped",
+      "note": "includes helper/fixture assertions, not just top-level cases",
+      "go_test": "daemon.TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry"
+    }
+  ],
+  "status": "all7 original source cases and45 assertion sites individually mapped; actual publication leaf and mounted same-run HTTP retry privately verified; no full-family certification",
+  "pending": [
+    "complete immutable Workflow source assertion mapping outside this publication packet",
+    "actual Product managed-turn fixture root lane and complete UI/boot/resource gates",
+    "source Review/Improve rich progress messages and remaining shared host availability"
+  ],
+  "private_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -overlay /var/folders/6p/t4qb4qmd2jj3gvd85w0shhmc0000gn/T/otto-workflow-publication-node-pucrl7e8/overlay.json ./internal/workflows -run '^TestWorkflowPublication' -count=1",
+    "seconds": 3.354,
+    "exit": 0,
+    "scope": "real Jira/RFC+exact property writes, forged/missing/denied/stale/tamper refusals, persisted human driver, Cancel+Close irreversible commit join; no external endpoints"
+  },
+  "latest_ordinary_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows ./internal/workflowhttp -count=1",
+    "workflows_seconds": 39.344,
+    "workflowhttp_seconds": 9.03,
+    "exit": 0,
+    "native_flags": false
+  },
+  "tightened_assertions_gate": {
+    "workflows_seconds": 3.242,
+    "workflowhttp_seconds": 1.922,
+    "exit": 0,
+    "scope": "exact total RFC request count and agent HTTP deny preserves waiting gate"
+  },
+  "authority_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -overlay /var/folders/6p/t4qb4qmd2jj3gvd85w0shhmc0000gn/T/otto-publication-authority-z6qt3gz_/overlay.json ./internal/workflows -run '^TestWorkflowPublicationSourcePresence' -count=1",
+    "seconds": 1.952,
+    "exit": 0,
+    "scope": "source present-null/false/empty story parameter blocks input fallback; absent uses input; actual Viewer/foreign account owner refusal before any peer request",
+    "fixture_correction": "foreign account owner initially violated actual FK; actual foreign user inserted, no production change"
+  },
+  "promoted_publication_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -run '^TestWorkflowPublication' -count=1",
+    "seconds": 3.484,
+    "exit": 0,
+    "scope": "all promoted preview/presence/authority/peer/human driver/commit-join tests"
+  },
+  "actual_mounted_retry": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -overlay /var/folders/6p/t4qb4qmd2jj3gvd85w0shhmc0000gn/T/otto-workflow-publication-retry-0kyoc_tp/overlay.json ./internal/daemon -run '^TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry$' -count=1",
+    "seconds": 2.626,
+    "exit": 0,
+    "fixture": "internal/daemon/workflow_publication_retry_test.go",
+    "sha256": "59866148d71d700d9a2d8c495b359d03d32f3af6731507d733992b4ff6b7f754",
+    "scope": "actual shared mounted Product+Workflow; Jira/RFC P1reject/P2edit/same-runretry/stale+missingversion409/stillwaiting/noHTTP/currentapprove/exactP2ADFstorage+destination; onecreate/exact2RFCpropertywrites; managedsessiontoken403 retains gate; no CLI/provider/native/userprofile"
+  },
+  "mounted_promoted_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/daemon -run '^(TestIntegratedWorkflowPublicationHTTPRejectsStaleSameRunGateAfterRetry|TestIntegratedProductMounted)' -count=1",
+    "seconds": 2.857,
+    "exit": 0
+  },
+  "binding_observer": {
+    "method": "(*Service).UsesProduct(*product.Service,*productrepo.Repository)bool",
+    "red": "undefined UsesProduct",
+    "overlay_green_seconds": 1.928,
+    "promoted_guard_green_seconds": 1.914,
+    "scope": "exact captured service/repo pointers plus initialized actual selected Store, nil-safe; no mutable options exposure"
+  },
+  "source_literal_override_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows -run '^TestWorkflowPublicationActualChangedConfigurationAndBodyRequireReview$' -count=1",
+    "seconds": 1.99,
+    "exit": 0,
+    "scope": "exact original source configured values different-story/rfc/OTHER + forged request + stale body refusals"
+  }
+}

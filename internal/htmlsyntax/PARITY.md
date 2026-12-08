@@ -1,0 +1,17 @@
+# Browser-only HTML tree adapter — authored, awaiting independent review
+
+`ParseDocument(context.Context, string) (*Document,error)` returns a local HTML5 Node tree and chronological `Created []*Node` allocation record. This package is not selected by the production Browser parser. Its source is official `golang.org/x/net/html` v0.61.0, scoped locally; existing x/net users are unchanged. `UPSTREAM.json` pins the module hash, ZIP SHA256 and all 14 selected original files (12 production Go files + unmodified LICENSE/PATENTS). Each selected installed file was checked byte-exact against its official cached module ZIP. `PATCHES.json` contains original/current hashes and complete unified diffs. Official atom types remain imported from the already-pinned module.
+
+The copied upstream algorithm changes only through parser-local hooks: every parser node literal, parsed doctype and all three formatting clone paths are observed once, including implicit/removed/detached nodes. Browser selection must separately use `ElementNode && Parent != nil`; final-tree reachability is not equivalent. Source scraper's TreeSink ignores the MathML annotation-xml integration flag; the Browser entry point does likewise while retaining SVG and MathML text integration rules. Only Browser ParseDocument removes upstream's512 open-element restriction, preserving the source5000-depth input; upstream Parse/Fragment entry points keep their original behavior. Browser context is checked on parser progress and at tokenizer refills bounded to4096bytes, without an input-size/depth cap. Typed recovery preserves `context.Cause` rather than formatting it into a string. No worker/goroutine is spawned.
+
+Tests-first missing-API RED is retained at `/tmp/otto-htmlsyntax-initial-red.log`. Initial cancellation testing caught a panic outside the parser recovery boundary; the observer now records only, and cancellation checks remain inside recovered parser progress/reader operations. Final scoped race command:
+
+```
+GOMAXPROCS=2 dev/go test -p 2 -race ./internal/htmlsyntax ./internal/browser -run '^(TestBrowser|TestUpstreamEntrypoint|TestGoTree)' -count=1 -v
+```
+
+Actual exit0: htmlsyntax2.376s, Browser3.601s; `/tmp/otto-htmlsyntax-tree-final-race.log`. The allocation measurement for one2MiB text input was10,483,184 cumulative bytes,6nodes (not peak RSS). Additional detached-parent-vs-reachability regression passed separately under race1.233s, `/tmp/otto-htmlsyntax-detached.log`.
+
+`internal/browser/tree_*_test.go` is an explicitly test-only adapter using the source depth256 extraction walkers/capped serializer. It compares every title/readability/markdown/direct-markdown field in all161 unchanged actual-source rows, and universal-selector allocation-order outer/text controls; it also preserves exact seven original extract.rs cases/inputs/assertion intent including5000nested divs. CSS parse acceptance/errors/matching are deliberately not claimed by this tree gate. The original inexact x/net+cascadia candidate and its opt-in RED remain intact. No source oracle was edited, no Rust/helper/native command run, no dependency/manifests changed, no production parser switch or ledger certification made.
+
+Remaining boundaries: full CSS tokenizer/parser/matcher/source diagnostics, additional HTML5 source differentials beyond161 rows (upstream itself documents foreign-template corner-case divergence), independent construction-hook review, and actual host composition/default switch. The existing working Rust parser interface remains selected until those are proved.

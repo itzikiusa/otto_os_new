@@ -1,0 +1,12 @@
+{
+  "source_root": "/Users/otto-dev/claude_ade",
+  "source": "crates/otto-core/src/api/orchestrator.rs",
+  "source_sha256": "7041b88e99ebed82bd93dba4ae6b334cb27d15e87cff2d030dc10b846c73526c",
+  "copied_range": {
+    "start_byte_inclusive": 197,
+    "end_byte_exclusive": 1718,
+    "sha256": "a3a80c3a62af0918fd825f19df3d0aa00f11bea0b104005510df465baa2932a9"
+  },
+  "edits": "No edits to copied declarations; imports/Id alias and synthetic line-envelope decoder added. Id=String source crates/otto-core/src/id.rs:4. Decoder/diagnostic envelopes match existing pure oracle main.rs. No application dependencies.",
+  "oracle_sha256": "6670fae15c820d5a02ef8bf67ccf1b2f6e1f6976051d4ba6779c056b44a684f0"
+}

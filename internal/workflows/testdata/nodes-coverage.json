@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "scope": "Eight-kind private service/HTTP checkpoint; not whole-family certification",
+  "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/workflows ./internal/workflowhttp ./internal/providerresolve -count=1",
+  "exit_code": 0,
+  "evidence": {
+    "path": "internal/workflows/testdata/nodes-race.jsonl",
+    "sha256": "dcd270f34300ca8d2602e2f2fec2b8d7b7e65e7dcab840ca2529ea20ab36fec2",
+    "passing_test_events": 106,
+    "packages": [
+      {
+        "package": "otto/internal/workflowhttp",
+        "seconds": 7.184
+      },
+      {
+        "package": "otto/internal/providerresolve",
+        "seconds": 1.552
+      },
+      {
+        "package": "otto/internal/workflows",
+        "seconds": 14.006
+      }
+    ]
+  },
+  "immutable_inventory_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "implemented_kinds": [
+    "manual_trigger",
+    "transform",
+    "condition",
+    "loop",
+    "log",
+    "delay",
+    "budget_gate",
+    "human_approval"
+  ],
+  "unsupported_kinds": [
+    "agent_prompt",
+    "prepare_context",
+    "http_request",
+    "game_engine",
+    "verifier",
+    "db_query",
+    "broker_peek",
+    "channel_notify",
+    "swarm_task",
+    "product_analyze",
+    "product_rewrite",
+    "product_plan",
+    "product_publish",
+    "canvas",
+    "review_run",
+    "git_pr",
+    "api_run",
+    "self_improve"
+  ],
+  "source_files": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/mod.rs",
+      "sha256": "6349c6d2223221897880d3e543f3b2d7d819ccfdf7822cf075b1b21b60b321b7"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/budget_gate.rs",
+      "sha256": "1a2240de24e8348879c470cd471477860f9af6de1b0c0814fcd87e0da52aa85f"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/human_approval.rs",
+      "sha256": "628ab265b0c7a2b0ab391c11a05f2fea2767524d3463baf63cfc380e0cca8cea"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_budget.rs",
+      "sha256": "99292b5495063c300f642c04a0edac1830183de8086cdda3de23bc4c25442e6d"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine.rs",
+      "sha256": "ebc6a318988dc05654651d3897c1d3a1428f5801d45831f4a5d741b2bcf2e38f"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/admission.rs",
+      "sha256": "30ccbf429ce2494d721ac1ba47e336d507631fbb70e08570a5363dfb2aa81582"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine/run/schedule.rs",
+      "sha256": "83b42eb2e15745c7b62e302ee787194dc92d0862e716f9dc59e1f0a2814da6fe"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_product_publish.rs",
+      "sha256": "1be63e6097236598d95f3da8d5c4f7e6440405c1a7855feea8caeb33572b28ed"
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "sha256": "f979f5a809aeaf86f94f8801a120d9b0c54a01ebb4afda07222d7cf6af8a53ad"
+    },
+    {
+      "path": "crates/otto-state/src/workflows.rs",
+      "sha256": "30a3a0f21335f2a3cdf91f2b3c8ff7031645f302fedd3109d0d3bbcfd413beba"
+    }
+  ],
+  "implementation_and_test_files": [
+    {
+      "path": "internal/workflows/service.go",
+      "sha256": "25dcf3de09c0100b5b351264a0f6852da815be42ef74150548751e8d41ae206a"
+    },
+    {
+      "path": "internal/workflows/driver.go",
+      "sha256": "fd6d6591dea54bb4f6679403fcea9692e48f01fef7a76542d18253862594796f"
+    },
+    {
+      "path": "internal/workflows/clock.go",
+      "sha256": "ea27bd74246ffa350e4aead7b0e631b77d13a7c0c0a999165e6c2b463eb3651b"
+    },
+    {
+      "path": "internal/workflows/permits.go",
+      "sha256": "355cc3b0d6952062ab100b3566c1c99286e0609520d91d7aca2bc753f5e8dc93"
+    },
+    {
+      "path": "internal/workflows/nodes_budget.go",
+      "sha256": "456b3057091bfb1cc4f4822c8ac815f846b069c1371dfcce5258dd8d63fcc110"
+    },
+    {
+      "path": "internal/workflows/nodes_approval.go",
+      "sha256": "955b2e7954a6fd7486580fe455ae6fe0c0d8ed92aad8ec544012084246714b2a"
+    },
+    {
+      "path": "internal/workflows/nodes_live_test.go",
+      "sha256": "752f63f796072b5057288e9c8ce19f9a9c10536b642844d1d9d9a467b97045ae"
+    },
+    {
+      "path": "internal/workflows/clock_test.go",
+      "sha256": "ce61d1bc15691fb7398b141f46b50d698d6cefe23073895f0b4d6b8b88eba488"
+    },
+    {
+      "path": "internal/workflows/scheduler_nodes_test.go",
+      "sha256": "5d418d16a3be3199a2e189de5629eb4dca0e7e32d5703ff5dd1cb71492cbcce0"
+    },
+    {
+      "path": "internal/providerresolve/workflow_default.go",
+      "sha256": "f3cd6f45134c8185ba5fce0474027d7b2b2d6ef3beebf2f47901f0187874eeaf"
+    },
+    {
+      "path": "internal/providerresolve/workflow_default_test.go",
+      "sha256": "c3a1f1e845c5386ef9023386984f4c790c88c2809a1f5659fe3eab14bc787e41"
+    },
+    {
+      "path": "internal/workflowhttp/http_test.go",
+      "sha256": "cd027764cce60d06dca48ff5bd55544c9ab239760ef170dd84ebdf5f96746109"
+    }
+  ],
+  "limitations": [
+    "No daemon/application mount or UI execution",
+    "No automatic schedule/event/chat trigger consumers",
+    "Product publication-preview approval variant explicitly unavailable",
+    "Recovery proven across Service Close/New on same private SQLite/files, not daemon process restart",
+    "10h active and 24h approval clocks accelerated in deterministic typed-clock tests",
+    "No total-process CPU/RSS or parked-run scale measurement",
+    "Original 389 source declarations and assertion inventory remain pending exact mapping"
+  ],
+  "source_assertion_links": [
+    {
+      "reference": "crates/otto-server/src/workflow_budget.rs::approval_pause_excludes_wait_and_drop_restores_deadline",
+      "status": "related behavior verified; exact assertion mapping pending"
+    },
+    {
+      "reference": "crates/otto-server/src/workflow_engine.rs::wake_on_event_returns_on_a_buffered_match_or_the_deadline",
+      "status": "related behavior verified; exact assertion mapping pending"
+    },
+    {
+      "reference": "crates/otto-server/tests/unit/workflow_engine.rs::a_budget_gate_over_an_unreadable_budget_ends_the_run_in_error",
+      "status": "related behavior verified; exact assertion mapping pending"
+    },
+    {
+      "reference": "crates/otto-server/tests/unit/workflow_engine.rs::cancel_watch_skip_reports_the_approval_park",
+      "status": "related behavior verified; exact assertion mapping pending"
+    },
+    {
+      "reference": "crates/otto-server/tests/unit/workflow_engine.rs::classify_resume_reenters_at_waiting_approval_node",
+      "status": "related behavior verified; exact assertion mapping pending"
+    },
+    {
+      "reference": "crates/otto-state/src/workflows.rs::resume_budget_skips_approval_reentry_and_resets_on_retry",
+      "status": "related behavior verified; exact assertion mapping pending"
+    },
+    {
+      "reference": "crates/otto-state/src/workflows.rs::terminal_update_clears_a_stale_approval_pause",
+      "status": "related behavior verified; exact assertion mapping pending"
+    }
+  ],
+  "historical_phase_note": "Phase2 eight-kind snapshot; current physical26-arm checkpoint is ../RUNTIME_STATUS.md. Original scope evidence and unsupported list retained as history."
+}

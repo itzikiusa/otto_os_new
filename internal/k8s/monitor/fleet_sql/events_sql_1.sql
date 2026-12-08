@@ -1,0 +1,1 @@
+SELECT count() AS n FROM k8s_events WHERE {where_}

@@ -1,0 +1,622 @@
+{
+  "status": "independent-stream-reviewed-daemon-mounted-private-tests-green",
+  "scope": "source API streaming plus actual shared request builder/auth corrections; selected regression only",
+  "source_reference": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_test_revision_checked": "02a64019",
+  "source_files": [
+    {
+      "path": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-server/src/routes/api_stream.rs",
+      "sha256": "0146239e1d16b6bfae47c5bb43378ca4434c66afa72cd60aa667ee247fceef09"
+    },
+    {
+      "path": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-server/src/feature_guard.rs",
+      "sha256": "484b3f3daea03b9cfffee7155a265f7857bbf68ad6272a818fbd7fbd24b9e9bd"
+    },
+    {
+      "path": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-apiclient/src/engine/send.rs",
+      "sha256": "d6ecd5f1399eca7ad0b6d7eda15b9743dec077110dd25542f7b61cf6ae87afc7"
+    },
+    {
+      "path": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/crates/otto-apiclient/src/engine/auth.rs",
+      "sha256": "27bf4a06bbbe57e1a82998d16138c76dd96ed75310532b028acb41de2992fd2a"
+    },
+    {
+      "path": ".reference/1f2ef5417569cd885d4768c34f10deca770c4b6d/Cargo.toml",
+      "sha256": "d40d1139abcf40449754f622085fc9f09db61f94945f40204900f5f44d550aad"
+    }
+  ],
+  "production": [
+    {
+      "path": "internal/apiclient/http.go",
+      "sha256": "2085278d3ba446c0bdf9306d09be90700805116643b533448885f35e6121f70e"
+    },
+    {
+      "path": "internal/apiclient/request_builder.go",
+      "sha256": "1d9ad0b722416913d8dac02eec3ffc425e883d16935bb08f390f1c4cb93c2d24"
+    },
+    {
+      "path": "internal/apiclient/stream.go",
+      "sha256": "44f07282d81dabb8d0c07e4fbe42219e564a7c49cb64b0689c8e75e15e7a14f1"
+    },
+    {
+      "path": "internal/apiclient/stream_body.go",
+      "sha256": "215f40c8a5ab97e7feb72ac6fef11f4efa5fd7eb0797fec08025b30798d5d932"
+    },
+    {
+      "path": "internal/apiclient/stream_handshake.go",
+      "sha256": "d7f0edf4df122da9aab22b02275ac0e7cc9c81d3b8ae7492c39dbbdf08884911"
+    },
+    {
+      "path": "internal/apiclient/stream_websocket.go",
+      "sha256": "1a81cfa99bdbd5accdb0eae8589d3c5e6cbe139fd9649792c8d198da0da22bbe"
+    },
+    {
+      "path": "internal/apiclientstream/frame.go",
+      "sha256": "3298b5a31dfc0d22e243bf84d85cd7a558faa40c836531528f8cc30158a0ea2e"
+    },
+    {
+      "path": "internal/apiclientstream/handler.go",
+      "sha256": "fd97afbfa1e7a2d6b1be47f1fb29c8c9499f3b888f9124a6aaedf2b61114b3d0"
+    },
+    {
+      "path": "internal/apiclientstream/query.go",
+      "sha256": "ebcfc60f77d606d55ec56ae146cde38703162fe7a77ca1bb4beab064ff702218"
+    },
+    {
+      "path": "internal/apiclientstream/relay.go",
+      "sha256": "cc383143d00f538aa6b5a1100fddf739ce6999e657ff5aee58cb8b90e1265f49"
+    },
+    {
+      "path": "internal/apiclientstream/sse.go",
+      "sha256": "16e077dbf841010ef94797bf87463e22234b6698b1d7868045774ddf0a70e1e6"
+    },
+    {
+      "path": "internal/apiclientstream/wire.go",
+      "sha256": "8cd3388add7e8b3154855ab2be9896cd49b2931eed504d20d248887b80ab3e26"
+    },
+    {
+      "path": "internal/apiclient/stream_response.go",
+      "sha256": "a9d76ac33affd978e0e073afda369c1ed7cf36b525eb5f379834b547c92c0d31"
+    },
+    {
+      "path": "internal/apiclient/http_clients.go",
+      "sha256": "20cf0e2a2ae58035f2585b16819b31773d56338fa08ceb48f86fa60ae0e1c036"
+    }
+  ],
+  "tests": [
+    {
+      "path": "internal/apiclient/stream_handshake_test.go",
+      "sha256": "c6c3507bbc07a8717e28a7a2e4ab41847f8cb289c7910c79f712f1ed79673723"
+    },
+    {
+      "path": "internal/apiclient/stream_test.go",
+      "sha256": "d0546d9b750821a184fb392018bc549354092e1149fa765a4b1486c7ea9d774b"
+    },
+    {
+      "path": "internal/apiclient/stream_tls_test.go",
+      "sha256": "388058fa779752723cf3aa187d6cc19a3afc9ff2165ec163bf00c3f90ca42864"
+    },
+    {
+      "path": "internal/apiclient/stream_websocket_test.go",
+      "sha256": "c9a31c49adc8d68398ff033d0ffb161844d425aeedb9e58122f0afff84f1e46a"
+    },
+    {
+      "path": "internal/apiclientstream/auth_actual_test.go",
+      "sha256": "add70d33209334bd204b795f3e06063609ccbb282bfa1a4ff091dfa212c45b50"
+    },
+    {
+      "path": "internal/apiclientstream/deadline_test.go",
+      "sha256": "69751230c62e5e4497a9361ae32c88fe6eb0b321769b14fcebbdbb41b2e4157d"
+    },
+    {
+      "path": "internal/apiclientstream/handler_test.go",
+      "sha256": "956237e4a1f3914b77602b696bfcbd55ae65b9b8c92d41fc2f4091b42b4a3e72"
+    },
+    {
+      "path": "internal/apiclientstream/limits_test.go",
+      "sha256": "447c46d104550aea752569776aff51d49b9f08b93bf4ae79b89bf948a329dc34"
+    },
+    {
+      "path": "internal/apiclientstream/query_test.go",
+      "sha256": "39dcefceb7c7b355e3ba3df231c7006f7e18eafaf8bc2031071fd0ef3629dbee"
+    },
+    {
+      "path": "internal/apiclientstream/sse_test.go",
+      "sha256": "41134b77d6f8114736c100a18ab83d574cfc39cc619ff6ceed240bab0949ed63"
+    }
+  ],
+  "source_case_mappings": [
+    {
+      "source_case": "parses_named_event_with_multiline_data",
+      "go_test": "TestSourceParsesNamedEventWithMultilineData",
+      "go_file": "internal/apiclientstream/sse_test.go",
+      "status": "all original predicates retained; author verified; independent pending"
+    },
+    {
+      "source_case": "defaults_event_name_to_message_and_skips_comments",
+      "go_test": "TestSourceDefaultsEventNameAndSkipsComments",
+      "go_file": "internal/apiclientstream/sse_test.go",
+      "status": "all original predicates retained; author verified; independent pending"
+    },
+    {
+      "source_case": "framer_keeps_utf8_split_across_chunks",
+      "go_test": "TestSourceFramerKeepsSplitUTF8",
+      "go_file": "internal/apiclientstream/sse_test.go",
+      "status": "all original predicates retained; author verified; independent pending"
+    },
+    {
+      "source_case": "framer_folds_crlf_even_when_split",
+      "go_test": "TestSourceFramerFoldsSplitCRLF",
+      "go_file": "internal/apiclientstream/sse_test.go",
+      "status": "all original predicates retained; author verified; independent pending"
+    },
+    {
+      "source_case": "framer_is_chunking_invariant",
+      "go_test": "TestSourceFramerChunkingInvariant",
+      "go_file": "internal/apiclientstream/sse_test.go",
+      "status": "all original predicates retained; author verified; independent pending"
+    },
+    {
+      "source_case": "empty_block_yields_nothing",
+      "go_test": "TestSourceEmptyBlockYieldsNothing",
+      "go_file": "internal/apiclientstream/sse_test.go",
+      "status": "all original predicates retained; author verified; independent pending"
+    }
+  ],
+  "verification": {
+    "path": "reports/local/api-stream-r5-r6-shared-regression.jsonl",
+    "sha256": "e8b556989916aa87fd02e365433afaa1f2fc1bb8349eda997c7221d73a540124",
+    "counts": {
+      "pass": 175,
+      "fail": 0,
+      "skip": 0
+    },
+    "packages": [
+      {
+        "Time": "2026-10-24T07:23:30.037403+03:00",
+        "Action": "pass",
+        "Package": "otto/internal/apiclienthttp",
+        "Elapsed": 6.634
+      },
+      {
+        "Time": "2026-10-24T07:23:36.370837+03:00",
+        "Action": "pass",
+        "Package": "otto/internal/apiclientstream",
+        "Elapsed": 5.579
+      },
+      {
+        "Time": "2026-10-24T07:23:42.787928+03:00",
+        "Action": "pass",
+        "Package": "otto/internal/apiclient",
+        "Elapsed": 19.57
+      }
+    ],
+    "command": "./dev/go test -race -p 2 -json ./internal/apiclient ./internal/apiclienthttp ./internal/apiclientstream -run '^(TestStream|TestRequest|TestRepository|TestOAuth|TestSaved|TestStep|TestAutomation|TestExecutionHTTP|TestSecure|TestSecret|TestWire|TestHTTP|TestAPI|TestReview|TestSourceParses|TestSourceDefaults|TestSourceFramer|TestSourceEmpty)' -count=1 -timeout 30s",
+    "exit_code": 0
+  },
+  "retained_reports": [
+    {
+      "path": "reports/local/api-stream-accept-append-red.log",
+      "sha256": "0add01da471fcc916f072db4afa148218f7db5f60598d62ad5c58127f65d9f17"
+    },
+    {
+      "path": "reports/local/api-stream-bidirectional-private.log",
+      "sha256": "18a3577ae9e6e4e5c712856cce9f32378218fcf896a1d94bc0dae3da420349e5"
+    },
+    {
+      "path": "reports/local/api-stream-bounds-status-auth-first.log",
+      "sha256": "472ecd94ec60e935fd074f90be89f7b18fcf891809cd2e40011696c7e15fc8f3"
+    },
+    {
+      "path": "reports/local/api-stream-canonical-method-url-red.log",
+      "sha256": "d372efb472cedcec39b00eec37e4dc380da810d954a89fd77ef46df5d193d61d"
+    },
+    {
+      "path": "reports/local/api-stream-canonical-preparation-corrected.log",
+      "sha256": "61dbadf369ef4857e7c195d63e5a10dc192f56caadd0624f61a139ed503fa31f"
+    },
+    {
+      "path": "reports/local/api-stream-connect-timeout-corrected.log",
+      "sha256": "922eb79c8bdbaa34f65d5d150108bc477062c050c06cfaba6fc3b1c433a52fcc"
+    },
+    {
+      "path": "reports/local/api-stream-connecting-control-red.log",
+      "sha256": "59166e95bf1300ee80feb6567211e1f64eb32aada263f04a98bfb0d33a4afa2a"
+    },
+    {
+      "path": "reports/local/api-stream-handler-api-corrected-red.log",
+      "sha256": "c6bb0e040ab89f12d88971eb0d87f3464189571d3f6120729be60b34cfb89e94"
+    },
+    {
+      "path": "reports/local/api-stream-handler-api-red.log",
+      "sha256": "f3fb84558a80fcac9d1405b6c671abd427050159b16f2d8ec1a3408fc592866e"
+    },
+    {
+      "path": "reports/local/api-stream-handler-first.log",
+      "sha256": "878a8223053e0b761d36ba7ee499d8dedfdfc0ff7f5aff1634a64de8625c078c"
+    },
+    {
+      "path": "reports/local/api-stream-invalid-text-corrected.log",
+      "sha256": "0435fe7218b55bf448ce4d2a2eead7e81f82150cad8e6bfe44593241d575a97e"
+    },
+    {
+      "path": "reports/local/api-stream-invalid-text-red.log",
+      "sha256": "675a51918bff931f76a81bb2447f0d21467ab892b43a0a2ea3128851748e370d"
+    },
+    {
+      "path": "reports/local/api-stream-malicious-handshake-private.log",
+      "sha256": "ee32c5f4b1f971b2a585534f03f1b836b89004eac4b40054363e70e797c48acb"
+    },
+    {
+      "path": "reports/local/api-stream-normalized-handshake-first.log",
+      "sha256": "1f49a032582e2f9474786f32080826ceaf1d4fdcdde1030e121e398944f9ccaf"
+    },
+    {
+      "path": "reports/local/api-stream-pending-handshake-close-corrected.log",
+      "sha256": "55c915018463c1bded538dd95a1b4f0b4a0698ae1839a2ebce79969783a2bd62"
+    },
+    {
+      "path": "reports/local/api-stream-pending-handshake-close-red.log",
+      "sha256": "09dac188abdeb04e95df5e78035ae5742eaaf8bee543afb9fcfd3fe95c1cf8cf"
+    },
+    {
+      "path": "reports/local/api-stream-pending-handshake-parent-context-corrected.log",
+      "sha256": "552821f0b9c88ef80edc20a9edd24ff4ab563b60bcf6c77f32e54694e62606fd"
+    },
+    {
+      "path": "reports/local/api-stream-preparation-and-frame-corrected.log",
+      "sha256": "3059bc567490125c943c282c8a7332e73400796deb0072af8b0eb05d4cee0a73"
+    },
+    {
+      "path": "reports/local/api-stream-preparation-invalid-header-red.log",
+      "sha256": "6fa776bfaedf70d095cd7ec62c334fe623a0bbb0613386552dab952aeed7f563"
+    },
+    {
+      "path": "reports/local/api-stream-prepare-api-corrected-red.log",
+      "sha256": "b4ebd52facffc6dd3e4a0235d99f042df7be71126d7f3ddd903aedeff37f8076"
+    },
+    {
+      "path": "reports/local/api-stream-prepare-api-red.log",
+      "sha256": "9681d3582b50b8e8bb339496c62ae8f6e7486f9c9edbff84f2c643d5dd65bf27"
+    },
+    {
+      "path": "reports/local/api-stream-prepare-auth-red.log",
+      "sha256": "95ba4945d959644ea9a010c85f9011d598a5ec57dc5342765be28c99bf722d35"
+    },
+    {
+      "path": "reports/local/api-stream-prepare-green.log",
+      "sha256": "d2033ee035711e2929daba311892f8603b7c69376a67420905acbcfbe4f0f2c6"
+    },
+    {
+      "path": "reports/local/api-stream-query-api-red.log",
+      "sha256": "b5d31b4084e26d44b3c6ed6e8fc3d5f5ab04d3f0709bf502dad1ee49a3517f5b"
+    },
+    {
+      "path": "reports/local/api-stream-reserved-handshake-red.log",
+      "sha256": "3f99925c1083c7a73cc29d0e42f833f65619ba3f809bced6ff8e51374d8a327e"
+    },
+    {
+      "path": "reports/local/api-stream-source-edge-corrected.log",
+      "sha256": "c17056ba62fbc45f9053514cf46921248ab7dc8f9109ca75037efced453043f6"
+    },
+    {
+      "path": "reports/local/api-stream-source-frame-representation-red.log",
+      "sha256": "6955ba7335f60b0edc22a5482abcfc4ff6ae269fb6d8c4f716682ee894fab96c"
+    },
+    {
+      "path": "reports/local/api-stream-source-sse-api-red.log",
+      "sha256": "04e779cbb024bfe94ad0b3a0b516569a6cf29d835c8290ccd1498b0f171b9252"
+    },
+    {
+      "path": "reports/local/api-stream-source-sse-green.log",
+      "sha256": "91518ef691aa93e76ec4be7098e8cc62ccaae2a99e4ade01d211a9a4b9930d2c"
+    },
+    {
+      "path": "reports/local/api-stream-sse-lossy-red.log",
+      "sha256": "c9dcdd8df4eaf5ae155c8f375792594f0f3c7c41e67baac7b5e1e4797448a8eb"
+    },
+    {
+      "path": "reports/local/api-stream-tls-api-red.log",
+      "sha256": "1b9b492225c3ef2b6aa989f7125ed46d0ccdf99ec8c793d484c7b3214afb72b8"
+    },
+    {
+      "path": "reports/local/api-stream-transport-private.log",
+      "sha256": "839abc069be0ceef9c64bccecffe92b702e1b3e7d6418743add89eb6416e43cd"
+    },
+    {
+      "path": "reports/local/api-stream-websocket-api-red.log",
+      "sha256": "c6e00339219a238205c32fcf90716f2109b5e2e538338a9deedbbf903cdc69f7"
+    },
+    {
+      "path": "reports/local/api-stream-whole-connect-timeout-red.log",
+      "sha256": "6ca5ebe814fa58d3ba70877e4e813b49781be7ad15b4ce63a4b32c97c7084262"
+    }
+  ],
+  "no_worker_execution": [
+    "VM/helper",
+    "SSH subprocess",
+    "native app",
+    "browser",
+    "external provider"
+  ],
+  "remaining": [
+    "independent handshake/close controls and source review",
+    "coordinator actual SSH streaming lease case if required; existing shared SSH owner gate is separate",
+    "root application composition/mount",
+    "full unfiltered API packages with explicit owned syntax worker; selected175 not full package certification",
+    "whole-app resource/build/distribution acceptance"
+  ],
+  "root_only_candidate": {
+    "path": "internal/apiclient/stream_ssh_actual_test.go",
+    "sha256": "251924077c24e35132c83dc00e66d8d794d1fcf9e8b9ce079ac3ba39a8a2fd94",
+    "tag": "apiclientssh",
+    "test": "TestActualAPIStreamSSHRetainsSSELeaseAcrossCacheExpiry",
+    "status": "code-only staged; not executed by author",
+    "required_fixture": "build/api-ssh-fixture",
+    "required_fixture_sha256": "83b86db58aeda67762830c090433f429d12b3d30df1fc14e8ddcce001e83b9ce",
+    "scope": "same OSStarter/shared tunnel actual SSE active lease across600s cache expiry; no remote SSH/login claim"
+  },
+  "production_checkpoint_history": [
+    {
+      "label": "initial independent-review snapshot; reviewer reproduced R1-R4",
+      "production": [
+        {
+          "path": "internal/apiclient/http.go",
+          "sha256": "2085278d3ba446c0bdf9306d09be90700805116643b533448885f35e6121f70e"
+        },
+        {
+          "path": "internal/apiclient/request_builder.go",
+          "sha256": "1d9ad0b722416913d8dac02eec3ffc425e883d16935bb08f390f1c4cb93c2d24"
+        },
+        {
+          "path": "internal/apiclient/stream.go",
+          "sha256": "8e607510f900844cd88f7c51c1f2e25cd1d42d08ade946c07e38d9143e1fef23"
+        },
+        {
+          "path": "internal/apiclient/stream_body.go",
+          "sha256": "215f40c8a5ab97e7feb72ac6fef11f4efa5fd7eb0797fec08025b30798d5d932"
+        },
+        {
+          "path": "internal/apiclient/stream_handshake.go",
+          "sha256": "2d9d15c8677a8b87f2da854d27073e7e210a536a0f58c05d26e7c6da6c0c7266"
+        },
+        {
+          "path": "internal/apiclient/stream_websocket.go",
+          "sha256": "1a1ab8568f760961c18b9ee723ac98a748d10bd6e209e52cfb0246e96666ea96"
+        },
+        {
+          "path": "internal/apiclientstream/frame.go",
+          "sha256": "3298b5a31dfc0d22e243bf84d85cd7a558faa40c836531528f8cc30158a0ea2e"
+        },
+        {
+          "path": "internal/apiclientstream/handler.go",
+          "sha256": "fd97afbfa1e7a2d6b1be47f1fb29c8c9499f3b888f9124a6aaedf2b61114b3d0"
+        },
+        {
+          "path": "internal/apiclientstream/query.go",
+          "sha256": "ebcfc60f77d606d55ec56ae146cde38703162fe7a77ca1bb4beab064ff702218"
+        },
+        {
+          "path": "internal/apiclientstream/relay.go",
+          "sha256": "73c9de80a15f1ea56c496d013b473385d914505a4a3823316b32e5493d3a911b"
+        },
+        {
+          "path": "internal/apiclientstream/sse.go",
+          "sha256": "16e077dbf841010ef94797bf87463e22234b6698b1d7868045774ddf0a70e1e6"
+        },
+        {
+          "path": "internal/apiclientstream/wire.go",
+          "sha256": "8cd3388add7e8b3154855ab2be9896cd49b2931eed504d20d248887b80ab3e26"
+        }
+      ],
+      "verification": {
+        "path": "reports/local/api-stream-shared-regression.jsonl",
+        "sha256": "22a7dd6853f190b2717a1caf5bed7382f9b334303e7d14ada1d31f1f5583ce0e",
+        "counts": {
+          "pass": 175,
+          "fail": 0,
+          "skip": 0
+        },
+        "packages": [
+          {
+            "Time": "2026-10-24T07:08:29.079946+03:00",
+            "Action": "pass",
+            "Package": "otto/internal/apiclienthttp",
+            "Elapsed": 6.58
+          },
+          {
+            "Time": "2026-10-24T07:08:35.346902+03:00",
+            "Action": "pass",
+            "Package": "otto/internal/apiclientstream",
+            "Elapsed": 5.668
+          },
+          {
+            "Time": "2026-10-24T07:08:42.775045+03:00",
+            "Action": "pass",
+            "Package": "otto/internal/apiclient",
+            "Elapsed": 20.292
+          }
+        ],
+        "command": "./dev/go test -race -p 2 -json ./internal/apiclient ./internal/apiclienthttp ./internal/apiclientstream -run '^(TestStream|TestRequest|TestRepository|TestOAuth|TestSaved|TestStep|TestAutomation|TestExecutionHTTP|TestSecure|TestSecret|TestWire|TestHTTP|TestAPI|TestReview|TestSourceParses|TestSourceDefaults|TestSourceFramer|TestSourceEmpty)' -count=1 -timeout 30s",
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "R1-R4 corrected before R5/R6 transport corrections",
+      "production": [
+        {
+          "path": "internal/apiclient/http.go",
+          "sha256": "2085278d3ba446c0bdf9306d09be90700805116643b533448885f35e6121f70e"
+        },
+        {
+          "path": "internal/apiclient/request_builder.go",
+          "sha256": "1d9ad0b722416913d8dac02eec3ffc425e883d16935bb08f390f1c4cb93c2d24"
+        },
+        {
+          "path": "internal/apiclient/stream.go",
+          "sha256": "44f07282d81dabb8d0c07e4fbe42219e564a7c49cb64b0689c8e75e15e7a14f1"
+        },
+        {
+          "path": "internal/apiclient/stream_body.go",
+          "sha256": "215f40c8a5ab97e7feb72ac6fef11f4efa5fd7eb0797fec08025b30798d5d932"
+        },
+        {
+          "path": "internal/apiclient/stream_handshake.go",
+          "sha256": "d7f0edf4df122da9aab22b02275ac0e7cc9c81d3b8ae7492c39dbbdf08884911"
+        },
+        {
+          "path": "internal/apiclient/stream_websocket.go",
+          "sha256": "1a81cfa99bdbd5accdb0eae8589d3c5e6cbe139fd9649792c8d198da0da22bbe"
+        },
+        {
+          "path": "internal/apiclientstream/frame.go",
+          "sha256": "3298b5a31dfc0d22e243bf84d85cd7a558faa40c836531528f8cc30158a0ea2e"
+        },
+        {
+          "path": "internal/apiclientstream/handler.go",
+          "sha256": "fd97afbfa1e7a2d6b1be47f1fb29c8c9499f3b888f9124a6aaedf2b61114b3d0"
+        },
+        {
+          "path": "internal/apiclientstream/query.go",
+          "sha256": "ebcfc60f77d606d55ec56ae146cde38703162fe7a77ca1bb4beab064ff702218"
+        },
+        {
+          "path": "internal/apiclientstream/relay.go",
+          "sha256": "cc383143d00f538aa6b5a1100fddf739ce6999e657ff5aee58cb8b90e1265f49"
+        },
+        {
+          "path": "internal/apiclientstream/sse.go",
+          "sha256": "16e077dbf841010ef94797bf87463e22234b6698b1d7868045774ddf0a70e1e6"
+        },
+        {
+          "path": "internal/apiclientstream/wire.go",
+          "sha256": "8cd3388add7e8b3154855ab2be9896cd49b2931eed504d20d248887b80ab3e26"
+        },
+        {
+          "path": "internal/apiclient/stream_response.go",
+          "sha256": "a9d76ac33affd978e0e073afda369c1ed7cf36b525eb5f379834b547c92c0d31"
+        },
+        {
+          "path": "internal/apiclient/http_clients.go",
+          "sha256": "20cf0e2a2ae58035f2585b16819b31773d56338fa08ceb48f86fa60ae0e1c036"
+        }
+      ]
+    }
+  ],
+  "author_review_correction": {
+    "path": "reports/local/api-stream-independent-author-corrected.log",
+    "sha256": "7af71a2e115c2200fae224e0dc4917f59674ec581c578ae53871bf86d529895c",
+    "exit_code": 0,
+    "packages_seconds": {
+      "otto/internal/apiclient": 7.308,
+      "otto/internal/apiclientstream": 6.471
+    },
+    "command": "./dev/go test -race -p 2 -overlay /tmp/otto-api-stream-independent-combined-overlay.json ./internal/apiclient ./internal/apiclientstream -run '^(TestIndependentStream|TestStream|TestSourceParses|TestSourceDefaults|TestSourceFramer|TestSourceEmpty)' -count=1 -timeout 30s",
+    "scope": "original independent overlays byte unchanged plus all source6/current stream tests; author replay, independent corrected replay pending"
+  },
+  "review": {
+    "path": "docs/reviews/api-stream-review.md",
+    "initial_result": "R1-R4 reproduced by independent actual private peers",
+    "fixture_paths": [
+      "docs/reviews/testdata/api_stream_handshake_independent_test.go",
+      "docs/reviews/testdata/api_stream_relay_independent_test.go",
+      "docs/reviews/testdata/api_stream_body_independent_test.go",
+      "docs/reviews/testdata/api_stream_ua_independent_test.go"
+    ],
+    "corrections": [
+      "source-shaped bounded header grammar with leading empties/no obsfold/HTTP1.1 and opaque CL+TE",
+      "required/header subprotocol visibleASCII includes HTAB; reject nonASCII",
+      "source URI65534 bytes before socket dial",
+      "public typed valid Close orderly; exact reset and UTF8 length/index diagnostics"
+    ],
+    "result": "R1-R6 closed at independently tested boundaries; actual SSH/root app mounting not certified"
+  },
+  "r5_r6_correction": {
+    "scope": "API local and guarded clients disable implicit compression; SSE send-only source default UA on absent key; explicit empty/nonempty override retained; WS unchanged",
+    "author_replay": {
+      "log": "reports/local/api-stream-r5-r6-author-corrected.log",
+      "sha256": "e2bffc87942615d1c4f6202e1fcc32ec0050ff1aac2f09645ea454387e978990",
+      "exit": 0,
+      "apiclient": "7.805s",
+      "apiclientstream": "6.342s"
+    },
+    "independent_replay": {
+      "path": "reports/local/api-stream-independent-final-green.log",
+      "sha256": "96623c53c98e6289248b6f2ebedd4f0e8d710cc4d98e01ce61c529decc5cf3ed",
+      "exit_code": 0,
+      "apiclient": "7.827s",
+      "apiclientstream": "6.224s",
+      "scope": "unchanged original R1-R4/R5-body/R6-UA plus explicit-blank-UA positive control and selected stream/sourceSSE controls"
+    }
+  },
+  "verification_checkpoint_history": [
+    {
+      "path": "reports/local/api-stream-shared-regression.jsonl",
+      "sha256": "22a7dd6853f190b2717a1caf5bed7382f9b334303e7d14ada1d31f1f5583ce0e",
+      "counts": {
+        "pass": 175,
+        "fail": 0,
+        "skip": 0
+      },
+      "packages": [
+        {
+          "Time": "2026-10-24T07:08:29.079946+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclienthttp",
+          "Elapsed": 6.58
+        },
+        {
+          "Time": "2026-10-24T07:08:35.346902+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclientstream",
+          "Elapsed": 5.668
+        },
+        {
+          "Time": "2026-10-24T07:08:42.775045+03:00",
+          "Action": "pass",
+          "Package": "otto/internal/apiclient",
+          "Elapsed": 20.292
+        }
+      ],
+      "command": "./dev/go test -race -p 2 -json ./internal/apiclient ./internal/apiclienthttp ./internal/apiclientstream -run '^(TestStream|TestRequest|TestRepository|TestOAuth|TestSaved|TestStep|TestAutomation|TestExecutionHTTP|TestSecure|TestSecret|TestWire|TestHTTP|TestAPI|TestReview|TestSourceParses|TestSourceDefaults|TestSourceFramer|TestSourceEmpty)' -count=1 -timeout 30s",
+      "exit_code": 0
+    }
+  ],
+  "daemon_mount": {
+    "status": "actual-NewApp-private-WS-green",
+    "production": {
+      "path": "internal/daemon/apiclient.go",
+      "sha256": "56ad3e54c92585fba1e1b8fdc44fe3726167b454def79af7bfa26131cd37ebbb"
+    },
+    "tests": {
+      "path": "internal/daemon/apiclient_stream_test.go",
+      "sha256": "7ddc995c50d455939a50d5f65e88fe01339bb6a093c2b7c54c58afd0e610a2e4"
+    },
+    "routes": [
+      "/ws/api-client/stream"
+    ],
+    "lifecycle": "admission fence and cancel; stream.Close cancels/closes/joins hijacked work BEFORE requests.Wait; then existing Postman/automation/executor/tunnels/scripts owners",
+    "authority": "actual shared selectedStore/executor/tokens/roles/grants; stream auth before REST resolver; existing outerHost/CORS unchanged",
+    "reports": [
+      {
+        "path": "reports/local/api-stream-daemon-mount-red.log",
+        "sha256": "9dd8fabffe622e1e5f5d96e3dcd8e255f48f9c6c1a2280a2a9a0189f56a7129f"
+      },
+      {
+        "path": "reports/local/api-stream-daemon-mount-red-coherent.log",
+        "sha256": "e7a5c1d2b9e799e2eb32210e0916002d12f3b81ce520fbf49804b824264f3a39"
+      },
+      {
+        "path": "reports/local/api-stream-daemon-final-regression.jsonl",
+        "sha256": "9443356163840816fa6270efb9f37eb0140402773dd916e16ddfd16bfe966b09"
+      },
+      {
+        "path": "reports/local/api-stream-retained-postman-write-regression.jsonl",
+        "sha256": "fb4575d29f17c01427ccd17591c85ecef27b8a9d801d95e1a4800a19a8e8d919"
+      }
+    ],
+    "cases": "13 selected pass/0fail/0skip plus retained original Postman blocked-write case pass; no child/SSH/VM/browser execution",
+    "preserved_postman_tests_sha256": "2eff79624c1d6403b789419105d37355e4de8e078f79490862762118d1fb40ff",
+    "preserved_postman_write_review_sha256": "90d2658c11c8d0aa623f906ab923b7330ac2e2db6098d45df0f6941a85a2e30d"
+  }
+}

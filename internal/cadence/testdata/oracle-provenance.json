@@ -1,0 +1,17 @@
+{
+  "source_root": "/Users/otto-dev/claude_ade",
+  "source_path": "crates/otto-core/src/cadence.rs",
+  "source_sha256": "22f821a5d06272eda800bffa20a568d162fde09707ea38cb3446e7f949687d14",
+  "byte_start": 0,
+  "byte_end_exclusive": 61799,
+  "copied_sha256": "22f821a5d06272eda800bffa20a568d162fde09707ea38cb3446e7f949687d14",
+  "oracle_sha256": "e442b4ea3db77af7a13683474fdaf9c5588c405c5c6a8ab851ab260e90c53374",
+  "dependencies": {
+    "chrono": "=0.4.45 features serde",
+    "chrono-tz": "=0.10.4",
+    "serde_json": "existing shared oracle version/features"
+  },
+  "harness": "Minimal Error::Invalid shell; typed chrono fixture instants use RFC3339 then chrono serde visitor for extended years. Invalid fixture instants produce a named harness_error without calling source functions; no vectors dropped. Source module unchanged.",
+  "status": "code_only_root_build_and_capture_pending",
+  "timezone_note": "Source chrono-tz0.10.4 data can differ from Go/host IANA data; compare explicit historic/current/future fixture instants, do not claim universal timezone version identity."
+}

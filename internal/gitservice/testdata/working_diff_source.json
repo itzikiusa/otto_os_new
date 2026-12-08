@@ -1,0 +1,123 @@
+{
+  "source_pin": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_path": "crates/otto-git/src/working_diff.rs",
+  "source_sha256": "7f30c71a8480805989ba92afb452e99ae1370f92d914a4bc878880a92933d464",
+  "source_annotated_test_cases": 2,
+  "source_test_assertion_macro_sites": 12,
+  "source_fixture_helper_assertion_sites": 1,
+  "fixture_helper_correspondence": {
+    "source_function": "git",
+    "go_path": "internal/gitservice/local_test.go",
+    "go_function": "fixtureGit",
+    "predicate": "actual HardenedStdCommand/TestHermetic CombinedOutput must succeed; Go ExitError observes nonzero status"
+  },
+  "certified_complete": false,
+  "cases": [
+    {
+      "source_function": "preview_preserves_index_and_includes_staged_unstaged_and_new_files",
+      "go_function": "TestWorkingDiffSourcePreservesIndexAndIncludesStagedUnstagedAndNew",
+      "go_path": "internal/gitservice/working_diff_test.go",
+      "go_predicate_region": {
+        "start_line": 19,
+        "end_line": 79
+      },
+      "assertions": [
+        {
+          "source_line": 140,
+          "property": "complete small preview not cut",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 141,
+          "property": "newest tracked content included",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 142,
+          "property": "new untracked content included",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 143,
+          "property": "ignored file omitted",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 144,
+          "property": "full preview index bytes unchanged",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 145,
+          "property": "cached/staged patch unchanged",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 153,
+          "property": "huge untracked patch marks cut",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 154,
+          "property": "returned bytes at most1025",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 155,
+          "property": "capped preview index bytes unchanged",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        }
+      ]
+    },
+    {
+      "source_function": "preview_handles_unborn_head_without_staging_new_files",
+      "go_function": "TestWorkingDiffSourceUnbornHeadDoesNotStageNewFiles",
+      "go_path": "internal/gitservice/working_diff_test.go",
+      "go_predicate_region": {
+        "start_line": 80,
+        "end_line": 97
+      },
+      "assertions": [
+        {
+          "source_line": 167,
+          "property": "complete unborn preview not cut",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 168,
+          "property": "new untracked content included",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        },
+        {
+          "source_line": 169,
+          "property": "index not created",
+          "correspondence": "authored Go predicate in named region; compound checks retain source properties"
+        }
+      ]
+    }
+  ],
+  "actual_execution": "root-only OTTO_TEST_WORKING_DIFF_GIT=1; worker executed no Git",
+  "additional_controls": [
+    "zero byte cap returns empty/cut before missing path or nonexistent binary probe",
+    "returned display is valid UTF8"
+  ],
+  "limitations": [
+    "Source has two annotated tests; the fixture helper is not a third case.",
+    "No exhaustive malformed filename/window/global128MiB boundary subprocess oracle is claimed.",
+    "No user repository, profile, credentials or remote Git operation is permitted by these private fixtures."
+  ],
+  "observed_evidence": {
+    "runner": "root",
+    "log": "reports/local/git-working-diff-actual-private-source-green.log",
+    "exit_code": 0,
+    "package_seconds": 1.512,
+    "test_groups": 3,
+    "source_case_groups": 2,
+    "additional_groups": 1,
+    "worker_actual_git_executions": 0
+  },
+  "go_sha256": {
+    "internal/gitservice/working_diff.go": "9f7878d11c00e066b11b9edf9e2538276c6a1372623f565d74144e34dc631354",
+    "internal/gitservice/working_diff_test.go": "1c2e316663fef6f872ab283ae2fec4ac2e206a02be9d859648828d786c3164d8"
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "source_pin": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Authored case-level links, not an independent expression-by-expression assertion certification. Validators/extraction remain existing designhall provenance. Static rendering is not a full Rust/Go markup differential oracle.",
+  "source_cases": 25,
+  "source_assert_macro_sites": 146,
+  "source_hashes": {
+    "crates/otto-design/src/site/schema.rs": "bc81e506ad333ce1d8a81cd46f4bd72b14fffa2afc4170ccdb82c85f76322502",
+    "crates/otto-design/src/site/theme.rs": "7e65d1ac83c408105963af5d9ebc0fbf42c6b46a7f7f3cb183680d9d95a36006",
+    "crates/otto-design/src/site/render.rs": "e23ababb9d0c8f880cb7a87f19ce0d02b7d4db797bace79141314d54893794ae",
+    "crates/otto-design/src/site/export.rs": "f7f9401bd4755978908fa0a68663f1697fd72cea3f2841679a7a676b8a9a05c9",
+    "crates/otto-design/src/site/zip.rs": "8d1823e2b61b6621a31f3d5490f252737496392582f2baf5682f29b21a7aa37e",
+    "crates/otto-design/src/site/http.rs": "d1f7b4cd6b96c2af26d9b28d127ea122f0fe84508b7e596988048e8a1c480793"
+  },
+  "go_hashes": {
+    "internal/design/site/export.go": "3ff1667df24aef72cca9f72182c3653ebf825540147d42ee19692e8e0ece9d00",
+    "internal/design/site/export_test.go": "5b791a032b5ae0bed6598c47058d32327aa6489b24f8bcfa3c1c00ddabfa6e9d",
+    "internal/design/site/http.go": "aa3bbbe19e30156183f1209692e70ea7491c7cd4c5e73ec52560c1a4a04a0428",
+    "internal/design/site/http_test.go": "03a32f7db613950ae8b50f508a9ad6378af5e64f9089fc53bdb763ed734945d7",
+    "internal/design/site/icons.go": "ab6dece8c0f9484f0b31f95959c239be7394400887ff4de7166ee7c08b1b96ae",
+    "internal/design/site/pinned.go": "940902a8b86109434ce6dfbcbe3b2ee0a0e6db6b465cd56164ed52780fc9e150",
+    "internal/design/site/primitives.go": "a060b2625f10a218589fb6ba2cf126426146726d813d0d12423c5a569be515d2",
+    "internal/design/site/render.go": "ae719272b9faafdf04e9d388032b76eada1aa152b7ff4c5329f1887a1aa9219d",
+    "internal/design/site/render_body.go": "871495fe19aedb445dad466be97aafbab1bd766851dee570a2b2d80ef2b8dcdd",
+    "internal/design/site/render_test.go": "714ab5822fc4408966a2576634753096a77f68b80528eba0ff4b8cf2eb65b400",
+    "internal/design/site/resolve.go": "ef110487b094e30d11521b2b8e11e3c5f11bac561efc76cc2cca555724a474f3",
+    "internal/design/site/review_regressions_test.go": "c821a5b3774c689183adc13dcb0ba8880403c01bf21f4a548550f28b2d40ab99",
+    "internal/design/site/schema.go": "61116a052ade2605d79fad3dfbb712be4a129d395b2992540753238b019bcab4",
+    "internal/design/site/schema_test.go": "31288eea7b7e1e30d8eb6aa3d489f952199a8b472667b2abd11cc6ea97a867bd",
+    "internal/design/site/theme.go": "27ab6e725e95d7a0e0eca062a0340d5494127aabd186707fcc62ed16782d00c9",
+    "internal/design/site/theme_test.go": "db8f1ccb769d86db4b647e9f3d06dd59494efcdd2e6e42b59806622e04bdac6a",
+    "internal/design/site/zip.go": "bc7c3fe17be9041e10dde505fa7f828a87f4654e6c4dfda53939d149f8e38a0d"
+  },
+  "cases": [
+    {
+      "source": "crates/otto-design/src/site/schema.rs",
+      "function": "catalog_names_are_unique_and_media_slots_use_known_blocks",
+      "start_line": 205,
+      "end_line": 218,
+      "body_sha256": "1a3561281205f000df33acf2dd46ca55907f77d41f94d58d9cb9b39395af6968",
+      "assert_macro_sites": 3,
+      "go": [
+        {
+          "path": "internal/design/site/schema_test.go",
+          "function": "TestSourceCatalogAndMediaSlots",
+          "line": 10,
+          "body_sha256": "38a03dbb22ff9c09463c72fa4839f583e8e2737418e4b6380b6041aef5c96a0c"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/schema.rs",
+      "function": "parse_is_lenient_on_missing_fields_and_collects_rendered_refs",
+      "start_line": 219,
+      "end_line": 245,
+      "body_sha256": "d266dbd658a5fe822d67d13a06703a045e3becc158eaf540a67c2e9ffb80cbbb",
+      "assert_macro_sites": 4,
+      "go": [
+        {
+          "path": "internal/design/site/schema_test.go",
+          "function": "TestSourceSiteParseDefaultsAndRenderedRefs",
+          "line": 33,
+          "body_sha256": "fb9ab202f8558e2c3f4cf75ed94497be5c88a8c280efa84bb630ffc714b36f72"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/schema.rs",
+      "function": "typed_round_trip_omits_absent_provenance_and_stays_valid",
+      "start_line": 246,
+      "end_line": 266,
+      "body_sha256": "d9872e53b7fda257e16dd5f6e73773bc090f291ef556dede5e9fa06c44d563f1",
+      "assert_macro_sites": 3,
+      "go": [
+        {
+          "path": "internal/design/site/schema_test.go",
+          "function": "TestSourceTypedRoundTripOmitsAbsentProvenance",
+          "line": 49,
+          "body_sha256": "b37d7ceda610510aab090cf8c9184c799bbe7eda4f2cf143ea0311912b1999e1"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/theme.rs",
+      "function": "a_v1_kit_becomes_brand_vars_and_bound_slots",
+      "start_line": 676,
+      "end_line": 702,
+      "body_sha256": "678d545ae3b0a0c1b0c832955aae6eafa10435806fc723629f4f45af5560d6bd",
+      "assert_macro_sites": 6,
+      "go": [
+        {
+          "path": "internal/design/site/theme_test.go",
+          "function": "TestSourceV1KitBecomesBrandVarsAndBoundSlots",
+          "line": 17,
+          "body_sha256": "171081faece1fc370a6bb05eb6f84cbfa5ba5bdafc58775ff9fe364792661878"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/theme.rs",
+      "function": "no_kit_means_defaults_and_legacy_kits_still_read",
+      "start_line": 703,
+      "end_line": 721,
+      "body_sha256": "54e9810e7f823e3ee5ce3d92992c72ecfab33c849c94842b218a04250f906903",
+      "assert_macro_sites": 6,
+      "go": [
+        {
+          "path": "internal/design/site/theme_test.go",
+          "function": "TestSourceDefaultAndLegacyThemes",
+          "line": 32,
+          "body_sha256": "ae19e360b1d19b50d806826df67723b3b0834c9de542db9d51179468d1ab5917"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/theme.rs",
+      "function": "backgrounds_resolve_to_vars_with_a_tone",
+      "start_line": 722,
+      "end_line": 735,
+      "body_sha256": "c94fcce87a10ca89c03f220992fb5b1f36dcba0ce1edc75e156f6193a6fad120",
+      "assert_macro_sites": 7,
+      "go": [
+        {
+          "path": "internal/design/site/theme_test.go",
+          "function": "TestSourceBackgroundVariablesAndTone",
+          "line": 46,
+          "body_sha256": "08c4d87d31ce7aa202551c1ff16986703258fdfd1d2c816b263357fe7b67c0f0"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/theme.rs",
+      "function": "colour_math_and_sanitizing",
+      "start_line": 736,
+      "end_line": 744,
+      "body_sha256": "324b73d6ab9e2ee90e0a1724199d0218ab7580f7a396956c17e46f587cd33fee",
+      "assert_macro_sites": 7,
+      "go": [
+        {
+          "path": "internal/design/site/theme_test.go",
+          "function": "TestSourceColourMathAndSanitizing",
+          "line": 63,
+          "body_sha256": "83b729b3dd481386b1ed3414ae19531315f59f33f4691b8facfaa8adbe35fcd2"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/render.rs",
+      "function": "every_block_renders_a_scoped_section_without_scripts",
+      "start_line": 1139,
+      "end_line": 1156,
+      "body_sha256": "1285e97dfcb6c3e49ad517873234ad2c2fe4d440d36e3c7d14fb79ed4763832e",
+      "assert_macro_sites": 3,
+      "go": [
+        {
+          "path": "internal/design/site/render_test.go",
+          "function": "TestSourceEveryBlockRendersScopedSectionWithoutScripts",
+          "line": 22,
+          "body_sha256": "f260c7d2bb64fbd52d0ed54a6e32cd666d8fdbcef91b1d85e14fed5285138eee"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/render.rs",
+      "function": "copy_is_escaped_and_links_are_sanitized",
+      "start_line": 1157,
+      "end_line": 1184,
+      "body_sha256": "757715b655ed436e084c048c31d848f2514dfeeefc8edf3d7f901899bba5634c",
+      "assert_macro_sites": 8,
+      "go": [
+        {
+          "path": "internal/design/site/render_test.go",
+          "function": "TestSourceCopyEscapedAndLinksSanitized",
+          "line": 32,
+          "body_sha256": "d3d8bade6c7a2d4b47d0f478d9012a714d97a16fbc39025d06648556a3d71a76"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/render.rs",
+      "function": "sections_carry_tone_spacing_motion_and_breakpoint_classes",
+      "start_line": 1185,
+      "end_line": 1210,
+      "body_sha256": "b6e56d020b4d17c6c165e12a932830957ff7015ed0672ab49d93ec7077ae87ee",
+      "assert_macro_sites": 2,
+      "go": [
+        {
+          "path": "internal/design/site/render_test.go",
+          "function": "TestSourceSectionToneSpacingMotionAndBreakpoints",
+          "line": 48,
+          "body_sha256": "6596786e5073044d3fc898e0c01978424e3a6b15f481388aedc1e968adcce393"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/render.rs",
+      "function": "embeds_render_the_poster_or_a_stand_in",
+      "start_line": 1211,
+      "end_line": 1243,
+      "body_sha256": "4779b8606b98b97f7286c6045c954794965f219dc917d81ddd133467bfabd44a",
+      "assert_macro_sites": 3,
+      "go": [
+        {
+          "path": "internal/design/site/render_test.go",
+          "function": "TestSourceEmbedsRenderPosterOrStandIn",
+          "line": 61,
+          "body_sha256": "1fd36eeb5ab0737854b5c825ae08a5a7a09a6bd27c888e3bcb48d215c9d8f78c"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/render.rs",
+      "function": "documents_have_a_title_lang_and_the_stylesheet",
+      "start_line": 1244,
+      "end_line": 1268,
+      "body_sha256": "e2b0651827f4dd25ac334e1f4649fe3dfa10f3901efdc3441b4ff32f98a425f8",
+      "assert_macro_sites": 9,
+      "go": [
+        {
+          "path": "internal/design/site/render_test.go",
+          "function": "TestSourceDocumentsTitleLangStylesheet",
+          "line": 75,
+          "body_sha256": "dd0bb143a5b1eb07b43850e34d727954b2093f9ac42d1d39f5d4110748527d85"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/export.rs",
+      "function": "the_static_site_has_pages_one_stylesheet_with_tokens_assets_and_the_manifest",
+      "start_line": 276,
+      "end_line": 325,
+      "body_sha256": "47d082a00eb5a27ec7e8798f03571e0065eb698c21b6dfb76009f0fd7e884a00",
+      "assert_macro_sites": 10,
+      "go": [
+        {
+          "path": "internal/design/site/export_test.go",
+          "function": "TestSourceStaticSitePagesStylesheetAssetsManifest",
+          "line": 28,
+          "body_sha256": "95b743997f66fbff41eff96f1d080d8ab82a383151c7183b0dad341df438901f"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/export.rs",
+      "function": "previews_inline_the_css_and_keep_links_inside_the_route",
+      "start_line": 326,
+      "end_line": 352,
+      "body_sha256": "18fb34a686f5acfa1e5865b9abc8a64f1b5e3db504a71f31bdf5d9879abeb28d",
+      "assert_macro_sites": 9,
+      "go": [
+        {
+          "path": "internal/design/site/export_test.go",
+          "function": "TestSourcePreviewInlineCSSAndRouteLinks",
+          "line": 68,
+          "body_sha256": "9578ee1614274c2b44690e388bb36a77d19993d4fd6382764c5fdbb7251e6629"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/export.rs",
+      "function": "archive_rejects_legacy_collisions_and_counts_zip_overhead",
+      "start_line": 353,
+      "end_line": 365,
+      "body_sha256": "4db34861d01fe50385dd3a0987de256c79c2bc79525bdb49b5ed8ee0f52712e5",
+      "assert_macro_sites": 4,
+      "go": [
+        {
+          "path": "internal/design/site/export_test.go",
+          "function": "TestSourceArchiveCollisionAndOverheadBudget",
+          "line": 89,
+          "body_sha256": "6480b1765bf60f2c1e27a9460a1b24e072ec4c0544774d9d84b76ac86552f4b2"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/zip.rs",
+      "function": "crc32_matches_the_standard_check_value",
+      "start_line": 147,
+      "end_line": 152,
+      "body_sha256": "9d8789252a845e12e9a06d7b306704d40a8235fdade60053daf7e09c0a91665b",
+      "assert_macro_sites": 2,
+      "go": [
+        {
+          "path": "internal/design/site/export_test.go",
+          "function": "TestSourceZIPCRCAndByteRoundTrip",
+          "line": 104,
+          "body_sha256": "12fb02e2543e7629720bbacfed6b87ffca52ad97d9f78abb58cc95d12b6ef057"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/zip.rs",
+      "function": "a_written_archive_reads_back_byte_for_byte",
+      "start_line": 153,
+      "end_line": 184,
+      "body_sha256": "1de9d22bd56153c4f228d69e3cc7c4594109d2ca16c495d86b9b740c90fcc42b",
+      "assert_macro_sites": 3,
+      "go": [
+        {
+          "path": "internal/design/site/export_test.go",
+          "function": "TestSourceZIPCRCAndByteRoundTrip",
+          "line": 104,
+          "body_sha256": "12fb02e2543e7629720bbacfed6b87ffca52ad97d9f78abb58cc95d12b6ef057"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/zip.rs",
+      "function": "dos_timestamps_pack_fields",
+      "start_line": 185,
+      "end_line": 192,
+      "body_sha256": "a89b9d853e30efc5451324b876b9189ffd038c326d5612ba975562aea5261a15",
+      "assert_macro_sites": 2,
+      "go": [
+        {
+          "path": "internal/design/site/export_test.go",
+          "function": "TestSourceZIPCRCAndByteRoundTrip",
+          "line": 104,
+          "body_sha256": "12fb02e2543e7629720bbacfed6b87ffca52ad97d9f78abb58cc95d12b6ef057"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/http.rs",
+      "function": "invalid_site_documents_are_refused_on_save",
+      "start_line": 1045,
+      "end_line": 1060,
+      "body_sha256": "47c8f9e87bf64ae69404ebea1238258a74018fea267323ed9d3653ef35871262",
+      "assert_macro_sites": 2,
+      "go": [
+        {
+          "path": "internal/design/site/http_test.go",
+          "function": "TestSourceInvalidSiteSaveIsRefusedByActualSharedService",
+          "line": 349,
+          "body_sha256": "61c57912a39ceb7722b28d71f65b717f58cdd58633baf78aecfa1549fca1c751"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/http.rs",
+      "function": "zip_export_ships_pages_one_stylesheet_with_tokens_and_records_a_pinned_publish",
+      "start_line": 1061,
+      "end_line": 1135,
+      "body_sha256": "5ab8a23b81b82f36b43cd91e39bded710fbb27d0f992376898fe093911a3f946",
+      "assert_macro_sites": 24,
+      "go": [
+        {
+          "path": "internal/design/site/http_test.go",
+          "function": "TestSourceZIPExportActualServiceRecordsPinnedPublish",
+          "line": 125,
+          "body_sha256": "1123e96044ba359ecafd4d85cd03aba491abc11c8fd43e782dff4eb7f9465bf3"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/http.rs",
+      "function": "local_publish_and_preview_render_pages_inside_the_route",
+      "start_line": 1136,
+      "end_line": 1201,
+      "body_sha256": "c1dcfaa4c94641923b82602530647a202c451064c8dd619a43b1c82e9edafcef",
+      "assert_macro_sites": 11,
+      "go": [
+        {
+          "path": "internal/design/site/http_test.go",
+          "function": "TestSourceLocalPublishPreviewAndPolicy",
+          "line": 184,
+          "body_sha256": "724b4a700b372ddea3a4da7610f87d5e72a672a5622ebacb8e81646d97934ffd"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/http.rs",
+      "function": "images_are_sniffed_and_query_values_sanitized",
+      "start_line": 1202,
+      "end_line": 1214,
+      "body_sha256": "9a7e89f1011707ae2d21f855a864e67edd29da8096aa5896b56d9692ebb380f8",
+      "assert_macro_sites": 4,
+      "go": [
+        {
+          "path": "internal/design/site/http_test.go",
+          "function": "TestSourceAssetSniffQueryAndBudgetBeforeRead",
+          "line": 250,
+          "body_sha256": "481d40288a1ab4b8c08f9d749b50696a1b7bbe98789b90f811280bc179fc89ab"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/http.rs",
+      "function": "published_poster_survives_thumbnail_replacement",
+      "start_line": 1215,
+      "end_line": 1278,
+      "body_sha256": "5b7d9d8ddf3f9be9840a02ded6ab09f757a531b993959aea741de7d107ce2881",
+      "assert_macro_sites": 8,
+      "go": [
+        {
+          "path": "internal/design/site/http_test.go",
+          "function": "TestSourcePublishedPosterSurvivesThumbnailReplacement",
+          "line": 217,
+          "body_sha256": "fba2eb57edad961caaed6f41fce0ae8cfebf5a57b3eab0e7e1d4d0b9d5838bfc"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/http.rs",
+      "function": "export_budget_rejects_next_asset_before_read",
+      "start_line": 1279,
+      "end_line": 1288,
+      "body_sha256": "a983d6e337282f894a627baa33833b255ce1a207ff7a21a6fcd6e00477346336",
+      "assert_macro_sites": 3,
+      "go": [
+        {
+          "path": "internal/design/site/http_test.go",
+          "function": "TestSourceAssetSniffQueryAndBudgetBeforeRead",
+          "line": 250,
+          "body_sha256": "481d40288a1ab4b8c08f9d749b50696a1b7bbe98789b90f811280bc179fc89ab"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-design/src/site/http.rs",
+      "function": "asset_reader_enforces_aggregate_budget_before_loading_next_blob",
+      "start_line": 1289,
+      "end_line": 1306,
+      "body_sha256": "a3f7f05868c145fe3d71862cd06e347e6ec05d7a661fa37727ae22a3f1d39f7a",
+      "assert_macro_sites": 3,
+      "go": [
+        {
+          "path": "internal/design/site/http_test.go",
+          "function": "TestSourceAssetSniffQueryAndBudgetBeforeRead",
+          "line": 250,
+          "body_sha256": "481d40288a1ab4b8c08f9d749b50696a1b7bbe98789b90f811280bc179fc89ab"
+        }
+      ]
+    }
+  ]
+}

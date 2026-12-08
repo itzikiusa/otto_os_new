@@ -1,0 +1,63 @@
+{
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "learn_review_feedback and transitive narrative-run path only",
+  "sources": [
+    {
+      "path": "crates/otto-improve/src/engine.rs",
+      "sha256": "9f0513d163151e08f1fc12a26c651e608390385a6b64d57f2819b02aad433a68"
+    },
+    {
+      "path": "crates/otto-improve/src/proposal.rs",
+      "sha256": "1e9e178fa7f2a48a7f0ed63e3ac18eb007e5fb63ab5298d5190782a3672df510"
+    },
+    {
+      "path": "crates/otto-improve/src/config.rs",
+      "sha256": "623e8ba5b01f44dc2bcdf1e0d44604752ca1275f9b78f08ffd68a7480d0c2b36"
+    },
+    {
+      "path": "crates/otto-improve/src/pathsafe.rs",
+      "sha256": "e1b42b3daf25df9ac5efbae97d5dcf67e364854ec962aab9873f900451e117dd"
+    },
+    {
+      "path": "crates/otto-improve/src/prompt.rs",
+      "sha256": "c651bcd00a67f7907b269285dbc42966107cfc66d6ab4a154fcdd636a5368251"
+    },
+    {
+      "path": "crates/otto-improve/src/classify.rs",
+      "sha256": "6dc06e516e3312fd24851ca9ca23cbfad55d3677c2d8914bb35ea906959cbcac"
+    },
+    {
+      "path": "crates/otto-improve/src/digest.rs",
+      "sha256": "e8fbd8fa20725374f87e53e6999f0eb1be16e969be19da70942f0dcdf9d7af01"
+    },
+    {
+      "path": "crates/otto-improve/src/producer.rs",
+      "sha256": "fa944092edabfba582ee977355188dea0c93629aefa39fc45c1ac36119d17a30"
+    },
+    {
+      "path": "crates/otto-improve/assets/workspace-self-reflection.md",
+      "sha256": "8ffa518b4bf158bbd0df2744687791a4617caebbbf23d6d5b269b8d15b2beb73"
+    },
+    {
+      "path": "crates/otto-state/src/improvements.rs",
+      "sha256": "c7398d4840ed1b26d084926854a0ae65bc3a9af5a0877fb3d637de2e83426e16"
+    },
+    {
+      "path": "crates/otto-core/src/api/improve.rs",
+      "sha256": "a50efc36a55af137a3650148a5e8cd8a0385e9df098ef9963c3546e755eb9ed1"
+    },
+    {
+      "path": "crates/otto-core/src/domain.rs",
+      "sha256": "9893269e516c03a9e0d11fc1d8e9d577a0a56bff94802d06c72978d35864fa30"
+    },
+    {
+      "path": "crates/otto-server/src/modules/review/routes.rs",
+      "sha256": "5ade24ce3879be786cae6272310006a7a6a5a9064fb28541fa4f230cf690aa57"
+    }
+  ],
+  "prompt_fixture": {
+    "path": "testdata/prompt-source.txt",
+    "sha256": "e11c88490061b0361f79f366bc9ebbee5c2684270284dc3291deb3fa3abaaaab",
+    "method": "Exact build_prompt string literals decoded from frozen Rust source; dynamic substitutions INSTRUCTIONS/workspace, configured allowlist allowed, digest candidate router, title Finding, text note, empty current files. No Rust compile/oracle execution."
+  }
+}

@@ -1,0 +1,1008 @@
+{
+  "source_root": "/Users/otto-dev/claude_ade",
+  "scope": "Full otto-orchestrator Rust source plus core wire types. Static assertion macro lines are obligations, not expanded assertion counts or passing evidence. Source E2E canned outputs are isolated fixture behavior only.",
+  "source_files": [
+    {
+      "path": "crates/otto-orchestrator/src/claude_pty.rs",
+      "sha256": "3a7378af23178bd24a952999f0ed099753f676541d5ba32e15ea53f178f48538",
+      "bytes": 40936,
+      "lines": 940,
+      "tests": [
+        {
+          "name": "sanitize_paste_drops_an_embedded_paste_end_and_controls",
+          "line": 691,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesTranscript/sanitize_paste_drops_an_embedded_paste_end_and_controls"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "prompt_write_does_not_park_the_runtime",
+          "line": 707,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestRealRunnerLargePromptDoesNotParkOtherWork"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "encodes_every_non_alphanumeric_as_dash",
+          "line": 745,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCaseSessionPathEncoder"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "reply_tail_matches_the_whole_file_scan_at_every_split",
+          "line": 758,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceReplyEveryFileSplit"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "end_turn_text_is_returned",
+          "line": 829,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesTranscript/end_turn_text_is_returned"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "mid_turn_entries_do_not_complete_the_turn",
+          "line": 845,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesTranscript/mid_turn_entries_do_not_complete_the_turn"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "last_end_turn_wins_and_partial_lines_are_skipped",
+          "line": 859,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesTranscript/last_end_turn_wins_and_partial_lines_are_skipped"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "completed_turn_count_baselines_resumed_transcripts",
+          "line": 872,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesTranscript/completed_turn_count_baselines_resumed_transcripts"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "sidechain_lines_never_count",
+          "line": 881,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesTranscript/sidechain_lines_never_count"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "last_user_text_returns_typed_prompt_and_skips_tool_results",
+          "line": 892,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesTranscript/last_user_text_returns_typed_prompt_and_skips_tool_results"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "transcript_api_error_is_detected",
+          "line": 928,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesTranscript/transcript_api_error_is_detected"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        }
+      ],
+      "assertion_macro_lines": [
+        694,
+        695,
+        696,
+        697,
+        698,
+        737,
+        748,
+        749,
+        797,
+        802,
+        807,
+        813,
+        814,
+        815,
+        819,
+        820,
+        823,
+        838,
+        852,
+        855,
+        868,
+        875,
+        876,
+        877,
+        887,
+        888,
+        895,
+        898,
+        902,
+        908,
+        914,
+        915,
+        921,
+        932,
+        938
+      ],
+      "public_symbols": [
+        {
+          "line": 57,
+          "declaration": "pub enum TurnMode {"
+        },
+        {
+          "line": 94,
+          "declaration": "pub fn turn_args(sid: &str, model: Option<&str>, mode: TurnMode) -> Vec<String> {"
+        },
+        {
+          "line": 125,
+          "declaration": "pub fn confine("
+        },
+        {
+          "line": 148,
+          "declaration": "pub struct ClaudePty {"
+        },
+        {
+          "line": 153,
+          "declaration": "pub fn new(bin: impl Into<String>) -> Self {"
+        },
+        {
+          "line": 168,
+          "declaration": "pub async fn run_prompt("
+        },
+        {
+          "line": 180,
+          "declaration": "pub async fn run_prompt_mode("
+        },
+        {
+          "line": 379,
+          "declaration": "pub struct ReplyTail {"
+        },
+        {
+          "line": 388,
+          "declaration": "pub fn feed(&mut self, bytes: &[u8]) {"
+        },
+        {
+          "line": 423,
+          "declaration": "pub fn reply(&self) -> Option<String> {"
+        },
+        {
+          "line": 430,
+          "declaration": "pub fn api_error(&self) -> Option<String> {"
+        },
+        {
+          "line": 438,
+          "declaration": "pub fn poll(&mut self, path: &std::path::Path) -> std::io::Result<u64> {"
+        },
+        {
+          "line": 462,
+          "declaration": "pub fn sanitize_paste(text: &str) -> String {"
+        },
+        {
+          "line": 476,
+          "declaration": "pub fn session_jsonl_path(cwd: &str, sid: &str) -> PathBuf {"
+        },
+        {
+          "line": 487,
+          "declaration": "pub fn project_dir(cwd: &str) -> PathBuf {"
+        },
+        {
+          "line": 500,
+          "declaration": "pub fn completed_turn_text(jsonl: &str) -> Option<String> {"
+        },
+        {
+          "line": 559,
+          "declaration": "pub fn completed_turn_count(jsonl: &str) -> usize {"
+        },
+        {
+          "line": 603,
+          "declaration": "pub fn last_user_text(jsonl: &str) -> Option<String> {"
+        },
+        {
+          "line": 659,
+          "declaration": "pub fn transcript_api_error(jsonl: &str) -> Option<String> {"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-orchestrator/src/e2e_stub.rs",
+      "sha256": "18cdcf572d5b8b6832d273a0e178ff871f93d667c56300df664d019ad3a2b296",
+      "bytes": 16701,
+      "lines": 369,
+      "tests": [
+        {
+          "name": "routes_by_sentinel",
+          "line": 311,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCaseRoutesBySentinel"
+          ],
+          "implementation_refs": [
+            "source_e2e_fixture_test.go",
+            "runner.go"
+          ],
+          "verification_scope": "private-source-corpus-through-real-PTY"
+        },
+        {
+          "name": "design_assist_reply_follows_the_named_file",
+          "line": 330,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCaseDesignAssistNamedFile"
+          ],
+          "implementation_refs": [
+            "source_e2e_fixture_test.go",
+            "runner.go"
+          ],
+          "verification_scope": "private-source-corpus-through-real-PTY"
+        },
+        {
+          "name": "spawn_plan_picks_named_custom_provider_from_enum",
+          "line": 342,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCaseSpawnPlanCustomProvider"
+          ],
+          "implementation_refs": [
+            "source_e2e_fixture_test.go",
+            "runner.go"
+          ],
+          "verification_scope": "private-source-corpus-through-real-PTY"
+        },
+        {
+          "name": "canvas_reply_is_format_aware",
+          "line": 355,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCaseCanvasFormatAware"
+          ],
+          "implementation_refs": [
+            "source_e2e_fixture_test.go",
+            "runner.go"
+          ],
+          "verification_scope": "private-source-corpus-through-real-PTY"
+        },
+        {
+          "name": "canvas_reply_d2_mode",
+          "line": 364,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCaseCanvasD2"
+          ],
+          "implementation_refs": [
+            "source_e2e_fixture_test.go",
+            "runner.go"
+          ],
+          "verification_scope": "private-source-corpus-through-real-PTY"
+        }
+      ],
+      "assertion_macro_lines": [
+        312,
+        314,
+        317,
+        319,
+        322,
+        325,
+        326,
+        332,
+        334,
+        336,
+        338,
+        347,
+        348,
+        351,
+        358,
+        359,
+        360,
+        366,
+        367
+      ],
+      "public_symbols": [
+        {
+          "line": 9,
+          "declaration": "pub fn canned_reply(prompt: &str) -> String {"
+        },
+        {
+          "line": 45,
+          "declaration": "pub fn write_vault_artifacts("
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-orchestrator/src/lib.rs",
+      "sha256": "68ab6b85d39216323b08638d482e010727c36290db8a6f4ad0c0c3791fb2fd30",
+      "bytes": 27536,
+      "lines": 700,
+      "tests": [
+        {
+          "name": "plan_prompt_enum_includes_custom_providers",
+          "line": 507,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesPlanner/plan_prompt_enum_includes_custom_providers"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "plan_prompt_enum_falls_back_when_empty",
+          "line": 520,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesPlanner/plan_prompt_enum_falls_back_when_empty"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "allowed_providers_uses_registry_then_fallback",
+          "line": 527,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesPlanner/allowed_providers_uses_registry_then_fallback"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "prompt_follows_an_end_of_options_marker",
+          "line": 546,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesCLIExec/prompt_follows_an_end_of_options_marker"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "flag_prompt_is_inlined_after_the_options",
+          "line": 563,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesCLIExec/flag_prompt_is_inlined_after_the_options"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "untrusted_turn_has_no_tools_and_no_mcp",
+          "line": 645,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesUntrusted/untrusted_turn_has_no_tools_and_no_mcp"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "untrusted_spawn_is_seatbelt_wrapped_where_supported",
+          "line": 660,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesUntrusted/untrusted_spawn_is_seatbelt_wrapped_where_supported"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "scratch_dir_is_removed_on_drop",
+          "line": 678,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesUntrusted/scratch_dir_is_removed_on_drop"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "fence_wraps_text_with_an_unguessable_tag",
+          "line": 687,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesUntrusted/fence_wraps_text_with_an_unguessable_tag"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        }
+      ],
+      "assertion_macro_lines": [
+        510,
+        515,
+        522,
+        528,
+        532,
+        557,
+        575,
+        648,
+        651,
+        652,
+        654,
+        656,
+        668,
+        669,
+        671,
+        674,
+        681,
+        683,
+        689,
+        692,
+        695
+      ],
+      "public_symbols": [
+        {
+          "line": 36,
+          "declaration": "pub struct OrchestratorContext {"
+        },
+        {
+          "line": 56,
+          "declaration": "pub fn allowed_providers(&self) -> Vec<String> {"
+        },
+        {
+          "line": 66,
+          "declaration": "pub struct Orchestrator {"
+        },
+        {
+          "line": 71,
+          "declaration": "pub fn new(claude_bin: impl Into<String>) -> Self {"
+        },
+        {
+          "line": 83,
+          "declaration": "pub async fn orchestrate("
+        },
+        {
+          "line": 135,
+          "declaration": "pub async fn run_agent("
+        },
+        {
+          "line": 160,
+          "declaration": "pub async fn run_agent_untrusted("
+        },
+        {
+          "line": 182,
+          "declaration": "pub async fn optimize_prompt(&self, text: &str, cwd: &str) -> Result<String> {"
+        },
+        {
+          "line": 275,
+          "declaration": "pub enum PromptArg<'a> {"
+        },
+        {
+          "line": 295,
+          "declaration": "pub async fn run_cli_exec("
+        },
+        {
+          "line": 314,
+          "declaration": "pub async fn run_cli_exec_with("
+        },
+        {
+          "line": 367,
+          "declaration": "pub trait PlanSpawner: Send + Sync {"
+        },
+        {
+          "line": 375,
+          "declaration": "pub trait PlanIo: Send + Sync {"
+        },
+        {
+          "line": 385,
+          "declaration": "pub struct ActionResult {"
+        },
+        {
+          "line": 394,
+          "declaration": "pub struct ExecuteResp {"
+        },
+        {
+          "line": 400,
+          "declaration": "pub async fn execute(plan: &ActionPlan, spawner: &dyn PlanSpawner, io: &dyn PlanIo) -> ExecuteResp {"
+        },
+        {
+          "line": 586,
+          "declaration": "pub fn untrusted_scratch_root() -> std::path::PathBuf {"
+        },
+        {
+          "line": 628,
+          "declaration": "pub fn fence_untrusted(label: &str, text: &str) -> String {"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-orchestrator/src/parse.rs",
+      "sha256": "cad3c75f935a3867c86b53b82871cb7ab455ba74e1392120a32b5465332961e7",
+      "bytes": 12420,
+      "lines": 337,
+      "tests": [
+        {
+          "name": "valid_array_parses_and_validates",
+          "line": 232,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesParse/valid_array_parses_and_validates"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "array_embedded_in_prose_is_found",
+          "line": 245,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesParse/array_embedded_in_prose_is_found"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "stray_arrays_before_the_plan_are_skipped",
+          "line": 262,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesParse/stray_arrays_before_the_plan_are_skipped"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "malformed_json_is_an_error",
+          "line": 285,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesParse/malformed_json_is_an_error"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "unknown_action_is_an_error",
+          "line": 292,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesParse/unknown_action_is_an_error"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        },
+        {
+          "name": "validation_rejects_bad_refs_counts_and_providers",
+          "line": 299,
+          "status": "verified-scoped-case",
+          "go_test": [
+            "TestSourceCasesParse/validation_rejects_bad_refs_counts_and_providers"
+          ],
+          "implementation_refs": [
+            "runner.go",
+            "reply_tail.go",
+            "transcript.go",
+            "command.go",
+            "parse.go",
+            "plan.go",
+            "planner.go",
+            "service.go",
+            "execute.go",
+            "exec.go",
+            "untrusted.go"
+          ],
+          "verification_scope": "source-predicates-on-owned-fixtures"
+        }
+      ],
+      "assertion_macro_lines": [
+        240,
+        248,
+        249,
+        266,
+        270,
+        279,
+        280,
+        281,
+        288,
+        295,
+        307,
+        312,
+        318,
+        321,
+        326,
+        334,
+        335
+      ],
+      "public_symbols": [
+        {
+          "line": 19,
+          "declaration": "pub fn find_json_array(text: &str) -> Option<&str> {"
+        },
+        {
+          "line": 95,
+          "declaration": "pub fn parse_plan(text: &str) -> Result<ActionPlan> {"
+        },
+        {
+          "line": 117,
+          "declaration": "pub fn validate_plan("
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-core/src/api/orchestrator.rs",
+      "sha256": "7041b88e99ebed82bd93dba4ae6b334cb27d15e87cff2d030dc10b846c73526c",
+      "bytes": 1718,
+      "lines": 50,
+      "tests": [],
+      "assertion_macro_lines": [],
+      "public_symbols": [
+        {
+          "line": 13,
+          "declaration": "pub struct OrchestrateReq {"
+        },
+        {
+          "line": 24,
+          "declaration": "pub struct OrchestrateResp {"
+        },
+        {
+          "line": 32,
+          "declaration": "pub struct ExecutePlanReq {"
+        },
+        {
+          "line": 36,
+          "declaration": "pub type ActionPlan = Vec<Action>;"
+        },
+        {
+          "line": 41,
+          "declaration": "pub enum Action {"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "files": 5,
+    "lines": 2396,
+    "tests": 31,
+    "assertion_macro_lines": 92
+  },
+  "scoped_verification": {
+    "command": "OTTO_ORCHESTRATOR_ASSERTION_PROOF=/Users/otto-dev/claude_ade_new/internal/orchestrator/testdata/source-assertion-proof.json GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/orchestrator ./internal/transcript -count=1",
+    "exit_code": 0,
+    "packages": [
+      {
+        "Package": "otto/internal/transcript",
+        "Elapsed": 3.128,
+        "Time": "2026-10-23T19:46:18.305826+03:00"
+      },
+      {
+        "Package": "otto/internal/orchestrator",
+        "Elapsed": 16.831,
+        "Time": "2026-10-23T19:46:31.801916+03:00"
+      }
+    ],
+    "events_path": "internal/orchestrator/testdata/final-race-events.jsonl",
+    "events_sha256": "cfeb5fd2c5997418d3531e3bcd8a3861073958cb22e3ae249cdad5d64993ab4b",
+    "assertion_proof_path": "internal/orchestrator/testdata/source-assertion-proof.json",
+    "assertion_proof_sha256": "e00f678fcb65c8c8d761475e9e42b004f4c2a1238924bd70d6d2c1beab424102"
+  },
+  "feature_completion": "not claimed; explicit integration/runtime gaps in source-assertion-map.json"
+}

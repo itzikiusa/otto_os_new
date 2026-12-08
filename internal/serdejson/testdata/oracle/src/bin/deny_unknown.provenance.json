@@ -1,0 +1,37 @@
+{
+  "slices": [
+    {
+      "declaration": "UiControlReq",
+      "source": "crates/otto-server/src/routes/ui_commands.rs",
+      "source_sha256": "834a759260ae77839c6ca1d30c1bb5553f46e442201c703e7272a5798f825893",
+      "start_byte_inclusive": 3691,
+      "end_byte_exclusive": 3802,
+      "slice_sha256": "f735e2cefab7ea325da348a6b0ef7963d372921c49f20a8b46bf61705ae1a3d4"
+    },
+    {
+      "declaration": "Risk",
+      "source": "crates/otto-mcp/src/outward/ui_commands.rs",
+      "source_sha256": "ec6f69732db39543a75e98351e5f32e79b16d0e2775093bc842c4cc16d0b7a1e",
+      "start_byte_inclusive": 1907,
+      "end_byte_exclusive": 2083,
+      "slice_sha256": "7e7c1b57e7964a977a1d8795f0ce8841eb4eb3c4604c7d6a636af725d97760fb"
+    },
+    {
+      "declaration": "UiCommandSpec",
+      "source": "crates/otto-mcp/src/outward/ui_commands.rs",
+      "source_sha256": "ec6f69732db39543a75e98351e5f32e79b16d0e2775093bc842c4cc16d0b7a1e",
+      "start_byte_inclusive": 3180,
+      "end_byte_exclusive": 3714,
+      "slice_sha256": "7a5373174fe70f8f040b6bb6ba458c1f9918120f5b3abeb659f47fb53342ec62"
+    },
+    {
+      "declaration": "CatalogFile",
+      "source": "crates/otto-mcp/src/outward/ui_commands.rs",
+      "source_sha256": "ec6f69732db39543a75e98351e5f32e79b16d0e2775093bc842c4cc16d0b7a1e",
+      "start_byte_inclusive": 3883,
+      "end_byte_exclusive": 4091,
+      "slice_sha256": "2227f51f63ac494706b5e6de8e853fa8ef05c8ff51da3302f37fab91bb7a5b74"
+    }
+  ],
+  "extraction": "Exact UTF-8 source byte slices; start inclusive/end exclusive. No derive edits or added source fields. Harness emits acceptance/error diagnostics only, not application behavior. UiControlReq uses serde_path_to_error like Axum; catalog DTOs use plain source serde_json parsing."
+}

@@ -1,0 +1,1357 @@
+{
+  "scope": "Activity7sourcehandlers implemented and coordinatorfullappmounted; actualtoken/privateProof and realappwrite-isolation/publictoken gates passed. All22originalcases64caseassertions+1commonhelper individuallyauthor-mapped/private-tested; independentcertifications0. No fullfeature certification.",
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "files": [
+    {
+      "source": "crates/otto-server/src/routes/activity.rs",
+      "sha256": "97e376a385c8292ace875e049bcdb3496fec9f19d9352c7dd7287446e9d7c333",
+      "cases": [
+        {
+          "name": "waiting_prompt_signals_attention_even_with_session_notices_off",
+          "line": 954,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1004,
+              "source_text": "assert_eq!(\n            next_attention(&mut rx),\n            Some((session.id.clone(), \"prompt\".to_string()))\n        )",
+              "sha256": "2121415e41a0c0d3fa62e853414e180eb6899f3b73867cb675564348c942a39d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/service_source_test.go",
+                  "line": 89,
+                  "assertion": "normalizerPredicate(t, 1004, a != nil && a.SessionID == session.ID && a.Reason == \"prompt\")",
+                  "sha256": "60f83375f1a1679c8df20de6e2892822e5d73ddaf97ab1db9e89411fc057a8e6"
+                }
+              ]
+            },
+            {
+              "line": 1008,
+              "source_text": "assert_eq!(notices().await, 0, \"the setting still gates the notice\")",
+              "sha256": "ea69c0d171787e75095e27ff2c2df36c5b10d9958abfc1944406ce8242bfe6a7",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/service_source_test.go",
+                  "line": 90,
+                  "assertion": "normalizerPredicate(t, 1008, notices() == 0)",
+                  "sha256": "f461c7fa65edf176ca865f6250120f6cd8ca519c558791352e18e7bf338e60cd"
+                }
+              ]
+            },
+            {
+              "line": 1013,
+              "source_text": "assert_eq!(\n            next_attention(&mut rx),\n            Some((session.id.clone(), \"prompt\".to_string()))\n        )",
+              "sha256": "2121415e41a0c0d3fa62e853414e180eb6899f3b73867cb675564348c942a39d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/service_source_test.go",
+                  "line": 97,
+                  "assertion": "normalizerPredicate(t, 1013, a != nil && a.SessionID == session.ID && a.Reason == \"prompt\")",
+                  "sha256": "8456be70ac1d9ad297c767d3646e930229c542b592a41305a81548a5b8957b8b"
+                }
+              ]
+            },
+            {
+              "line": 1017,
+              "source_text": "assert_eq!(notices().await, 1)",
+              "sha256": "09e6637631a52232a5a13581b9fc592893dfc0fa59f82de617d07256c55d4476",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/service_source_test.go",
+                  "line": 98,
+                  "assertion": "normalizerPredicate(t, 1017, notices() == 1)",
+                  "sha256": "d0cddec9b090ea94bde62f2e8e2fb2824911871cd39e188e6739a3c0f1b02ba6"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceWaitingPromptSignalsAttentionEvenWithNoticesOff"
+        },
+        {
+          "name": "attention_is_for_interactive_agent_sessions",
+          "line": 1021,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1029,
+              "source_text": "assert!(crate::monitor::attention_wanted(&s))",
+              "sha256": "0c0601b1e47a96f87871fd405baa8760713fe8a4f87dec4ad6394ff9fecf59b0",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/service_source_test.go",
+                  "line": 105,
+                  "assertion": "normalizerPredicate(t, 1029, attentionWanted(s))",
+                  "sha256": "764b475163ce885fb918bfedc13e1d12f8605e70c4865a120652db493f683a61"
+                }
+              ]
+            },
+            {
+              "line": 1031,
+              "source_text": "assert!(!crate::monitor::attention_wanted(&s), \"a plain shell\")",
+              "sha256": "c0fe3eb1a1e91397693661c1722313923f0dd98eafbdf0ecb416275893ccfff6",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/service_source_test.go",
+                  "line": 107,
+                  "assertion": "normalizerPredicate(t, 1031, !attentionWanted(s))",
+                  "sha256": "4b624a5b6622f51acb485b6fa4dc2e77815287f50b3523e569cac7ab754cf2be"
+                }
+              ]
+            },
+            {
+              "line": 1034,
+              "source_text": "assert!(\n            !crate::monitor::attention_wanted(&s),\n            \"a connection terminal\"\n        )",
+              "sha256": "333bfdfe3b8b78801ef5ebc40e234d04c1936a52352ca792e926fdbbfa1d94e9",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/service_source_test.go",
+                  "line": 110,
+                  "assertion": "normalizerPredicate(t, 1034, !attentionWanted(s))",
+                  "sha256": "57dfa5db23d3b507b787c63768dd1d580228b50d30644272b78a6a9852311be5"
+                }
+              ]
+            },
+            {
+              "line": 1041,
+              "source_text": "assert!(\n            !crate::monitor::attention_wanted(&s),\n            \"a background session\"\n        )",
+              "sha256": "b0851b12130767cb1280458af2cdbfab992a60b1faf3f63d19a785953c5930aa",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/service_source_test.go",
+                  "line": 114,
+                  "assertion": "normalizerPredicate(t, 1041, !attentionWanted(s))",
+                  "sha256": "60ba48abbcc739e43392a2a3f5867329905578c8d1ad1cbfddc654a45a67d21e"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceAttentionIsForInteractiveAgentSessions"
+        },
+        {
+          "name": "trail_detail_is_capped_at_write",
+          "line": 1047,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1051,
+              "source_text": "assert_eq!(cap_trail_detail(Some(small.clone())), Some(small))",
+              "sha256": "0f2e53fc6de47cc1aa84002c4fbd286755e892bae8aa87dbd31d9131b736dc69",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/detail_test.go",
+                  "line": 23,
+                  "assertion": "activitySourcePredicate(t, 1051, string(a) == string(b))",
+                  "sha256": "865270487c91983ceda7e8a918a601cff04b46f534d5c9f10f3c31c8375378e0"
+                }
+              ]
+            },
+            {
+              "line": 1052,
+              "source_text": "assert_eq!(cap_trail_detail(None), None)",
+              "sha256": "5bcca9c702550f8962d5559e1fa26d5c2fe846591f30892dfa0a50fe9d0a8e18",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/detail_test.go",
+                  "line": 24,
+                  "assertion": "activitySourcePredicate(t, 1052, capTrailDetail(nil) == nil)",
+                  "sha256": "1a63a3bee5435143b1cfd6f1792f6942bc65b28c6723a9894b33e3c7eb75e156"
+                }
+              ]
+            },
+            {
+              "line": 1056,
+              "source_text": "assert!(serde_json::to_vec(&w).unwrap().len() <= TRAIL_DETAIL_CAP)",
+              "sha256": "558f0c3794a66af6b4f2614a937b603f3d65aad903765fdb208944b8c2f7c3ae",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/detail_test.go",
+                  "line": 30,
+                  "assertion": "activitySourcePredicate(t, 1056, len(raw) <= trailDetailCap)",
+                  "sha256": "284aa8692e72336332bfceaffcbddb13a0a34e84c578690da244d13c02c23a4b"
+                }
+              ]
+            },
+            {
+              "line": 1057,
+              "source_text": "assert_eq!(w[\"file_path\"], \"/a.rs\")",
+              "sha256": "c67dc056ad8b88fa798cbcd07040a14e1ddbad09d7740b69f3831b486be377c5",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/detail_test.go",
+                  "line": 32,
+                  "assertion": "activitySourcePredicate(t, 1057, p == \"/a.rs\")",
+                  "sha256": "6dbf0bb505a66228d54ad2c6e3a5f1b2f2fdb715d08bdcdb6c961969a257f0da"
+                }
+              ]
+            },
+            {
+              "line": 1059,
+              "source_text": "assert!(\n            c.contains(\"100000 bytes elided, sha256:\"),\n            \"{}\",\n            &c[c.len() - 60..]\n        )",
+              "sha256": "9015504d7665ad2a919b5c8675bcf4435b7baf267871da07c5641846d319072c",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/detail_test.go",
+                  "line": 34,
+                  "assertion": "activitySourcePredicate(t, 1059, strings.Contains(c.(string), \"100000 bytes elided, sha256:\"))",
+                  "sha256": "417499d40dfe5254986acfb30cb3f5c7ceb88f02ad8c8b3a98936481793cfefe"
+                }
+              ]
+            },
+            {
+              "line": 1070,
+              "source_text": "assert_eq!(m[\"elided\"], true)",
+              "sha256": "6cb5d20f7ea5ec21b2e3fbeaff1e045c38ae7283b89b944d4a792c587d1cc0dc",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/detail_test.go",
+                  "line": 44,
+                  "assertion": "activitySourcePredicate(t, 1070, elided == true)",
+                  "sha256": "b6f037b77a3e493df4601674dc451a072b1b00a7e3ba838a64521c888bd7101e"
+                }
+              ]
+            },
+            {
+              "line": 1071,
+              "source_text": "assert!(m[\"bytes\"].as_u64().unwrap() > TRAIL_DETAIL_CAP as u64)",
+              "sha256": "6a38b031824a7d0985d35903e0897219c0e7b80d3d9e5d2792d96a23902a2a77",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/detail_test.go",
+                  "line": 46,
+                  "assertion": "activitySourcePredicate(t, 1071, n.(int) > trailDetailCap)",
+                  "sha256": "8325b84ce913d045c321e08228bbe73ba12d1519b4e679889987addf17083255"
+                }
+              ]
+            },
+            {
+              "line": 1072,
+              "source_text": "assert!(serde_json::to_vec(&m).unwrap().len() <= TRAIL_DETAIL_CAP)",
+              "sha256": "9ee9fcd4d3017283c2de105eb23976ea11558515ca88cc6cd64427dde0009965",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/detail_test.go",
+                  "line": 48,
+                  "assertion": "activitySourcePredicate(t, 1072, len(raw) <= trailDetailCap)",
+                  "sha256": "6f8379fa5505fb4f9bdd6c5ea30cbb0ea52283d511b0c7ea2c575342c0b6b21f"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceTrailDetailIsCappedAtWrite"
+        },
+        {
+          "name": "task_create_and_update_become_upserts",
+          "line": 1075,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1085,
+              "source_text": "assert_eq!(op.ext_id, \"1\")",
+              "sha256": "c8bac1e5b5d15e5dedad374988312ff983c64a66b2ad861b5e7abc76075a199d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 30,
+                  "assertion": "normalizerPredicate(t, 1085, op.ExtID == \"1\")",
+                  "sha256": "57f05a4a8a62a365274bbc45aa338750587be7f27886791e1e2a742ed8fe9cc1"
+                }
+              ]
+            },
+            {
+              "line": 1086,
+              "source_text": "assert_eq!(op.title.as_deref(), Some(\"Make it generic\"))",
+              "sha256": "2b5ed6955c4a2a137d46c1a64851d081c87fe80ea2eb9cbb1c10a2ef292b4a5e",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 31,
+                  "assertion": "normalizerPredicate(t, 1086, op.Title != nil && *op.Title == \"Make it generic\")",
+                  "sha256": "f4e34a3e0fdc01239e703bc73e41f90c20d0eeba7347d6af1e1521761790619f"
+                }
+              ]
+            },
+            {
+              "line": 1087,
+              "source_text": "assert_eq!(op.status, Some(TaskStatus::Pending))",
+              "sha256": "d81630aab0446a77feefca896e847f20468238dcd47179eed2a965e33a885e28",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 32,
+                  "assertion": "normalizerPredicate(t, 1087, op.Status != nil && *op.Status == activitymodel.TaskStatusPending)",
+                  "sha256": "d451564fb5d6dd17adf5dc139a07933828d2e57ab6db90e62083647f332da7c3"
+                }
+              ]
+            },
+            {
+              "line": 1088,
+              "source_text": "assert!(n.tasks.is_none() && n.trail.is_none())",
+              "sha256": "3b125efb9f9af175631fc0ee080cd2dee80ef50868a7abd0330eb1b534c4d739",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 33,
+                  "assertion": "normalizerPredicate(t, 1088, n.Tasks == nil && n.Trail == nil)",
+                  "sha256": "f6d2abb5024a5b4d7dae44d2b7193e508daa2c2e4f417a31e82824152784e6f3"
+                }
+              ]
+            },
+            {
+              "line": 1097,
+              "source_text": "assert_eq!(op.ext_id, \"1\")",
+              "sha256": "c8bac1e5b5d15e5dedad374988312ff983c64a66b2ad861b5e7abc76075a199d",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 39,
+                  "assertion": "normalizerPredicate(t, 1097, op.ExtID == \"1\")",
+                  "sha256": "e29c0a2057106d55080ad47bc612c58e088cd0b11a7ea7dbdc6e37bfa7285cfa"
+                }
+              ]
+            },
+            {
+              "line": 1098,
+              "source_text": "assert_eq!(op.status, Some(TaskStatus::Completed))",
+              "sha256": "a91991b98b9b6281ae3cf89f9a0def0a1307a1786a4b661195fc9a33706e205b",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 40,
+                  "assertion": "normalizerPredicate(t, 1098, op.Status != nil && *op.Status == activitymodel.TaskStatusCompleted)",
+                  "sha256": "2f616b39b49351da6952043ad492474d89ebde8ccce2d0959b27c23710690a5d"
+                }
+              ]
+            },
+            {
+              "line": 1099,
+              "source_text": "assert!(op.title.is_none())",
+              "sha256": "43b90a459d3a58a88a9078c4ad0d6929ff7e26a6c827fa162194a07154662375",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 41,
+                  "assertion": "normalizerPredicate(t, 1099, op.Title == nil)",
+                  "sha256": "3b22893459c095a54958d1d8d8cc5c7f41144fde27fec375d551eb10735b80e6"
+                }
+              ]
+            },
+            {
+              "line": 1102,
+              "source_text": "assert!(normalize_claude(&p).task_op.is_none())",
+              "sha256": "38c68b8b66725a74b30131faf4099b2615630a53589e4dec47eebf19a9960f80",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 43,
+                  "assertion": "normalizerPredicate(t, 1102, n.TaskOp == nil)",
+                  "sha256": "68d52842142d3bfe9e41f7fafb2fe2447654e398e3fbb8c8f9f61368a1498878"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/task_create_and_update_become_upserts"
+        },
+        {
+          "name": "user_prompt_becomes_user_trail",
+          "line": 1105,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1110,
+              "source_text": "assert_eq!(d.source, TrailSource::User)",
+              "sha256": "0270877d0db4e814d3c0b51f908255bdbc0eeae905706cf1d4bd01988a309945",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 51,
+                  "assertion": "normalizerPredicate(t, 1110, d.Source == activitymodel.TrailSourceUser)",
+                  "sha256": "6d16b8c468838a4c079fd40044ab075e3f50e42dd7da72a5e82d1bb7a221a08c"
+                }
+              ]
+            },
+            {
+              "line": 1111,
+              "source_text": "assert_eq!(d.kind, TrailKind::Prompt)",
+              "sha256": "111522b5244f7674aa747bc5ddbd81eb85b82be63765b19229bd2be7a7e2a0bf",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 52,
+                  "assertion": "normalizerPredicate(t, 1111, d.Kind == activitymodel.TrailKindPrompt)",
+                  "sha256": "fed217b74ce5a45d617d484e1297f3fac94e38b973325fdc4ee5f46feab6ef0a"
+                }
+              ]
+            },
+            {
+              "line": 1112,
+              "source_text": "assert_eq!(d.summary, \"build the thing\")",
+              "sha256": "12d4db98e05bbad89160b835e581609ae45f148673d2bf8acfb68b086a9bf852",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 53,
+                  "assertion": "normalizerPredicate(t, 1112, d.Summary == \"build the thing\")",
+                  "sha256": "c6589edfd0031fa60512efcd7754a303b06475aaf818bba9cb65436b7f7a83a1"
+                }
+              ]
+            },
+            {
+              "line": 1113,
+              "source_text": "assert!(n.tasks.is_none())",
+              "sha256": "b359d03f7896c9bef7f149a5de8c53d337f307d30c707aae7d1424fac0d7cc0b",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 54,
+                  "assertion": "normalizerPredicate(t, 1113, n.Tasks == nil)",
+                  "sha256": "4415aeac5578678cc16afb1a6040269aa0994aaa110cef69a2a4eff959f52834"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/user_prompt_becomes_user_trail"
+        },
+        {
+          "name": "bash_tool_becomes_command_trail",
+          "line": 1116,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1124,
+              "source_text": "assert_eq!(d.kind, TrailKind::Command)",
+              "sha256": "cf56503210d6676a1c52608996806882599cd9753f56980fe967929e0f2188f8",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 62,
+                  "assertion": "normalizerPredicate(t, 1124, d.Kind == activitymodel.TrailKindCommand)",
+                  "sha256": "45def09aa9e37d2d98f66b803eddb094a1abb99b6fce54aa26ab6c2e1c34648b"
+                }
+              ]
+            },
+            {
+              "line": 1125,
+              "source_text": "assert_eq!(d.level, TrailLevel::Info)",
+              "sha256": "4b1ca0695c969ea7c7ff5122a7b006313b7b16d8fd91e498a2a2a783fb63250f",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 63,
+                  "assertion": "normalizerPredicate(t, 1125, d.Level == activitymodel.TrailLevelInfo)",
+                  "sha256": "f7bb0223f57c8c938914ee407e982c001d8b0d77531a408cbc83a75212d9f503"
+                }
+              ]
+            },
+            {
+              "line": 1126,
+              "source_text": "assert_eq!(d.summary, \"$ cargo build\")",
+              "sha256": "97dc695b82fd30778ed7455a7c3557570fe9f545501e3c26b1b65181e10446e9",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 64,
+                  "assertion": "normalizerPredicate(t, 1126, d.Summary == \"$ cargo build\")",
+                  "sha256": "8b1eac245524d7a637c81607f851b58c1748bf7aacfc2920a5c4918db006cfb1"
+                }
+              ]
+            },
+            {
+              "line": 1127,
+              "source_text": "assert!(d.detail.is_some())",
+              "sha256": "f12399f7607b306aebc2efa9531cd665eec39a8131f0d131885de4963239069f",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 65,
+                  "assertion": "normalizerPredicate(t, 1127, d.HasDetail)",
+                  "sha256": "3102c37200806ee07573e37be06fdca0b9a0e21bd2e5bc4f70b28c0134bc3ade"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/bash_tool_becomes_command_trail"
+        },
+        {
+          "name": "failed_tool_is_error_level",
+          "line": 1130,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1139,
+              "source_text": "assert_eq!(d.level, TrailLevel::Error)",
+              "sha256": "6203e37fd6485af33b9b2144229386972d362d07778c8f578b870456d58188cb",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 72,
+                  "assertion": "normalizerPredicate(t, 1139, n.Trail.Level == activitymodel.TrailLevelError)",
+                  "sha256": "76d3d28f774a26ecc50236a74c5492ee201ca1d961b4ffad1e85f2f610ef8155"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/failed_tool_is_error_level"
+        },
+        {
+          "name": "skill_tool_becomes_skill_trail",
+          "line": 1142,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1150,
+              "source_text": "assert_eq!(d.kind, TrailKind::Skill)",
+              "sha256": "801bc5e6dd0e7b2be7f70e39a74343e2ba34b35f5d5d55a1738097ea3bf7a489",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 79,
+                  "assertion": "normalizerPredicate(t, 1150, n.Trail.Kind == activitymodel.TrailKindSkill)",
+                  "sha256": "09dafd0c8edc96d5899bac55b75974f12b778776c5bd7889d3449546cad9f399"
+                }
+              ]
+            },
+            {
+              "line": 1151,
+              "source_text": "assert_eq!(d.summary, \"Loaded skill: brainstorming\")",
+              "sha256": "39ece96ef87b9735f7393d778d2c733f9ae6063fcd4c731e6e85b6167a7b81ab",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 80,
+                  "assertion": "normalizerPredicate(t, 1151, n.Trail.Summary == \"Loaded skill: brainstorming\")",
+                  "sha256": "0f49c9cab6e58bb95fca2ebdca829a8cee8f074871508baf1df4db1d31737744"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/skill_tool_becomes_skill_trail"
+        },
+        {
+          "name": "todowrite_syncs_tasks_without_trail",
+          "line": 1154,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1166,
+              "source_text": "assert_eq!(tasks.len(), 2)",
+              "sha256": "d00e3771187a2e438442f2220c582214afc18e3eff0f4642a60f2afb2e694f19",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 88,
+                  "assertion": "normalizerPredicate(t, 1166, len(tasks) == 2)",
+                  "sha256": "25ab16decf8aa8e59bfeca3fe2f4a46e2966c3c7020ce255198a97b99a83b5ac"
+                }
+              ]
+            },
+            {
+              "line": 1167,
+              "source_text": "assert_eq!(tasks[0].status, TaskStatus::Completed)",
+              "sha256": "d36b2ecc4f1471a54bb89f4f4ce2984e01113742def4a6a2bb2b698337808c9e",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 89,
+                  "assertion": "normalizerPredicate(t, 1167, tasks[0].Status == activitymodel.TaskStatusCompleted)",
+                  "sha256": "0c6a3a41f27d75650ed7768565fa03f6b58fcd03f08edbef4b1cf51c0dd980a5"
+                }
+              ]
+            },
+            {
+              "line": 1168,
+              "source_text": "assert!(\n            n.trail.is_none(),\n            \"transition line comes from the ingest path, not the normalizer\"\n        )",
+              "sha256": "89b7fd46baec0cc32ac6f5182dd4c4df829a6cc9c5c925ba703f2cce8e847041",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 90,
+                  "assertion": "normalizerPredicate(t, 1168, n.Trail == nil)",
+                  "sha256": "9ba787944968c3ba22a5a15c7665d7c7f65eefb328ee39b5f839a555b014f67e"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/todowrite_syncs_tasks_without_trail"
+        },
+        {
+          "name": "read_tool_is_filtered_out",
+          "line": 1174,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1182,
+              "source_text": "assert!(n.trail.is_none())",
+              "sha256": "cfdf75e236c7e1ea36494cef9ecdde00e505eb5984301b6438400e8fe8926481",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 94,
+                  "assertion": "normalizerPredicate(t, 1182, n.Trail == nil)",
+                  "sha256": "d97a04cf624b041838b4227f474b7a913bf692ca4bd067cec73ef494f1f5eaac"
+                }
+              ]
+            },
+            {
+              "line": 1183,
+              "source_text": "assert!(n.tasks.is_none())",
+              "sha256": "b359d03f7896c9bef7f149a5de8c53d337f307d30c707aae7d1424fac0d7cc0b",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 95,
+                  "assertion": "normalizerPredicate(t, 1183, n.Tasks == nil)",
+                  "sha256": "cbc61289a4f0df9b8a8863e81b2c427c9d878d7e8303f5b118429e9a705fb740"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/read_tool_is_filtered_out"
+        },
+        {
+          "name": "mcp_tool_falls_through_to_generic",
+          "line": 1186,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1194,
+              "source_text": "assert_eq!(d.kind, TrailKind::Tool)",
+              "sha256": "1cf2813f58b7f7d08a172ff3280f53a82808635320a979c332601eb9c362b64f",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 102,
+                  "assertion": "normalizerPredicate(t, 1194, n.Trail.Kind == activitymodel.TrailKindTool)",
+                  "sha256": "35e50af1f09a855a146e46b75e4bffb2bf1475145910b81ebaaad9d69c673d4d"
+                }
+              ]
+            },
+            {
+              "line": 1195,
+              "source_text": "assert_eq!(d.summary, \"mcp__slack__send\")",
+              "sha256": "38f135da9ace11eee6c884d2af43b84546326f10991e9ef5e8a3e3fd59f9b7ad",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 103,
+                  "assertion": "normalizerPredicate(t, 1195, n.Trail.Summary == \"mcp__slack__send\")",
+                  "sha256": "100d3d20ca09fc3d8cf0a3248bfb38107b98229e167834db962cfc4123655d51"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/mcp_tool_falls_through_to_generic"
+        },
+        {
+          "name": "transition_detects_completion_start_and_plan",
+          "line": 1198,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1204,
+              "source_text": "assert_eq!(\n            task_transition_summary(&[], &now).as_deref(),\n            Some(\"Planned 2 tasks\")\n        )",
+              "sha256": "8caa3756d26b3172205763585570c082ca18308285eb55287b6037f79921180c",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 111,
+                  "assertion": "normalizerPredicate(t, 1204, s != nil && *s == \"Planned 2 tasks\")",
+                  "sha256": "ac8adc1d6f2065605531a4ac6dd4aebb4bafbbcb1dd46d8cdfa5d2b14c89c56f"
+                }
+              ]
+            },
+            {
+              "line": 1211,
+              "source_text": "assert_eq!(\n            task_transition_summary(&prior, &now).as_deref(),\n            Some(\"\u25b6 Started: a\")\n        )",
+              "sha256": "1376b144621a4039621201c868b5740da6c2a5fbcddf706150a9728d8060cabd",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 115,
+                  "assertion": "normalizerPredicate(t, 1211, s != nil && *s == \"\u25b6 Started: a\")",
+                  "sha256": "25e2f80062b9b01c09379e4e79f05d3e1f608d53a27c6a62217beb1e8b0e8478"
+                }
+              ]
+            },
+            {
+              "line": 1218,
+              "source_text": "assert_eq!(\n            task_transition_summary(&prior, &now).as_deref(),\n            Some(\"\u2713 Completed: a\")\n        )",
+              "sha256": "603c347ddcd27026aef7b2b52a03e3a9eecf4acd8fd6e9444bbb75700faa0e88",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 119,
+                  "assertion": "normalizerPredicate(t, 1218, s != nil && *s == \"\u2713 Completed: a\")",
+                  "sha256": "702d47e9c14ecab43a570f672b3d331ce49574564890e221fe47de114d7756c5"
+                }
+              ]
+            },
+            {
+              "line": 1228,
+              "source_text": "assert_eq!(task_transition_summary(&prior, &now), None)",
+              "sha256": "e3e6e1cc56573217b230535984a606bff6bb4fcfbc2411e42b60f6a4359e99ca",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 122,
+                  "assertion": "normalizerPredicate(t, 1228, taskTransitionSummary(prior, now) == nil)",
+                  "sha256": "16287ed43cb8f398260f0c371175939804732e17340e42cf8062b5563ae977b9"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/transition_detects_completion_start_and_plan"
+        },
+        {
+          "name": "all_done_requires_nonempty_and_all_completed",
+          "line": 1231,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1233,
+              "source_text": "assert!(!all_done(&[]))",
+              "sha256": "c63ca036d584f4d88312a822e63ce19795f38b5a7bc583b031f28a9d46a529aa",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 125,
+                  "assertion": "normalizerPredicate(t, 1233, !allTasksDone(nil))",
+                  "sha256": "469373539c630040486e0e9570d01f09cf2c2e5bb9b27e386c981b6d89f427f9"
+                }
+              ]
+            },
+            {
+              "line": 1234,
+              "source_text": "assert!(!all_done(&[task(\"a\", TaskStatus::Pending)]))",
+              "sha256": "4f5bcc01f6b0e85d54f2ed5a45f4a41b25996a83a5ccf61dc22c4ca697e33093",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 126,
+                  "assertion": "normalizerPredicate(t, 1234, !allTasksDone([]activitymodel.AgentTask{{Title: \"a\", Status: activitymodel.TaskStatusPending}}))",
+                  "sha256": "245b4a83de4634c99a2c1d572beea2e6c3522be4611b31d2a8afe78e5e615dec"
+                }
+              ]
+            },
+            {
+              "line": 1235,
+              "source_text": "assert!(all_done(&[task(\"a\", TaskStatus::Completed)]))",
+              "sha256": "aef2e604f635a0203754399219e91da596dd89b7d1846b2ca4a6a3c2c1214c40",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 127,
+                  "assertion": "normalizerPredicate(t, 1235, allTasksDone([]activitymodel.AgentTask{{Title: \"a\", Status: activitymodel.TaskStatusCompleted}}))",
+                  "sha256": "192f38c41639b819d924cf68090bb3e06e6cc9cb3dea60ec919b6d2aa9232c8d"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/all_done_requires_nonempty_and_all_completed"
+        },
+        {
+          "name": "codex_turn_complete_maps_to_session_trail",
+          "line": 1238,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 1241,
+              "source_text": "assert_eq!(d.kind, TrailKind::Session)",
+              "sha256": "94131173fef4dd8455b037090a0c39690d31246714b0ddac405017a49f9f8d34",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 134,
+                  "assertion": "normalizerPredicate(t, 1241, d.Kind == activitymodel.TrailKindSession)",
+                  "sha256": "7d7e474df3ac8340fff7c4b5d8a51042667b294a791a501772a0330c97297f89"
+                }
+              ]
+            },
+            {
+              "line": 1242,
+              "source_text": "assert_eq!(d.summary, \"Agent finished responding\")",
+              "sha256": "a1d074cb7c720a5d5175d10ba889785e54b6cb639773e4929fe8aca08e422d89",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 135,
+                  "assertion": "normalizerPredicate(t, 1242, d.Summary == \"Agent finished responding\")",
+                  "sha256": "684eee9d9dd99a9d9d6756f5e873a2da2920dae330ab992e672b8d2d1a6f6dbe"
+                }
+              ]
+            },
+            {
+              "line": 1243,
+              "source_text": "assert!(normalize_codex(&json!({})).is_none())",
+              "sha256": "3d9215e2cafbc5adca467bceb8bbeaf8b605175a077845793007fcf783fbf749",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityruntime/normalize_source_test.go",
+                  "line": 136,
+                  "assertion": "normalizerPredicate(t, 1243, normalizeCodex(normalizerValue(t, `{}`)) == nil)",
+                  "sha256": "d8615b038167e56b8bf9432a3228690bcd0d3435dfa735677c71328e9ded9322"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityNormalizers/codex_turn_complete_maps_to_session_trail"
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-server/tests/activity_isolation.rs",
+      "sha256": "9b4a69e846fb07e89ea80d0d346e28fe61e2951ec223ed1eacbaa452d1de9613",
+      "cases": [
+        {
+          "name": "non_owner_editor_forbidden_on_trail",
+          "line": 218,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 235,
+              "source_text": "assert_eq!(\n        status,\n        StatusCode::FORBIDDEN,\n        \"bob (editor, non-owner) must get 403 on alice's trail, got {status}\"\n    )",
+              "sha256": "a15e59b4270dae43156dcbea552fafdc98266c60e8804a344f14aad8067b52bb",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/isolation_source_test.go",
+                  "line": 95,
+                  "assertion": "sourceIsolationPredicate(t, 235, w.Code == 403)",
+                  "sha256": "a8f5a4609d024eece4ed83955b86122a44f82936cf0728edd02eeb06c4e555ce"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityIsolationReadsAndSummary/non_owner_editor_forbidden_on_trail"
+        },
+        {
+          "name": "owner_admin_root_can_read_trail",
+          "line": 243,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 263,
+              "source_text": "assert_ne!(\n            status,\n            StatusCode::FORBIDDEN,\n            \"{label} must not be forbidden on trail, got {status}\"\n        )",
+              "sha256": "8293945f56e09817adba3835bf44227d6493716a839ce1862178f0d0bca87647",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/isolation_source_test.go",
+                  "line": 108,
+                  "assertion": "sourceIsolationPredicate(t, 263, w.Code != 403)",
+                  "sha256": "a08c7dcca74b16408ba4c95573f61113b11b67c96b01ceee9399ae2b578bae34"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityIsolationReadsAndSummary/owner_admin_root_can_read_trail"
+        },
+        {
+          "name": "non_owner_editor_forbidden_on_tasks",
+          "line": 276,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 293,
+              "source_text": "assert_eq!(\n        status,\n        StatusCode::FORBIDDEN,\n        \"bob (editor, non-owner) must get 403 on alice's tasks, got {status}\"\n    )",
+              "sha256": "a065a305863cb43d7f93ac71ec1d7085aeb840e795258032523016496b0b9427",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/isolation_source_test.go",
+                  "line": 121,
+                  "assertion": "sourceIsolationPredicate(t, 293, w.Code == 403)",
+                  "sha256": "49b07e8a4e861585e57f73b4f10d8bd175c42d88c539602bde8b02fe1d651037"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityIsolationReadsAndSummary/non_owner_editor_forbidden_on_tasks"
+        },
+        {
+          "name": "owner_admin_root_can_read_tasks",
+          "line": 301,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 321,
+              "source_text": "assert_ne!(\n            status,\n            StatusCode::FORBIDDEN,\n            \"{label} must not be forbidden on tasks, got {status}\"\n        )",
+              "sha256": "98552bab5c561d48245abf57b14c4faae82c4feb1bb5def020b72c395772aa93",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/isolation_source_test.go",
+                  "line": 134,
+                  "assertion": "sourceIsolationPredicate(t, 321, w.Code != 403)",
+                  "sha256": "a393864c1356041f855aaa6361671eac66f9aea12a40a3fc97eb4fcffa459873"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityIsolationReadsAndSummary/owner_admin_root_can_read_tasks"
+        },
+        {
+          "name": "non_admin_summary_excludes_other_users_sessions",
+          "line": 334,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 361,
+              "source_text": "assert_eq!(\n        bob_session_ids,\n        vec![bob_sid.as_str()],\n        \"bob's summary must contain only his session\"\n    )",
+              "sha256": "f638c9facf0f112c7fb045893a7d0840398f077723769c2a4edd53f2d5fef3f9",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/isolation_source_test.go",
+                  "line": 166,
+                  "assertion": "sourceIsolationPredicate(t, 361, len(rows) == 1 && rows[0].SessionID == f.ids[\"bob\"])",
+                  "sha256": "c2db9c969bc9027e7c24b59a33f87ceb4a4140d2b58fee5974d481e5aadee8ff"
+                }
+              ]
+            },
+            {
+              "line": 366,
+              "source_text": "assert!(\n        !bob_session_ids.contains(&alice_sid.as_str()),\n        \"alice's session must not appear in bob's summary\"\n    )",
+              "sha256": "ac16b454b9d1e45ed96481422bfa514fdbd75cecf9d37cc11922d5a789ad5238",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/isolation_source_test.go",
+                  "line": 171,
+                  "assertion": "sourceIsolationPredicate(t, 366, !containsAlice)",
+                  "sha256": "3f9c3d3d9374c3c96c75ef0f9bb58a91f68c5ffff79bd15e6fe6371265c3e7b8"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityIsolationReadsAndSummary/non_admin_summary_excludes_other_users_sessions"
+        },
+        {
+          "name": "admin_and_root_see_full_summary",
+          "line": 373,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 396,
+              "source_text": "assert_eq!(\n        carol_summary.len(),\n        2,\n        \"workspace admin must see all sessions in summary\"\n    )",
+              "sha256": "665aea6901a292304ecee2c4a8fb7639d62ac6f283cc4a6264089414a5839ded",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/isolation_source_test.go",
+                  "line": 177,
+                  "assertion": "sourceIsolationPredicate(t, 396, len(summary(t, f)) == 2)",
+                  "sha256": "12d0e5d28c75fe7489007354f2d5717eb37c85fa3e2777e5c1aac5ef382a5050"
+                }
+              ]
+            },
+            {
+              "line": 405,
+              "source_text": "assert_eq!(\n        root_summary.len(),\n        2,\n        \"root must see all sessions in summary\"\n    )",
+              "sha256": "a9c3350f8b4208596a4acd09236a9a67e440bcbe538396c98806c2eb0f2aca85",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/isolation_source_test.go",
+                  "line": 179,
+                  "assertion": "sourceIsolationPredicate(t, 405, len(summary(t, f)) == 2)",
+                  "sha256": "2fc25add3ea4fc283444556e908293c65d67ac001422c9d1cb3698222a429d93"
+                }
+              ]
+            }
+          ],
+          "destination_case": "TestSourceActivityIsolationReadsAndSummary/admin_and_root_see_full_summary"
+        },
+        {
+          "name": "non_owner_editor_forbidden_on_trail_and_task_writes",
+          "line": 421,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 445,
+              "source_text": "assert_eq!(\n        trail_status,\n        StatusCode::FORBIDDEN,\n        \"bob (editor, non-owner) must get 403 appending to alice's trail, got {trail_status}\"\n    )",
+              "sha256": "5ebdbca256365e297c792259ee3ed57d966fd95856048d9f6469eaa80e0e9000",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/full_test.go",
+                  "line": 62,
+                  "assertion": "}{{\"POST\", \"trail\", `{\"summary\":\"injected by bob\"}`, 445}, {\"PUT\", \"tasks\", `{\"tasks\":[]}`, 459}} {",
+                  "sha256": "9fff4017d472e5ad756c895620093a28aa4e6e6fb1ef16ffb39d8976eeaeed7f"
+                },
+                {
+                  "path": "internal/activityhttp/full_test.go",
+                  "line": 68,
+                  "assertion": "sourceIsolationPredicate(t, tc.line, w.Code == 403)",
+                  "sha256": "c621ce6ec2f9b50d466a2d96dbb0901efc0964bab53cbd994764c10ce9aeb79b"
+                }
+              ]
+            },
+            {
+              "line": 459,
+              "source_text": "assert_eq!(\n        tasks_status,\n        StatusCode::FORBIDDEN,\n        \"bob (editor, non-owner) must get 403 overwriting alice's tasks, got {tasks_status}\"\n    )",
+              "sha256": "30ac99d62060714699724e8007b26f01a6e2f4d5112735cdaf8417e339421d53",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/full_test.go",
+                  "line": 62,
+                  "assertion": "}{{\"POST\", \"trail\", `{\"summary\":\"injected by bob\"}`, 445}, {\"PUT\", \"tasks\", `{\"tasks\":[]}`, 459}} {",
+                  "sha256": "9fff4017d472e5ad756c895620093a28aa4e6e6fb1ef16ffb39d8976eeaeed7f"
+                },
+                {
+                  "path": "internal/activityhttp/full_test.go",
+                  "line": 68,
+                  "assertion": "sourceIsolationPredicate(t, tc.line, w.Code == 403)",
+                  "sha256": "c621ce6ec2f9b50d466a2d96dbb0901efc0964bab53cbd994764c10ce9aeb79b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "owner_and_root_can_write_trail_and_tasks",
+          "line": 467,
+          "status": "author-mapped-private-tested",
+          "assertions": [
+            {
+              "line": 492,
+              "source_text": "assert_ne!(\n            trail_status,\n            StatusCode::FORBIDDEN,\n            \"{label} must not be forbidden appending to their own trail, got {trail_status}\"\n        )",
+              "sha256": "fd4b2366af777fe2bf006861085757b5ac3380d3e45102a5c15c5f9a837d9f2f",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/full_test.go",
+                  "line": 75,
+                  "assertion": "}{{\"POST\", \"trail\", `{\"summary\":\"own note\"}`, 492}, {\"PUT\", \"tasks\", `{\"tasks\":[]}`, 506}} {",
+                  "sha256": "6673d9a5b8b00fb9603133d095ea3f1e833c96b73c79522c2bbafa05a18512c6"
+                },
+                {
+                  "path": "internal/activityhttp/full_test.go",
+                  "line": 80,
+                  "assertion": "sourceIsolationPredicate(t, tc.line, w.Code != 403)",
+                  "sha256": "0214000b93298feb60cb0336c2d95d9a7bb96701ce22ee2a23c76103c7dc8185"
+                }
+              ]
+            },
+            {
+              "line": 506,
+              "source_text": "assert_ne!(\n            tasks_status,\n            StatusCode::FORBIDDEN,\n            \"{label} must not be forbidden overwriting their own tasks, got {tasks_status}\"\n        )",
+              "sha256": "2111bd5bf52829a23db16adbd66db14b381a3d97f1a16b01393ad47bec737c38",
+              "status": "author-mapped-private-tested",
+              "destination": [
+                {
+                  "path": "internal/activityhttp/full_test.go",
+                  "line": 75,
+                  "assertion": "}{{\"POST\", \"trail\", `{\"summary\":\"own note\"}`, 492}, {\"PUT\", \"tasks\", `{\"tasks\":[]}`, 506}} {",
+                  "sha256": "6673d9a5b8b00fb9603133d095ea3f1e833c96b73c79522c2bbafa05a18512c6"
+                },
+                {
+                  "path": "internal/activityhttp/full_test.go",
+                  "line": 80,
+                  "assertion": "sourceIsolationPredicate(t, tc.line, w.Code != 403)",
+                  "sha256": "0214000b93298feb60cb0336c2d95d9a7bb96701ce22ee2a23c76103c7dc8185"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/workspaces/{wid}/sessions/{sid}/trail",
+      "source_line": 49,
+      "status": "implemented-private-tested"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workspaces/{wid}/sessions/{sid}/trail",
+      "source_line": 68,
+      "status": "implemented-private-tested"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workspaces/{wid}/sessions/{sid}/tasks",
+      "source_line": 116,
+      "status": "implemented-private-tested"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/workspaces/{wid}/sessions/{sid}/tasks",
+      "source_line": 135,
+      "status": "implemented-private-http-tested"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workspaces/{wid}/activity/summary",
+      "source_line": 187,
+      "status": "implemented-private-leaf-tested"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ingest/claude",
+      "source_line": 227,
+      "status": "implemented-private-http-tested-positive-runtime-pending"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ingest/codex",
+      "source_line": 385,
+      "status": "implemented-private-http-tested-positive-runtime-pending"
+    }
+  ],
+  "independent_certifications": 0,
+  "phase1_tests": [
+    {
+      "path": "internal/activityhttp/summary_test.go",
+      "test": "TestSummaryActualManagerActivityAndOwnerScope",
+      "scope": "private actual Manager/Store/Repo/task writes, root/admin vs member, anonymous/HEAD/405, foreignStore and missingactivity; original cases not certified by grouped name"
+    },
+    {
+      "path": "internal/daemon/activity_summary_test.go",
+      "test": "TestActivitySummaryHostActualManagerAndAgentsAuthority",
+      "scope": "actual sameStore Manager and source grants, role, token, MCP/share, shutdown/borrowed repository controls;2.333s"
+    }
+  ],
+  "common_test_helpers": [
+    {
+      "source": "crates/otto-server/tests/activity_isolation.rs",
+      "line": 208,
+      "source_text": "assert_eq!(resp.status(), StatusCode::OK, \"summary must be 200\")",
+      "status": "author-mapped-private-tested",
+      "destination": {
+        "path": "internal/activityhttp/isolation_source_test.go",
+        "line": 145,
+        "assertion": "sourceIsolationPredicate(t, 208, w.Code == 200)"
+      }
+    }
+  ],
+  "phase2_tests": [
+    {
+      "path": "internal/activityhttp/session_test.go",
+      "test": "TestSessionActivitySourceOwnerIsolationAndAppend",
+      "scope": "actual private DB/manager/bus and source owner/resource/feature paths; individual original isolation refs still pending"
+    },
+    {
+      "path": "internal/activityrepo/materialized_detail_test.go",
+      "test": "TestTrailRowMaterializesStoredSourceValueOnce",
+      "scope": "real SQL row sourceValue once regression RED thenGREEN; write positive control unchanged"
+    },
+    {
+      "path": "internal/daemon/activity_reads_test.go",
+      "test": "TestActivityReadHostActualTrailAndSourceHeadAxis",
+      "scope": "actual sameManager/repo, realRootToken+member grant/owner/privacy/HEAD authority; no child"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/otto-activity-session-row-green.log",
+      "result": "pass",
+      "packages": {
+        "activityhttp": 2.076,
+        "activityrepo": 2.297
+      }
+    },
+    {
+      "path": "/tmp/otto-activity-detail-source.log",
+      "result": "pass",
+      "packages": {
+        "activityhttp": 1.427
+      }
+    },
+    {
+      "path": "/tmp/otto-activity-reads-host-green-attempt.log",
+      "result": "pass",
+      "packages": {
+        "daemon": 2.459
+      }
+    },
+    {
+      "path": "/tmp/otto-activity-row-value-red.log",
+      "result": "expected-fail-source-SQL-value-boundary"
+    },
+    {
+      "path": "/tmp/otto-activity-value-fresh-red.log",
+      "result": "pass",
+      "note": "intendedRED did not reproduce write defect;validation-only existing write was correct;no writeadapter added"
+    }
+  ],
+  "snapshot": [
+    {
+      "path": "internal/activityhttp/summary.go",
+      "sha256": "05e63d3ebc99384c186b03df974fbde9b425bb9b04f52c64e6a29920ee594326"
+    },
+    {
+      "path": "internal/activityhttp/session.go",
+      "sha256": "d61cf0772e5d9f4529f1d65606d55f50089fac828741184915828fb560aa14e9"
+    },
+    {
+      "path": "internal/activityhttp/detail.go",
+      "sha256": "6e43bae95624d14b8a1337fb43219d4c9a90982f7890bb9952b1985bd4580e5f"
+    },
+    {
+      "path": "internal/activityrepo/repository.go",
+      "sha256": "f1b29d089b72eac84fdac71bd2a274a479114bcabf86ffd740ec2c63888d7cfe"
+    },
+    {
+      "path": "internal/activityrepo/ownership.go",
+      "sha256": "419be3cc9ee2d61b14ca4b3df119a539b9e50e2f4c9d2bde9ce49a6dc925ba83"
+    },
+    {
+      "path": "internal/activityrepo/materialized_detail_test.go",
+      "sha256": "6958584e1e20e5d91e2eec67d847122eebab554ad76de724740508096d956ba6"
+    },
+    {
+      "path": "internal/sessionmanager/activity_repository.go",
+      "sha256": "e5bda9a9ed13ae1abd7c0143cd9f6248248e900a06b798200ca4bdd071d39040"
+    },
+    {
+      "path": "internal/daemon/activity_summary.go",
+      "sha256": "b9602feca332ddd3461f7039e3313ab522c01d608f50bc91ea33577b71b6e78c"
+    },
+    {
+      "path": "internal/activityhttp/full.go",
+      "sha256": "929db82244869d2542365f8a7212ea198097b2e1ae1371a0d11d0abc014fd5bc"
+    },
+    {
+      "path": "internal/activityhttp/full_test.go",
+      "sha256": "355e5a8fd571e45d0fcb64a0da75acd89bafb674ff92711d5b9a0b85da664d9a"
+    },
+    {
+      "path": "internal/activityhttp/ingest_runtime_optin_test.go",
+      "sha256": "e413040266ee5c339fa78b3ce4e00b5c60d082d1aac3ca131cc6f0ec3c10238f"
+    },
+    {
+      "path": "internal/daemon/activity_full.go",
+      "sha256": "189410dc4c770bc66f51377c3670b795a0dda105ed9c08d7260a8262b92eff4a"
+    },
+    {
+      "path": "internal/daemon/activity_full_test.go",
+      "sha256": "5d0024f44213b0fa526af3001e9547f2fd1db90ed87e9a9c908ea57d660c1302"
+    },
+    {
+      "path": "internal/daemon/activity_full_mount_test.go",
+      "sha256": "3068663948a2888237f70627eca0b61fcce37a49e537a092fd622aeeb3a3c323"
+    }
+  ],
+  "phase2_final_report": {
+    "path": "internal/activityhttp/testdata/phase2-private-race.jsonl",
+    "sha256": "b2f508c3e4550cfeea8b60e4c3e82eac4ace0e9883c505b81f1170aeca60b65c",
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -count=1 -json ./internal/activityhttp ./internal/activityrepo",
+    "result": "pass",
+    "packages": {
+      "otto/internal/activityrepo": 2.584,
+      "otto/internal/activityhttp": 3.684
+    }
+  },
+  "service_private_report": {
+    "path": "/tmp/otto-activity-full-private-service.log",
+    "result": "pass",
+    "packages": {
+      "activityruntime": 2.266,
+      "activityhttp": 3.527,
+      "activityrepo": 2.298
+    },
+    "scope": "no child; positive waitingnotice/settings/attention, exactsource normalization/cap, sourceownerreads, realpendingtasks/invalidtoken/selectedowners, rowValue controls; no completedproof/positiveingest HTTP claim"
+  },
+  "full_http_initial_report": {
+    "log": "/tmp/otto-activity-full-http-green-attempt.log",
+    "package_seconds": 2.099,
+    "scope": "original remaining write-isolation + public extraction/invalidtoken +taskfallback; later added Serde controls pending finalgate"
+  },
+  "proof_runtime_report": {
+    "path": "reports/local/activity-proof-actual-private-runtime.log",
+    "sha256": "8a3f4bdf40e87026ba7156ab6aea338dfc6b6cf5d396e6beec80be7cc02fcc93",
+    "package_seconds": 2.956,
+    "source": "coordinator actualprivate3optins"
+  },
+  "actual_ingest_runtime": {
+    "status": "coordinator-actual-private-pass",
+    "log": "reports/local/activity-http-actual-private-manager-ingest-proof-lifecycle.log",
+    "sha256": "f6ecd94bed008236a0818d8f67b175aa47dc934857a19da7a27bb090431c9e75",
+    "package_seconds": 1.717,
+    "initial_red": "reports/local/activity-http-actual-private-manager-ingest-proof.log",
+    "source_lifecycle": "crates/otto-sessions/src/manager.rs:2873",
+    "fixture_correction": "initialnewfixtureassumed2totalrows; sourceManageraddsSessionstarted; correctedexact3+started+originalprompt+finishedpredicates",
+    "scope": "actualManagerAgentprivateShell injectedtoken; Claude/Codextrail; TodoWrite completion\u2192actualProofpack; no independent certification"
+  },
+  "full_final_private_report": {
+    "path": "internal/activityhttp/testdata/full-private-race.log",
+    "sha256": "1ba7f1dfa1937d1e27f630deae63d949df1f00d32b650ef8ba627f0c1cd12934",
+    "packages_seconds": {
+      "activityhttp": 4.242,
+      "activityruntime": 2.37,
+      "activityrepo": 2.269
+    },
+    "scope": "ordinary private source/assertion/Serde controls; noactualprocess"
+  },
+  "full_host_private_report": {
+    "path": "internal/activityhttp/testdata/full-host-private-race.log",
+    "sha256": "6ca2c8128ad1fe511c15b5ea6bdc34a1d1b3c2b9a5ac5646a2797d52e9865f08",
+    "package_seconds": 2.256,
+    "scope": "actualselectedowners pendingtasks/publicinvalidtoken/Closejoin borrowedowners; noactualprocess"
+  },
+  "full_app_report": {
+    "path": "reports/local/activity-full-actual-app-source-write-ingests-green.log",
+    "sha256": "8823bb08e45c5915d3381880138d64a2a4229e42f9eb2b396588b14a16a53aeb",
+    "package_seconds": 2.302,
+    "initial_red": "reports/local/activity-full-actual-app-source-write-ingests-red.log",
+    "test": "internal/daemon/activity_full_mount_test.go",
+    "test_sha256": "3068663948a2888237f70627eca0b61fcce37a49e537a092fd622aeeb3a3c323",
+    "promotion": "byte-unchanged coordinator approved afteractualappGREEN",
+    "scope": "actualapp persistedpendingtask/owner403/rootclear/publicinvalidtoken; noindependentleafcertification"
+  }
+}

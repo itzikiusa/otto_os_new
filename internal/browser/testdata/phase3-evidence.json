@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "source_commit": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "status": "authored_scoped_review_and_root_child_gate_passed_pending_mount_and_case_reconciliation",
+  "new_source_certifications": 0,
+  "production_snapshot": {
+    "internal/browser/cdp.go": "4057fa4bacf8cecbc7dde1af616996d5edf9f39b3f9260eee6da12e823f888d1",
+    "internal/browser/cdp_transport.go": "2e31e53e9e8b29320a680035d154451fda0b8f3bf84b51a1055df3e84bd1bf3c",
+    "internal/browser/lightpanda_engine.go": "9cd11e323f636614c1243d93d4d66b9da7c857f3e828593fc47366f39a372243",
+    "internal/browser/login_script.go": "97882b2abbe4bfb25a1c6309985c949aa8de8263634a5848584e5cca5c25123e",
+    "internal/browser/lightpanda_process.go": "40007217278d56d8ee6770d85362f7768e25bed96107d388eda9d186f9ac0b5b",
+    "internal/browser/engine_handle.go": "0917e451a221b2e8e00301da3a76a262a30e36658286aadfb2a91ca9843cf072",
+    "internal/browser/context_mutex.go": "fe96a447d693dc4d2b0ceb14b2e2e05e49c556b17a9ec458168783e97d216bf9",
+    "internal/websocket/frame_limit.go": "317cb689d33afaf9a52c5df6d96c625897009fac1c8c0fdab319298614065830",
+    "internal/browserhttp/http.go": "91ce1eb9d075ed4fa290d4790aab0921301ff2d8fd7c86fe0d9818c6589fed96"
+  },
+  "test_snapshot": {
+    "internal/browser/cdp_client_test.go": "ed1525fdb6f4b52cd697d290310ce9fe2d1d712f45175cb5e166a6f917562c40",
+    "internal/browser/cdp_transport_test.go": "df218d48c03613775ba055822f95ef30ecc11314405bc0c0c0c80ffd1cd53baa",
+    "internal/browser/lightpanda_engine_test.go": "3b36e08fbada1ffdec6c677d1e647d6b949c4c74e4e56c8334dcee122ba6848c",
+    "internal/browser/lightpanda_process_test.go": "603ca7c9b217c49721c08727390575df06642904f2f934a6b74b597b03e4e132",
+    "internal/browser/engine_handle_test.go": "f78d12fb9c90a02398002a35641773decc46152281fbf1663d4e6e57d89f2eab",
+    "internal/browser/phase3_review_test.go": "ed2eb626a509f9ba0a041bdce9902ddab23571683f05998aed20966842991030",
+    "internal/browser/lightpanda_child_optin_test.go": "407a40a00a2c7bad9741ac40ec7326eee948d1ef352e0685c48a9c2c56b10cde",
+    "internal/browserhttp/head_policy_test.go": "baa72bc63d1b6c13a7ff1e58ff85f9e47740d778b7d9a18dd65305eda5846c2a"
+  },
+  "evidence": [
+    {
+      "log": "/tmp/otto-browser-frame-adapter-red.log",
+      "sha256": "6e989738647ab8ca5ea89e6920f01ecae810aed13e10907b41dd4a11ed3856d5"
+    },
+    {
+      "log": "/tmp/otto-browser-frame-adapter-green.log",
+      "sha256": "3a996ac781639b2e58add0393466e34fd638398d222fe675ebb3c6cd4dc1a35b"
+    },
+    {
+      "log": "/tmp/otto-browser-head-policy-red.log",
+      "sha256": "886346e79e46c7d16967429386d5775de5792d4afebdc7c123ac4ad521fab80f"
+    },
+    {
+      "log": "/tmp/otto-browser-head-policy-green.log",
+      "sha256": "f9079a1f5d727192e9d0db7b430cfab59b3ce88edd8f1cd0507f24ab36e94d5e"
+    }
+  ],
+  "pending": [
+    "daemon Browser mount integration",
+    "individual source assertion reconciliation",
+    "remaining host bridges and live/proxy/native"
+  ],
+  "independent_review": {
+    "reported_by": "root/state_inventory",
+    "exit_code": 0,
+    "duration": "1.650s",
+    "scope": "three original private Phase3 regression predicates; no installed process execution"
+  },
+  "root_private_child_gate": {
+    "reported_by": "root",
+    "exit_code": 0,
+    "duration": "2.283s",
+    "log": "reports/local/browser-private-process-restart-close.log",
+    "scope": "existing Go test executable as isolated Lightpanda child peer; post captured-child join correction; no installed Lightpanda",
+    "log_sha256": "c60bb210b7975a7e791897d4d0561d50d445693779b889025bd0acac71da658e"
+  },
+  "daemon_mount_handoff": {
+    "status": "actual_missing_mount_red_root_integration_pending",
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 -race ./internal/daemon -run '^TestIntegratedBrowserMounted' -count=1",
+    "exit_code": 1,
+    "duration": "1.041s",
+    "log": "/tmp/otto-browser-mount-actual-red.log",
+    "log_sha256": "1bdfae7bb29eca5d658f7934599ec555842ddefbfae4da7bc2651ecac07829db",
+    "failures": [
+      "unauthenticated workspace tabs returns404 expected401",
+      "actual nonroot Browser View workspace tabs returns404 expected200"
+    ],
+    "snapshot": {
+      "internal/daemon/browser_options.go": "819e00f96ed4e0a6ebc87cd58a469d19f1c8c5632d8a6e3b01f8d8afb08183c9",
+      "internal/daemon/browser_options_test.go": "cfb911fe45f9e38428b0d467f5ddcce70f2eed5e6b620f907a2e494772f3e659",
+      "internal/daemon/browser_mount_test.go": "ab8b56aa23d196512dfa60db8ebdd1469552a09c2d524aeea0b2ef1f9ad3b073"
+    },
+    "scope": "actual integrated private Store and auth; no external fetch/parser/child execution"
+  }
+}

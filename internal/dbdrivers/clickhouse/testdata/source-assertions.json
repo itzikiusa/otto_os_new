@@ -1,0 +1,2325 @@
+{
+  "revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "path": "crates/otto-dbviewer/src/drivers/clickhouse/tests.rs",
+  "sha256": "bc1d7bff1184d35014bfc0c9f0d439e9386c4b4dcf7850b8c63e613de75c030c",
+  "source_test_count": 39,
+  "assertion_macro_count": 167,
+  "meaning": "Static provenance plus candidate source-literal assertion mapping. Candidate coverage is not completion; all167 original assertions require independent individual review. Original immutable ledger unchanged.",
+  "tests": [
+    {
+      "source_test": "ipv6_endpoints_are_bracketed_once",
+      "line": 5,
+      "assertions": [
+        {
+          "line": 6,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(host_port(\"::1\", 8123), \"[::1]:8123\");",
+          "id": "ipv6_endpoints_are_bracketed_once::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 21,
+              "test": "TestSourceIPv6EndpointsAreBracketedOnce"
+            }
+          ]
+        },
+        {
+          "line": 7,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(host_port(\"[::1]\", 9000), \"[::1]:9000\");",
+          "id": "ipv6_endpoints_are_bracketed_once::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 21,
+              "test": "TestSourceIPv6EndpointsAreBracketedOnce"
+            }
+          ]
+        },
+        {
+          "line": 8,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(host_port(\"db.example\", 8123), \"db.example:8123\");",
+          "id": "ipv6_endpoints_are_bracketed_once::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 21,
+              "test": "TestSourceIPv6EndpointsAreBracketedOnce"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 3,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 21,
+          "test": "TestSourceIPv6EndpointsAreBracketedOnce"
+        }
+      ]
+    },
+    {
+      "source_test": "streamed_clickhouse_cells_keep_truncation_provenance",
+      "line": 12,
+      "assertions": [
+        {
+          "line": 18,
+          "macro": "assert!",
+          "source_line": "assert!(stream.finish().unwrap().cells_truncated);",
+          "id": "streamed_clickhouse_cells_keep_truncation_provenance::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 121,
+              "test": "TestSourceStreamedNestedCellsKeepTruncationProvenance"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 1,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 121,
+          "test": "TestSourceStreamedNestedCellsKeepTruncationProvenance"
+        }
+      ]
+    },
+    {
+      "source_test": "mid_stream_exception_field_is_an_error_not_partial_rows",
+      "line": 22,
+      "assertions": [
+        {
+          "line": 25,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "mid_stream_exception_field_is_an_error_not_partial_rows::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 130,
+              "test": "TestSourceMidstreamExceptionFullErrorAndBrokenJSON"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 1,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 130,
+          "test": "TestSourceMidstreamExceptionFullErrorAndBrokenJSON"
+        }
+      ]
+    },
+    {
+      "source_test": "mid_stream_broken_json_surfaces_the_server_error",
+      "line": 32,
+      "assertions": [
+        {
+          "line": 35,
+          "macro": "assert!",
+          "source_line": "assert!(",
+          "id": "mid_stream_broken_json_surfaces_the_server_error::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 130,
+              "test": "TestSourceMidstreamExceptionFullErrorAndBrokenJSON"
+            }
+          ]
+        },
+        {
+          "line": 39,
+          "macro": "assert!",
+          "source_line": "assert!(",
+          "id": "mid_stream_broken_json_surfaces_the_server_error::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 130,
+              "test": "TestSourceMidstreamExceptionFullErrorAndBrokenJSON"
+            }
+          ]
+        },
+        {
+          "line": 43,
+          "macro": "assert!",
+          "source_line": "assert!(!err.contains(\"trailing characters\"));",
+          "id": "mid_stream_broken_json_surfaces_the_server_error::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 130,
+              "test": "TestSourceMidstreamExceptionFullErrorAndBrokenJSON"
+            }
+          ]
+        },
+        {
+          "line": 45,
+          "macro": "assert!",
+          "source_line": "assert!(decode_json_reply(\"{\\\"data\\\":[[1]\").is_err());",
+          "id": "mid_stream_broken_json_surfaces_the_server_error::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 130,
+              "test": "TestSourceMidstreamExceptionFullErrorAndBrokenJSON"
+            }
+          ]
+        },
+        {
+          "line": 48,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(ok.data.len(), 1);",
+          "id": "mid_stream_broken_json_surfaces_the_server_error::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 130,
+              "test": "TestSourceMidstreamExceptionFullErrorAndBrokenJSON"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 5,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 130,
+          "test": "TestSourceMidstreamExceptionFullErrorAndBrokenJSON"
+        }
+      ]
+    },
+    {
+      "source_test": "capabilities_are_honest",
+      "line": 52,
+      "assertions": [
+        {
+          "line": 54,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(c.engine, Engine::Clickhouse);",
+          "id": "capabilities_are_honest::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/driver_test.go",
+              "line": 16,
+              "test": "TestDriverHasFullBoundaryAndSourceCapabilities"
+            }
+          ]
+        },
+        {
+          "line": 55,
+          "macro": "assert!",
+          "source_line": "assert!(c.sql && c.joins && c.multi_statement);",
+          "id": "capabilities_are_honest::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/driver_test.go",
+              "line": 16,
+              "test": "TestDriverHasFullBoundaryAndSourceCapabilities"
+            }
+          ]
+        },
+        {
+          "line": 56,
+          "macro": "assert!",
+          "source_line": "assert!(!c.transactions);",
+          "id": "capabilities_are_honest::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/driver_test.go",
+              "line": 16,
+              "test": "TestDriverHasFullBoundaryAndSourceCapabilities"
+            }
+          ]
+        },
+        {
+          "line": 57,
+          "macro": "assert!",
+          "source_line": "assert!(c.cancel, \"KILL QUERY WHERE query_id supported (HTTP)\");",
+          "id": "capabilities_are_honest::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/driver_test.go",
+              "line": 16,
+              "test": "TestDriverHasFullBoundaryAndSourceCapabilities"
+            }
+          ]
+        },
+        {
+          "line": 58,
+          "macro": "assert!",
+          "source_line": "assert!(c.explain);",
+          "id": "capabilities_are_honest::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/driver_test.go",
+              "line": 16,
+              "test": "TestDriverHasFullBoundaryAndSourceCapabilities"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 5,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/driver_test.go",
+          "line": 16,
+          "test": "TestDriverHasFullBoundaryAndSourceCapabilities"
+        }
+      ]
+    },
+    {
+      "source_test": "read_only_execution_flag_selects_server_readonly_mode",
+      "line": 78,
+      "assertions": [
+        {
+          "line": 87,
+          "macro": "assert!",
+          "source_line": "assert!(!plain.readonly);",
+          "id": "read_only_execution_flag_selects_server_readonly_mode::assertion_001"
+        },
+        {
+          "line": 93,
+          "macro": "assert!",
+          "source_line": "assert!(guarded.readonly);",
+          "id": "read_only_execution_flag_selects_server_readonly_mode::assertion_002"
+        },
+        {
+          "line": 94,
+          "macro": "assert!",
+          "source_line": "assert!(is_readonly_setting_refused(",
+          "id": "read_only_execution_flag_selects_server_readonly_mode::assertion_003"
+        },
+        {
+          "line": 97,
+          "macro": "assert!",
+          "source_line": "assert!(!is_readonly_setting_refused(",
+          "id": "read_only_execution_flag_selects_server_readonly_mode::assertion_004"
+        }
+      ],
+      "assertion_count": 4,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "output_format_preserves_settings_comments_and_literals",
+      "line": 103,
+      "assertions": [
+        {
+          "line": 104,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "output_format_preserves_settings_comments_and_literals::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/helpers_test.go",
+              "line": 79,
+              "test": "TestSourceOutputFormatRewritesWithActualTokens"
+            }
+          ]
+        },
+        {
+          "line": 109,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "output_format_preserves_settings_comments_and_literals::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/helpers_test.go",
+              "line": 79,
+              "test": "TestSourceOutputFormatRewritesWithActualTokens"
+            }
+          ]
+        },
+        {
+          "line": 113,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "output_format_preserves_settings_comments_and_literals::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/helpers_test.go",
+              "line": 79,
+              "test": "TestSourceOutputFormatRewritesWithActualTokens"
+            }
+          ]
+        },
+        {
+          "line": 120,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "output_format_preserves_settings_comments_and_literals::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/helpers_test.go",
+              "line": 79,
+              "test": "TestSourceOutputFormatRewritesWithActualTokens"
+            }
+          ]
+        },
+        {
+          "line": 124,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "output_format_preserves_settings_comments_and_literals::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/helpers_test.go",
+              "line": 79,
+              "test": "TestSourceOutputFormatRewritesWithActualTokens"
+            }
+          ]
+        },
+        {
+          "line": 128,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "output_format_preserves_settings_comments_and_literals::assertion_006",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/helpers_test.go",
+              "line": 79,
+              "test": "TestSourceOutputFormatRewritesWithActualTokens"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 6,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/helpers_test.go",
+          "line": 79,
+          "test": "TestSourceOutputFormatRewritesWithActualTokens"
+        }
+      ]
+    },
+    {
+      "source_test": "http_duplicate_map_keys_survive_both_decoders",
+      "line": 135,
+      "assertions": [
+        {
+          "line": 140,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(parsed.data[0][0], expected);",
+          "id": "http_duplicate_map_keys_survive_both_decoders::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 97,
+              "test": "TestSourceDuplicateMapKeysExactNestedAssertions"
+            }
+          ]
+        },
+        {
+          "line": 144,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data[0][0], expected);",
+          "id": "http_duplicate_map_keys_survive_both_decoders::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 97,
+              "test": "TestSourceDuplicateMapKeysExactNestedAssertions"
+            }
+          ]
+        },
+        {
+          "line": 145,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data[0][1], json!({\"nested\": [[\"x\", 3], [\"x\", 4]]}));",
+          "id": "http_duplicate_map_keys_survive_both_decoders::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 97,
+              "test": "TestSourceDuplicateMapKeysExactNestedAssertions"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 3,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 97,
+          "test": "TestSourceDuplicateMapKeysExactNestedAssertions"
+        }
+      ]
+    },
+    {
+      "source_test": "native_map_enums_use_labels_and_duplicate_keys_are_not_lost",
+      "line": 149,
+      "assertions": [
+        {
+          "line": 156,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "native_map_enums_use_labels_and_duplicate_keys_are_not_lost::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 67,
+              "test": "TestSourceNativeMapEnumsUseLabelsWithoutLosingDuplicates"
+            }
+          ]
+        },
+        {
+          "line": 160,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "native_map_enums_use_labels_and_duplicate_keys_are_not_lost::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 67,
+              "test": "TestSourceNativeMapEnumsUseLabelsWithoutLosingDuplicates"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 2,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 67,
+          "test": "TestSourceNativeMapEnumsUseLabelsWithoutLosingDuplicates"
+        }
+      ]
+    },
+    {
+      "source_test": "native_wide_integers_preserve_browser_precision",
+      "line": 170,
+      "assertions": [
+        {
+          "line": 171,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "native_wide_integers_preserve_browser_precision::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 56,
+              "test": "TestSourceValueScalarsAndBrowserPrecision"
+            }
+          ]
+        },
+        {
+          "line": 175,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "native_wide_integers_preserve_browser_precision::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 56,
+              "test": "TestSourceValueScalarsAndBrowserPrecision"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 2,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 56,
+          "test": "TestSourceValueScalarsAndBrowserPrecision"
+        }
+      ]
+    },
+    {
+      "source_test": "detects_statements_that_return_rows",
+      "line": 182,
+      "assertions": [
+        {
+          "line": 183,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"SELECT 1\"));",
+          "id": "detects_statements_that_return_rows::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 184,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"  select count() from t\"));",
+          "id": "detects_statements_that_return_rows::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 185,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"WITH x AS (SELECT 1) SELECT * FROM x\"));",
+          "id": "detects_statements_that_return_rows::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 186,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"SHOW TABLES\"));",
+          "id": "detects_statements_that_return_rows::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 187,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"DESCRIBE TABLE t\"));",
+          "id": "detects_statements_that_return_rows::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 188,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"desc t\"));",
+          "id": "detects_statements_that_return_rows::assertion_006",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 189,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"EXPLAIN SELECT 1\"));",
+          "id": "detects_statements_that_return_rows::assertion_007",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 190,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"(SELECT 1)\"));",
+          "id": "detects_statements_that_return_rows::assertion_008",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 191,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(",
+          "id": "detects_statements_that_return_rows::assertion_009",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 194,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"CHECK TABLE t\"));",
+          "id": "detects_statements_that_return_rows::assertion_010",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 195,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"BACKUP TABLE t TO Disk('backups','b') ASYNC\"));",
+          "id": "detects_statements_that_return_rows::assertion_011",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 196,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(",
+          "id": "detects_statements_that_return_rows::assertion_012",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 199,
+          "macro": "assert!",
+          "source_line": "assert!(returns_rows(\"KILL QUERY WHERE query_id = 'gone' TEST\"));",
+          "id": "detects_statements_that_return_rows::assertion_013",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 201,
+          "macro": "assert!",
+          "source_line": "assert!(!returns_rows(\"INSERT INTO t VALUES (1)\"));",
+          "id": "detects_statements_that_return_rows::assertion_014",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 202,
+          "macro": "assert!",
+          "source_line": "assert!(!returns_rows(\"CREATE TABLE t (a Int32) ENGINE = Memory\"));",
+          "id": "detects_statements_that_return_rows::assertion_015",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 203,
+          "macro": "assert!",
+          "source_line": "assert!(!returns_rows(\"ALTER TABLE t ADD COLUMN b Int32\"));",
+          "id": "detects_statements_that_return_rows::assertion_016",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 204,
+          "macro": "assert!",
+          "source_line": "assert!(!returns_rows(\"DROP TABLE t\"));",
+          "id": "detects_statements_that_return_rows::assertion_017",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 205,
+          "macro": "assert!",
+          "source_line": "assert!(!returns_rows(\"  optimize table t final\"));",
+          "id": "detects_statements_that_return_rows::assertion_018",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        },
+        {
+          "line": 206,
+          "macro": "assert!",
+          "source_line": "assert!(!returns_rows(\"\"));",
+          "id": "detects_statements_that_return_rows::assertion_019",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 105,
+              "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 19,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 105,
+          "test": "TestSourceDetectsStatementsThatReturnRowsAll19Assertions"
+        }
+      ]
+    },
+    {
+      "source_test": "escapes_identifier_quotes",
+      "line": 210,
+      "assertions": [
+        {
+          "line": 211,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc(\"plain\"), \"plain\");",
+          "id": "escapes_identifier_quotes::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        },
+        {
+          "line": 212,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc(\"o'brien\"), \"o''brien\");",
+          "id": "escapes_identifier_quotes::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        },
+        {
+          "line": 213,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc(\"a'b'c\"), \"a''b''c\");",
+          "id": "escapes_identifier_quotes::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        },
+        {
+          "line": 214,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc_ident(\"plain\"), \"plain\");",
+          "id": "escapes_identifier_quotes::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        },
+        {
+          "line": 215,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc_ident(\"we`ird\"), \"we``ird\");",
+          "id": "escapes_identifier_quotes::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 5,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 32,
+          "test": "TestSourceLiteralAndIdentifierEscaping"
+        }
+      ]
+    },
+    {
+      "source_test": "escapes_backslashes_in_literals_and_idents",
+      "line": 221,
+      "assertions": [
+        {
+          "line": 223,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc(\"evil\\\\\"), \"evil\\\\\\\\\");",
+          "id": "escapes_backslashes_in_literals_and_idents::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        },
+        {
+          "line": 224,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc(\"a\\\\'b\"), \"a\\\\\\\\''b\");",
+          "id": "escapes_backslashes_in_literals_and_idents::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        },
+        {
+          "line": 225,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc_ident(\"t\\\\\"), \"t\\\\\\\\\");",
+          "id": "escapes_backslashes_in_literals_and_idents::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        },
+        {
+          "line": 226,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(esc_ident(\"a\\\\`b\"), \"a\\\\\\\\``b\");",
+          "id": "escapes_backslashes_in_literals_and_idents::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 32,
+              "test": "TestSourceLiteralAndIdentifierEscaping"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 4,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 32,
+          "test": "TestSourceLiteralAndIdentifierEscaping"
+        }
+      ]
+    },
+    {
+      "source_test": "transport_selected_by_port",
+      "line": 230,
+      "assertions": [
+        {
+          "line": 232,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&base_cfg(8123)), Transport::Http);",
+          "id": "transport_selected_by_port::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 181,
+              "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+            }
+          ]
+        },
+        {
+          "line": 233,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&base_cfg(8443)), Transport::Http);",
+          "id": "transport_selected_by_port::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 181,
+              "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+            }
+          ]
+        },
+        {
+          "line": 234,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&base_cfg(18123)), Transport::Http);",
+          "id": "transport_selected_by_port::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 181,
+              "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+            }
+          ]
+        },
+        {
+          "line": 236,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&base_cfg(9000)), Transport::Native);",
+          "id": "transport_selected_by_port::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 181,
+              "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+            }
+          ]
+        },
+        {
+          "line": 237,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&base_cfg(9440)), Transport::Native);",
+          "id": "transport_selected_by_port::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 181,
+              "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+            }
+          ]
+        },
+        {
+          "line": 240,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&base_cfg(19000)), Transport::Native);",
+          "id": "transport_selected_by_port::assertion_006",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 181,
+              "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+            }
+          ]
+        },
+        {
+          "line": 241,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&base_cfg(19440)), Transport::Native);",
+          "id": "transport_selected_by_port::assertion_007",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 181,
+              "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+            }
+          ]
+        },
+        {
+          "line": 243,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&base_cfg(34567)), Transport::Http);",
+          "id": "transport_selected_by_port::assertion_008",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 181,
+              "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 8,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 181,
+          "test": "TestSourceTransportSelectedByPortAllEightAssertions"
+        }
+      ]
+    },
+    {
+      "source_test": "native_port_recognition",
+      "line": 247,
+      "assertions": [
+        {
+          "line": 248,
+          "macro": "assert!",
+          "source_line": "assert!(is_native_port(9000));",
+          "id": "native_port_recognition::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 46,
+              "test": "TestSourceNativePortRecognition"
+            }
+          ]
+        },
+        {
+          "line": 249,
+          "macro": "assert!",
+          "source_line": "assert!(is_native_port(9440));",
+          "id": "native_port_recognition::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 46,
+              "test": "TestSourceNativePortRecognition"
+            }
+          ]
+        },
+        {
+          "line": 250,
+          "macro": "assert!",
+          "source_line": "assert!(is_native_port(19000));",
+          "id": "native_port_recognition::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 46,
+              "test": "TestSourceNativePortRecognition"
+            }
+          ]
+        },
+        {
+          "line": 251,
+          "macro": "assert!",
+          "source_line": "assert!(is_native_port(19440));",
+          "id": "native_port_recognition::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 46,
+              "test": "TestSourceNativePortRecognition"
+            }
+          ]
+        },
+        {
+          "line": 252,
+          "macro": "assert!",
+          "source_line": "assert!(!is_native_port(8123));",
+          "id": "native_port_recognition::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 46,
+              "test": "TestSourceNativePortRecognition"
+            }
+          ]
+        },
+        {
+          "line": 253,
+          "macro": "assert!",
+          "source_line": "assert!(!is_native_port(8443));",
+          "id": "native_port_recognition::assertion_006",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 46,
+              "test": "TestSourceNativePortRecognition"
+            }
+          ]
+        },
+        {
+          "line": 254,
+          "macro": "assert!",
+          "source_line": "assert!(!is_native_port(18123));",
+          "id": "native_port_recognition::assertion_007",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 46,
+              "test": "TestSourceNativePortRecognition"
+            }
+          ]
+        },
+        {
+          "line": 255,
+          "macro": "assert!",
+          "source_line": "assert!(!is_native_port(3306));",
+          "id": "native_port_recognition::assertion_008",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 46,
+              "test": "TestSourceNativePortRecognition"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 8,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 46,
+          "test": "TestSourceNativePortRecognition"
+        }
+      ]
+    },
+    {
+      "source_test": "transport_param_forces_native",
+      "line": 259,
+      "assertions": [
+        {
+          "line": 264,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&cfg), Transport::Native);"
+        },
+        {
+          "line": 268,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(transport_for(&cfg), Transport::Native);"
+        }
+      ],
+      "assertion_count": 2,
+      "status": "pending_assertion_reconciliation"
+    },
+    {
+      "source_test": "value_scalars_to_json",
+      "line": 272,
+      "assertions": [
+        {
+          "line": 274,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(value_to_json(&V::Null), Value::Null);",
+          "id": "value_scalars_to_json::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 56,
+              "test": "TestSourceValueScalarsAndBrowserPrecision"
+            }
+          ]
+        },
+        {
+          "line": 275,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(value_to_json(&V::Int32(-7)), json!(-7));",
+          "id": "value_scalars_to_json::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 56,
+              "test": "TestSourceValueScalarsAndBrowserPrecision"
+            }
+          ]
+        },
+        {
+          "line": 276,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(value_to_json(&V::UInt64(5)), json!(\"5\"));",
+          "id": "value_scalars_to_json::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 56,
+              "test": "TestSourceValueScalarsAndBrowserPrecision"
+            }
+          ]
+        },
+        {
+          "line": 277,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(value_to_json(&V::Float64(1.5)), json!(1.5));",
+          "id": "value_scalars_to_json::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 56,
+              "test": "TestSourceValueScalarsAndBrowserPrecision"
+            }
+          ]
+        },
+        {
+          "line": 278,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(value_to_json(&V::String(b\"hello\".to_vec())), json!(\"hello\"));",
+          "id": "value_scalars_to_json::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 56,
+              "test": "TestSourceValueScalarsAndBrowserPrecision"
+            }
+          ]
+        },
+        {
+          "line": 280,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "value_scalars_to_json::assertion_006",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 56,
+              "test": "TestSourceValueScalarsAndBrowserPrecision"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 6,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 56,
+          "test": "TestSourceValueScalarsAndBrowserPrecision"
+        }
+      ]
+    },
+    {
+      "source_test": "value_array_and_tuple_to_json",
+      "line": 287,
+      "assertions": [
+        {
+          "line": 290,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(value_to_json(&arr), json!([1, 2, 3]));",
+          "id": "value_array_and_tuple_to_json::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 191,
+              "test": "TestSourceValueArraysAndTupleEncoded"
+            }
+          ]
+        },
+        {
+          "line": 293,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(value_to_json(&tup), json!([\"a\", 9]));",
+          "id": "value_array_and_tuple_to_json::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 191,
+              "test": "TestSourceValueArraysAndTupleEncoded"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 2,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 191,
+          "test": "TestSourceValueArraysAndTupleEncoded"
+        }
+      ]
+    },
+    {
+      "source_test": "value_map_to_json_object",
+      "line": 297,
+      "assertions": [
+        {
+          "line": 303,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(value_to_json(&map), json!({ \"k1\": 1, \"k2\": 2 }));",
+          "id": "value_map_to_json_object::assertion_001"
+        }
+      ],
+      "assertion_count": 1,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "strips_surrounding_quotes",
+      "line": 307,
+      "assertions": [
+        {
+          "line": 308,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(strip_quotes(\"'1.2.3.4'\".to_string()), \"1.2.3.4\");",
+          "id": "strips_surrounding_quotes::assertion_001"
+        },
+        {
+          "line": 309,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(strip_quotes(\"plain\".to_string()), \"plain\");",
+          "id": "strips_surrounding_quotes::assertion_002"
+        }
+      ],
+      "assertion_count": 2,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "json_cell_to_text_unwraps_strings",
+      "line": 313,
+      "assertions": [
+        {
+          "line": 314,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "json_cell_to_text_unwraps_strings::assertion_001"
+        },
+        {
+          "line": 318,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(json_cell_to_text(&json!(42)), \"42\");",
+          "id": "json_cell_to_text_unwraps_strings::assertion_002"
+        },
+        {
+          "line": 319,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(json_cell_to_text(&Value::Null), \"\");",
+          "id": "json_cell_to_text_unwraps_strings::assertion_003"
+        }
+      ],
+      "assertion_count": 3,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "compact_stream_decodes_rows_meta_and_statistics",
+      "line": 347,
+      "assertions": [
+        {
+          "line": 352,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "compact_stream_decodes_rows_meta_and_statistics::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        },
+        {
+          "line": 356,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "compact_stream_decodes_rows_meta_and_statistics::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        },
+        {
+          "line": 360,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.bytes_read, 16);",
+          "id": "compact_stream_decodes_rows_meta_and_statistics::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        },
+        {
+          "line": 361,
+          "macro": "assert!",
+          "source_line": "assert!(raw.prepared && !raw.partial && !raw.truncated_bytes);",
+          "id": "compact_stream_decodes_rows_meta_and_statistics::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 4,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 22,
+          "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+        }
+      ]
+    },
+    {
+      "source_test": "compact_stream_stops_at_the_row_cap",
+      "line": 365,
+      "assertions": [
+        {
+          "line": 369,
+          "macro": "assert!",
+          "source_line": "assert!(st.stopped);",
+          "id": "compact_stream_stops_at_the_row_cap::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        },
+        {
+          "line": 371,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data.len(), 1);",
+          "id": "compact_stream_stops_at_the_row_cap::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        },
+        {
+          "line": 373,
+          "macro": "assert!",
+          "source_line": "assert!(!raw.partial && raw.prepared);",
+          "id": "compact_stream_stops_at_the_row_cap::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        },
+        {
+          "line": 374,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.bytes_read, 16);",
+          "id": "compact_stream_stops_at_the_row_cap::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        },
+        {
+          "line": 381,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data.len(), 1);",
+          "id": "compact_stream_stops_at_the_row_cap::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        },
+        {
+          "line": 382,
+          "macro": "assert!",
+          "source_line": "assert!(raw.partial);",
+          "id": "compact_stream_stops_at_the_row_cap::assertion_006",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 22,
+              "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 6,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 22,
+          "test": "TestSourceCompactRowsMetadataStatisticsAndCap"
+        }
+      ]
+    },
+    {
+      "source_test": "compact_stream_stops_at_the_byte_budget_keeping_at_least_one_row",
+      "line": 386,
+      "assertions": [
+        {
+          "line": 392,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data.len(), 1);",
+          "id": "compact_stream_stops_at_the_byte_budget_keeping_at_least_one_row::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 44,
+              "test": "TestSourceCompactByteBudgetKeepsOneRowAndCellProvenance"
+            }
+          ]
+        },
+        {
+          "line": 393,
+          "macro": "assert!",
+          "source_line": "assert!(raw.truncated_bytes && !raw.partial);",
+          "id": "compact_stream_stops_at_the_byte_budget_keeping_at_least_one_row::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 44,
+              "test": "TestSourceCompactByteBudgetKeepsOneRowAndCellProvenance"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 2,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 44,
+          "test": "TestSourceCompactByteBudgetKeepsOneRowAndCellProvenance"
+        }
+      ]
+    },
+    {
+      "source_test": "compact_stream_in_band_exception_is_an_error",
+      "line": 397,
+      "assertions": [
+        {
+          "line": 405,
+          "macro": "assert!",
+          "source_line": "assert!(err.contains(\"MEMORY_LIMIT_EXCEEDED\"), \"{err}\");",
+          "id": "compact_stream_in_band_exception_is_an_error::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 61,
+              "test": "TestSourceCompactExceptionsNeverBecomePartialSuccess"
+            }
+          ]
+        },
+        {
+          "line": 406,
+          "macro": "assert!",
+          "source_line": "assert!(err.ends_with(\"STREAMED_ROWS: 1\"), \"{err}\");",
+          "id": "compact_stream_in_band_exception_is_an_error::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 61,
+              "test": "TestSourceCompactExceptionsNeverBecomePartialSuccess"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 2,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 61,
+          "test": "TestSourceCompactExceptionsNeverBecomePartialSuccess"
+        }
+      ]
+    },
+    {
+      "source_test": "compact_stream_raw_trailing_exception_mid_rows_is_an_error",
+      "line": 410,
+      "assertions": [
+        {
+          "line": 416,
+          "macro": "assert!",
+          "source_line": "assert!(err.contains(\"MEMORY_LIMIT_EXCEEDED\"), \"{err}\");",
+          "id": "compact_stream_raw_trailing_exception_mid_rows_is_an_error::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 61,
+              "test": "TestSourceCompactExceptionsNeverBecomePartialSuccess"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 1,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 61,
+          "test": "TestSourceCompactExceptionsNeverBecomePartialSuccess"
+        }
+      ]
+    },
+    {
+      "source_test": "compact_stream_falls_back_to_whole_body_for_single_line_json",
+      "line": 420,
+      "assertions": [
+        {
+          "line": 425,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data.len(), 2);",
+          "id": "compact_stream_falls_back_to_whole_body_for_single_line_json::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 75,
+              "test": "TestSourceWholeFallbackAndLosslessDuplicateMaps"
+            }
+          ]
+        },
+        {
+          "line": 426,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.bytes_read, 7);",
+          "id": "compact_stream_falls_back_to_whole_body_for_single_line_json::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 75,
+              "test": "TestSourceWholeFallbackAndLosslessDuplicateMaps"
+            }
+          ]
+        },
+        {
+          "line": 428,
+          "macro": "assert!",
+          "source_line": "assert!(!raw.prepared);",
+          "id": "compact_stream_falls_back_to_whole_body_for_single_line_json::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compact_test.go",
+              "line": 75,
+              "test": "TestSourceWholeFallbackAndLosslessDuplicateMaps"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 3,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compact_test.go",
+          "line": 75,
+          "test": "TestSourceWholeFallbackAndLosslessDuplicateMaps"
+        }
+      ]
+    },
+    {
+      "source_test": "single_select_counts_select_keywords",
+      "line": 432,
+      "assertions": [
+        {
+          "line": 433,
+          "macro": "assert!",
+          "source_line": "assert!(single_select(\"SELECT * FROM t FORMAT JSON\"));",
+          "id": "single_select_counts_select_keywords::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 134,
+              "test": "TestSourceSingleSelectLiteralCases"
+            }
+          ]
+        },
+        {
+          "line": 434,
+          "macro": "assert!",
+          "source_line": "assert!(single_select(\"select 1 settings max_threads = 1\"));",
+          "id": "single_select_counts_select_keywords::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 134,
+              "test": "TestSourceSingleSelectLiteralCases"
+            }
+          ]
+        },
+        {
+          "line": 435,
+          "macro": "assert!",
+          "source_line": "assert!(!single_select(\"SELECT 1 UNION ALL SELECT 2\"));",
+          "id": "single_select_counts_select_keywords::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 134,
+              "test": "TestSourceSingleSelectLiteralCases"
+            }
+          ]
+        },
+        {
+          "line": 436,
+          "macro": "assert!",
+          "source_line": "assert!(!single_select(",
+          "id": "single_select_counts_select_keywords::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 134,
+              "test": "TestSourceSingleSelectLiteralCases"
+            }
+          ]
+        },
+        {
+          "line": 439,
+          "macro": "assert!",
+          "source_line": "assert!(!single_select(\"SHOW TABLES\"));",
+          "id": "single_select_counts_select_keywords::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 134,
+              "test": "TestSourceSingleSelectLiteralCases"
+            }
+          ]
+        },
+        {
+          "line": 440,
+          "macro": "assert!",
+          "source_line": "assert!(single_select(\"SELECT selected_at FROM t\"));",
+          "id": "single_select_counts_select_keywords::assertion_006",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 134,
+              "test": "TestSourceSingleSelectLiteralCases"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 6,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 134,
+          "test": "TestSourceSingleSelectLiteralCases"
+        }
+      ]
+    },
+    {
+      "source_test": "bulk_graph_groups_columns_and_flags_truncation",
+      "line": 444,
+      "assertions": [
+        {
+          "line": 467,
+          "macro": "assert!",
+          "source_line": "assert!(g.truncated);",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 468,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(g.tables.len(), 2);",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 469,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(g.tables[0].id, \"db:shop/table:a\");",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_003",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 470,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(g.tables[0].columns.len(), 2);",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_004",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 471,
+          "macro": "assert!",
+          "source_line": "assert!(g.tables[0].columns[0].primary_key);",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_005",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 472,
+          "macro": "assert!",
+          "source_line": "assert!(g.tables[0].columns[1].nullable && !g.tables[0].columns[1].primary_key);",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_006",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 473,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(g.tables[1].kind, NodeKind::View);",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_007",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 474,
+          "macro": "assert!",
+          "source_line": "assert!(g.edges.is_empty());",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_008",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 476,
+          "macro": "assert!",
+          "source_line": "assert!(!g.truncated);",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_009",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        },
+        {
+          "line": 477,
+          "macro": "assert!",
+          "source_line": "assert!(g.tables[2].columns.is_empty());",
+          "id": "bulk_graph_groups_columns_and_flags_truncation::assertion_010",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+              "line": 144,
+              "test": "TestSourceBulkGraphAllTenAssertions"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 10,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/source_helpers_test.go",
+          "line": 144,
+          "test": "TestSourceBulkGraphAllTenAssertions"
+        }
+      ]
+    },
+    {
+      "source_test": "explicit_format_and_admin_rows_reach_grid",
+      "line": 570,
+      "assertions": [
+        {
+          "line": 601,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(result.rows, vec![vec![json!(1)]]);",
+          "id": "explicit_format_and_admin_rows_reach_grid::assertion_001"
+        },
+        {
+          "line": 602,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(result.columns[0].name, \"result\");",
+          "id": "explicit_format_and_admin_rows_reach_grid::assertion_002"
+        },
+        {
+          "line": 609,
+          "macro": "assert!",
+          "source_line": "assert!(requests[0]",
+          "id": "explicit_format_and_admin_rows_reach_grid::assertion_003"
+        },
+        {
+          "line": 612,
+          "macro": "assert!",
+          "source_line": "assert!(!requests[0].1.contains(\"FORMAT CSV\"));",
+          "id": "explicit_format_and_admin_rows_reach_grid::assertion_004"
+        },
+        {
+          "line": 613,
+          "macro": "assert!",
+          "source_line": "assert!(requests",
+          "id": "explicit_format_and_admin_rows_reach_grid::assertion_005"
+        }
+      ],
+      "assertion_count": 5,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "capped_run_reader_stops_early_on_a_huge_reply_and_kills_the_query",
+      "line": 621,
+      "assertions": [
+        {
+          "line": 658,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data.len(), 101);",
+          "id": "capped_run_reader_stops_early_on_a_huge_reply_and_kills_the_query::assertion_001"
+        },
+        {
+          "line": 659,
+          "macro": "assert!",
+          "source_line": "assert!(raw.prepared && raw.partial && !raw.truncated_bytes);",
+          "id": "capped_run_reader_stops_early_on_a_huge_reply_and_kills_the_query::assertion_002"
+        },
+        {
+          "line": 660,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data[100][0], json!(100));",
+          "id": "capped_run_reader_stops_early_on_a_huge_reply_and_kills_the_query::assertion_003"
+        },
+        {
+          "line": 668,
+          "macro": "assert!",
+          "source_line": "assert!(",
+          "id": "capped_run_reader_stops_early_on_a_huge_reply_and_kills_the_query::assertion_004"
+        },
+        {
+          "line": 683,
+          "macro": "assert!",
+          "source_line": "assert!(Instant::now() < deadline, \"no KILL QUERY was sent\");",
+          "id": "capped_run_reader_stops_early_on_a_huge_reply_and_kills_the_query::assertion_005"
+        }
+      ],
+      "assertion_count": 5,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "server_row_cap_is_sent_as_request_settings",
+      "line": 691,
+      "assertions": [
+        {
+          "line": 702,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data.len(), 1);",
+          "id": "server_row_cap_is_sent_as_request_settings::assertion_001"
+        },
+        {
+          "line": 703,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.bytes_read, 16);",
+          "id": "server_row_cap_is_sent_as_request_settings::assertion_002"
+        },
+        {
+          "line": 705,
+          "macro": "assert!",
+          "source_line": "assert!(!seen[0].0.contains(\"max_result_rows\"), \"{}\", seen[0].0);",
+          "id": "server_row_cap_is_sent_as_request_settings::assertion_003"
+        },
+        {
+          "line": 706,
+          "macro": "assert!",
+          "source_line": "assert!(seen[1].0.contains(\"max_result_rows=5\"), \"{}\", seen[1].0);",
+          "id": "server_row_cap_is_sent_as_request_settings::assertion_004"
+        },
+        {
+          "line": 707,
+          "macro": "assert!",
+          "source_line": "assert!(",
+          "id": "server_row_cap_is_sent_as_request_settings::assertion_005"
+        }
+      ],
+      "assertion_count": 5,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "zstd_body_decodes_across_arbitrary_chunk_splits",
+      "line": 718,
+      "assertions": [
+        {
+          "line": 723,
+          "macro": "assert!",
+          "source_line": "assert!(packed.len() * 5 < plain.len(), \"JSONCompact compresses \u22655\u00d7\");",
+          "id": "zstd_body_decodes_across_arbitrary_chunk_splits::assertion_001"
+        },
+        {
+          "line": 730,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(out, plain.as_bytes(), \"split {split}\");",
+          "id": "zstd_body_decodes_across_arbitrary_chunk_splits::assertion_002"
+        },
+        {
+          "line": 733,
+          "macro": "assert!",
+          "source_line": "assert!(matches!(",
+          "id": "zstd_body_decodes_across_arbitrary_chunk_splits::assertion_003"
+        },
+        {
+          "line": 737,
+          "macro": "assert!",
+          "source_line": "assert!(BodyDecoder::for_encoding(Some(\"br\")).is_err());",
+          "id": "zstd_body_decodes_across_arbitrary_chunk_splits::assertion_004"
+        },
+        {
+          "line": 739,
+          "macro": "assert!",
+          "source_line": "assert!(dec.decode(b\"definitely not zstd\").is_err());",
+          "id": "zstd_body_decodes_across_arbitrary_chunk_splits::assertion_005"
+        }
+      ],
+      "assertion_count": 5,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "compressed_reply_streams_into_rows",
+      "line": 745,
+      "assertions": [
+        {
+          "line": 764,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data.len(), 2);",
+          "id": "compressed_reply_streams_into_rows::assertion_001"
+        },
+        {
+          "line": 765,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(raw.data[1][1], json!(\"b\"));",
+          "id": "compressed_reply_streams_into_rows::assertion_002"
+        },
+        {
+          "line": 767,
+          "macro": "assert!",
+          "source_line": "assert!(",
+          "id": "compressed_reply_streams_into_rows::assertion_003"
+        }
+      ],
+      "assertion_count": 3,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "readonly_refusal_is_memoized_per_connection",
+      "line": 777,
+      "assertions": [
+        {
+          "line": 793,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(conn.post(\"SELECT 1\".into()).await.unwrap(), \"1\\n\");",
+          "id": "readonly_refusal_is_memoized_per_connection::assertion_001"
+        },
+        {
+          "line": 794,
+          "macro": "assert!",
+          "source_line": "assert!(conn.readonly_refused.load(Ordering::Relaxed));",
+          "id": "readonly_refusal_is_memoized_per_connection::assertion_002"
+        },
+        {
+          "line": 795,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(conn.post(\"SELECT 1\".into()).await.unwrap(), \"1\\n\");",
+          "id": "readonly_refusal_is_memoized_per_connection::assertion_003"
+        },
+        {
+          "line": 796,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(conn.post(\"SELECT 1\".into()).await.unwrap(), \"1\\n\");",
+          "id": "readonly_refusal_is_memoized_per_connection::assertion_004"
+        },
+        {
+          "line": 799,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(seen.len(), 5, \"{seen:?}\");",
+          "id": "readonly_refusal_is_memoized_per_connection::assertion_005"
+        },
+        {
+          "line": 800,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(",
+          "id": "readonly_refusal_is_memoized_per_connection::assertion_006"
+        }
+      ],
+      "assertion_count": 6,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "forged_readonly_refusal_never_disables_the_barrier",
+      "line": 813,
+      "assertions": [
+        {
+          "line": 832,
+          "macro": "assert!",
+          "source_line": "assert!(conn.post(forged.into()).await.is_err());",
+          "id": "forged_readonly_refusal_never_disables_the_barrier::assertion_001"
+        },
+        {
+          "line": 833,
+          "macro": "assert!",
+          "source_line": "assert!(!conn.readonly_refused.load(Ordering::Relaxed));",
+          "id": "forged_readonly_refusal_never_disables_the_barrier::assertion_002"
+        },
+        {
+          "line": 839,
+          "macro": "assert!",
+          "source_line": "assert!(",
+          "id": "forged_readonly_refusal_never_disables_the_barrier::assertion_003"
+        },
+        {
+          "line": 844,
+          "macro": "assert!",
+          "source_line": "assert!(",
+          "id": "forged_readonly_refusal_never_disables_the_barrier::assertion_004"
+        },
+        {
+          "line": 850,
+          "macro": "assert!",
+          "source_line": "assert!(!seen",
+          "id": "forged_readonly_refusal_never_disables_the_barrier::assertion_005"
+        }
+      ],
+      "assertion_count": 5,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "readonly_memo_is_shared_per_cache_key",
+      "line": 856,
+      "assertions": [
+        {
+          "line": 860,
+          "macro": "assert!",
+          "source_line": "assert!(d.readonly_memo(\"k1\").load(Ordering::Relaxed));",
+          "id": "readonly_memo_is_shared_per_cache_key::assertion_001"
+        },
+        {
+          "line": 861,
+          "macro": "assert!",
+          "source_line": "assert!(!d.readonly_memo(\"k2\").load(Ordering::Relaxed));",
+          "id": "readonly_memo_is_shared_per_cache_key::assertion_002"
+        }
+      ],
+      "assertion_count": 2,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "evict_idle_drops_only_stale_handles",
+      "line": 865,
+      "assertions": [
+        {
+          "line": 869,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(d.evict_idle(Duration::from_secs(3600)).await, 0);",
+          "id": "evict_idle_drops_only_stale_handles::assertion_001"
+        },
+        {
+          "line": 871,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(d.evict_idle(Duration::from_millis(1)).await, 1);",
+          "id": "evict_idle_drops_only_stale_handles::assertion_002"
+        },
+        {
+          "line": 872,
+          "macro": "assert!",
+          "source_line": "assert!(d.clients.get_ready(&cfg.cache_key()).is_none());",
+          "id": "evict_idle_drops_only_stale_handles::assertion_003"
+        }
+      ],
+      "assertion_count": 3,
+      "status": "pending_assertion_reconciliation",
+      "candidate_go_tests": []
+    },
+    {
+      "source_test": "export_zstd_expansion_uses_bounded_windows",
+      "line": 876,
+      "assertions": [
+        {
+          "line": 888,
+          "macro": "assert!",
+          "source_line": "assert!(window.len() <= ZSTD_WINDOW);",
+          "id": "export_zstd_expansion_uses_bounded_windows::assertion_001",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compression_test.go",
+              "line": 30,
+              "test": "TestSourceExportZstdExpansionUsesBoundedWindows"
+            }
+          ]
+        },
+        {
+          "line": 893,
+          "macro": "assert_eq!",
+          "source_line": "assert_eq!(total, 70 * 1024 * 1024);",
+          "id": "export_zstd_expansion_uses_bounded_windows::assertion_002",
+          "candidate_go_tests": [
+            {
+              "path": "internal/dbdrivers/clickhouse/compression_test.go",
+              "line": 30,
+              "test": "TestSourceExportZstdExpansionUsesBoundedWindows"
+            }
+          ]
+        }
+      ],
+      "assertion_count": 2,
+      "status": "literal_candidate_mapping_pending_independent_assertion_review",
+      "candidate_go_tests": [
+        {
+          "path": "internal/dbdrivers/clickhouse/compression_test.go",
+          "line": 30,
+          "test": "TestSourceExportZstdExpansionUsesBoundedWindows"
+        }
+      ]
+    }
+  ],
+  "mapped_candidate_source_tests": 25,
+  "mapped_candidate_assertion_macros": 116,
+  "pending_individual_review_assertion_macros": 167
+}

@@ -1,0 +1,13 @@
+{
+  "config.go": "c57917c6ea6533f93f86bb0f50021fa403ee1be45672c8c7282e969cf2955769",
+  "schema.go": "8f67c83ec353fee2fc8f725b83936f19e6c9d2f652c74cf745031fc217f67133",
+  "clickhouse.go": "1c614a10abe33d18adba04f86ca81b7100c075f02d13e90a14ab1c2db98ce0f0",
+  "sidecar.go": "de2960a441604c017e71b96dbaf94dc7f0d2198a640c93cc80f93ee80fd91fc3",
+  "engine.go": "b0c1d8e6ee6d5fe63ce6634f1252b5ba523efa39890a8b79ab111958bda59a20",
+  "foundation_test.go": "4aafbc3e3b886429bba6b7a8e0055d5546405e71827c334b38f520cf544bcb05",
+  "lifecycle_test.go": "2ac684286ccc482da4d705a8cfdc1b2e3babde9a59745206c43fe0bd874e242a",
+  "version_test.go": "3c12bf77fcd8d2eb2002f97fe2403d66911261fed40d77e2e2e5fc1f5c7235f5",
+  "engine_lifecycle_test.go": "5b14b34650e5263ee34136ed3df7cbafeb4a380b694377d8d1cc7717525ca0ac",
+  "native_root_test.go": "b108bf4302dd9481654f57c7e3ee96300eb3c49e7d72fc2040963af158f69bed",
+  "assets/server/config.xml": "26f31c223c671027f1175ad9450ea637e22326ac623e93978bc07a1c0a666929"
+}

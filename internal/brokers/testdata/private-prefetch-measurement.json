@@ -1,0 +1,20 @@
+{
+  "command": "GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 -timeout 45s -count=1 ./internal/brokers -run TestKafkaWidePartitionPrefetchBudgetAndPrivateProcessMeasurement -v",
+  "package_seconds": 0.333,
+  "fixture_measurement": {
+    "allocated_bytes": 118614008,
+    "cpu_system_us": 17369,
+    "cpu_user_us": 11015,
+    "elapsed_ms": 23,
+    "fetches": 3,
+    "heap_after_bytes": 33641528,
+    "heap_before_bytes": 1413392,
+    "observed_heap_peak_bytes": 41448416,
+    "partitions": 100,
+    "process_lifetime_maxrss_after_bytes": 66945024,
+    "process_lifetime_maxrss_before_bytes": 20922368,
+    "result_payload_bytes": 16777216,
+    "served_record_batch_bytes": 22021650
+  },
+  "scope": "Entire private Go test process, including real encoded loopback peer and 1ms heap sampler; no actual Kafka/SSH/native helper. Non-race run. Timing starts immediately before ConsumeRaw after prepared fixture/client and GC. Package time includes test startup, excludes Go compilation/cache work. MaxRSS is process lifetime high-water mark, not current/baseline daemon RSS. Sampled heap peak is observed, not a hard bound. No idle500MB or full build/performance certification."
+}

@@ -1,0 +1,1853 @@
+{
+  "scope": "All 230 frozen named source cases mapped; this mapping is test evidence, not independent feature/runtime certification.",
+  "mapped_named_source_cases": 230,
+  "total_frozen_source_cases": 230,
+  "last_verified_command": "GOMAXPROCS=2 dev/go test -p 2 -tags sqlite_fts5 -count=1 -race ./internal/issues ./internal/issueshttp",
+  "cases": [
+    {
+      "source": "crates/otto-state/src/issues.rs",
+      "source_test": "issue_token_expiry_round_trips",
+      "source_line": 193,
+      "go_file": "internal/issues/repository_test.go",
+      "go_test": "TestSourceIssueTokenExpiryRoundTrips",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-state/src/issues.rs",
+      "source_test": "linear_accounts_store_alongside_jira_ones",
+      "source_line": 248,
+      "go_file": "internal/issues/repository_test.go",
+      "go_test": "TestSourceLinearAccountsStoreAlongsideJiraOnes",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "empty_input_is_an_empty_body",
+      "source_line": 24,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageEmptyInputIsAnEmptyBody",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "headings_paragraphs_and_hard_breaks",
+      "source_line": 30,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageHeadingsParagraphsAndHardBreaks",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "inline_marks_links_and_escaping",
+      "source_line": 38,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageInlineMarksLinksAndEscaping",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "nested_ordered_and_loose_lists_keep_text_inline_in_li",
+      "source_line": 59,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageNestedOrderedAndLooseListsKeepTextInlineInLI",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "task_lists_are_native_and_nest",
+      "source_line": 71,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageTaskListsAreNativeAndNest",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "blockquotes_and_callout_panels",
+      "source_line": 89,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageBlockquotesAndCalloutPanels",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "code_macros_with_language_and_cdata_terminators",
+      "source_line": 114,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageCodeMacrosWithLanguageAndCDATATerminators",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "rules",
+      "source_line": 139,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageRules",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "a_simple_table_has_a_th_header_row",
+      "source_line": 144,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageSimpleTableHasTHHeader",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "complex_tables_marks_links_code_empty_ragged_escaped",
+      "source_line": 152,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageComplexTables",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "tables_nest_inside_lists_and_quotes_in_storage",
+      "source_line": 204,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageTablesNestInsideListsAndQuotes",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "control_characters_and_emoji",
+      "source_line": 213,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageControlCharactersAndEmoji",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "a_realistic_test_case_document_has_the_expected_outline",
+      "source_line": 221,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStorageRealisticTestCaseOutline",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_storage_golden.rs",
+      "source_test": "pathological_input_stays_fast_and_valid",
+      "source_line": 263,
+      "go_file": "internal/issues/markdown_storage_test.go",
+      "go_test": "TestSourceStoragePathologicalInputStaysFastAndValid",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/src/storage_check.rs",
+      "source_test": "well_formedness_errors_name_the_problem",
+      "source_line": 511,
+      "go_file": "internal/issues/storage_check_test.go",
+      "go_test": "TestSourceStorageWellFormednessErrorsNameProblem",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/src/storage_check.rs",
+      "source_test": "deep_nesting_is_refused_not_a_stack_overflow",
+      "source_line": 544,
+      "go_file": "internal/issues/storage_check_test.go",
+      "go_test": "TestSourceStorageDeepNestingRefused",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/src/storage_check.rs",
+      "source_test": "element_rules_reject_what_confluence_would_mangle",
+      "source_line": 564,
+      "go_file": "internal/issues/storage_check_test.go",
+      "go_test": "TestSourceStorageElementRules",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/src/storage_check.rs",
+      "source_test": "outline_and_text_ignore_confluence_added_attrs",
+      "source_line": 589,
+      "go_file": "internal/issues/storage_check_test.go",
+      "go_test": "TestSourceStorageOutlineAndTextIgnoreAddedAttrs",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "empty_input_is_an_empty_doc",
+      "source_line": 61,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFEmptyInputIsEmptyDoc",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "headings_h1_to_h6_atx_and_setext",
+      "source_line": 67,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFHeadingsH1ToH6ATXAndSetext",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "paragraphs_and_hard_breaks",
+      "source_line": 87,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFParagraphsAndHardBreaks",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "inline_marks_nest_and_code_keeps_only_link",
+      "source_line": 101,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFInlineMarksNestAndCodeKeepsOnlyLink",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "literal_punctuation_stays_text",
+      "source_line": 134,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFLiteralPunctuationStaysText",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "links_autolinks_bare_urls_and_images",
+      "source_line": 144,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFLinksAutolinksBareURLsAndImages",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "bullet_ordered_and_nested_lists",
+      "source_line": 166,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFBulletOrderedAndNestedLists",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "a_loose_list_with_blank_lines_stays_one_list",
+      "source_line": 194,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFLooseListWithBlankLinesStaysOneList",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "task_lists_top_level_nested_and_degraded",
+      "source_line": 205,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFTaskListsTopLevelNestedAndDegraded",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "blockquotes_and_callout_panels",
+      "source_line": 228,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFBlockquotesAndCalloutPanels",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "fenced_code_with_language_and_rules",
+      "source_line": 265,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFFencedCodeWithLanguageAndRules",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "a_simple_table_has_a_header_row",
+      "source_line": 293,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFSimpleTableHasHeaderRow",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "complex_tables_marks_links_code_empty_ragged_and_escaped_pipes",
+      "source_line": 305,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFComplexTables",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "tables_without_outer_pipes_and_br_in_cells",
+      "source_line": 359,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFTablesWithoutOuterPipesAndBR",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "tables_nested_where_adf_forbids_them_degrade_to_rows",
+      "source_line": 373,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFTablesNestedWhereForbiddenDegradeToRows",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "emoji_and_mentions_pass_through_as_text",
+      "source_line": 385,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFEmojiAndMentionsPassThrough",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "a_realistic_issue_description_round_trips_through_the_validator",
+      "source_line": 393,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFRealisticIssueDescriptionValidator",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/tests/md_adf_golden.rs",
+      "source_test": "pathological_inline_input_stays_fast",
+      "source_line": 449,
+      "go_file": "internal/issues/markdown_adf_test.go",
+      "go_test": "TestSourceADFPathologicalInlineInputStaysFast",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/src/adf_check.rs",
+      "source_test": "accepts_a_well_formed_document",
+      "source_line": 322,
+      "go_file": "internal/issues/adf_check_test.go",
+      "go_test": "TestSourceADFAcceptsWellFormedDocument",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/src/adf_check.rs",
+      "source_test": "rejects_each_structural_violation_with_its_path",
+      "source_line": 344,
+      "go_file": "internal/issues/adf_check_test.go",
+      "go_test": "TestSourceADFRejectsEachStructuralViolationWithPath",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/src/adf_check.rs",
+      "source_test": "outline_ignores_jira_added_attrs_and_inline_detail",
+      "source_line": 436,
+      "go_file": "internal/issues/adf_check_test.go",
+      "go_test": "TestSourceADFOutlineIgnoresAddedAttrsAndInlineDetail",
+      "mapping": "source assertions retained (whole-document equality also covers source subnode/length assertions)"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "text_to_adf_never_emits_empty_text_nodes",
+      "source_line": 302,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceTextToADFNeverEmitsEmptyTextNodes",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "lossy_adf_nodes_are_found_anywhere_in_the_tree",
+      "source_line": 316,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceLossyADFNodesFoundAnywhere",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_text_to_adf_structure",
+      "source_line": 338,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceTextToADFStructure",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_text_to_adf_two_paragraphs",
+      "source_line": 346,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceTextToADFTwoParagraphs",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_text_to_adf_bullet_lines",
+      "source_line": 363,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceTextToADFBulletLines",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_text_to_adf_paragraph_plus_bullet",
+      "source_line": 378,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceTextToADFParagraphPlusBullet",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_text_to_adf_mixed_paragraph_and_bullets_in_one_chunk",
+      "source_line": 397,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceTextToADFMixedParagraphAndBulletsInOneChunk",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_adf_to_markdown_heading",
+      "source_line": 411,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceADFToMarkdownHeading",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_adf_to_markdown_paragraph",
+      "source_line": 426,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceADFToMarkdownParagraph",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_adf_to_markdown_link",
+      "source_line": 440,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceADFToMarkdownLink",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_adf_to_markdown_bullet_list",
+      "source_line": 461,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceADFToMarkdownBulletList",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_adf_to_markdown_strong_and_em",
+      "source_line": 479,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceADFToMarkdownStrongAndEm",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_adf_to_markdown_code_block",
+      "source_line": 498,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceADFToMarkdownCodeBlock",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_adf_to_markdown_unknown_node_skips_gracefully",
+      "source_line": 515,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceADFToMarkdownUnknownNodeSkipsGracefully",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_round_trip_paragraphs_and_bullets",
+      "source_line": 530,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceRoundTripParagraphsAndBullets",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/adf.rs",
+      "source_test": "test_complex_adf_heading_paragraph_link_bulletlist",
+      "source_line": 548,
+      "go_file": "internal/issues/adf_test.go",
+      "go_test": "TestSourceComplexADFHeadingParagraphLinkBulletList",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_basic",
+      "source_line": 1584,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_headings",
+      "source_line": 1601,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_entities",
+      "source_line": 1610,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_pre_code",
+      "source_line": 1618,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "build_page_text_cql_matches_title_or_body",
+      "source_line": 1737,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_cql_all_digits_is_id_lookup",
+      "source_line": 1748,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_cql_digits_with_space_key_still_id_lookup",
+      "source_line": 1761,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_cql_name_with_space_key",
+      "source_line": 1771,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_cql_name_without_space_key",
+      "source_line": 1788,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_cql_name_empty_space_key_treated_as_none",
+      "source_line": 1805,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_cql_escapes_double_quote_in_query",
+      "source_line": 1818,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_cql_escapes_backslash_in_query",
+      "source_line": 1828,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_cql_trims_whitespace_from_query",
+      "source_line": 1837,
+      "go_file": "internal/issues/confluence_cql_test.go",
+      "go_test": "TestSourceConfluenceCQL",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_table_basic",
+      "source_line": 1848,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "storage_to_markdown_survives_multibyte_text_after_a_short_tag",
+      "source_line": 1870,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageUnicodeAndMalformed",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "storage_to_markdown_bounds_deeply_nested_panels",
+      "source_line": 1886,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageUnicodeAndMalformed",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "storage_to_markdown_survives_truncated_markup",
+      "source_line": 1909,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageUnicodeAndMalformed",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "entities_decode_once_and_cover_typographic_quotes",
+      "source_line": 1921,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceEntitiesAndLosses",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "code_macro_body_is_unwrapped_from_cdata",
+      "source_line": 1947,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "lossy_elements_are_reported_and_known_macros_are_not",
+      "source_line": 1963,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceEntitiesAndLosses",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "storage_to_markdown_keeps_row_header_cells",
+      "source_line": 1979,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_table_pipe_escaped",
+      "source_line": 1988,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_code_macro",
+      "source_line": 1999,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_code_macro_no_language",
+      "source_line": 2013,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_info_panel",
+      "source_line": 2024,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_warning_panel",
+      "source_line": 2042,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_unknown_macro_is_silent",
+      "source_line": 2052,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_image_with_attachment",
+      "source_line": 2070,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_storage_to_markdown_image_self_closing",
+      "source_line": 2080,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceStorageReader",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "storage_to_markdown_big_page_matches_the_pre_se18_output",
+      "source_line": 2276,
+      "go_file": "internal/issues/confluence_storage_test.go",
+      "go_test": "TestSourceConfluenceBigStorageGolden",
+      "mapping": "all original assertions retained; large-page byte length and source FNV golden unchanged"
+    },
+    {
+      "source": "crates/otto-issues/src/atlassian.rs",
+      "source_test": "cleartext_sites_are_refused_loopback_and_https_are_not",
+      "source_line": 290,
+      "go_file": "internal/issues/atlassian_test.go",
+      "go_test": "TestSourceAtlassianCleartextAndCache",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/atlassian.rs",
+      "source_test": "the_client_cache_is_bounded",
+      "source_line": 307,
+      "go_file": "internal/issues/atlassian_test.go",
+      "go_test": "TestSourceAtlassianCleartextAndCache",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/atlassian.rs",
+      "source_test": "rate_limit_waits_come_from_retry_after",
+      "source_line": 326,
+      "go_file": "internal/issues/atlassian_test.go",
+      "go_test": "TestSourceAtlassianRateLimits",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/atlassian.rs",
+      "source_test": "statuses_are_classified",
+      "source_line": 347,
+      "go_file": "internal/issues/atlassian_test.go",
+      "go_test": "TestSourceAtlassianStatuses",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/atlassian.rs",
+      "source_test": "a_rate_limited_read_is_retried_once_and_a_write_is_not",
+      "source_line": 393,
+      "go_file": "internal/issues/atlassian_test.go",
+      "go_test": "TestSourceAtlassianReadRetryWriteNot",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/atlassian.rs",
+      "source_test": "upstream_errors_carry_a_bounded_body_snippet",
+      "source_line": 439,
+      "go_file": "internal/issues/atlassian_test.go",
+      "go_test": "TestSourceAtlassianStatuses",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/issue_create.rs",
+      "source_test": "local_checks_cover_summary_and_labels",
+      "source_line": 247,
+      "go_file": "internal/issues/issue_create_test.go",
+      "go_test": "TestSourceLocalChecksCoverSummaryAndLabels",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/issue_create.rs",
+      "source_test": "linear_refuses_jira_only_arguments_by_name",
+      "source_line": 272,
+      "go_file": "internal/issues/issue_create_test.go",
+      "go_test": "TestSourceLinearRefusesJiraOnlyArgumentsByName",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/issue_create.rs",
+      "source_test": "verification_is_ok_only_when_every_check_passed",
+      "source_line": 282,
+      "go_file": "internal/issues/issue_create_test.go",
+      "go_test": "TestSourceIssueVerificationEveryCheck",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence/verify.rs",
+      "source_test": "a_faithful_page_passes_every_check",
+      "source_line": 210,
+      "go_file": "internal/issues/confluence_verify_test.go",
+      "go_test": "TestSourceConfluenceFaithfulPageEveryCheck",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence/verify.rs",
+      "source_test": "page_mismatches_name_both_sides",
+      "source_line": 235,
+      "go_file": "internal/issues/confluence_verify_test.go",
+      "go_test": "TestSourceConfluencePageMismatchesBothSides",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence/verify.rs",
+      "source_test": "a_comment_on_another_page_fails_the_container_check",
+      "source_line": 264,
+      "go_file": "internal/issues/confluence_verify_test.go",
+      "go_test": "TestSourceConfluenceCommentContainer",
+      "mapping": "all original assertions retained"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_new_strips_wiki_suffix",
+      "source_line": 1710,
+      "go_file": "internal/issues/confluence_test.go",
+      "go_test": "TestSourceConfluenceConstructors",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_new_strips_trailing_slash",
+      "source_line": 1716,
+      "go_file": "internal/issues/confluence_test.go",
+      "go_test": "TestSourceConfluenceConstructors",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_new_no_change_needed",
+      "source_line": 1722,
+      "go_file": "internal/issues/confluence_test.go",
+      "go_test": "TestSourceConfluenceConstructors",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_api_url_construction",
+      "source_line": 1728,
+      "go_file": "internal/issues/confluence_test.go",
+      "go_test": "TestSourceConfluenceConstructors",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "comment_walk_follows_next_past_a_short_page",
+      "source_line": 2302,
+      "go_file": "internal/issues/confluence_test.go",
+      "go_test": "TestSourceConfluenceCommentWalkShortPages",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "next_link_never_leaves_the_site",
+      "source_line": 2337,
+      "go_file": "internal/issues/confluence_test.go",
+      "go_test": "TestSourceConfluenceNextLinkNeverLeavesSite",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "list_spaces_follows_next",
+      "source_line": 2350,
+      "go_file": "internal/issues/confluence_test.go",
+      "go_test": "TestSourceConfluenceSpacesFollowNextAndCap",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "list_spaces_reports_truncation_at_the_cap",
+      "source_line": 2385,
+      "go_file": "internal/issues/confluence_test.go",
+      "go_test": "TestSourceConfluenceSpacesFollowNextAndCap",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/http.rs",
+      "source_test": "owner_is_authorized",
+      "source_line": 1075,
+      "go_file": "internal/issueshttp/pure_test.go",
+      "go_test": "TestSourceHTTPOwnerAuthorized",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/src/http.rs",
+      "source_test": "non_owner_is_forbidden",
+      "source_line": 1081,
+      "go_file": "internal/issueshttp/pure_test.go",
+      "go_test": "TestSourceHTTPNonOwnerForbidden",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/src/http.rs",
+      "source_test": "root_can_access_any_account",
+      "source_line": 1091,
+      "go_file": "internal/issueshttp/pure_test.go",
+      "go_test": "TestSourceHTTPRootAnyAccount",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/src/http.rs",
+      "source_test": "a_listing_carries_truncation_only_when_asked",
+      "source_line": 1099,
+      "go_file": "internal/issueshttp/pure_test.go",
+      "go_test": "TestSourceHTTPListingMetaOnlyWhenAsked",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/src/http.rs",
+      "source_test": "a_host_change_needs_a_fresh_token",
+      "source_line": 1114,
+      "go_file": "internal/issueshttp/pure_test.go",
+      "go_test": "TestSourceHTTPHostNeedsFreshToken",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "listings_only_show_the_callers_own_accounts",
+      "source_line": 301,
+      "go_file": "internal/issueshttp/accounts_test.go",
+      "go_test": "TestSourceHTTPListingsOnlyCallersOwnAccounts",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "create_validates_per_provider_and_never_echoes_the_token",
+      "source_line": 314,
+      "go_file": "internal/issueshttp/accounts_test.go",
+      "go_test": "TestSourceHTTPCreateValidatesAndNeverEchoesToken",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "moving_an_account_to_another_host_needs_a_fresh_token",
+      "source_line": 354,
+      "go_file": "internal/issueshttp/accounts_test.go",
+      "go_test": "TestSourceHTTPAccountHostRotationAndExpiry",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "token_expiry_is_kept_cleared_or_set_by_patch",
+      "source_line": 414,
+      "go_file": "internal/issueshttp/accounts_test.go",
+      "go_test": "TestSourceHTTPAccountHostRotationAndExpiry",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "delete_removes_the_row_and_its_secret",
+      "source_line": 451,
+      "go_file": "internal/issueshttp/accounts_test.go",
+      "go_test": "TestSourceHTTPAccountsOwnershipListDelete",
+      "mapping": "all original assertions retained; actual private SQLite and file secret store"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "refuses_a_cleartext_site_before_sending_the_credential",
+      "source_line": 2562,
+      "go_file": "internal/issues/jira_client_test.go",
+      "go_test": "TestSourceJiraCleartextRefused",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "issue_summaries_carry_parent_assignee_and_fix_versions",
+      "source_line": 2572,
+      "go_file": "internal/issues/jira_client_test.go",
+      "go_test": "TestSourceJiraSummariesCarryContext",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "jql_walk_resumes_from_the_nearest_known_token",
+      "source_line": 2595,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJQLWalkResumesAndCaches",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "jql_walk_last_page_and_page_cap",
+      "source_line": 2615,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJQLWalkLastPageAndCap",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "jql_walk_key_separates_accounts_and_queries",
+      "source_line": 2643,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJQLWalkKeySeparates",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_is_issue_key",
+      "source_line": 2663,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJiraIssueKey",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_build_jql_no_project",
+      "source_line": 2673,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJiraBuildJQL",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_build_jql_with_project_digits",
+      "source_line": 2684,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJiraBuildJQL",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_build_jql_with_project_key",
+      "source_line": 2692,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJiraBuildJQL",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_build_jql_with_project_text",
+      "source_line": 2699,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJiraBuildJQL",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "jql_escaping_cannot_break_out_of_the_literal",
+      "source_line": 2707,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJiraBuildJQL",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "path_segments_cannot_traverse_to_other_endpoints",
+      "source_line": 2724,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJiraPathSegmentsAndMissingEndpoint",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "only_a_missing_endpoint_falls_back_to_classic_search",
+      "source_line": 2733,
+      "go_file": "internal/issues/jira_search_test.go",
+      "go_test": "TestSourceJiraPathSegmentsAndMissingEndpoint",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_build_create_issue_body_nested_shape",
+      "source_line": 3100,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraBuildCreateIssueBody",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_build_create_issue_body_different_issue_type",
+      "source_line": 3137,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraBuildCreateIssueBody",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_transitions",
+      "source_line": 3160,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseTransitions",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "jql_walks_isolate_sites_with_identical_credentials",
+      "source_line": 3416,
+      "go_file": "internal/issues/jira_client_test.go",
+      "go_test": "TestSourceJiraWalkSitesIsolated",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "list_projects_walks_every_page",
+      "source_line": 3444,
+      "go_file": "internal/issues/jira_client_test.go",
+      "go_test": "TestSourceJiraProjectsWalkEveryPageAndCap",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "list_projects_reports_truncation_at_the_cap",
+      "source_line": 3472,
+      "go_file": "internal/issues/jira_client_test.go",
+      "go_test": "TestSourceJiraProjectsWalkEveryPageAndCap",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "load_more_past_an_expired_walk_errors_instead_of_empty",
+      "source_line": 3495,
+      "go_file": "internal/issues/jira_client_test.go",
+      "go_test": "TestSourceJiraExpiredWalkErrors",
+      "mapping": "all original assertions retained; network uses private ephemeral HTTP fixtures only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_editmeta_flattens_and_filters",
+      "source_line": 2746,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraEditmeta",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_editmeta_empty",
+      "source_line": 2834,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraEditmeta",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_basic_fields",
+      "source_line": 2937,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseFullIssue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_description_md",
+      "source_line": 2952,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseFullIssue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_assignee_reporter",
+      "source_line": 2964,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseFullIssue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_custom_field_via_names",
+      "source_line": 2981,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseFullIssue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_attachment",
+      "source_line": 2995,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseFullIssue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_issue_link",
+      "source_line": 3009,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseFullIssue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_comment",
+      "source_line": 3026,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseFullIssue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_changelog",
+      "source_line": 3042,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraParseFullIssue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_estimate_story_points",
+      "source_line": 3058,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraEstimates",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_parse_issue_full_estimate_timetracking",
+      "source_line": 3078,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraEstimates",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_stringify_value_primitives",
+      "source_line": 3180,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraStringifyValue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_stringify_value_object_display_name",
+      "source_line": 3188,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraStringifyValue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_stringify_value_object_name_fallback",
+      "source_line": 3194,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraStringifyValue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_stringify_value_array",
+      "source_line": 3200,
+      "go_file": "internal/issues/jira_parse_test.go",
+      "go_test": "TestSourceJiraStringifyValue",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_merge_dev_detail_commit",
+      "source_line": 3243,
+      "go_file": "internal/issues/jira_dev_test.go",
+      "go_test": "TestSourceJiraMergeDevDetail",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_merge_dev_detail_branch",
+      "source_line": 3257,
+      "go_file": "internal/issues/jira_dev_test.go",
+      "go_test": "TestSourceJiraMergeDevDetail",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_merge_dev_detail_pull_request",
+      "source_line": 3269,
+      "go_file": "internal/issues/jira_dev_test.go",
+      "go_test": "TestSourceJiraMergeDevDetail",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_dedupe_dev_status_collapses_duplicate_combos",
+      "source_line": 3282,
+      "go_file": "internal/issues/jira_dev_test.go",
+      "go_test": "TestSourceJiraMergeDevDetail",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "test_merge_dev_detail_empty_is_noop",
+      "source_line": 3298,
+      "go_file": "internal/issues/jira_dev_test.go",
+      "go_test": "TestSourceJiraMergeDevDetail",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "newest_first_page_stops_at_the_cursor_and_keeps_ties",
+      "source_line": 3312,
+      "go_file": "internal/issues/jira_comments_test.go",
+      "go_test": "TestSourceJiraNewestFirstPageCursorAndTies",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "comments_across_a_dst_switch_compare_by_instant",
+      "source_line": 3330,
+      "go_file": "internal/issues/jira_comments_test.go",
+      "go_test": "TestSourceJiraCommentsDSTByInstant",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "newest_first_page_without_older_comments_keeps_walking",
+      "source_line": 3356,
+      "go_file": "internal/issues/jira_comments_test.go",
+      "go_test": "TestSourceJiraNewestPageWithoutOlderKeepsWalking",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "an_ascending_page_never_ends_the_walk_early",
+      "source_line": 3367,
+      "go_file": "internal/issues/jira_comments_test.go",
+      "go_test": "TestSourceJiraAscendingPageNeverStopsEarly",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira.rs",
+      "source_test": "comment_backlog_over_cap_is_an_error_not_a_partial_success",
+      "source_line": 3381,
+      "go_file": "internal/issues/jira_comments_test.go",
+      "go_test": "TestSourceJiraCommentBacklogOverCapIsError",
+      "mapping": "all original assertions retained; canned input fixtures copied from source tests, runtime provider calls are actual HTTP only"
+    },
+    {
+      "source": "crates/otto-issues/src/jira/create.rs",
+      "source_test": "a_faithful_read_back_passes_every_check",
+      "source_line": 584,
+      "go_file": "internal/issues/jira_create_test.go",
+      "go_test": "TestSourceJiraCreatedFaithfulReadBack",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/src/jira/create.rs",
+      "source_test": "mismatches_are_named_with_both_sides",
+      "source_line": 611,
+      "go_file": "internal/issues/jira_create_test.go",
+      "go_test": "TestSourceJiraCreatedMismatchesBothSides",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/src/jira/create.rs",
+      "source_test": "a_missing_stored_description_fails_loudly",
+      "source_line": 645,
+      "go_file": "internal/issues/jira_create_test.go",
+      "go_test": "TestSourceJiraMissingStoredDescriptionLoud",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/src/jira/create.rs",
+      "source_test": "jira_errors_are_flattened_to_one_line",
+      "source_line": 658,
+      "go_file": "internal/issues/jira_create_test.go",
+      "go_test": "TestSourceJiraErrorsFlattenOneLine",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/src/jira/create.rs",
+      "source_test": "a_refused_token_on_createmeta_is_forbidden",
+      "source_line": 705,
+      "go_file": "internal/issues/jira_create_test.go",
+      "go_test": "TestSourceJiraCreateMetaRefusedAndRetry",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/src/jira/create.rs",
+      "source_test": "a_403_on_createmeta_is_forbidden_not_missing",
+      "source_line": 718,
+      "go_file": "internal/issues/jira_create_test.go",
+      "go_test": "TestSourceJiraCreateMetaRefusedAndRetry",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/src/jira/create.rs",
+      "source_test": "a_rate_limited_createmeta_read_is_retried",
+      "source_line": 734,
+      "go_file": "internal/issues/jira_create_test.go",
+      "go_test": "TestSourceJiraCreateMetaRefusedAndRetry",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/tests/confluence_tls.rs",
+      "source_test": "every_call_refuses_a_cleartext_non_loopback_site",
+      "source_line": 19,
+      "go_file": "internal/issues/confluence_tls_test.go",
+      "go_test": "TestSourceConfluenceEveryCallRefusesCleartextSite",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/tests/confluence_tls.rs",
+      "source_test": "loopback_dev_servers_may_stay_on_plain_http",
+      "source_line": 63,
+      "go_file": "internal/issues/confluence_tls_test.go",
+      "go_test": "TestSourceConfluenceLoopbackPlainHTTPMayPass",
+      "mapping": "all original assertions retained; unreachable loopback uses a newly owned then closed ephemeral port rather than a possibly user-owned fixed port"
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_markdown_to_storage_basic",
+      "source_line": 1628,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_markdown_to_storage_headings",
+      "source_line": 1640,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_markdown_to_storage_list",
+      "source_line": 1648,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_markdown_to_storage_ordered_list",
+      "source_line": 1663,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_markdown_to_storage_fenced_code",
+      "source_line": 1674,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_markdown_to_storage_link",
+      "source_line": 1691,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "test_markdown_to_storage_escapes_xml",
+      "source_line": 1700,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "markdown_to_storage_escapes_href_quotes_and_drops_control_chars",
+      "source_line": 1935,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "markdown_to_storage_survives_multibyte_next_to_inline_spans",
+      "source_line": 2093,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "markdown_to_storage_renders_pipe_tables",
+      "source_line": 2124,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "markdown_to_storage_renders_rules_quotes_and_deep_headings",
+      "source_line": 2160,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/confluence.rs",
+      "source_test": "markdown_to_storage_emits_task_lists_and_alert_panels",
+      "source_line": 2196,
+      "go_file": "internal/issues/confluence_markdown_source_test.go",
+      "go_test": "TestSourceConfluenceMarkdownAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/linear.rs",
+      "source_test": "api_keys_go_bare_and_oauth_tokens_get_bearer",
+      "source_line": 1058,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestSourceLinearAuthFilterErrors",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/linear.rs",
+      "source_test": "raw_filters_must_be_json_objects",
+      "source_line": 1065,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestSourceLinearAuthFilterErrors",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/linear.rs",
+      "source_test": "graphql_errors_map_to_otto_errors",
+      "source_line": 1076,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestSourceLinearAuthFilterErrors",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/linear.rs",
+      "source_test": "summaries_and_my_work_rows_map_linear_fields",
+      "source_line": 1105,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestSourceLinearMappings",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/linear.rs",
+      "source_test": "transitions_are_the_other_team_states_in_board_order",
+      "source_line": 1134,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestSourceLinearMappings",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/linear.rs",
+      "source_test": "full_issue_maps_links_fields_history_and_prs",
+      "source_line": 1156,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestSourceLinearFullMapping",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/linear.rs",
+      "source_test": "comments_fall_back_to_the_bot_actor",
+      "source_line": 1233,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestSourceLinearMappings",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/tracker.rs",
+      "source_test": "the_account_provider_picks_the_client",
+      "source_line": 346,
+      "go_file": "internal/issues/tracker_test.go",
+      "go_test": "TestSourceTrackerProvider",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/tracker.rs",
+      "source_test": "a_raw_query_in_the_wrong_language_is_refused_before_any_call",
+      "source_line": 356,
+      "go_file": "internal/issues/tracker_test.go",
+      "go_test": "TestSourceTrackerWrongRawLanguage",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/src/tracker.rs",
+      "source_test": "jira_only_operations_name_the_provider",
+      "source_line": 378,
+      "go_file": "internal/issues/tracker_test.go",
+      "go_test": "TestSourceTrackerJiraOnly",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "api_keys_travel_bare_and_oauth_tokens_as_bearer",
+      "source_line": 128,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearMyWorkAuthorization",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "graphql_and_http_failures_surface_as_typed_errors",
+      "source_line": 143,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearExactTeamsAndErrors",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "an_unreachable_endpoint_is_an_upstream_error",
+      "source_line": 193,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestLinearGraphQLTransport",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "load_more_reuses_remembered_cursors_instead_of_rewalking",
+      "source_line": 211,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearOffsetPagination",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "a_new_search_from_zero_forgets_the_old_walk",
+      "source_line": 259,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearOffsetPagination",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "a_walk_past_its_call_cap_errors_instead_of_reading_as_the_end",
+      "source_line": 280,
+      "go_file": "internal/issues/linear_test.go",
+      "go_test": "TestLinearCursorWalkSource",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "page_size_is_clamped_to_linears_maximum",
+      "source_line": 296,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearClampMalformedFilter",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "a_malformed_filter_never_reaches_linear",
+      "source_line": 306,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearClampMalformedFilter",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "an_identifier_is_fetched_directly_and_a_miss_falls_back_to_full_text",
+      "source_line": 323,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearSearchRouting",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "an_empty_query_lists_my_issues_optionally_in_one_team",
+      "source_line": 368,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearSearchRouting",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "a_lookup_failure_other_than_not_found_is_not_masked_by_full_text",
+      "source_line": 382,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearSearchRouting",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "teams_are_listed_by_name_with_the_more_flag",
+      "source_line": 402,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearExactTeamsAndErrors",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "comments_walk_every_page_and_come_back_oldest_first",
+      "source_line": 424,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearCommentPagingAndFull",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "the_full_issue_carries_its_comments",
+      "source_line": 457,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearCommentPagingAndFull",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "a_comment_is_posted_against_the_issue_uuid",
+      "source_line": 481,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearMutationInputsAndFailures",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "a_mutation_linear_did_not_apply_is_an_error",
+      "source_line": 503,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearMutationInputsAndFailures",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "updates_send_the_exact_issue_update_input",
+      "source_line": 530,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearMutationInputsAndFailures",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "transitions_and_assignees_come_from_the_issues_team",
+      "source_line": 554,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearTeamAndPRs",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "create_applies_a_matching_label_as_the_issue_type",
+      "source_line": 611,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearCreateAndTypes",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "create_in_an_unknown_team_is_not_found",
+      "source_line": 645,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearCreateAndTypes",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "issue_types_are_the_generic_type_then_usable_labels",
+      "source_line": 656,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearCreateAndTypes",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/linear_client.rs",
+      "source_test": "dev_status_lists_only_pull_request_attachments",
+      "source_line": 667,
+      "go_file": "internal/issues/linear_wire_test.go",
+      "go_test": "TestSourceLinearTeamAndPRs",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "nobody_but_the_owner_can_use_an_account_on_any_route",
+      "source_line": 258,
+      "go_file": "internal/issueshttp/provider_test.go",
+      "go_test": "TestSourceHTTPAllAccountRoutesOwnership",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "an_unknown_account_is_404_not_a_leak_or_a_500",
+      "source_line": 277,
+      "go_file": "internal/issueshttp/provider_test.go",
+      "go_test": "TestSourceHTTPUnknownAccountAllRoutes",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "the_owner_and_root_pass_the_gate",
+      "source_line": 286,
+      "go_file": "internal/issueshttp/provider_test.go",
+      "go_test": "TestSourceHTTPOwnerRootUpstreamAndMissingToken",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "a_missing_keychain_secret_is_a_clear_400",
+      "source_line": 466,
+      "go_file": "internal/issueshttp/provider_test.go",
+      "go_test": "TestSourceHTTPOwnerRootUpstreamAndMissingToken",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "a_query_in_the_other_trackers_language_is_refused_locally",
+      "source_line": 487,
+      "go_file": "internal/issueshttp/provider_test.go",
+      "go_test": "TestSourceHTTPRemainingLocalRouteAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "jira_only_features_answer_400_naming_linear_and_confluence_refuses_its_key",
+      "source_line": 532,
+      "go_file": "internal/issueshttp/provider_test.go",
+      "go_test": "TestSourceHTTPWrongProviderAndWriteValidation; TestSourceHTTPRemainingLocalRouteAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "write_bodies_are_validated_before_the_account_is_used",
+      "source_line": 591,
+      "go_file": "internal/issueshttp/provider_test.go",
+      "go_test": "TestSourceHTTPRemainingLocalRouteAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "create_issue_validates_creates_and_verifies_against_jira",
+      "source_line": 785,
+      "go_file": "internal/issueshttp/roundtrip_test.go",
+      "go_test": "TestSourceHTTPJiraCheckedRoundTrip",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "create_issue_reports_every_createmeta_problem_before_creating",
+      "source_line": 866,
+      "go_file": "internal/issueshttp/roundtrip_test.go",
+      "go_test": "TestSourceHTTPJiraProblemsBeforeCreate",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "create_issue_reports_a_verification_mismatch_without_deleting",
+      "source_line": 972,
+      "go_file": "internal/issueshttp/roundtrip_test.go",
+      "go_test": "TestSourceHTTPJiraMismatchKept",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "create_issue_surfaces_an_unreachable_jira_as_502",
+      "source_line": 1021,
+      "go_file": "internal/issueshttp/provider_test.go",
+      "go_test": "TestSourceHTTPRemainingLocalRouteAssertions",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "confluence_page_and_comment_writes_are_verified",
+      "source_line": 1134,
+      "go_file": "internal/issueshttp/roundtrip_test.go",
+      "go_test": "TestSourceHTTPConfluenceWritesVerified",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "confluence_write_mismatches_are_reported_not_undone",
+      "source_line": 1218,
+      "go_file": "internal/issueshttp/roundtrip_test.go",
+      "go_test": "TestSourceHTTPConfluenceMismatchKept",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    },
+    {
+      "source": "crates/otto-issues/tests/router.rs",
+      "source_test": "malformed_body_html_is_refused_before_anything_is_sent",
+      "source_line": 1271,
+      "go_file": "internal/issueshttp/roundtrip_test.go",
+      "go_test": "TestSourceHTTPMalformedStorageRefused",
+      "mapping": "Original source assertions retained in grouped private fixture tests; source status/shape/message/count and no-upstream/no-undo checks preserved."
+    }
+  ],
+  "last_verified_seconds": {
+    "issues": 5.612,
+    "issueshttp": 5.707
+  },
+  "unmapped_source_cases": []
+}

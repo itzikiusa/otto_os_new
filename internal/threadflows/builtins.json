@@ -1,0 +1,295 @@
+{
+  "steps": [
+    {
+      "key": "plan",
+      "title": "Plan & Architecture",
+      "kind": "plan",
+      "description": "Analyze requirements, inspect the repo digest, and produce a detailed plan."
+    },
+    {
+      "key": "plan_review",
+      "title": "Plan Review",
+      "kind": "plan_review",
+      "description": "Challenge assumptions and verify the proposed plan against the code."
+    },
+    {
+      "key": "task_list",
+      "title": "Task List",
+      "kind": "task_list",
+      "description": "Create verifiable tasks with disjoint, concrete file ownership."
+    },
+    {
+      "key": "implement",
+      "title": "Implement",
+      "kind": "implement",
+      "description": "Implement the assigned slice and check its acceptance criteria."
+    },
+    {
+      "key": "task_review",
+      "title": "Per-Task Review",
+      "kind": "task_review",
+      "description": "Validate the assigned changes and report any fixes or clarifications."
+    },
+    {
+      "key": "intermediate_summary",
+      "title": "Intermediate Summary",
+      "kind": "summary",
+      "description": "Summarize changes and surface deferred items before full review."
+    },
+    {
+      "key": "build_gate",
+      "title": "Build Gate",
+      "kind": "verify_gate",
+      "description": "Run the repository's build and relevant test commands and record their outcomes."
+    },
+    {
+      "key": "full_review",
+      "title": "Multi-Lens Review",
+      "kind": "full_review",
+      "description": "Review repository evidence from the assigned lens."
+    },
+    {
+      "key": "verify_findings",
+      "title": "Verify Findings",
+      "kind": "verify_findings",
+      "description": "Independently check each deduplicated claim against the code and available evidence."
+    },
+    {
+      "key": "fix_iteration",
+      "title": "Review & Fix Iterations",
+      "kind": "fix_loop",
+      "description": "Fix verified claims and rerun review and skeptic verification after each round."
+    },
+    {
+      "key": "final_summary",
+      "title": "Final Summary",
+      "kind": "final_summary",
+      "description": "Summarize work completed, checks run, remaining issues, and evidence."
+    },
+    {
+      "key": "perf_scan",
+      "title": "Baseline & Scope Scan",
+      "kind": "scan",
+      "description": "Measure baseline performance. Use supplied profiles, telemetry or trace links when available and inspect the repository."
+    },
+    {
+      "key": "baseline_capture",
+      "title": "Scope Snapshot",
+      "kind": "scan",
+      "description": "Identify the review scope and existing build/test evidence."
+    },
+    {
+      "key": "coverage_scan",
+      "title": "Coverage & Gap Analysis",
+      "kind": "scan",
+      "description": "Identify meaningful coverage gaps and weak assertions."
+    },
+    {
+      "key": "repro_scan",
+      "title": "Repro & Root-Cause Scan",
+      "kind": "scan",
+      "description": "Reproduce the reported behavior and find its root cause."
+    },
+    {
+      "key": "security_scan",
+      "title": "Threat Model & Source Review",
+      "kind": "scan",
+      "description": "Inspect source and configuration defensively. Identify trust boundaries and hardening opportunities with static evidence."
+    },
+    {
+      "key": "repo_scan",
+      "title": "Repo & Contract Scan",
+      "kind": "scan",
+      "description": "Identify the source, entry points, and contracts the docs should describe."
+    },
+    {
+      "key": "release_scan",
+      "title": "Diff & Changelog Audit",
+      "kind": "scan",
+      "description": "Compare the release diff, changelog, and rollout assumptions."
+    },
+    {
+      "key": "verify_audit",
+      "title": "Re-Verification Audit",
+      "kind": "verify_findings",
+      "description": "Recheck applied hardening and verify the remaining defensive findings."
+    }
+  ],
+  "presets": [
+    {
+      "id": "feature-implementation",
+      "name": "Feature Implementation",
+      "description": "End-to-end feature delivery: multi-model plan & review, live task board, parallel worktree implementation with skill evals, per-task review, multi-lens review & verified fix loop.",
+      "icon": "sparkle",
+      "shortcut": "/feat",
+      "category": "feature",
+      "steps": [
+        "plan",
+        "plan_review",
+        "task_list",
+        "implement",
+        "task_review",
+        "intermediate_summary",
+        "build_gate",
+        "full_review",
+        "verify_findings",
+        "fix_iteration",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "performance-optimization",
+      "name": "Performance Optimization",
+      "description": "Measure a baseline, optimize in parallel, and review measured before-and-after results.",
+      "icon": "zap",
+      "shortcut": "/perf",
+      "category": "performance",
+      "steps": [
+        "perf_scan",
+        "task_list",
+        "implement",
+        "task_review",
+        "build_gate",
+        "full_review",
+        "verify_findings",
+        "fix_iteration",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "pr-review-readonly",
+      "name": "Read-only PR Review",
+      "description": "Review a PR across multiple lenses and independently verify each finding.",
+      "icon": "pr",
+      "shortcut": "/review",
+      "category": "review",
+      "steps": [
+        "baseline_capture",
+        "build_gate",
+        "full_review",
+        "verify_findings",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "test-coverage",
+      "name": "Test Coverage",
+      "description": "Identify coverage gaps, author and run tests, and check assertions and flakiness.",
+      "icon": "check",
+      "shortcut": "/tests",
+      "category": "testing",
+      "steps": [
+        "coverage_scan",
+        "task_list",
+        "implement",
+        "task_review",
+        "build_gate",
+        "full_review",
+        "verify_findings",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "bug-hunt-fix",
+      "name": "Bug Hunt & Fix",
+      "description": "Reproduce a bug, verify its root cause, implement a fix and regression test, and review both.",
+      "icon": "bug",
+      "shortcut": "/bugfix",
+      "category": "debugging",
+      "steps": [
+        "repro_scan",
+        "plan_review",
+        "task_list",
+        "implement",
+        "task_review",
+        "build_gate",
+        "full_review",
+        "verify_findings",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "refactor-migration",
+      "name": "Refactor & Migration",
+      "description": "Review the blast radius, partition independent changes, and verify behavior through a compile and test gate.",
+      "icon": "split",
+      "shortcut": "/refactor",
+      "category": "refactor",
+      "steps": [
+        "plan",
+        "plan_review",
+        "task_list",
+        "implement",
+        "build_gate",
+        "full_review",
+        "verify_findings",
+        "fix_iteration",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "security-audit",
+      "name": "Security Audit",
+      "description": "Identify and verify security issues through defensive source review and recheck applied hardening.",
+      "icon": "shield",
+      "shortcut": "/security",
+      "category": "security",
+      "steps": [
+        "security_scan",
+        "verify_findings",
+        "task_list",
+        "implement",
+        "build_gate",
+        "full_review",
+        "verify_audit",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "review-fix-loop",
+      "name": "Review & Fix Loop",
+      "description": "Run the build gate, verify review findings, fix them in parallel, and re-review each delta.",
+      "icon": "repeat",
+      "shortcut": "/fixloop",
+      "category": "review",
+      "steps": [
+        "build_gate",
+        "full_review",
+        "verify_findings",
+        "fix_iteration",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "architecture-docs",
+      "name": "Architecture Docs",
+      "description": "Scan repository contracts, draft documentation in parallel, and verify it against source evidence.",
+      "icon": "book",
+      "shortcut": "/docs",
+      "category": "docs",
+      "steps": [
+        "repo_scan",
+        "task_list",
+        "implement",
+        "task_review",
+        "final_summary"
+      ]
+    },
+    {
+      "id": "release-readiness",
+      "name": "Release Readiness",
+      "description": "Audit release scope, run build, lint and tests, and verify fixes before writing the release checklist.",
+      "icon": "rocket",
+      "shortcut": "/release",
+      "category": "release",
+      "steps": [
+        "release_scan",
+        "build_gate",
+        "full_review",
+        "verify_findings",
+        "fix_iteration",
+        "final_summary"
+      ]
+    }
+  ]
+}

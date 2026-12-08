@@ -1,0 +1,9 @@
+{
+  "source": "/Users/otto-dev/claude_ade/crates/otto-server/src/agent_refs.rs",
+  "full_sha256": "f49a67de6c9a91193026fe19807f73efd9564f88041c512180e09d75a3509cca",
+  "start_byte_inclusive": 4805,
+  "end_byte_exclusive": 10636,
+  "slice_sha256": "6b101b084d99d1530c61614f3c4db15d9def7d6e9bab8e56763df121f004b890",
+  "kind_count": 18,
+  "extraction": "Each exact kind string/scope/name literal and its current RefKind keep/rows/row/sole_default override extracted; Go syntax only. Code-grounded static inventory, not an executed Rust oracle."
+}

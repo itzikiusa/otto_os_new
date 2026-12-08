@@ -1,0 +1,107 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "not_certification": true,
+  "cases": [
+    {
+      "source_file": "crates/otto-server/src/model_catalog.rs",
+      "source_case": "claude_ids_from_docs_snapshot",
+      "source_line": 547,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceClaudeSnapshot",
+      "go_line": 31,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-server/src/model_catalog.rs",
+      "source_case": "codex_ids_from_docs_snapshot",
+      "source_line": 568,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceCodexSnapshot",
+      "go_line": 42,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-server/src/model_catalog.rs",
+      "source_case": "codex_raw_fallback_filters_assets",
+      "source_line": 584,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceCodexRaw",
+      "go_line": 53,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-server/src/model_catalog.rs",
+      "source_case": "agy_cli_output_parses",
+      "source_line": 592,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceAGY",
+      "go_line": 59,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-server/src/model_catalog.rs",
+      "source_case": "gemini_ids_token_scan",
+      "source_line": 605,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceGemini",
+      "go_line": 78,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-server/src/model_catalog.rs",
+      "source_case": "models_dev_snapshot_parses_per_family",
+      "source_line": 619,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceModelsDev",
+      "go_line": 84,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-state/src/provider_models.rs",
+      "source_case": "upsert_replaces_fetched_preserves_manual_and_order",
+      "source_line": 191,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceReplaceManualOrder",
+      "go_line": 120,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-state/src/provider_models.rs",
+      "source_case": "manual_shadows_fetched_duplicate",
+      "source_line": 219,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceManualShadows",
+      "go_line": 143,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-state/src/provider_models.rs",
+      "source_case": "empty_batch_rejected_last_good_kept",
+      "source_line": 235,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceEmptyKeepsLastGood",
+      "go_line": 157,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    },
+    {
+      "source_file": "crates/otto-state/src/provider_models.rs",
+      "source_case": "delete_and_list_all_grouping",
+      "source_line": 245,
+      "go_file": "internal/modelcatalog/source_test.go",
+      "go_case": "TestSourceDeleteListAll",
+      "go_line": 171,
+      "go_file_sha256": "68c7dc76fd7df45a6dd745ca1f8933a9a73ae20321cfac7e941f338d834c48b4"
+    }
+  ],
+  "source_files": {
+    "crates/otto-server/src/model_catalog.rs": "9e92f4852230e884eb88ff1551e8fba64d7474dad07d9fed6ee9121db425dd22",
+    "crates/otto-state/src/provider_models.rs": "91862307fafc17a9ceef37429a21fecbedcf1439e3e027683340f25362e838f9"
+  },
+  "case_count": 10,
+  "fixtures": {
+    "internal/modelcatalog/testdata/claude_models.html": "bd6026b926705007db0ecffcca25f3c9d7e7bd68142b20da732932fa93c7a461",
+    "internal/modelcatalog/testdata/codex_models.html": "82b504924c99daccbd0abfe7cc7f7fb00385864cef66f36e21866af81e435fde",
+    "internal/modelcatalog/testdata/models_dev.json": "7100648c4466344f1ebbc1917eac7a9645f9bbb12bf4f33bafa1aa8e64cc5d7d",
+    "internal/modelcatalog/testdata/agy_models.txt": "a1e393e282c94d3cf1496482eb5e4d46a5eede5e619506402e5105961a615baa"
+  }
+}

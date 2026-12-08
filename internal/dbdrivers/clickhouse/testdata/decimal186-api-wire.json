@@ -1,0 +1,1 @@
+{"columns":[{"name":"amount","type_hint":"Nullable(Decimal(18,6))"}],"rows":[["999999999999.999999"],["999999999999.999998"],["-999999999999.999999"],["-0.000001"],["0.000000"],["1.230000"],[null]],"stats":{"duration_ms":0,"row_count":0},"truncated":false}

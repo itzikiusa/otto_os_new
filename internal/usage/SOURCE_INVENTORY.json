@@ -1,0 +1,201 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "status": "inventory_only_not_verification",
+  "source_test_count": 93,
+  "files": [
+    {
+      "path": "src/budget_dedup.rs",
+      "lines": 216,
+      "sha256": "c74f250ee0d1b6e4938a40a0fa88f97bbc3359b350f1be6d4a4d2c4e2fd536ad",
+      "source_tests": [
+        "budget_check_skips_until_usage_config_or_day_changes",
+        "first_crossing_emits_exceeded_once",
+        "recovery_emits_once_then_stops",
+        "re_crossing_after_recovery_emits_again",
+        "independent_keys_do_not_interfere",
+        "no_crossing_never_emits",
+        "clear_resets_all_alerts"
+      ]
+    },
+    {
+      "path": "src/ccusage.rs",
+      "lines": 327,
+      "sha256": "ff0624511f0d1511cff72bd451c83f506fec8159c5f54a1840c22c1614c020f2",
+      "source_tests": [
+        "args_use_compact_dates",
+        "parse_daily_flattens_model_breakdowns",
+        "diff_lines_models_up_and_flags_untracked_ones"
+      ]
+    },
+    {
+      "path": "src/clickhouse.rs",
+      "lines": 1274,
+      "sha256": "7d9f5d3b9eda0036381d5419603af85cc0be758afcd5ac748eb5401bfc6d564e",
+      "source_tests": [
+        "exec_rejects_truncated_success_response",
+        "server_config_logs_to_console_not_files",
+        "split_statements_basic",
+        "split_statements_ignores_semicolon_in_line_comment",
+        "urlencode_reserved",
+        "xml_escape_specials",
+        "parse_status_pid_works",
+        "summary_header_read_rows",
+        "config_xml_well_formed_and_escaped",
+        "ensure_default_metadata_synthesizes_from_symlink",
+        "ensure_default_metadata_noop_for_fresh_dir",
+        "free_port_is_loopback"
+      ]
+    },
+    {
+      "path": "src/engine.rs",
+      "lines": 3310,
+      "sha256": "2108283b3ddb8c4a319773d280005435a88deadad1f12b6d3c27bc0367c3fcde",
+      "source_tests": [
+        "escapes_backslash_and_quote",
+        "scope_filter_narrows_to_listed_sessions",
+        "model_rollups_group_by_model",
+        "monthly_rollup_groups_days_by_month",
+        "top_sessions_orders_and_caps_the_totals",
+        "json_u64_accepts_quoted_integers",
+        "last_known_rollups_do_not_retain_every_requested_window",
+        "parked_rollups_expire_when_the_calendar_window_moves",
+        "summary_without_engine_is_empty_not_error",
+        "session_totals_for_budget_fails_closed_when_unavailable_or_flush_fails",
+        "heal_watcher_reacts_to_a_raise_without_polling",
+        "summary_rollups_reaggregate_the_single_scan",
+        "parked_server_defers_until_overdue_or_final",
+        "parked_writer_never_serializes_until_overdue",
+        "failed_flush_is_not_retried_per_event",
+        "flush_and_wait_acks_an_empty_writer",
+        "unstamped_events_get_the_record_time"
+      ]
+    },
+    {
+      "path": "src/ingestion.rs",
+      "lines": 321,
+      "sha256": "3e033a5243cb061f3aaf75a7447a633a728ae54aeebe69a55328dea5b2c7611c",
+      "source_tests": [
+        "checkpoint_parts_roundtrip_paths_chunks_and_empty_containers",
+        "checkpoint_removes_obsolete_parts_and_rejects_malformed_payload",
+        "checkpoint_and_original_ids_survive_every_delivery_crash_boundary",
+        "failed_outbox_write_cannot_advance_checkpoint",
+        "corrupt_journal_is_an_error_never_an_empty_reset"
+      ]
+    },
+    {
+      "path": "src/lib.rs",
+      "lines": 57,
+      "sha256": "0c076f5d57c1338750cae2c3c8468bac1533855b0db25f6cd74560b36a9e5019",
+      "source_tests": []
+    },
+    {
+      "path": "src/metrics.rs",
+      "lines": 82,
+      "sha256": "f2761d59f5a0da0a77aa4a65b74b10805330c803e9bbc5f22775d4249fd6057d",
+      "source_tests": []
+    },
+    {
+      "path": "src/pricing.rs",
+      "lines": 354,
+      "sha256": "010928f504247042240a7f2c4cf971aa0435792acde8d639a69024b7e2fc9da1",
+      "source_tests": [
+        "opus_costs_more_than_sonnet_more_than_haiku",
+        "opus_rates_are_current_and_order_of_magnitude",
+        "sonnet_and_haiku_rates",
+        "haiku_5_5_uses_its_own_two_prompt_length_cards",
+        "fable_5_resolves_to_flagship_tier",
+        "cache_tokens_are_priced",
+        "unknown_model_hits_nonzero_fallback",
+        "current_models_match_published_prices",
+        "legacy_opus_and_haiku_cards",
+        "codex_and_mini_tiers_still_resolve"
+      ]
+    },
+    {
+      "path": "src/schema.rs",
+      "lines": 239,
+      "sha256": "27c6ddf4806d5c987e121d69db164fbc33627661ec4131e892769628ecbb0757",
+      "source_tests": [
+        "alter_ttl_skips_the_materialize_rewrite",
+        "repartition_copies_into_a_partitioned_twin_then_swaps",
+        "parse_ttl_days_reads_engine_full"
+      ]
+    },
+    {
+      "path": "src/tailer/driver/native/agy.rs",
+      "lines": 426,
+      "sha256": "b0e6cd0bf2a430ca70de43c5ddbc8c6977f1c52c27d92d29874afa44b06948d2",
+      "source_tests": [
+        "incremental_reads_bill_exactly_what_one_full_read_does",
+        "historical_sqlite_rows_keep_disjoint_cache_and_revised_steps"
+      ]
+    },
+    {
+      "path": "src/tailer/driver/native.rs",
+      "lines": 622,
+      "sha256": "6fef50288e965fc9ca4903836f48fd53bb45dd86d1fd460c47101809cff3453b",
+      "source_tests": [
+        "the_cap_evicts_the_oldest_baselines_and_their_aliases",
+        "a_deleted_grok_file_forgets_only_its_own_turns",
+        "late_response_identity_does_not_rebill_a_source_step",
+        "generation_first_step_later_retains_the_committed_baseline",
+        "native_history_replay_and_late_growth_only_bill_the_difference"
+      ]
+    },
+    {
+      "path": "src/tailer/driver.rs",
+      "lines": 2484,
+      "sha256": "fcc193b738f8577d8e96d69d0a5fc09a5e863c46efadf055e174138df370b585",
+      "source_tests": [
+        "codex_thread_uuid_from_rollout_filename",
+        "listings_carry_sizes_and_filter_names",
+        "subagent_transcripts_bill_to_their_parent_session",
+        "read_lines_window_streams_and_widens_for_a_giant_line",
+        "watcher_paths_are_classified",
+        "unchanged_tree_pass_does_no_attribution_or_reads",
+        "streaming_passes_reuse_attribution",
+        "rebuild_streams_dedups_and_keeps_final_usage",
+        "fsevents_watcher_reports_new_transcripts",
+        "read_last_codex_usage_finds_the_newest_cumulative_snapshot",
+        "grok_history_backfills_once_with_disjoint_cache_and_original_time",
+        "custom_session_provider_survives_a_held_response_restart",
+        "codex_rollouts_under_accounts_and_codex_home_are_listed",
+        "custom_claude_history_is_discovered_and_keeps_provider_identity",
+        "codex_exact_identity_timestamp_model_and_restart_delta",
+        "checkpoint_preserves_seen_fifo_and_late_claude_correction"
+      ]
+    },
+    {
+      "path": "src/tailer.rs",
+      "lines": 19,
+      "sha256": "e7018ad6e263d6b75aa4faa380575774000c859e1aa3f7d2fb80019303f56eba",
+      "source_tests": []
+    },
+    {
+      "path": "src/types.rs",
+      "lines": 556,
+      "sha256": "245f69926909d214bcf6f84406eda0daad2b1fd4d23bddf90aed8dc9dc70acd1",
+      "source_tests": []
+    },
+    {
+      "path": "tests/e2e.rs",
+      "lines": 1073,
+      "sha256": "b69fafd92437d716f5259ed6f5ef15ecd8fe1ae1c99217af09a79cc68fd6cc4c",
+      "source_tests": [
+        "usage_engine_end_to_end",
+        "disabled_engine_is_a_noop",
+        "usage_event_workref_round_trip",
+        "attribution_groups_by_dimension",
+        "forecast_no_history_returns_zero",
+        "forecast_with_est_tokens_prices_directly",
+        "explicit_ts_inserts_and_tailer_purge",
+        "summary_and_report_query_budget",
+        "idle_stop_parks_and_wakes_on_demand",
+        "idle_stop_fires_under_a_metrics_cadence_and_keeps_every_sample",
+        "usage_writes_do_not_wake_a_parked_server",
+        "budget_clickhouse_idle_threads",
+        "durable_replay_and_parked_budget_include_pending_spend"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "purpose": "Code-only differential fixture: exact source pure helper logic, no app/tonic build, daemon/network or runtime delegation. Root owns manifests/execution.",
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "extractions": [
+    {
+      "symbol": "invalid",
+      "source": "crates/otto-apiclient/src/grpc.rs",
+      "source_file_sha256": "d0e452a12760b922445a9a5a102a0de1b0ddcef1098aad6f620cd3fb17896875",
+      "byte_start_inclusive": 1270,
+      "byte_end_exclusive": 1348,
+      "start_line": 29,
+      "sha256": "62ead7e676f686c6ba38b5e4ee497cab8770c6b0fb51162c51ca3c631971f14e"
+    },
+    {
+      "symbol": "upstream",
+      "source": "crates/otto-apiclient/src/grpc.rs",
+      "source_file_sha256": "d0e452a12760b922445a9a5a102a0de1b0ddcef1098aad6f620cd3fb17896875",
+      "byte_start_inclusive": 1349,
+      "byte_end_exclusive": 1429,
+      "start_line": 32,
+      "sha256": "343f97c3e4baeaf23f86e95b3caf9193b6ef28ff6561a3c94202a62557caf2fc"
+    },
+    {
+      "symbol": "pool_from_proto",
+      "source": "crates/otto-apiclient/src/grpc.rs",
+      "source_file_sha256": "d0e452a12760b922445a9a5a102a0de1b0ddcef1098aad6f620cd3fb17896875",
+      "byte_start_inclusive": 7437,
+      "byte_end_exclusive": 8308,
+      "start_line": 213,
+      "sha256": "5f05c19e15f89624d67e2170ef675b2b4a7e0fa8d8a9bcdc6da4eeeb5300f6e1"
+    },
+    {
+      "symbol": "json_skeleton",
+      "source": "crates/otto-apiclient/src/grpc.rs",
+      "source_file_sha256": "d0e452a12760b922445a9a5a102a0de1b0ddcef1098aad6f620cd3fb17896875",
+      "byte_start_inclusive": 9759,
+      "byte_end_exclusive": 9924,
+      "start_line": 266,
+      "sha256": "86e29f201eaae85218d959e8568cd62697060216b9be71cde8960efda8ea245e"
+    },
+    {
+      "symbol": "skeleton_value",
+      "source": "crates/otto-apiclient/src/grpc.rs",
+      "source_file_sha256": "d0e452a12760b922445a9a5a102a0de1b0ddcef1098aad6f620cd3fb17896875",
+      "byte_start_inclusive": 9926,
+      "byte_end_exclusive": 10215,
+      "start_line": 270,
+      "sha256": "938103b144c3e371c1cb52b8064a47d228e098ac96688f2b49a885926e7792a3"
+    },
+    {
+      "symbol": "field_placeholder",
+      "source": "crates/otto-apiclient/src/grpc.rs",
+      "source_file_sha256": "d0e452a12760b922445a9a5a102a0de1b0ddcef1098aad6f620cd3fb17896875",
+      "byte_start_inclusive": 10217,
+      "byte_end_exclusive": 11101,
+      "start_line": 281,
+      "sha256": "43e125dad0cfa8754ff89cdbb0080c6ec8201e3d2c949c79e859ce106d5193e7"
+    },
+    {
+      "symbol": "dynamic_to_value",
+      "source": "crates/otto-apiclient/src/grpc.rs",
+      "source_file_sha256": "d0e452a12760b922445a9a5a102a0de1b0ddcef1098aad6f620cd3fb17896875",
+      "byte_start_inclusive": 23337,
+      "byte_end_exclusive": 23444,
+      "start_line": 662,
+      "sha256": "5ff2d06c03526bb5b9545d506a2a8d4644758c280b9f89d2a5480dce9b411fab"
+    },
+    {
+      "symbol": "dynamic_to_json",
+      "source": "crates/otto-apiclient/src/grpc.rs",
+      "source_file_sha256": "d0e452a12760b922445a9a5a102a0de1b0ddcef1098aad6f620cd3fb17896875",
+      "byte_start_inclusive": 37123,
+      "byte_end_exclusive": 37473,
+      "start_line": 1006,
+      "sha256": "048a308ad98b60109d6a8ce362188c3ea34cf438f578a44090e65993f5ba6a7a"
+    },
+    {
+      "symbol": "complete Error enum and implementations",
+      "source": "crates/otto-core/src/error.rs",
+      "source_file_sha256": "6fbf3d4aafc94278d743c076bb8133e10d7ae6883a8743e0ec4fb1ad5f52c886",
+      "byte_start_inclusive": 0,
+      "byte_end_exclusive": 2168,
+      "sha256": "6fbf3d4aafc94278d743c076bb8133e10d7ae6883a8743e0ec4fb1ad5f52c886"
+    }
+  ],
+  "fixture_source": "internal/serdejson/testdata/oracle/src/bin/grpc_json.rs",
+  "fixture_sha256": "249c9a2f643b851a7024b915cbc1bba26da2eb1505f2d2c85583e0ab4894be82",
+  "adaptations": [
+    "Entire Error module copied byte-for-byte into source_error module, importing only Error (as original grpc.rs does); no Result alias shadowing.",
+    "PROTO_COMPILES static identical source expression; no cache or application runtime.",
+    "Host-no-vars stage reproduces source substitute_message parse-Value/to_string with empty vars and no variable mutation; raw stage keeps original lexical body.",
+    "Serde DynamicMessage::deserialize called identically; de.end() reported separately and never used for acceptance, matching source raw acceptance.",
+    "Exact source dynamic_to_json pretty string and dynamic_to_value JSON string are retained separately to preserve f32/f64/u64/ordering differences."
+  ],
+  "dependencies_proposed_exact_source_lock": {
+    "prost": "0.14.4",
+    "prost-reflect": "0.16.5 (serde feature)",
+    "prost-types": "0.14.4",
+    "protox": "0.9.1",
+    "tempfile": "3.27.0",
+    "thiserror": "2.0.21",
+    "serde_json": "1.0.151 (existing preserve_order/raw_value; production graph enables preserve_order via otto-design)"
+  },
+  "corpus": "internal/apiclient/grpc/testdata/json-oracle-input.jsonl",
+  "proto": "internal/apiclient/grpc/testdata/json-oracle.proto",
+  "output_status": "not executed; root-owned offline existing-target execution required",
+  "harness": {
+    "path": "internal/serdejson/testdata/oracle/src/bin/grpc_json.rs",
+    "sha256": "9b2899a10b5f26152a788089ab236fb464189dd5ce62b65ab97e265a84103ceb",
+    "wire_branch": "Optional wire_bytes input only; normal53raw/host flows untouched. Exact source DynDecoder official DynamicMessage::decode, error.to_string mapped Internal by parent.",
+    "wire_vectors": "internal/apiclient/grpc/testdata/wire-oracle-input.jsonl",
+    "wire_vectors_sha256": "aded54d25e673590312111cad42c8285c63eba7e2285ff5a7472aa7b80d9881a",
+    "roundtrip_instrumentation": "Source JSON acceptance and encoded bytes survive optional echo decode recursion errors; roundtrip_pretty null plus wire_roundtrip_error only on echo error; successful53rows keep prior shape."
+  }
+}

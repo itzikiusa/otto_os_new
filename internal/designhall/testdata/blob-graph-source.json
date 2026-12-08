@@ -1,0 +1,2270 @@
+{
+  "source_pin": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "Actual BlobStore leaf and graph/FTS/protection SQL dependencies only. No content service or HTTP. Author statement mapping, not independent certification. Assertion sites are not a runtime assertion execution count.",
+  "source_files": [
+    {
+      "file": "crates/otto-design/src/store.rs",
+      "sha256": "ca120c3c221d31582b66657c6d63fe174635fbe88a108dff93c82ef25cab3858"
+    },
+    {
+      "file": "crates/otto-design/src/blobs.rs",
+      "sha256": "b57c12e9f8dd970b5458962c6898d6e8b9e94aee536143d2dbd27e9748c8590a"
+    },
+    {
+      "file": "crates/otto-design/src/graph.rs",
+      "sha256": "35058f34fcfb856a901bf879906dc1eec5e41beda53533c785517c020e986062"
+    },
+    {
+      "file": "crates/otto-design/src/types.rs",
+      "sha256": "af662425cb73a7b7119335e905441ab93f0dc2b681cb1d1454c382d068472ecf"
+    }
+  ],
+  "go_files": [
+    {
+      "file": "internal/designhall/artifact.go",
+      "sha256": "9af2f631254e13e566a6e99b82f0d9de56d19fae5de64bcfdf5befd38828c5d6"
+    },
+    {
+      "file": "internal/designhall/artifact_meta.go",
+      "sha256": "82f5021823de77442a46b19ddf3ca60c22b0189b787ab42028c8ba64a93510d2"
+    },
+    {
+      "file": "internal/designhall/artifact_query.go",
+      "sha256": "4c6674df524357591ad24dc8d3eb6c59283f5ead2e48e23ec916d4666cdcfa6d"
+    },
+    {
+      "file": "internal/designhall/artifact_test.go",
+      "sha256": "817878d2ba38a82b78418fe927472cf72b7ba5309edb08d759a795a6266c2c5a"
+    },
+    {
+      "file": "internal/designhall/blob_fence.go",
+      "sha256": "678334e0ff31956cf08a34048aef0cf5fa40957fe0820f66f6ee480dd85edadc"
+    },
+    {
+      "file": "internal/designhall/blobs.go",
+      "sha256": "9af349cb9306858bd5b626622b0b62c3c63939f610114287b5cec58b253a8d0f"
+    },
+    {
+      "file": "internal/designhall/blobs_test.go",
+      "sha256": "92008eeb002aa60f0e28fd239f0292d926093060ab4b6023e5216ad774f6b01c"
+    },
+    {
+      "file": "internal/designhall/dao_edges_test.go",
+      "sha256": "c39edef31aa5b5ad8ea71c82713dd2dac0a4e3a61c1e1c906986621a7c44ba51"
+    },
+    {
+      "file": "internal/designhall/dao_test.go",
+      "sha256": "590b24a94b18ae4fc263c9c37f0aab65a27a63cb8349008a91c46a40820c899f"
+    },
+    {
+      "file": "internal/designhall/fts.go",
+      "sha256": "ebece85391a89c991b2446bb83360b3594d27b6b2b32d78feb56d33cbce04d8e"
+    },
+    {
+      "file": "internal/designhall/fts_test.go",
+      "sha256": "c4b8e2f504f1aae136b7c15ccee30e38d4ba5f2b284240bb41bad1e8226a9745"
+    },
+    {
+      "file": "internal/designhall/graph.go",
+      "sha256": "2d9510e354bd20c5916397414050a3518e2044c5965155c91cd1fe4aca56643d"
+    },
+    {
+      "file": "internal/designhall/graph_store_test.go",
+      "sha256": "c66e48396fdb8273fb4d0db6671d2e6a98ce8da7e46037e3492bffeb0f9516ee"
+    },
+    {
+      "file": "internal/designhall/links.go",
+      "sha256": "b4e07d12e2efa13c2b3d23fd9358b3830b950192d0f12b38e5ea62c05c536157"
+    },
+    {
+      "file": "internal/designhall/models.go",
+      "sha256": "888bc7490bc3ba7ccb23e8821c3d3bb077dff45bcb35b95fbb7fb1ba203b5528"
+    },
+    {
+      "file": "internal/designhall/project.go",
+      "sha256": "e42971fcc97f29b1c035f05774f99bbc4f9dc008e8d701cc2a0aaeae9f0a3c52"
+    },
+    {
+      "file": "internal/designhall/protection.go",
+      "sha256": "1822fba9fffbcc9202d852775bddba5bd802164b63aee3ad2b3cb4d4d60a3332"
+    },
+    {
+      "file": "internal/designhall/reference_counts_test.go",
+      "sha256": "9c613371052f69231d1adcfaaae44253b903bfe9b9c57311a4839ee1938c9320"
+    },
+    {
+      "file": "internal/designhall/references.go",
+      "sha256": "720518f85cc4249a30e2bd194819816ab593186b395f358ab8aba77d65b29adc"
+    },
+    {
+      "file": "internal/designhall/search.go",
+      "sha256": "f39eb0246c5b0916d384f74bc03988607416bda2ddddabf9795582cc7fed6de0"
+    },
+    {
+      "file": "internal/designhall/search_test.go",
+      "sha256": "02ee08ed86a8e486af242a5c3e1f96e358751954e199f4a2b3a87560342a996e"
+    },
+    {
+      "file": "internal/designhall/store.go",
+      "sha256": "696e75f470f2baad783bf83880a22e33283fbe6a48e86fbe5c1c627152abcc4d"
+    },
+    {
+      "file": "internal/designhall/store_misc.go",
+      "sha256": "c5bd748399d1f01c788ef3e6f0022bdfe54c84983f23f49139c39b38acaa4a0a"
+    },
+    {
+      "file": "internal/designhall/store_misc_test.go",
+      "sha256": "b79d983a8543c9b0a6a1bd4f345218521dcbcfbad873d6570fb744a6d6d53c6e"
+    },
+    {
+      "file": "internal/designhall/version.go",
+      "sha256": "9a430ee235fc7f0305bd7d14c90d20cfc593d0d418e4c0c33a99ec9fed858f77"
+    }
+  ],
+  "source_cases": [
+    {
+      "source_file": "crates/otto-design/src/blobs.rs",
+      "source_test": "put_heals_a_torn_blob",
+      "source_case_start": 274,
+      "source_case_end": 290,
+      "source_case_sha256": "e99df585a9199d861f521aa188f74eb0a42b19b629c0fee5c726541ec0b8de4e",
+      "go_test": "TestSourceBlobPutHealsTornBlob",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 282,
+          "source_expression": "assert_eq!(store.put(b\"hello world\").await.unwrap(), sha)",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 172,
+          "go_expression": "eq(t, mustPut(t, b, []byte(\"hello world\")), sha)",
+          "go_expression_sha256": "98a27b5513720945d2c132d6a4b00f7ffb0b1f0b9bc6277f2b8ec50074034925",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 283,
+          "source_expression": "assert_eq!(store.get(&sha).await.unwrap(), b\"hello world\")",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 173,
+          "go_expression": "eq(t, blobGet(t, b, sha), []byte(\"hello world\"))",
+          "go_expression_sha256": "7c8c239701f0277feeaa3cbb94a2d8e143806d8b971aeac7677308bbfa4f24ea",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 289,
+          "source_expression": "assert_eq!(leftovers, 0)",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 184,
+          "go_expression": "eq(t, left, 0)",
+          "go_expression_sha256": "ffbd307882679422ba2400864a18c25f89ad59b7fac01c26162f757f8d1725d9",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/blobs.rs",
+      "source_test": "put_is_content_addressed_and_idempotent",
+      "source_case_start": 293,
+      "source_case_end": 314,
+      "source_case_sha256": "c56347399372cbe24cb813c9e31292792b7ec06e05b72f9f508c4a9d7d7020c2",
+      "go_test": "TestSourceBlobPutContentAddressedAndIdempotent",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 298,
+          "source_expression": "assert_eq!(a, b)",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 191,
+          "go_expression": "eq(t, a, other)",
+          "go_expression_sha256": "59b599cc96d572fd4a28f9be1bc18e36e4b4e75bb01e197925806f4d36c7d4d6",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 299,
+          "source_expression": "assert_eq!(a, sha256_hex(b\"hello\"))",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 192,
+          "go_expression": "eq(t, a, SHA256Hex([]byte(\"hello\")))",
+          "go_expression_sha256": "25f219f157a8d2989333ff095f998373be26e4604fe9ef9af610755ac2b3857d",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 300,
+          "source_expression": "assert_eq!(store.get(&a).await.unwrap(), b\"hello\")",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 193,
+          "go_expression": "eq(t, blobGet(t, b, a), []byte(\"hello\"))",
+          "go_expression_sha256": "9052b77495d08ef7163652b461224772346c493e291be5bb4878e9e9b92e2fa7",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 301,
+          "source_expression": "assert!(store.exists(&a).await)",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 194,
+          "go_expression": "eq(t, b.Exists(ctx, a), true)",
+          "go_expression_sha256": "44018fceac7f7266d87d9a180becb4a8b64c740b65d7f1bc75637f54be5e4513",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 307,
+          "source_expression": "assert_eq!(names, vec![a.clone()])",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 203,
+          "go_expression": "eq(t, names, []string{a})",
+          "go_expression_sha256": "0b9c875c81d31c537fe04efe68d9a9e012119e70fbc09d2298bf230439093927",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 309,
+          "source_expression": "assert_eq!(store.usage().await, (1, 5))",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 205,
+          "go_expression": "eq(t, []uint64{n, bytes}, []uint64{1, 5})",
+          "go_expression_sha256": "34356ec7ec86e58e838fbe291b59750a58ce10936d3fca1f096614f3740fdc50",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 310,
+          "source_expression": "assert!(store.remove(&a).await.unwrap())",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 210,
+          "go_expression": "eq(t, removed, true)",
+          "go_expression_sha256": "0c5f082d92f0ac76ade7f6134f3165dd18d5b46b2f36ba11c660786ef64373ce",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 311,
+          "source_expression": "assert!(!store.remove(&a).await.unwrap())",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 215,
+          "go_expression": "eq(t, removed, false)",
+          "go_expression_sha256": "305145cadb9af90a1d3a330aa1e71134709f7c84dbdb787d9ef3073f2025a195",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 312,
+          "source_expression": "assert_eq!(store.usage().await, (0, 0))",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 217,
+          "go_expression": "eq(t, []uint64{n, bytes}, []uint64{0, 0})",
+          "go_expression_sha256": "aac3ee55c8b005a35ed98d5df77e33eac2a0c331aca777ba8f5089f59ed8f2b5",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 313,
+          "source_expression": "assert!(matches!(store.get(&a).await, Err(Error::NotFound(_))))",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 219,
+          "go_expression": "errKind(t, e, core.NotFound)",
+          "go_expression_sha256": "e1e328982878bb9dbf0c8b821f43d16b31b9e73ada15ef1a73eab4323b9ac0cc",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/blobs.rs",
+      "source_test": "gc_guard_waits_for_in_flight_references_across_aliases",
+      "source_case_start": 319,
+      "source_case_end": 345,
+      "source_case_sha256": "e87893aa3bd0a667f9ab8d968eaa11b907467f39760f357f9abe53d1708e751d",
+      "go_test": "TestSourceBlobGCWaitsForReferencesAcrossAliases",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 329,
+          "source_expression": "assert!(\n            tokio::time::timeout(std::time::Duration::from_millis(50), &mut gc)\n                .await\n                .is_err(),\n            \"GC must wait while a writer is between put and its DB reference\"\n        )",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 269,
+          "go_expression": "eq(t, timedOut, true)",
+          "go_expression_sha256": "1f86bf7d39b35cbaee3243a99ed9a635384596d90b6f14be80308cc33a1898fa",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 337,
+          "source_expression": "assert!(\n            tokio::time::timeout(std::time::Duration::from_millis(50), a.reference_guard())\n                .await\n                .is_err(),\n            \"a writer waits while the GC re-checks and deletes\"\n        )",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 285,
+          "go_expression": "eq(t, errors.Is(e, context.DeadlineExceeded), true)",
+          "go_expression_sha256": "efe16e0a33ca8c3db5e7263a85d812bcc869a0be7d40e4b726c1019d430cd841",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/blobs.rs",
+      "source_test": "refuses_non_sha_names",
+      "source_case_start": 348,
+      "source_case_end": 355,
+      "source_case_sha256": "c8c7afe1ab6f45faf1d6c459246d12e5c0284fe533b8b97c5474a7f191b4314f",
+      "go_test": "TestSourceBlobRefusesNonSHANames",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 351,
+          "source_expression": "assert!(store.get(\"../etc/passwd\").await.is_err())",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 296,
+          "go_expression": "eq(t, e != nil, true)",
+          "go_expression_sha256": "d5f5c1095a4e7c92bf339f25e4187095d89731ff5d3e149bca0e992550204d54",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 352,
+          "source_expression": "assert!(!store.exists(\"ABC\").await)",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 297,
+          "go_expression": "eq(t, b.Exists(context.Background(), \"ABC\"), false)",
+          "go_expression_sha256": "7f11987a279f6f3cd5097a5ef435b323765800f261a64906386842d1db25c4a6",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 353,
+          "source_expression": "assert!(is_sha(&sha256_hex(b\"\")))",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 298,
+          "go_expression": "eq(t, IsSHA(SHA256Hex(nil)), true)",
+          "go_expression_sha256": "73fd514bf5fa19e8bca784e8fd0d85777ddd7f59f76f27147ea4cec1c92c9e73",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 354,
+          "source_expression": "assert!(!is_sha(&sha256_hex(b\"\").to_uppercase()))",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 299,
+          "go_expression": "eq(t, IsSHA(strings.ToUpper(SHA256Hex(nil))), false)",
+          "go_expression_sha256": "80fa854d106a8ecde0323d44a9a13ed5065cd67017fc970a723cede3e482f41e",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/blobs.rs",
+      "source_test": "bounded_asset_read_rejects_before_allocating_large_file",
+      "source_case_start": 357,
+      "source_case_end": 366,
+      "source_case_sha256": "4e14f7c6770c417692828b13b9c4587e9afbdfedbdfed1147ce2b26a30c8a0da",
+      "go_test": "TestSourceBlobBoundedAssetReadRejectsBeforeLargeAllocation",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 361,
+          "source_expression": "assert!(matches!(\n            b.get_limited(&sha, 4).await,\n            Err(Error::PayloadTooLarge(_))\n        ))",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 305,
+          "go_expression": "errKind(t, e, core.PayloadTooLarge)",
+          "go_expression_sha256": "b590447635b9c5b1a395001dd03f8b3b9ee75e822fa929a65a6601a52bdcc7b0",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/blobs.rs",
+          "source_line": 365,
+          "source_expression": "assert_eq!(b.get_limited(&sha, 5).await.unwrap(), b\"12345\")",
+          "go_file": "internal/designhall/blobs_test.go",
+          "go_line": 310,
+          "go_expression": "eq(t, bytes, []byte(\"12345\"))",
+          "go_expression_sha256": "0c27fa74e657e6fe37287c8f96e0ce29c2cb48559b246f84f534afaae5713a28",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/graph.rs",
+      "source_test": "reaches_finds_paths_and_detects_would_be_cycles",
+      "source_case_start": 86,
+      "source_case_end": 92,
+      "source_case_sha256": "1c59da3c27725520b303d6b6ee2d4f3f09274a0c417f3ded2197d198cc35c98b",
+      "go_test": "TestSourceGraphReachesAndDepth",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/graph.rs",
+          "source_line": 89,
+          "source_expression": "assert!(reaches(&g, \"b\", \"a\", 1_000))",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 95,
+          "go_expression": "eq(t, Reaches(g, \"b\", \"a\", 1000), true)",
+          "go_expression_sha256": "32c5c01bd955b515d51edbc007807c90a90eb79fdd2ace01b12f10ac02018d76",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/graph.rs",
+          "source_line": 90,
+          "source_expression": "assert!(!reaches(&g, \"x\", \"a\", 1_000))",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 96,
+          "go_expression": "eq(t, Reaches(g, \"x\", \"a\", 1000), false)",
+          "go_expression_sha256": "bd534f3da5590478f16a1111cc274bc01a7f634cc2bae87774cce3468c3449d0",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/graph.rs",
+          "source_line": 91,
+          "source_expression": "assert!(reaches(&g, \"a\", \"a\", 1_000), \"self-link is a cycle\")",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 97,
+          "go_expression": "eq(t, Reaches(g, \"a\", \"a\", 1000), true)",
+          "go_expression_sha256": "8ddd65952aef47e5deda034eb0dfa119f05929a936358012f8f15797aef3f595",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/graph.rs",
+      "source_test": "depth_below_measures_the_longest_chain_and_saturates",
+      "source_case_start": 95,
+      "source_case_end": 111,
+      "source_case_sha256": "14bb7f18f1e6a40ce48b771b386508611cf2f903ce94069c66d7e68d485eb87f",
+      "go_test": "TestSourceGraphReachesAndDepth",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/graph.rs",
+          "source_line": 97,
+          "source_expression": "assert_eq!(depth_below(&g, \"a\", 4), 3)",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 99,
+          "go_expression": "eq(t, DepthBelow(g, \"a\", 4), uint64(3))",
+          "go_expression_sha256": "3cface7ab2fc2d8f0c79c7815f5b4a773d9b7539ed11fbe838b7da82dae8742e",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/graph.rs",
+          "source_line": 98,
+          "source_expression": "assert_eq!(depth_below(&g, \"d\", 4), 0)",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 100,
+          "go_expression": "eq(t, DepthBelow(g, \"d\", 4), uint64(0))",
+          "go_expression_sha256": "2f0be6ba608ec584b55c1738346179399cd30455bdde21c97d2850abec534159",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/graph.rs",
+          "source_line": 107,
+          "source_expression": "assert_eq!(depth_below(&long, \"n0\", 4), 5, \"saturates at cap + 1\")",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 102,
+          "go_expression": "eq(t, DepthBelow(long, \"n0\", 4), uint64(5))",
+          "go_expression_sha256": "f91db8639199dee5f3f108b784afd0e1883958eef426691a8f500f414f5ad017",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/graph.rs",
+          "source_line": 110,
+          "source_expression": "assert!(depth_below(&cyc, \"a\", 4) <= 5)",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 103,
+          "go_expression": "eq(t, DepthBelow(Adjacency{\"a\": {\"b\"}, \"b\": {\"a\"}}, \"a\", 4) <= 5, true)",
+          "go_expression_sha256": "cb0ba039344980e293c3b90e130800bd3a8a19909ea9a3f707bbfdcfb8b15ae9",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "render_adjacency_never_returns_an_incomplete_cycle_check",
+      "source_case_start": 2402,
+      "source_case_end": 2418,
+      "source_case_sha256": "903f0d6d55218b2dfa5d1c39d674b8b41b0cf4e8c23fdd3910c8ca95fc09b795",
+      "go_test": "TestSourceRenderAdjacencyNeverReturnsIncompleteCycleCheck",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2412,
+          "source_expression": "assert!(\n            s.render_adjacency(&[\"A\".into()], 3).await.is_err(),\n            \"partial graph must not certify absence of a cycle\"\n        )",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 34,
+          "go_expression": "eq(t, e != nil, true)",
+          "go_expression_sha256": "d5f5c1095a4e7c92bf339f25e4187095d89731ff5d3e149bca0e992550204d54",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2417,
+          "source_expression": "assert!(crate::graph::reaches(&complete, \"B\", \"A\", 4))",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 39,
+          "go_expression": "eq(t, Reaches(complete, \"B\", \"A\", 4), true)",
+          "go_expression_sha256": "47b2f5aa8ecd2dd2a21dec51d6ac54d1be4a740beb2430b822709fe2c2f8d5c7",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "links_in_out_adjacency_and_hard_delete_marks_backlinks_broken",
+      "source_case_start": 2612,
+      "source_case_end": 2645,
+      "source_case_sha256": "181d6af63f608d77b6c2e4ce9511b781be64a9b39ac086495207ab63a80f8b84",
+      "go_test": "TestSourceLinksExtractedReplaceAndHardDeleteBreaksBacklinks",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2617,
+          "source_expression": "assert!(s\n            .replace_extracted(\"A\", &[link(\"A\", \"B\", \"embeds\", \"extracted\")])\n            .await\n            .unwrap())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 51,
+          "go_expression": "eq(t, changed, true)",
+          "go_expression_sha256": "42cb5f80c9f16937430e7eab8234b86799579b8fe42ba2beba01d8280617d0ed",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2624,
+          "source_expression": "assert!(matches!(\n            s.insert_link(&link(\"B\", \"C\", \"embeds\", \"explicit\")).await,\n            Err(Error::Conflict(_))\n        ))",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 54,
+          "go_expression": "errKind(t, e, core.Conflict)",
+          "go_expression_sha256": "06c1a3a898f6137b7c2ffee0eb0ef3bbfeba87dba4020e78402dca09138e4200",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2628,
+          "source_expression": "assert_eq!(s.links_out(\"A\").await.unwrap().len(), 1)",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 59,
+          "go_expression": "eq(t, len(out), 1)",
+          "go_expression_sha256": "2d175336e29f1e85bb3f6d69f0a4e50bf561b5abf174110e627e7943c857499f",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2629,
+          "source_expression": "assert_eq!(s.links_in(\"C\").await.unwrap().len(), 1)",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 64,
+          "go_expression": "eq(t, len(in), 1)",
+          "go_expression_sha256": "58d7777cd2c0f7927e823545971b0f947fd3adda6c3efbaf7a0eb732a4c70fcc",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2630,
+          "source_expression": "assert_eq!(s.link_counts(\"B\").await.unwrap(), (1, 1))",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 69,
+          "go_expression": "eq(t, []int64{nOut, nIn}, []int64{1, 1})",
+          "go_expression_sha256": "50a11b8c0fbd3169787cbd46e1a646835a7f1a3af07e76b853167e0cebbae068",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2632,
+          "source_expression": "assert!(crate::graph::reaches(&adj, \"A\", \"C\", 100))",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 74,
+          "go_expression": "eq(t, Reaches(adj, \"A\", \"C\", 100), true)",
+          "go_expression_sha256": "3598f9c42fc1286d8dae6bea9edde3e8e5fdc95dd4e0c0467c1c6ca8363416ef",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2639,
+          "source_expression": "assert_eq!(out.len(), 1)",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 82,
+          "go_expression": "eq(t, len(out), 1)",
+          "go_expression_sha256": "2d175336e29f1e85bb3f6d69f0a4e50bf561b5abf174110e627e7943c857499f",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2640,
+          "source_expression": "assert_eq!(out[0].dst_id, \"C\")",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 83,
+          "go_expression": "eq(t, out[0].DstID, \"C\")",
+          "go_expression_sha256": "84ac81ba644dad19261224f21697bf5e8fa7cfce49c2c4ce74a2d147b101b975",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2644,
+          "source_expression": "assert!(back[0].broken, \"incoming link flagged broken, not deleted\")",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 91,
+          "go_expression": "eq(t, back[0].Broken, true)",
+          "go_expression_sha256": "277e776b76c968a2aa4dbba0d5dc1d187fbaad08d386922cacc98144343e3633",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "protected_versions_cover_head_approved_pins_publishes_and_signals",
+      "source_case_start": 2874,
+      "source_case_end": 2911,
+      "source_case_sha256": "9e3efc00007f0d6df70fe0572e266ac8ec2a50a9d456bb3f1f404216b01f484a",
+      "go_test": "TestSourceProtectedVersionsHeadApprovalPublishSignalAndBlobUsage",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2907,
+          "source_expression": "assert!(p.contains(&v.id), \"{} should be protected\", v.seq)",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 127,
+          "go_expression": "eq(t, p[v.ID], true)",
+          "go_expression_sha256": "bea90a9f8da66a16392da0fc396602c9c15ec49645d8de7fe335927ea007f121",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2909,
+          "source_expression": "assert!(s.blob_in_use(\"s1\").await.unwrap())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 133,
+          "go_expression": "eq(t, used, true)",
+          "go_expression_sha256": "f4c1efefe6a0b1c15057a141f63eab5f656b9c082b2e1897384ab2ab60d9f76d",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2910,
+          "source_expression": "assert!(!s.blob_in_use(\"zz\").await.unwrap())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 138,
+          "go_expression": "eq(t, used, false)",
+          "go_expression_sha256": "3d80f1300706f56450d14ddd2e27f4b652ccb3683fbef1910ec42bca4bae17a7",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "prune_rechecks_protection_added_after_planning",
+      "source_case_start": 3091,
+      "source_case_end": 3164,
+      "source_case_sha256": "0cdaf193c8265d13284d62cd495cb22d5131228e60ac18a1c94141724b3bbf8c",
+      "go_test": "TestSourcePruneRechecksEveryProtectionAddedAfterPlan",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 3142,
+          "source_expression": "assert_eq!(deleted.ids, vec![versions[5].id.clone()])",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 170,
+          "go_expression": "eq(t, deleted.IDs, []string{vs[5].ID})",
+          "go_expression_sha256": "7dfd193903f1cca1cbffbc8aa0747a9f619aa31b7b9c82481bc2bb41e3d0bc7c",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 3144,
+          "source_expression": "assert!(s.get_version(&versions[i].id).await.unwrap().is_some())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 176,
+          "go_expression": "eq(t, v != nil, true)",
+          "go_expression_sha256": "aa2c4b903ae58fe49d7106586f9f829e3cd7cb15afec3dcd43b0c0baef1b2e2b",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 3146,
+          "source_expression": "assert!(s\n            .set_approved(\"A\", &versions[5].id, \"approved\")\n            .await\n            .is_err())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 178,
+          "go_expression": "eq(t, s.SetApproved(ctx, \"A\", vs[5].ID, \"approved\") != nil, true)",
+          "go_expression_sha256": "64544d5faa26ba25034ac55ec19cab9c241a206e731e59ed80bcf9a2013b4ded",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 3152,
+          "source_expression": "assert!(s.insert_link(&l).await.is_err())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 182,
+          "go_expression": "eq(t, e != nil, true)",
+          "go_expression_sha256": "d5f5c1095a4e7c92bf339f25e4187095d89731ff5d3e149bca0e992550204d54",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 3153,
+          "source_expression": "assert!(s\n            .insert_publish(NewPublish {\n                artifact_id: \"A\".into(),\n                version_id: versions[6].id.clone(),\n                target: \"local\".into(),\n                url: None,\n                created_by: \"u1\".into(),\n                pinned_set: serde_json::json!([{\"artifact_id\":\"A\", \"version_id\":versions[5].id}]),\n            })\n            .await\n            .is_err())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 185,
+          "go_expression": "eq(t, e != nil, true)",
+          "go_expression_sha256": "d5f5c1095a4e7c92bf339f25e4187095d89731ff5d3e149bca0e992550204d54",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "racing_approval_and_prune_never_acknowledge_a_dangling_version",
+      "source_case_start": 3166,
+      "source_case_end": 3185,
+      "source_case_sha256": "145b3d0fc54ea3fad5008b7da374bba5f909d6cee98f6e3e63b882871759f75b",
+      "go_test": "TestSourceRacingApprovalAndPruneNeverAcknowledgeDanglingVersion",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 3179,
+          "source_expression": "assert!(removed.ids.is_empty())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 206,
+          "go_expression": "eq(t, len(removed.IDs), 0)",
+          "go_expression_sha256": "dd082b5d7ec7b2cbfe0ad794c6e6f808cb08209a0d65f8c35ee2b51279e899f2",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 3180,
+          "source_expression": "assert!(s.get_version(&old.id).await.unwrap().is_some())",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 211,
+          "go_expression": "eq(t, v != nil, true)",
+          "go_expression_sha256": "aa2c4b903ae58fe49d7106586f9f829e3cd7cb15afec3dcd43b0c0baef1b2e2b",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 3182,
+          "source_expression": "assert_eq!(removed.ids, candidates)",
+          "go_file": "internal/designhall/graph_store_test.go",
+          "go_line": 213,
+          "go_expression": "eq(t, removed.IDs, []string{old.ID})",
+          "go_expression_sha256": "af8f5bf044d1d61557ce4fe2b54e356d57a7b987bdc015261ada7971d6e8396d",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "fts_match_quotes_terms_and_prefixes_the_last",
+      "source_case_start": 2914,
+      "source_case_end": 2921,
+      "source_case_sha256": "5ae2048acf5af114bde283af052c584bed6b99a4e99f3c09708484a53ce5997b",
+      "go_test": "TestSourceFTSMatchQuotesTermsAndPrefixesLast",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2915,
+          "source_expression": "assert_eq!(\n            fts_match(\"hero card\").as_deref(),\n            Some(\"\\\"hero\\\" \\\"card\\\"*\")\n        )",
+          "go_file": "internal/designhall/search_test.go",
+          "go_line": 9,
+          "go_expression": "eq(t, FTSMatch(\"hero card\"), str(`\"hero\" \"card\"*`))",
+          "go_expression_sha256": "57936f7808bceef8e32de033906527f43d8d9389cda95068f32894e5f30f63f9",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2919,
+          "source_expression": "assert_eq!(fts_match(\"a: (x) -\").as_deref(), None)",
+          "go_file": "internal/designhall/search_test.go",
+          "go_line": 10,
+          "go_expression": "eq(t, FTSMatch(\"a: (x) -\"), (*string)(nil))",
+          "go_expression_sha256": "d2edfee014bbd95b7c22d37d09555a389b8249244270a5bbfb128317610a597f",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2920,
+          "source_expression": "assert_eq!(fts_match(\"LOY-142\").as_deref(), Some(\"\\\"loy\\\" \\\"142\\\"*\"))",
+          "go_file": "internal/designhall/search_test.go",
+          "go_line": 11,
+          "go_expression": "eq(t, FTSMatch(\"LOY-142\"), str(`\"loy\" \"142\"*`))",
+          "go_expression_sha256": "7605339eb6486898b43b2acf681565d515f237f71df66f4e2ef7dc12df48c014",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "fts_writes_go_through_the_rowid_map",
+      "source_case_start": 2660,
+      "source_case_end": 2698,
+      "source_case_sha256": "33e24e8b92003bab656069af6a33c552d580f8356deacd0dd138f63deff5a7fa",
+      "go_test": "TestSourceFTSWritesGoThroughRowIDMap",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2662,
+          "source_expression": "assert!(s.ensure_fts().await)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 34,
+          "go_expression": "eq(t, s.EnsureFTS(ctx), true)",
+          "go_expression_sha256": "84d701e2fe20812b93f045e7c7e1d975e3d1a46cc4a60a5d610f6ad8ed2aa7ed",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2666,
+          "source_expression": "assert_eq!(\n            fts_rows(&s).await,\n            vec![(\"A\".into(), \"second\".into()), (\"B\".into(), \"other\".into())],\n            \"one row per artifact, replaced in place\"\n        )",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 38,
+          "go_expression": "eq(t, ftsRows(t, s), [][2]string{{\"A\", \"second\"}, {\"B\", \"other\"}})",
+          "go_expression_sha256": "264e6096161dce2422b9c3b595f225672e82971bf77d2b788c9369575c37ea2b",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2671,
+          "source_expression": "assert_eq!(s.fts_body(\"A\").await.as_deref(), Some(\"second\"))",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 39,
+          "go_expression": "eq(t, s.FTSBody(ctx, \"A\"), str(\"second\"))",
+          "go_expression_sha256": "0e1ad80880676ed2563f0b36867f836b0522c121e8222e2426581946db9764c7",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2672,
+          "source_expression": "assert_eq!(s.fts_body(\"nope\").await, None)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 40,
+          "go_expression": "eq(t, s.FTSBody(ctx, \"nope\"), (*string)(nil))",
+          "go_expression_sha256": "c9a3bc1012be183bd3373a420518c6cba454f466d0b60ec4805297b1717d5618",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2674,
+          "source_expression": "assert_eq!(fts_rows(&s).await, vec![(\"B\".into(), \"other\".into())])",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 42,
+          "go_expression": "eq(t, ftsRows(t, s), [][2]string{{\"B\", \"other\"}})",
+          "go_expression_sha256": "bd3977a649ab43ebe742926e81da1cd1ede3967c186cfcb9648a71e9f1d394e5",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2675,
+          "source_expression": "assert_eq!(s.fts_body(\"A\").await, None)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 43,
+          "go_expression": "eq(t, s.FTSBody(ctx, \"A\"), (*string)(nil))",
+          "go_expression_sha256": "87b424fe44a68b08701c12daef4f687d0d029099c75d0a687612761eecb43330",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2682,
+          "source_expression": "assert_eq!(mapped, vec![\"B\".to_string()])",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 48,
+          "go_expression": "eq(t, mapped, []string{\"B\"})",
+          "go_expression_sha256": "27e3837737bc9e9943d563f1219242cf86d3df48e4560bf94d17f50d7fbb8b76",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2689,
+          "source_expression": "assert!(\n            plan.iter()\n                .any(|(.., d)| d.contains(\"INDEX\") || d.contains(\"PRIMARY KEY\")),\n            \"indexed lookup, got {plan:?}\"\n        )",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 63,
+          "go_expression": "eq(t, indexed, true)",
+          "go_expression_sha256": "ef32bf3091d6b8c81b1ec8a976a920efc8182834869a51aac8836da6a5ae27c6",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2697,
+          "source_expression": "assert_eq!(s.search(\"other\", &f).await.unwrap().len(), 1)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 69,
+          "go_expression": "eq(t, len(hits), 1)",
+          "go_expression_sha256": "8408e9c9799c170231e1b67d4299191e84d4a40fb89e050e74b662d8de723549",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "legacy_design_index_gets_its_map_built_and_deduplicated",
+      "source_case_start": 2703,
+      "source_case_end": 2730,
+      "source_case_sha256": "ac1fe6edf214f70ce0639907c4d9644376dcb995384e39f925e690ef85f0dbbb",
+      "go_test": "TestSourceLegacyFTSMapBuildsAndDeduplicates",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2721,
+          "source_expression": "assert!(s.ensure_fts().await)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 78,
+          "go_expression": "eq(t, s.EnsureFTS(ctx), true)",
+          "go_expression_sha256": "84d701e2fe20812b93f045e7c7e1d975e3d1a46cc4a60a5d610f6ad8ed2aa7ed",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2722,
+          "source_expression": "assert_eq!(\n            fts_rows(&s).await,\n            vec![(\"A\".into(), \"new\".into()), (\"B\".into(), \"b\".into())]\n        )",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 79,
+          "go_expression": "eq(t, ftsRows(t, s), [][2]string{{\"A\", \"new\"}, {\"B\", \"b\"}})",
+          "go_expression_sha256": "318ff56d610a8052b23d562e3ae04368a8edea51d2ed37da46a1680d59a78515",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2726,
+          "source_expression": "assert!(s.ensure_fts().await, \"idempotent\")",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 80,
+          "go_expression": "eq(t, s.EnsureFTS(ctx), true)",
+          "go_expression_sha256": "84d701e2fe20812b93f045e7c7e1d975e3d1a46cc4a60a5d610f6ad8ed2aa7ed",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2728,
+          "source_expression": "assert_eq!(s.fts_body(\"A\").await.as_deref(), Some(\"newest\"))",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 82,
+          "go_expression": "eq(t, s.FTSBody(ctx, \"A\"), str(\"newest\"))",
+          "go_expression_sha256": "64de235275381599a97448803711802ec022897e71fafb80cc6a224ba6386a5f",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2729,
+          "source_expression": "assert_eq!(fts_rows(&s).await.len(), 2)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 83,
+          "go_expression": "eq(t, len(ftsRows(t, s)), 2)",
+          "go_expression_sha256": "9817f176166ddc287448cd53dfc990668c1bc439d4cbd263f2d5f1bffc96bbe2",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "scan_fallback_keeps_the_rowid_map_consistent",
+      "source_case_start": 2737,
+      "source_case_end": 2765,
+      "source_case_sha256": "c5d1b0cf9f43c959ba00842a2a9952315e4309654c1b54a506d4426ad137a811",
+      "go_test": "TestSourceFTSScanFallbackKeepsMapConsistent",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2739,
+          "source_expression": "assert!(s.ensure_fts().await)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 88,
+          "go_expression": "eq(t, s.EnsureFTS(ctx), true)",
+          "go_expression_sha256": "84d701e2fe20812b93f045e7c7e1d975e3d1a46cc4a60a5d610f6ad8ed2aa7ed",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2745,
+          "source_expression": "assert_eq!(\n            fts_rows(&s).await,\n            vec![(\"A\".into(), \"again\".into())],\n            \"one row per artifact after a fallback write\"\n        )",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 94,
+          "go_expression": "eq(t, ftsRows(t, s), [][2]string{{\"A\", \"again\"}})",
+          "go_expression_sha256": "cb537a3f39ef989085da8fa9101474aa27be3a822571a2331cbe17882661d169",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2757,
+          "source_expression": "assert_eq!(mapped, 1, \"the map points at the live row\")",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 100,
+          "go_expression": "eq(t, mapped, 1)",
+          "go_expression_sha256": "1cffbd7aff1e1eaa8d007c64f0ae50500f095af99f6049b631bbe33c403b6a45",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2759,
+          "source_expression": "assert!(fts_rows(&s).await.is_empty())",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 104,
+          "go_expression": "eq(t, len(ftsRows(t, s)), 0)",
+          "go_expression_sha256": "d80278ad5030fc1408f944ddc06e179f714d7ff9c9b301a76435a9463aa5cb93",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2764,
+          "source_expression": "assert_eq!(left, 0, \"no map row survives the fallback removal\")",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 109,
+          "go_expression": "eq(t, mapped, 0)",
+          "go_expression_sha256": "815bfa0e4809b8bbd19dfb4e70f4df38dae70b3d6ada5c3b06c809ff25a08eff",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "stale_map_row_never_touches_another_artifact",
+      "source_case_start": 2770,
+      "source_case_end": 2789,
+      "source_case_sha256": "9fc4b3630f285cd36b6fc09b6e4f2382d6bd53dee04043fb232410434d399059",
+      "go_test": "TestSourceStaleFTSMapNeverTouchesOtherArtifact",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2772,
+          "source_expression": "assert!(s.ensure_fts().await)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 114,
+          "go_expression": "eq(t, s.EnsureFTS(ctx), true)",
+          "go_expression_sha256": "84d701e2fe20812b93f045e7c7e1d975e3d1a46cc4a60a5d610f6ad8ed2aa7ed",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2784,
+          "source_expression": "assert_eq!(s.fts_body(\"X\").await, None)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 121,
+          "go_expression": "eq(t, s.FTSBody(ctx, \"X\"), (*string)(nil))",
+          "go_expression_sha256": "328d1eb2cd4d610b0ec1d21922df4487a804f5e2e2489dd1b31f9639fd838989",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2787,
+          "source_expression": "assert_eq!(fts_rows(&s).await, vec![(\"B\".into(), \"bee\".into())])",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 124,
+          "go_expression": "eq(t, ftsRows(t, s), [][2]string{{\"B\", \"bee\"}})",
+          "go_expression_sha256": "b375458bd12d458b2694843bf00d2aa9b48a4eab503d9427ff2cf233b1ded9c2",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2788,
+          "source_expression": "assert_eq!(s.fts_body(\"B\").await.as_deref(), Some(\"bee\"))",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 125,
+          "go_expression": "eq(t, s.FTSBody(ctx, \"B\"), str(\"bee\"))",
+          "go_expression_sha256": "d0e7a4fffc238dc2fe38a192e1719500e67887215951c0ed7c14e333f1de3165",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "filters_workspaces_and_searches_with_fts",
+      "source_case_start": 2834,
+      "source_case_end": 2871,
+      "source_case_sha256": "ea831f2b67c91ce1cacbe4d672ab556c692844d08dc7f4f88090bf42521eef3a",
+      "go_test": "TestSourceWorkspaceFiltersAndFTSSearch",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2836,
+          "source_expression": "assert!(s.ensure_fts().await)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 130,
+          "go_expression": "eq(t, s.EnsureFTS(ctx), true)",
+          "go_expression_sha256": "84d701e2fe20812b93f045e7c7e1d975e3d1a46cc4a60a5d610f6ad8ed2aa7ed",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2854,
+          "source_expression": "assert_eq!(hits.len(), 1)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 141,
+          "go_expression": "eq(t, len(hits), 1)",
+          "go_expression_sha256": "8408e9c9799c170231e1b67d4299191e84d4a40fb89e050e74b662d8de723549",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2855,
+          "source_expression": "assert_eq!(hits[0].0.id, \"A\")",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 142,
+          "go_expression": "eq(t, hits[0].Artifact.ID, \"A\")",
+          "go_expression_sha256": "8569ca0867ae3268614ffd9b615579d36681540e657bb8fed5b03ec42f8e4b21",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2861,
+          "source_expression": "assert!(s.search(\"reward\", &only_w2).await.unwrap().is_empty())",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 148,
+          "go_expression": "eq(t, len(hits), 0)",
+          "go_expression_sha256": "60541c8b9ca21843392070d73f5928a51c8305dc3698835b731a64dae803bd5f",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2867,
+          "source_expression": "assert!(s.list_artifacts(&none).await.unwrap().is_empty())",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 154,
+          "go_expression": "eq(t, len(listed), 0)",
+          "go_expression_sha256": "837f7ef00bd8b1435055e3d90a3058cdff8c937b0f71b25fa09e37b0c5bd2ccc",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2869,
+          "source_expression": "assert_eq!(s.search(\"\", &f).await.unwrap().len(), 2)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 159,
+          "go_expression": "eq(t, len(hits), 2)",
+          "go_expression_sha256": "7f07aacefa10732083463ed4abc788f3f127feb2580e7073f42d10b55378af9b",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2870,
+          "source_expression": "assert_eq!(s.known_workspaces().await.unwrap().len(), 2)",
+          "go_file": "internal/designhall/fts_test.go",
+          "go_line": 164,
+          "go_expression": "eq(t, len(known), 2)",
+          "go_expression_sha256": "5942f3ade7d6d1a34f9a3d135fb6ca9eef04747b1d45e05755c83596faf138e0",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    },
+    {
+      "source_file": "crates/otto-design/src/store.rs",
+      "source_test": "reference_counts_batch_matches_the_single_count",
+      "source_case_start": 2552,
+      "source_case_end": 2583,
+      "source_case_sha256": "f20a3fd325caeb30c30076be29ea60d6e208743b64bde2ca904fbf3e8d60bba1",
+      "go_test": "TestSourceReferenceCountsBatchMatchesSingle",
+      "assertions": [
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2575,
+          "source_expression": "assert_eq!(\n                m.get(id).copied().unwrap_or(0),\n                s.reference_count(id).await.unwrap(),\n                \"{id}\"\n            )",
+          "go_file": "internal/designhall/reference_counts_test.go",
+          "go_line": 26,
+          "go_expression": "eq(t, m[id], single)",
+          "go_expression_sha256": "ef3de492e6c121c9023ad4a61bf7d24ea46641e1a4a08e4bf8db2ce9e7dc8200",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2581,
+          "source_expression": "assert_eq!(m.get(\"A\"), Some(&2))",
+          "go_file": "internal/designhall/reference_counts_test.go",
+          "go_line": 28,
+          "go_expression": "eq(t, m[\"A\"], int64(2))",
+          "go_expression_sha256": "05f54946ae50edca4ee957a7b2166b717d34b617c5514a101578494e43263c74",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        },
+        {
+          "source_file": "crates/otto-design/src/store.rs",
+          "source_line": 2582,
+          "source_expression": "assert!(s.reference_counts(&[]).await.unwrap().is_empty())",
+          "go_file": "internal/designhall/reference_counts_test.go",
+          "go_line": 33,
+          "go_expression": "eq(t, len(empty), 0)",
+          "go_expression_sha256": "dc0c624ddc4813b151b8b136281708570e5927f6f6d30c9a39f2e5d4c004ab51",
+          "status": "author_mapped_observed_race_pending_independent_review"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review"
+    }
+  ],
+  "prior_sql_cases": [
+    {
+      "name": "delete_project_refuses_a_filing_project_and_reports_missing",
+      "file": "crates/otto-design/src/store.rs",
+      "line_start": 2477,
+      "line_end": 2506,
+      "sha256": "0e4933322cf21d8b6b665e9eac7e97f28c8cb6fb1e5ff7ba65f772b650be75cf",
+      "direct_assertion_sites": [
+        {
+          "macro": "assert",
+          "source_line": 2493,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 74,
+          "go_assertion": "errKind(t, s.DeleteProject(ctx, filing.ID), core.Conflict)",
+          "go_test": "TestSourceDeleteProjectRefusesFilingAndReportsMissing"
+        },
+        {
+          "macro": "assert",
+          "source_line": 2497,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 79,
+          "go_assertion": "eq(t, p != nil, true)",
+          "go_test": "TestSourceDeleteProjectRefusesFilingAndReportsMissing"
+        },
+        {
+          "macro": "assert",
+          "source_line": 2501,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 88,
+          "go_assertion": "eq(t, p == nil, true)",
+          "go_test": "TestSourceDeleteProjectRefusesFilingAndReportsMissing"
+        },
+        {
+          "macro": "assert",
+          "source_line": 2502,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 89,
+          "go_assertion": "errKind(t, s.DeleteProject(ctx, empty.ID), core.NotFound)",
+          "go_test": "TestSourceDeleteProjectRefusesFilingAndReportsMissing"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review",
+      "go_test": "TestSourceDeleteProjectRefusesFilingAndReportsMissing",
+      "go_file": "internal/designhall/dao_test.go"
+    },
+    {
+      "name": "commit_moves_head_and_guards_the_base_version",
+      "file": "crates/otto-design/src/store.rs",
+      "line_start": 2509,
+      "line_end": 2549,
+      "sha256": "3daeb88afd6146fdb4472a62f7c1171f5f31724de8b9aed074b2663474d0d93b",
+      "direct_assertion_sites": [
+        {
+          "macro": "assert_eq",
+          "source_line": 2513,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 96,
+          "go_assertion": "eq(t, v1.Seq, int64(1))",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2514,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 97,
+          "go_assertion": "eq(t, v1.ParentVersionID, (*string)(nil))",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2519,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 99,
+          "go_assertion": "eq(t, v2.Seq, int64(2))",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2520,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 100,
+          "go_assertion": "eq(t, v2.ParentVersionID, &v1.ID)",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2522,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 102,
+          "go_assertion": "eq(t, a.HeadVersionID, &v2.ID)",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2523,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 103,
+          "go_assertion": "eq(t, a.HeadSeq, func() *int64 { v := int64(2); return &v }())",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert",
+          "source_line": 2527,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 105,
+          "go_assertion": "errKind(t, e, core.Conflict)",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2528,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 106,
+          "go_assertion": "eq(t, required(t, s, \"A\").HeadVersionID, &v2.ID)",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2534,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 108,
+          "go_assertion": "eq(t, v3.Seq, int64(3))",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert",
+          "source_line": 2536,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 110,
+          "go_assertion": "errKind(t, e, core.NotFound)",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2541,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 119,
+          "go_assertion": "eq(t, seq, []int64{3, 2, 1})",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2545,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 124,
+          "go_assertion": "eq(t, got.ID, v2.ID)",
+          "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review",
+      "go_test": "TestSourceCommitMovesHeadAndGuardsBaseVersion",
+      "go_file": "internal/designhall/dao_test.go"
+    },
+    {
+      "name": "source_key_is_unique_for_idempotent_import",
+      "file": "crates/otto-design/src/store.rs",
+      "line_start": 2586,
+      "line_end": 2609,
+      "sha256": "70919680c8e3f520179ec2d4b3d6d685924fa57e858ebe8f24c3f0d5f6f3e939",
+      "direct_assertion_sites": [
+        {
+          "macro": "assert",
+          "source_line": 2595,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 136,
+          "go_assertion": "errKind(t, s.InsertArtifact(ctx, b), core.Conflict)",
+          "go_test": "TestSourceSourceKeyUniqueForIdempotentImport"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2600,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 141,
+          "go_assertion": "eq(t, len(idx), 1)",
+          "go_test": "TestSourceSourceKeyUniqueForIdempotentImport"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2601,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 146,
+          "go_assertion": "eq(t, got.ID, \"A\")",
+          "go_test": "TestSourceSourceKeyUniqueForIdempotentImport"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review",
+      "go_test": "TestSourceSourceKeyUniqueForIdempotentImport",
+      "go_file": "internal/designhall/dao_test.go"
+    },
+    {
+      "name": "artifacts_and_versions_carry_resolved_people",
+      "file": "crates/otto-design/src/store.rs",
+      "line_start": 2938,
+      "line_end": 2984,
+      "sha256": "1aa2900ebbf262b937bba9049022e9a5abf94471a8abfc56e18f4c8ffe96e308",
+      "direct_assertion_sites": [
+        {
+          "macro": "assert_eq",
+          "source_line": 2945,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 154,
+          "go_assertion": "eq(t, a.CreatedByName, str(\"Ada Lovelace\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2946,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 155,
+          "go_assertion": "eq(t, a.LastEditorID, (*string)(nil))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2947,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 156,
+          "go_assertion": "eq(t, a.LastEditorName, (*string)(nil))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2950,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 158,
+          "go_assertion": "eq(t, v1.AuthorName, str(\"Ada Lovelace\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2955,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 163,
+          "go_assertion": "eq(t, v2.AuthorName, str(\"grace\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2959,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 165,
+          "go_assertion": "eq(t, a.LastEditorID, str(\"u2\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2960,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 166,
+          "go_assertion": "eq(t, a.LastEditorKind, str(\"agent\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2961,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 167,
+          "go_assertion": "eq(t, a.LastEditorName, str(\"grace\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2963,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 172,
+          "go_assertion": "eq(t, listed[0].LastEditorName, str(\"grace\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2964,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 173,
+          "go_assertion": "eq(t, listed[0].CreatedByName, str(\"Ada Lovelace\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2973,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 186,
+          "go_assertion": "eq(t, names, []*string{nil, str(\"grace\"), str(\"Ada Lovelace\")})",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2974,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 191,
+          "go_assertion": "eq(t, got.AuthorName, str(\"Ada Lovelace\"))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 2983,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 192,
+          "go_assertion": "eq(t, s.UserDisplayName(ctx, \"nobody\"), (*string)(nil))",
+          "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review",
+      "go_test": "TestSourceArtifactsAndVersionsCarryResolvedPeople",
+      "go_file": "internal/designhall/dao_test.go"
+    },
+    {
+      "name": "rows_carry_story_ids_and_page_by_cursor",
+      "file": "crates/otto-design/src/store.rs",
+      "line_start": 2987,
+      "line_end": 3051,
+      "sha256": "d7f2a318cd0b386428a8cbb016c2a53161b2a255da0e5cd94bb495f8e985997e",
+      "direct_assertion_sites": [
+        {
+          "macro": "assert_eq",
+          "source_line": 3004,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 206,
+          "go_assertion": "eq(t, a.StoryIDs, []string{\"S1\", \"S2\"})",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 3007,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 212,
+          "go_assertion": "eq(t, ids, []string{\"S1\", \"S2\"})",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert",
+          "source_line": 3012,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 213,
+          "go_assertion": "eq(t, len(required(t, s, \"B\").StoryIDs), 0)",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 3019,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 218,
+          "go_assertion": "eq(t, len(byStory), 1)",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 3020,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 219,
+          "go_assertion": "eq(t, len(byStory[0].StoryIDs), 2)",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 3038,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 245,
+          "go_assertion": "eq(t, c1, c2)",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 3047,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 256,
+          "go_assertion": "eq(t, unique, []string{\"A\", \"B\", \"C\", \"D\", \"E\"})",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 3048,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 257,
+          "go_assertion": "eq(t, len(seen), 5)",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert",
+          "source_line": 3049,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 259,
+          "go_assertion": "eq(t, e != nil, true)",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        },
+        {
+          "macro": "assert",
+          "source_line": 3050,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 261,
+          "go_assertion": "eq(t, e != nil, true)",
+          "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review",
+      "go_test": "TestSourceRowsCarryStoryIDsAndPageByCursor",
+      "go_file": "internal/designhall/dao_test.go"
+    },
+    {
+      "name": "artifacts_carry_their_creating_session_title",
+      "file": "crates/otto-design/src/store.rs",
+      "line_start": 3054,
+      "line_end": 3089,
+      "sha256": "59e17b81f98974b4df546e742b096936c25e88f89112c33d985477210d8e4e6a",
+      "direct_assertion_sites": [
+        {
+          "macro": "assert_eq",
+          "source_line": 3086,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 289,
+          "go_assertion": "eq(t, title(\"A\"), str(\"Design the hero\"))",
+          "go_test": "TestSourceArtifactsCarryCreatingSessionTitle"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 3087,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 290,
+          "go_assertion": "eq(t, title(\"B\"), (*string)(nil))",
+          "go_test": "TestSourceArtifactsCarryCreatingSessionTitle"
+        },
+        {
+          "macro": "assert_eq",
+          "source_line": 3088,
+          "status": "author_mapped_observed_race_pending_independent_review",
+          "go_file": "internal/designhall/dao_test.go",
+          "go_line": 291,
+          "go_assertion": "eq(t, title(\"C\"), (*string)(nil))",
+          "go_test": "TestSourceArtifactsCarryCreatingSessionTitle"
+        }
+      ],
+      "status": "author_mapped_observed_race_pending_independent_review",
+      "go_test": "TestSourceArtifactsCarryCreatingSessionTitle",
+      "go_file": "internal/designhall/dao_test.go"
+    }
+  ],
+  "public_store_declarations": [
+    {
+      "source_name": "stamp",
+      "source_line": 35,
+      "go_name": "Stamp",
+      "go_file": "internal/designhall/store.go",
+      "go_line": 34,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "effective_limit",
+      "source_line": 468,
+      "go_name": "EffectiveLimit",
+      "go_file": "internal/designhall/models.go",
+      "go_line": 116,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "fts_match",
+      "source_line": 486,
+      "go_name": "FTSMatch",
+      "go_file": "internal/designhall/search.go",
+      "go_line": 19,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "artifact_cursor",
+      "source_line": 510,
+      "go_name": "ArtifactCursor",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 98,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "parse_cursor",
+      "source_line": 516,
+      "go_name": "ParseCursor",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 99,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "new",
+      "source_line": 576,
+      "go_name": "NewStore",
+      "go_file": "internal/designhall/store.go",
+      "go_line": 23,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "pool",
+      "source_line": 581,
+      "go_name": "Pool",
+      "go_file": "internal/designhall/store_misc.go",
+      "go_line": 13,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "create_project",
+      "source_line": 587,
+      "go_name": "CreateProject",
+      "go_file": "internal/designhall/project.go",
+      "go_line": 62,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "get_project",
+      "source_line": 615,
+      "go_name": "GetProject",
+      "go_file": "internal/designhall/project.go",
+      "go_line": 35,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "list_projects",
+      "source_line": 626,
+      "go_name": "ListProjects",
+      "go_file": "internal/designhall/project.go",
+      "go_line": 81,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "write_project",
+      "source_line": 662,
+      "go_name": "WriteProject",
+      "go_file": "internal/designhall/project.go",
+      "go_line": 115,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "delete_project",
+      "source_line": 692,
+      "go_name": "DeleteProject",
+      "go_file": "internal/designhall/project.go",
+      "go_line": 133,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "known_workspaces",
+      "source_line": 725,
+      "go_name": "KnownWorkspaces",
+      "go_file": "internal/designhall/project.go",
+      "go_line": 161,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "insert_artifact",
+      "source_line": 740,
+      "go_name": "InsertArtifact",
+      "go_file": "internal/designhall/artifact_meta.go",
+      "go_line": 12,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "get_artifact",
+      "source_line": 782,
+      "go_name": "GetArtifact",
+      "go_file": "internal/designhall/artifact.go",
+      "go_line": 113,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "require_artifact",
+      "source_line": 791,
+      "go_name": "RequireArtifact",
+      "go_file": "internal/designhall/artifact.go",
+      "go_line": 128,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "find_by_source",
+      "source_line": 797,
+      "go_name": "FindBySource",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 33,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "source_index",
+      "source_line": 811,
+      "go_name": "SourceIndex",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 43,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "list_artifacts",
+      "source_line": 828,
+      "go_name": "ListArtifacts",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 56,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "all_artifact_ids",
+      "source_line": 861,
+      "go_name": "AllArtifactIDs",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 75,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "artifacts_by_ids",
+      "source_line": 869,
+      "go_name": "ArtifactsByIDs",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 78,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "write_artifact_meta",
+      "source_line": 886,
+      "go_name": "WriteArtifactMeta",
+      "go_file": "internal/designhall/artifact_meta.go",
+      "go_line": 30,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "set_thumb_blob",
+      "source_line": 912,
+      "go_name": "SetThumbBlob",
+      "go_file": "internal/designhall/artifact_meta.go",
+      "go_line": 48,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "set_approved",
+      "source_line": 927,
+      "go_name": "SetApproved",
+      "go_file": "internal/designhall/artifact_meta.go",
+      "go_line": 62,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "delete_artifact",
+      "source_line": 956,
+      "go_name": "DeleteArtifact",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 318,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "commit_version",
+      "source_line": 1008,
+      "go_name": "CommitVersion",
+      "go_file": "internal/designhall/version.go",
+      "go_line": 85,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "get_version",
+      "source_line": 1118,
+      "go_name": "GetVersion",
+      "go_file": "internal/designhall/version.go",
+      "go_line": 28,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "get_version_by_seq",
+      "source_line": 1127,
+      "go_name": "GetVersionBySeq",
+      "go_file": "internal/designhall/version.go",
+      "go_line": 38,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "list_versions",
+      "source_line": 1144,
+      "go_name": "ListVersions",
+      "go_file": "internal/designhall/version.go",
+      "go_line": 67,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "insert_side_version",
+      "source_line": 1173,
+      "go_name": "InsertSideVersion",
+      "go_file": "internal/designhall/version.go",
+      "go_line": 88,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "versions_on_branch_prefix",
+      "source_line": 1265,
+      "go_name": "VersionsOnBranchPrefix",
+      "go_file": "internal/designhall/version.go",
+      "go_line": 78,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "version_infos",
+      "source_line": 1283,
+      "go_name": "VersionInfos",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 75,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "protected_versions",
+      "source_line": 1306,
+      "go_name": "ProtectedVersions",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 51,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "publish_pinned_index",
+      "source_line": 1314,
+      "go_name": "PublishPinnedIndex",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 31,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "protected_versions_with",
+      "source_line": 1337,
+      "go_name": "ProtectedVersionsWith",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 58,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "prune_candidates",
+      "source_line": 1369,
+      "go_name": "PruneCandidates",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 99,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "version_totals",
+      "source_line": 1383,
+      "go_name": "VersionTotals",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 102,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "delete_versions",
+      "source_line": 1395,
+      "go_name": "DeleteVersions",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 113,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "reclaimable",
+      "source_line": 1440,
+      "go_name": "Reclaimable",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 165,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "auto_tidy",
+      "source_line": 1465,
+      "go_name": "AutoTidy",
+      "go_file": "internal/designhall/store_misc.go",
+      "go_line": 40,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "set_auto_tidy",
+      "source_line": 1472,
+      "go_name": "SetAutoTidy",
+      "go_file": "internal/designhall/store_misc.go",
+      "go_line": 54,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "referenced_blobs",
+      "source_line": 1480,
+      "go_name": "ReferencedBlobs",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 16,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "blob_in_use",
+      "source_line": 1494,
+      "go_name": "BlobInUse",
+      "go_file": "internal/designhall/protection.go",
+      "go_line": 23,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "replace_extracted",
+      "source_line": 1512,
+      "go_name": "ReplaceExtracted",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 126,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "insert_link",
+      "source_line": 1575,
+      "go_name": "InsertLink",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 73,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "get_link",
+      "source_line": 1619,
+      "go_name": "GetLink",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 99,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "delete_link",
+      "source_line": 1628,
+      "go_name": "DeleteLink",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 109,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "links_out",
+      "source_line": 1641,
+      "go_name": "LinksOut",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 192,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "links_in",
+      "source_line": 1653,
+      "go_name": "LinksIn",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 195,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "links_touching",
+      "source_line": 1668,
+      "go_name": "LinksTouching",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 198,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "link_counts",
+      "source_line": 1702,
+      "go_name": "LinkCounts",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 219,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "render_adjacency",
+      "source_line": 1718,
+      "go_name": "RenderAdjacency",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 227,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "story_ids_for",
+      "source_line": 1769,
+      "go_name": "StoryIDsFor",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 88,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "reference_count",
+      "source_line": 1781,
+      "go_name": "ReferenceCount",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 278,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "reference_counts",
+      "source_line": 1795,
+      "go_name": "ReferenceCounts",
+      "go_file": "internal/designhall/links.go",
+      "go_line": 286,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "story_label",
+      "source_line": 1819,
+      "go_name": "StoryLabel",
+      "go_file": "internal/designhall/store_misc.go",
+      "go_line": 14,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "user_display_name",
+      "source_line": 1836,
+      "go_name": "UserDisplayName",
+      "go_file": "internal/designhall/artifact_query.go",
+      "go_line": 91,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "story_workspace",
+      "source_line": 1848,
+      "go_name": "StoryWorkspace",
+      "go_file": "internal/designhall/store_misc.go",
+      "go_line": 26,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "insert_signal",
+      "source_line": 1858,
+      "go_name": "InsertSignal",
+      "go_file": "internal/designhall/references.go",
+      "go_line": 32,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "list_signals",
+      "source_line": 1897,
+      "go_name": "ListSignals",
+      "go_file": "internal/designhall/references.go",
+      "go_line": 73,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "insert_publish",
+      "source_line": 1945,
+      "go_name": "InsertPublish",
+      "go_file": "internal/designhall/references.go",
+      "go_line": 119,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "list_publishes",
+      "source_line": 1988,
+      "go_name": "ListPublishes",
+      "go_file": "internal/designhall/references.go",
+      "go_line": 166,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "ensure_fts",
+      "source_line": 2004,
+      "go_name": "EnsureFTS",
+      "go_file": "internal/designhall/fts.go",
+      "go_line": 11,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "fts_index",
+      "source_line": 2076,
+      "go_name": "FTSIndex",
+      "go_file": "internal/designhall/fts.go",
+      "go_line": 58,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "fts_body",
+      "source_line": 2210,
+      "go_name": "FTSBody",
+      "go_file": "internal/designhall/fts.go",
+      "go_line": 125,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "fts_remove",
+      "source_line": 2234,
+      "go_name": "FTSRemove",
+      "go_file": "internal/designhall/fts.go",
+      "go_line": 140,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    },
+    {
+      "source_name": "search",
+      "source_line": 2270,
+      "go_name": "Search",
+      "go_file": "internal/designhall/search.go",
+      "go_line": 92,
+      "status": "physical_package_race_observed_not_exhaustive_semantic_certification"
+    }
+  ],
+  "summary": {
+    "new_source_cases": 19,
+    "new_direct_assertion_sites": 86,
+    "prior_source_cases": 6,
+    "prior_direct_assertion_sites": 45,
+    "total_mapped_source_cases": 25,
+    "full_family_source_cases_initial_inventory": 157,
+    "public_store_declarations_physical": 67
+  },
+  "evidence": {
+    "blob_missing_api_red": [
+      "BlobStore",
+      "NewBlobStore",
+      "SHA256Hex",
+      "IsSHA"
+    ],
+    "graph_missing_api_red": [
+      "NewLink",
+      "DesignLink",
+      "InsertLink",
+      "RenderAdjacency",
+      "Reaches",
+      "ReplaceExtracted"
+    ],
+    "fts_missing_api_red": [
+      "EnsureFTS",
+      "FTSIndex",
+      "FTSBody",
+      "FTSRemove",
+      "Search"
+    ],
+    "misc_missing_api_red": [
+      "Pool",
+      "StoryLabel",
+      "StoryWorkspace",
+      "AutoTidy",
+      "SetAutoTidy"
+    ],
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/designhall -count=1 -timeout 55s",
+    "observed_green_seconds": [
+      6.201,
+      6.106,
+      6.427,
+      6.708,
+      6.598
+    ],
+    "final_gate_pending": false,
+    "final_green_seconds": 6.598
+  },
+  "remaining": [
+    "content service/format validation/extraction/publication",
+    "HTTP and host authorization",
+    "actual same-root service cycle-rejection gate",
+    "native/platform proof owned by coordinator",
+    "ignored 10k FTS benchmark",
+    "platform IO display/empty-root mkdir edge parity",
+    "remaining source family assertions"
+  ]
+}

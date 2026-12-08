@@ -1,0 +1,309 @@
+{
+  "source": "crates/otto-workflows/src/chat.rs",
+  "source_sha256": "072eff9d2afb4d981d4922e27f26a4e1155d8efee746f7fd8caa7bc7d83a0b6b",
+  "runtime_source_ranges": [
+    "chat.rs:696-737 start_named",
+    "chat.rs:750-802 active/status",
+    "chat.rs:808-1013 three start paths",
+    "chat.rs:1018-1147 controls",
+    "workflow_engine.rs:1328-1347 captured skip and strict location"
+  ],
+  "implementation": [
+    "internal/workflowhttp/channel_trigger.go",
+    "internal/workflows/service_skip_node.go"
+  ],
+  "red": "overlay compile undefined ChannelTrigger/NewChannelTrigger only",
+  "focused_green_seconds": 1.225,
+  "private_race": {
+    "seconds": 3.191,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -overlay <retained chat overlay> ./internal/workflowhttp -run '^TestWorkflowChat' -count=1",
+    "scope": "actual migrated SQLite/Service: legacy complete source input and nil creator; help and explicit/bare unknown; workspace-bound channel trigger selection; threaded dedup/threadless distinct starts; real status/abort; approval cannot skip; strict relative-location refusal; Close cancels/joins actual Reader wait; already canceled invocation produces no acknowledgment"
+  },
+  "fixture_correction": "initial binding fixture used unsupported seconds instead of actual source delay ms; corrected to ms10000 after focused failure. Production not changed for this fixture error.",
+  "source_cases": [
+    {
+      "id": "crates/otto-workflows/src/chat.rs:abort_reply_confirms_only_a_run_that_was_canceled",
+      "line": 1168,
+      "body_sha256": "be5c86c3007c9807f9de66c2bcf72e6ddefd158a14b4cc4a419f2946ca3f2ca3",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1170:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:abort_reply_says_a_settled_run_had_nothing_to_abort",
+      "line": 1177,
+      "body_sha256": "4110ff7eab3f22250f2414ef1087f44b7c960402466bac1f9caa6be85196c72f",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1179:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:abort_reply_surfaces_a_failed_cancel",
+      "line": 1186,
+      "body_sha256": "a024a821296a7931c2b5684157ce034470d46f34b21c49306b64ed0cb2a2edaa",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1188:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:parses_full_command",
+      "line": 1195,
+      "body_sha256": "e15cb110f0f35e6367d598123d0903f77c26fd942cb06d84c9c29033156b7f58",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1208:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1209:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1210:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1211:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1214:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1215:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1216:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1221:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1222:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1223:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:feature_branch_in_the_base_field_becomes_a_pr_hint",
+      "line": 1227,
+      "body_sha256": "a3d101551761c40042dec510d3f043be791de453d26b11ed77125f50d8ba34b0",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1237:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1241:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1245:assert",
+        "crates/otto-workflows/src/chat.rs:1255:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1256:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1263:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1264:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1265:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:jira_ticket_survives_a_slack_link_unfurl",
+      "line": 1269,
+      "body_sha256": "59fc4d457aa8320e812e093203919939b31de59f7ce463d34aeea987cfcb0452",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1278:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1291:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1297:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:parses_pr_field_single_and_multi_repo",
+      "line": 1301,
+      "body_sha256": "4e666d33383dd5fa8c298a78325b5e34a1ba0916c6b5bd1c9162858e7e96aba4",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1303:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1311:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1318:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1319:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:parses_control_synonyms",
+      "line": 1323,
+      "body_sha256": "125ed5406cb787350963f01070de415f5995338765d42fbe28979d6505ca2991",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1333:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1336:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1339:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1342:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1345:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:ignores_non_control_chatter",
+      "line": 1349,
+      "body_sha256": "a9a5f687667d3cd598f6fc8530ecd4833f34b40178eef104c7c21d1865abddf4",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1352:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1356:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1360:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1361:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:help_guide_lists_every_op_and_the_trigger_template",
+      "line": 1365,
+      "body_sha256": "275e4a67a0e07c0d4174b36f7e00d1215a16341587986246b7e6a00393a60093",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1368:assert",
+        "crates/otto-workflows/src/chat.rs:1370:assert",
+        "crates/otto-workflows/src/chat.rs:1374:assert",
+        "crates/otto-workflows/src/chat.rs:1375:assert",
+        "crates/otto-workflows/src/chat.rs:1377:assert",
+        "crates/otto-workflows/src/chat.rs:1381:assert"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:tolerates_leading_slack_mention",
+      "line": 1388,
+      "body_sha256": "0b8aa510461b1fc67b86c6966d6646fd6b20b80da04b47b7f829c4b3455ba092",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1394:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1397:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:slack_html_escapes_are_decoded_in_field_values",
+      "line": 1404,
+      "body_sha256": "e05dea57b3ea22ad90ca1aa55059c58fad99b5d504b76fc9361d3b38402e7a9c",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1414:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1415:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:entity_decode_runs_after_token_stripping",
+      "line": 1419,
+      "body_sha256": "b4791144e3078336f704945835226dcf94bc1c6f78206a894e1656a571c1b920",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1423:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1424:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1425:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1427:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1429:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:inline_goals_and_aliases",
+      "line": 1433,
+      "body_sha256": "bf374ad668b5c190fdf69991cdc7d99e0a826d8e734cbb6e45049cea2c4bb272",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1436:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1437:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:requires_action_workflow_and_name",
+      "line": 1441,
+      "body_sha256": "85c5cdcaa0750b5bf039bc169511c630a07f630e6622afd216e3694e3a5504dd",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1442:assert",
+        "crates/otto-workflows/src/chat.rs:1443:assert",
+        "crates/otto-workflows/src/chat.rs:1444:assert"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:run_command_grammar",
+      "line": 1448,
+      "body_sha256": "e10c6b5fd79b3d2c990d30d0057705ee116c85670ebd79df4a1612a3bf6b764d",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1451:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1452:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1454:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1456:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1457:assert",
+        "crates/otto-workflows/src/chat.rs:1458:assert",
+        "crates/otto-workflows/src/chat.rs:1463:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:binding_matching",
+      "line": 1467,
+      "body_sha256": "f5dc6f36413455ddec646fef75bdc310ef116612bd778b0d816c8ec4f45240b0",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1469:assert",
+        "crates/otto-workflows/src/chat.rs:1470:assert",
+        "crates/otto-workflows/src/chat.rs:1474:assert",
+        "crates/otto-workflows/src/chat.rs:1475:assert",
+        "crates/otto-workflows/src/chat.rs:1477:assert",
+        "crates/otto-workflows/src/chat.rs:1478:assert",
+        "crates/otto-workflows/src/chat.rs:1480:assert",
+        "crates/otto-workflows/src/chat.rs:1481:assert"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:own_ack_prefix_is_recognized",
+      "line": 1485,
+      "body_sha256": "6decb6bf441ab0a0b542d3f1ef62f40d3fe46e8f6e4c2ec9e7a46f34983aa356",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1486:assert",
+        "crates/otto-workflows/src/chat.rs:1489:assert",
+        "crates/otto-workflows/src/chat.rs:1490:assert"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:own_ack_guard_matches_anything_built_from_the_shared_prefix",
+      "line": 1498,
+      "body_sha256": "2de63893a25f48c58f443e09620c5eec9809eecb3f021716d5e7b53870a65993",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1499:assert",
+        "crates/otto-workflows/src/chat.rs:1502:assert"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:thread_pinned_binding_preferred_over_unpinned",
+      "line": 1519,
+      "body_sha256": "ea529e3259e0692b8a5638f8140646ddf60d2697ce3b8b2090f700494fbdd668",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1525:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1534:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1538:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:one_run_per_thread_but_not_per_threadless_chat",
+      "line": 1543,
+      "body_sha256": "be354b0806ff2499a442c7caa64d2caff6b8d8fbd37f4adaa1abf64fb58e9e6a",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1544:assert",
+        "crates/otto-workflows/src/chat.rs:1545:assert",
+        "crates/otto-workflows/src/chat.rs:1546:assert",
+        "crates/otto-workflows/src/chat.rs:1549:assert"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    },
+    {
+      "id": "crates/otto-workflows/src/chat.rs:binding_candidates_returns_all_matches_in_preference_order",
+      "line": 1557,
+      "body_sha256": "3aec8122c9401ab88db62cda550d3c38c7b029603a7e9f069a751212592e97b9",
+      "assertions": [
+        "crates/otto-workflows/src/chat.rs:1563:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1564:assert_eq",
+        "crates/otto-workflows/src/chat.rs:1565:assert_eq"
+      ],
+      "status": "existing pure parser implementation reused; individual full assertion reconciliation remains pending"
+    }
+  ],
+  "pending": [
+    "full individual source parser assertions mapping",
+    "actual receiving bridge/app pointer wiring using same Handler",
+    "actual linked-worktree location path gate (root Git fixtures)",
+    "common progress/result chat delivery and automatic startup/recovery policy",
+    "exact status-format source edgecases"
+  ],
+  "canceled_admission_red": {
+    "seconds": 0.649,
+    "reason": "already canceled help invocation still returned a reply; fixed begin to reject canceled context before SQL"
+  },
+  "actual_daemon_host": {
+    "seconds": 2.271,
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 -overlay <retained host overlay> ./internal/daemon -run '^TestWorkflowHostOwnsActualChannelTriggerAndClosesIt$' -count=1",
+    "red": "undefined r.channelTrigger only",
+    "scope": "actual workflow helper owns trigger after Handler; actual source help, no provider start; Close fences child before borrowed Handler/Service and leaves selected Store open"
+  },
+  "captured_skip": {
+    "race_seconds": 1.951,
+    "scope": "actual persisted running-node state; wrong future ID rejected, marker matches captured ID only, stale previous node cannot skip next, closed Service rejects admission"
+  }
+}

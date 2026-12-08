@@ -1,0 +1,3025 @@
+{
+  "scope": "Frozen source inventory. Candidate macros include helpers; tests are unreconciled until explicit original assertions and runtime consumers are verified. Existing sender evidence remains separately owned; inventory does not certify receive runtime.",
+  "files": [
+    {
+      "path": "crates/otto-channels/src/adapter.rs",
+      "sha256": "e3b28d487482953dc058bcf41ec0bebbeb9e2ca7029eb1f94239491cf9639708",
+      "lines": 102,
+      "tests": [],
+      "assertion_candidates": []
+    },
+    {
+      "path": "crates/otto-channels/src/admission.rs",
+      "sha256": "1f9afbb45385e22475610d662f6e6e5e9971cccf2e08939f2204cef2eb246239",
+      "lines": 288,
+      "tests": [
+        {
+          "name": "injected_handles_share_limits_and_unrelated_fixtures_are_isolated",
+          "line": 141,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundInjectedHandlesShareLimitsAndFixturesAreIsolated"
+        },
+        {
+          "name": "backlog_is_bounded_and_rejection_capacity_never_becomes_work",
+          "line": 164,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundBacklogBoundedRejectionCapacityNeverBecomesWork"
+        },
+        {
+          "name": "stopping_a_full_conversation_uses_bounded_reserved_capacity",
+          "line": 196,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundStoppingFullConversationUsesBoundedReservedCapacity"
+        },
+        {
+          "name": "cancelled_work_releases_capacity_and_evicted_identity_counts",
+          "line": 234,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundCanceledWorkReleasesCapacityAndIdentityCounts"
+        },
+        {
+          "name": "many_conversations_share_integration_and_global_limits",
+          "line": 252,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundManyConversationsShareIntegrationAndGlobalLimits"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 149,
+          "macro": "assert"
+        },
+        {
+          "line": 153,
+          "macro": "assert"
+        },
+        {
+          "line": 158,
+          "macro": "assert"
+        },
+        {
+          "line": 179,
+          "macro": "assert"
+        },
+        {
+          "line": 183,
+          "macro": "assert"
+        },
+        {
+          "line": 189,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 190,
+          "macro": "assert"
+        },
+        {
+          "line": 202,
+          "macro": "assert"
+        },
+        {
+          "line": 206,
+          "macro": "assert"
+        },
+        {
+          "line": 213,
+          "macro": "assert"
+        },
+        {
+          "line": 225,
+          "macro": "assert"
+        },
+        {
+          "line": 231,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 245,
+          "macro": "assert"
+        },
+        {
+          "line": 247,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 248,
+          "macro": "assert"
+        },
+        {
+          "line": 249,
+          "macro": "assert"
+        },
+        {
+          "line": 263,
+          "macro": "assert"
+        },
+        {
+          "line": 268,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 271,
+          "macro": "assert"
+        },
+        {
+          "line": 276,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 278,
+          "macro": "assert"
+        },
+        {
+          "line": 284,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 285,
+          "macro": "assert"
+        },
+        {
+          "line": 286,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/attach_guard.rs",
+      "sha256": "a24e68bb346faad30ecd08acb38a61ebc49332aec5b868c8a50d46bd35cd59f1",
+      "lines": 387,
+      "tests": [
+        {
+          "name": "allows_files_under_cwd_tmp_and_artifact_dirs",
+          "line": 256,
+          "status": "unreconciled"
+        },
+        {
+          "name": "refuses_secrets_and_paths_outside_roots",
+          "line": 272,
+          "status": "unreconciled"
+        },
+        {
+          "name": "home_or_root_cwd_is_not_a_root",
+          "line": 290,
+          "status": "unreconciled"
+        },
+        {
+          "name": "protected_dirs_win_even_inside_a_root",
+          "line": 309,
+          "status": "unreconciled"
+        },
+        {
+          "name": "sensitive_names",
+          "line": 327,
+          "status": "unreconciled"
+        },
+        {
+          "name": "vet_follows_symlinks_and_checks_links",
+          "line": 349,
+          "status": "unreconciled"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 259,
+          "macro": "assert"
+        },
+        {
+          "line": 262,
+          "macro": "assert"
+        },
+        {
+          "line": 265,
+          "macro": "assert"
+        },
+        {
+          "line": 286,
+          "macro": "assert"
+        },
+        {
+          "line": 294,
+          "macro": "assert"
+        },
+        {
+          "line": 302,
+          "macro": "assert"
+        },
+        {
+          "line": 314,
+          "macro": "assert"
+        },
+        {
+          "line": 320,
+          "macro": "assert"
+        },
+        {
+          "line": 338,
+          "macro": "assert"
+        },
+        {
+          "line": 341,
+          "macro": "assert"
+        },
+        {
+          "line": 373,
+          "macro": "assert"
+        },
+        {
+          "line": 374,
+          "macro": "assert"
+        },
+        {
+          "line": 375,
+          "macro": "assert"
+        },
+        {
+          "line": 378,
+          "macro": "assert"
+        },
+        {
+          "line": 379,
+          "macro": "assert"
+        },
+        {
+          "line": 380,
+          "macro": "assert"
+        },
+        {
+          "line": 383,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/bridge.rs",
+      "sha256": "06f59214730859718ca60462d7244afaf446785cb0b805292d5381b423311698",
+      "lines": 1819,
+      "tests": [
+        {
+          "name": "ingress_reservation_precedes_async_preparation",
+          "line": 1267,
+          "status": "unreconciled"
+        },
+        {
+          "name": "transports_with_the_same_chat_id_have_distinct_sessions_and_locks",
+          "line": 1289,
+          "status": "unreconciled"
+        },
+        {
+          "name": "a_slow_conversation_does_not_block_another",
+          "line": 1316,
+          "status": "unreconciled"
+        },
+        {
+          "name": "separately_constructed_bridges_share_injected_capacity_only",
+          "line": 1339,
+          "status": "unreconciled"
+        },
+        {
+          "name": "new_conversation_cannot_recover_the_old_session_during_detachment",
+          "line": 1405,
+          "status": "unreconciled"
+        },
+        {
+          "name": "a_turn_without_a_final_releases_on_idle",
+          "line": 1441,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceBridgeTurnWithoutFinalReleasesOnIdle"
+        },
+        {
+          "name": "a_queued_message_gets_one_notice",
+          "line": 1482,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceBridgeQueuedMessageOneNoticeAndTurnFIFO + TestBridgeImmediatelyOwnedTurnNeverNotifiesEvenAtZeroDelay"
+        },
+        {
+          "name": "an_edit_without_a_live_session_is_not_forwarded",
+          "line": 1517,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundEditShellAndTitleRules"
+        },
+        {
+          "name": "idle_locks_are_pruned",
+          "line": 1525,
+          "status": "unreconciled"
+        },
+        {
+          "name": "turns_on_one_session_run_one_at_a_time_in_arrival_order",
+          "line": 1535,
+          "status": "unreconciled"
+        },
+        {
+          "name": "conversation_match_uses_the_meta_stamped_at_creation",
+          "line": 1597,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundSessionConversationMetadataAndDetachedRules"
+        },
+        {
+          "name": "detached_session_no_longer_matches_its_conversation",
+          "line": 1645,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundSessionConversationMetadataAndDetachedRules"
+        },
+        {
+          "name": "alive_means_not_exited_and_not_archived",
+          "line": 1668,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundSessionConversationMetadataAndDetachedRules"
+        },
+        {
+          "name": "allowed_users_gate",
+          "line": 1694,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundAllowedUsersGate"
+        },
+        {
+          "name": "an_edit_is_marked_for_the_agent",
+          "line": 1719,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundEditShellAndTitleRules"
+        },
+        {
+          "name": "a_blank_allow_list_admits_nobody_unless_opened",
+          "line": 1727,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundBlankAllowListRequiresOptIn"
+        },
+        {
+          "name": "user_text_cannot_forge_otto_markers",
+          "line": 1761,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundPasteAndMarkerSafety"
+        },
+        {
+          "name": "agent_paste_text_cannot_break_out_of_the_paste",
+          "line": 1771,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundPasteAndMarkerSafety"
+        },
+        {
+          "name": "an_inherited_shell_default_never_takes_chat_input",
+          "line": 1785,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundEditShellAndTitleRules"
+        },
+        {
+          "name": "session_title_uses_first_line_trimmed_and_truncated",
+          "line": 1798,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceInboundEditShellAndTitleRules"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 1276,
+          "macro": "assert"
+        },
+        {
+          "line": 1278,
+          "macro": "assert"
+        },
+        {
+          "line": 1281,
+          "macro": "assert"
+        },
+        {
+          "line": 1282,
+          "macro": "assert"
+        },
+        {
+          "line": 1304,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1331,
+          "macro": "assert"
+        },
+        {
+          "line": 1388,
+          "macro": "assert"
+        },
+        {
+          "line": 1392,
+          "macro": "assert"
+        },
+        {
+          "line": 1397,
+          "macro": "assert"
+        },
+        {
+          "line": 1424,
+          "macro": "assert"
+        },
+        {
+          "line": 1432,
+          "macro": "assert"
+        },
+        {
+          "line": 1435,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1459,
+          "macro": "assert"
+        },
+        {
+          "line": 1460,
+          "macro": "assert"
+        },
+        {
+          "line": 1471,
+          "macro": "assert"
+        },
+        {
+          "line": 1477,
+          "macro": "assert"
+        },
+        {
+          "line": 1494,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1505,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1506,
+          "macro": "assert"
+        },
+        {
+          "line": 1512,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1519,
+          "macro": "assert"
+        },
+        {
+          "line": 1520,
+          "macro": "assert"
+        },
+        {
+          "line": 1521,
+          "macro": "assert"
+        },
+        {
+          "line": 1522,
+          "macro": "assert"
+        },
+        {
+          "line": 1532,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1560,
+          "macro": "assert"
+        },
+        {
+          "line": 1564,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1601,
+          "macro": "assert"
+        },
+        {
+          "line": 1608,
+          "macro": "assert"
+        },
+        {
+          "line": 1614,
+          "macro": "assert"
+        },
+        {
+          "line": 1620,
+          "macro": "assert"
+        },
+        {
+          "line": 1626,
+          "macro": "assert"
+        },
+        {
+          "line": 1633,
+          "macro": "assert"
+        },
+        {
+          "line": 1634,
+          "macro": "assert"
+        },
+        {
+          "line": 1642,
+          "macro": "assert"
+        },
+        {
+          "line": 1655,
+          "macro": "assert"
+        },
+        {
+          "line": 1662,
+          "macro": "assert"
+        },
+        {
+          "line": 1663,
+          "macro": "assert"
+        },
+        {
+          "line": 1665,
+          "macro": "assert"
+        },
+        {
+          "line": 1671,
+          "macro": "assert"
+        },
+        {
+          "line": 1676,
+          "macro": "assert"
+        },
+        {
+          "line": 1681,
+          "macro": "assert"
+        },
+        {
+          "line": 1686,
+          "macro": "assert"
+        },
+        {
+          "line": 1691,
+          "macro": "assert"
+        },
+        {
+          "line": 1697,
+          "macro": "assert"
+        },
+        {
+          "line": 1698,
+          "macro": "assert"
+        },
+        {
+          "line": 1700,
+          "macro": "assert"
+        },
+        {
+          "line": 1701,
+          "macro": "assert"
+        },
+        {
+          "line": 1704,
+          "macro": "assert"
+        },
+        {
+          "line": 1705,
+          "macro": "assert"
+        },
+        {
+          "line": 1706,
+          "macro": "assert"
+        },
+        {
+          "line": 1707,
+          "macro": "assert"
+        },
+        {
+          "line": 1712,
+          "macro": "assert"
+        },
+        {
+          "line": 1713,
+          "macro": "assert"
+        },
+        {
+          "line": 1715,
+          "macro": "assert"
+        },
+        {
+          "line": 1721,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1744,
+          "macro": "assert"
+        },
+        {
+          "line": 1745,
+          "macro": "assert"
+        },
+        {
+          "line": 1748,
+          "macro": "assert"
+        },
+        {
+          "line": 1749,
+          "macro": "assert"
+        },
+        {
+          "line": 1752,
+          "macro": "assert"
+        },
+        {
+          "line": 1753,
+          "macro": "assert"
+        },
+        {
+          "line": 1758,
+          "macro": "assert"
+        },
+        {
+          "line": 1766,
+          "macro": "assert"
+        },
+        {
+          "line": 1767,
+          "macro": "assert"
+        },
+        {
+          "line": 1768,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1777,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1782,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1788,
+          "macro": "assert"
+        },
+        {
+          "line": 1789,
+          "macro": "assert"
+        },
+        {
+          "line": 1791,
+          "macro": "assert"
+        },
+        {
+          "line": 1792,
+          "macro": "assert"
+        },
+        {
+          "line": 1794,
+          "macro": "assert"
+        },
+        {
+          "line": 1795,
+          "macro": "assert"
+        },
+        {
+          "line": 1801,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1806,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1811,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1812,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1816,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1817,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/email.rs",
+      "sha256": "693dd61fd45366d9b2641e82e213200a4798b41c2db8306c7ddd5cb3bcf4a3a8",
+      "lines": 230,
+      "tests": [
+        {
+          "name": "builds_a_plaintext_message",
+          "line": 174,
+          "status": "unreconciled"
+        },
+        {
+          "name": "builds_multipart_with_attachment",
+          "line": 188,
+          "status": "unreconciled"
+        },
+        {
+          "name": "rejects_a_malformed_sender_address",
+          "line": 208,
+          "status": "unreconciled"
+        },
+        {
+          "name": "rejects_a_malformed_recipient_address",
+          "line": 215,
+          "status": "unreconciled"
+        },
+        {
+          "name": "transport_builds_for_valid_host",
+          "line": 225,
+          "status": "unreconciled"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 181,
+          "macro": "assert"
+        },
+        {
+          "line": 182,
+          "macro": "assert"
+        },
+        {
+          "line": 183,
+          "macro": "assert"
+        },
+        {
+          "line": 185,
+          "macro": "assert"
+        },
+        {
+          "line": 201,
+          "macro": "assert"
+        },
+        {
+          "line": 202,
+          "macro": "assert"
+        },
+        {
+          "line": 203,
+          "macro": "assert"
+        },
+        {
+          "line": 205,
+          "macro": "assert"
+        },
+        {
+          "line": 212,
+          "macro": "assert"
+        },
+        {
+          "line": 219,
+          "macro": "assert"
+        },
+        {
+          "line": 228,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/gfm.rs",
+      "sha256": "d1f12222bd2becf1ffb7621579497ec7b590c662765718e2ef8c8e868e1bc354",
+      "lines": 507,
+      "tests": [
+        {
+          "name": "slack_converts_a_typical_agent_answer",
+          "line": 425,
+          "status": "unreconciled"
+        },
+        {
+          "name": "telegram_html_escapes_and_balances",
+          "line": 450,
+          "status": "unreconciled"
+        },
+        {
+          "name": "emphasis_edge_cases_stay_literal",
+          "line": 473,
+          "status": "unreconciled"
+        },
+        {
+          "name": "links_with_parentheses_and_bare_labels",
+          "line": 494,
+          "status": "unreconciled"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 447,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 453,
+          "macro": "assert"
+        },
+        {
+          "line": 454,
+          "macro": "assert"
+        },
+        {
+          "line": 455,
+          "macro": "assert"
+        },
+        {
+          "line": 456,
+          "macro": "assert"
+        },
+        {
+          "line": 458,
+          "macro": "assert"
+        },
+        {
+          "line": 459,
+          "macro": "assert"
+        },
+        {
+          "line": 460,
+          "macro": "assert"
+        },
+        {
+          "line": 465,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 476,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 477,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 478,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 479,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 483,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 485,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 490,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 491,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 496,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 500,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 505,
+          "macro": "assert_eq"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/health.rs",
+      "sha256": "93fafc0472dc4f5e3f61fc86e1578370dbc94ae00c19af3b600be8e9ef63d09f",
+      "lines": 429,
+      "tests": [
+        {
+          "name": "rejected_senders_are_listed_deduped_and_capped",
+          "line": 309,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceListenerRejectedSendersDedupedCappedAndPreserved"
+        },
+        {
+          "name": "a_listener_walks_connecting_connected_reconnecting",
+          "line": 335,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceListenerHealthStateAndSupersededGeneration"
+        },
+        {
+          "name": "a_superseded_listener_cannot_overwrite_its_replacement",
+          "line": 367,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceListenerHealthStateAndSupersededGeneration"
+        },
+        {
+          "name": "waiting_conflict_snapshot_and_remove",
+          "line": 382,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceListenerWaitingConflictSnapshotRemovalAndClipping"
+        },
+        {
+          "name": "a_repeated_wait_keeps_its_since",
+          "line": 410,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceListenerWaitingConflictSnapshotRemovalAndClipping"
+        },
+        {
+          "name": "long_reasons_are_clipped",
+          "line": 422,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceListenerWaitingConflictSnapshotRemovalAndClipping"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 314,
+          "macro": "assert"
+        },
+        {
+          "line": 322,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 323,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 327,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 330,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 332,
+          "macro": "assert"
+        },
+        {
+          "line": 338,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 342,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 343,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 344,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 351,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 352,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 353,
+          "macro": "assert"
+        },
+        {
+          "line": 354,
+          "macro": "assert"
+        },
+        {
+          "line": 356,
+          "macro": "assert"
+        },
+        {
+          "line": 359,
+          "macro": "assert"
+        },
+        {
+          "line": 363,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 364,
+          "macro": "assert"
+        },
+        {
+          "line": 375,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 377,
+          "macro": "assert"
+        },
+        {
+          "line": 379,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 391,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 392,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 393,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 394,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 396,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 397,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 398,
+          "macro": "assert"
+        },
+        {
+          "line": 406,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 407,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 416,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 419,
+          "macro": "assert"
+        },
+        {
+          "line": 427,
+          "macro": "assert_eq"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/http.rs",
+      "sha256": "49f52c7ca8b844d854314a052a0d1b5d8dc040714e4126e42e72433eacb39c4b",
+      "lines": 584,
+      "tests": [
+        {
+          "name": "only_the_owner_configures_a_bridge",
+          "line": 513,
+          "status": "mapped_scoped_green",
+          "go_test": "channelshttp.TestChannelHTTPActualOwnerAndSourceAsymmetricDelete"
+        },
+        {
+          "name": "a_listener_token_can_only_be_enabled_once",
+          "line": 548,
+          "status": "mapped_scoped_green",
+          "go_test": "channelshttp.TestSourceListenerTokenUniquenessAllChannelCases"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 523,
+          "macro": "assert"
+        },
+        {
+          "line": 528,
+          "macro": "assert"
+        },
+        {
+          "line": 560,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 565,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 569,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 574,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 579,
+          "macro": "assert_eq"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/improve_notify.rs",
+      "sha256": "e01a9f780ed9acb93d36ed0a6f14810f10d0984eeb1225a8d498a7373f23862b",
+      "lines": 563,
+      "tests": [
+        {
+          "name": "applied_skill_edit_formats_one_line",
+          "line": 399,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "applied_memory_edit_is_described_as_memory",
+          "line": 412,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "pending_edit_asks_for_approval",
+          "line": 418,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "finished_run_summarizes_counts",
+          "line": 433,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "finished_run_with_no_changes_is_silent",
+          "line": 446,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "non_improvement_events_are_ignored",
+          "line": 458,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "review_done_routes_to_review_key",
+          "line": 473,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "review_queued_is_silent",
+          "line": 487,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "swarm_done_routes_to_swarm_key",
+          "line": 498,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "swarm_active_is_silent",
+          "line": 511,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "insight_ready_has_no_workspace",
+          "line": 521,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "budget_exceeded_routes_correctly",
+          "line": 536,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        },
+        {
+          "name": "budget_recovered_is_silent",
+          "line": 552,
+          "status": "mapped_scoped_green",
+          "go_test": "TestChannelNotifySourceClassifications"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 402,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 403,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 404,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 409,
+          "macro": "assert"
+        },
+        {
+          "line": 415,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 427,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 443,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 448,
+          "macro": "assert"
+        },
+        {
+          "line": 460,
+          "macro": "assert"
+        },
+        {
+          "line": 466,
+          "macro": "assert"
+        },
+        {
+          "line": 482,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 483,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 484,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 489,
+          "macro": "assert"
+        },
+        {
+          "line": 506,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 507,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 508,
+          "macro": "assert"
+        },
+        {
+          "line": 513,
+          "macro": "assert"
+        },
+        {
+          "line": 528,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 529,
+          "macro": "assert"
+        },
+        {
+          "line": 533,
+          "macro": "assert"
+        },
+        {
+          "line": 546,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 547,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 548,
+          "macro": "assert"
+        },
+        {
+          "line": 549,
+          "macro": "assert"
+        },
+        {
+          "line": 554,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/lib.rs",
+      "sha256": "8eec8b070f8501fda44fe6da68851e9009c6c4110055c7f09da545629674b063",
+      "lines": 34,
+      "tests": [],
+      "assertion_candidates": []
+    },
+    {
+      "path": "crates/otto-channels/src/manager.rs",
+      "sha256": "15c81b12025a619e2976a07fddb05ad5db757082adf7aece0defe5d60b3a0634",
+      "lines": 587,
+      "tests": [
+        {
+          "name": "generation_signature_changes_when_integration_is_updated",
+          "line": 520,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceChannelGenerationSignatureChangesWithUpdatedIntegration"
+        },
+        {
+          "name": "an_unreadable_token_is_not_ready_then_resolves_once_readable",
+          "line": 554,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceChannelUnreadableTokensRemainPendingAndResolveLater"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 531,
+          "macro": "assert_ne"
+        },
+        {
+          "line": 566,
+          "macro": "assert"
+        },
+        {
+          "line": 569,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 580,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 581,
+          "macro": "assert_eq"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/mirror.rs",
+      "sha256": "81c4fbeb13befe19596c490b54e1dd98cb47c7861eedbfd15890c90023f5bfd1",
+      "lines": 1987,
+      "tests": [
+        {
+          "name": "attach_after_cancel_replaces_the_dying_tailer",
+          "line": 1254,
+          "status": "unreconciled"
+        },
+        {
+          "name": "reply_delay_never_shortens_server_cooldown",
+          "line": 1296,
+          "status": "unreconciled"
+        },
+        {
+          "name": "failed_long_reply_upload_retains_state_without_a_false_attachment_claim",
+          "line": 1343,
+          "status": "unreconciled"
+        },
+        {
+          "name": "accepted_upload_is_not_repeated_when_the_head_is_rate_limited",
+          "line": 1367,
+          "status": "unreconciled"
+        },
+        {
+          "name": "a_permanently_refused_upload_still_posts_the_head_with_a_note",
+          "line": 1387,
+          "status": "unreconciled"
+        },
+        {
+          "name": "rate_limited_upload_is_retried_once",
+          "line": 1477,
+          "status": "unreconciled"
+        },
+        {
+          "name": "failed_upload_posts_a_thread_note",
+          "line": 1487,
+          "status": "unreconciled"
+        },
+        {
+          "name": "typing_loop_parks_between_turns_and_resumes_on_begin_turn",
+          "line": 1580,
+          "status": "unreconciled"
+        },
+        {
+          "name": "a_turn_hold_waits_for_the_final",
+          "line": 1621,
+          "status": "unreconciled"
+        },
+        {
+          "name": "status_wakes_park_between_turns",
+          "line": 1650,
+          "status": "unreconciled"
+        },
+        {
+          "name": "a_silent_turn_stalls_after_the_timeout",
+          "line": 1679,
+          "status": "unreconciled"
+        },
+        {
+          "name": "a_stalled_turn_re_arms_on_new_tool_activity",
+          "line": 1700,
+          "status": "unreconciled"
+        },
+        {
+          "name": "a_rate_limited_final_reply_is_re_posted",
+          "line": 1748,
+          "status": "unreconciled"
+        },
+        {
+          "name": "retries_are_bounded_and_only_for_rate_limits",
+          "line": 1761,
+          "status": "unreconciled"
+        },
+        {
+          "name": "retry_after_hint_reads_the_adapter_wording",
+          "line": 1780,
+          "status": "unreconciled"
+        },
+        {
+          "name": "render_feed_short_is_verbatim",
+          "line": 1789,
+          "status": "unreconciled"
+        },
+        {
+          "name": "status_header_cycles_through_phrases",
+          "line": 1795,
+          "status": "unreconciled"
+        },
+        {
+          "name": "render_tool_line_plain_step_is_just_the_display",
+          "line": 1809,
+          "status": "unreconciled"
+        },
+        {
+          "name": "render_tool_line_terminal_uses_fenced_block_on_slack",
+          "line": 1817,
+          "status": "unreconciled"
+        },
+        {
+          "name": "render_tool_line_terminal_indents_on_plain_channel",
+          "line": 1827,
+          "status": "unreconciled"
+        },
+        {
+          "name": "extract_send_blocks_parses_marked_replies",
+          "line": 1836,
+          "status": "unreconciled"
+        },
+        {
+          "name": "extract_file_paths_parses_marked_attachments",
+          "line": 1852,
+          "status": "unreconciled"
+        },
+        {
+          "name": "strip_file_directives_removes_markup_keeps_prose",
+          "line": 1867,
+          "status": "unreconciled"
+        },
+        {
+          "name": "classify_send_error_matches_slack_error_codes",
+          "line": 1882,
+          "status": "unreconciled"
+        },
+        {
+          "name": "classify_send_error_matches_telegram_descriptions",
+          "line": 1906,
+          "status": "unreconciled"
+        },
+        {
+          "name": "feed_health_trips_on_permanent_error",
+          "line": 1928,
+          "status": "unreconciled"
+        },
+        {
+          "name": "feed_health_trips_after_max_consecutive_failures",
+          "line": 1939,
+          "status": "unreconciled"
+        },
+        {
+          "name": "feed_health_backs_off_on_rate_limit",
+          "line": 1957,
+          "status": "unreconciled"
+        },
+        {
+          "name": "render_feed_trims_oldest_to_fit_budget",
+          "line": 1968,
+          "status": "unreconciled"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 1282,
+          "macro": "assert"
+        },
+        {
+          "line": 1290,
+          "macro": "assert"
+        },
+        {
+          "line": 1291,
+          "macro": "assert"
+        },
+        {
+          "line": 1298,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1302,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1348,
+          "macro": "assert"
+        },
+        {
+          "line": 1349,
+          "macro": "assert"
+        },
+        {
+          "line": 1350,
+          "macro": "assert"
+        },
+        {
+          "line": 1355,
+          "macro": "assert"
+        },
+        {
+          "line": 1356,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1357,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1359,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1360,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1374,
+          "macro": "assert"
+        },
+        {
+          "line": 1375,
+          "macro": "assert"
+        },
+        {
+          "line": 1377,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1382,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1424,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1426,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1427,
+          "macro": "assert"
+        },
+        {
+          "line": 1428,
+          "macro": "assert"
+        },
+        {
+          "line": 1433,
+          "macro": "assert"
+        },
+        {
+          "line": 1480,
+          "macro": "assert"
+        },
+        {
+          "line": 1481,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1482,
+          "macro": "assert"
+        },
+        {
+          "line": 1490,
+          "macro": "assert"
+        },
+        {
+          "line": 1491,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1493,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1494,
+          "macro": "assert"
+        },
+        {
+          "line": 1499,
+          "macro": "assert"
+        },
+        {
+          "line": 1502,
+          "macro": "assert"
+        },
+        {
+          "line": 1503,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1504,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1595,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1599,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1602,
+          "macro": "assert"
+        },
+        {
+          "line": 1608,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1613,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1627,
+          "macro": "assert"
+        },
+        {
+          "line": 1647,
+          "macro": "assert"
+        },
+        {
+          "line": 1664,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1665,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1674,
+          "macro": "assert"
+        },
+        {
+          "line": 1684,
+          "macro": "assert"
+        },
+        {
+          "line": 1685,
+          "macro": "assert"
+        },
+        {
+          "line": 1686,
+          "macro": "assert"
+        },
+        {
+          "line": 1689,
+          "macro": "assert"
+        },
+        {
+          "line": 1690,
+          "macro": "assert"
+        },
+        {
+          "line": 1691,
+          "macro": "assert"
+        },
+        {
+          "line": 1710,
+          "macro": "assert"
+        },
+        {
+          "line": 1711,
+          "macro": "assert"
+        },
+        {
+          "line": 1715,
+          "macro": "assert"
+        },
+        {
+          "line": 1716,
+          "macro": "assert"
+        },
+        {
+          "line": 1717,
+          "macro": "assert"
+        },
+        {
+          "line": 1722,
+          "macro": "assert"
+        },
+        {
+          "line": 1723,
+          "macro": "assert"
+        },
+        {
+          "line": 1725,
+          "macro": "assert"
+        },
+        {
+          "line": 1726,
+          "macro": "assert"
+        },
+        {
+          "line": 1727,
+          "macro": "assert"
+        },
+        {
+          "line": 1731,
+          "macro": "assert"
+        },
+        {
+          "line": 1734,
+          "macro": "assert"
+        },
+        {
+          "line": 1742,
+          "macro": "assert"
+        },
+        {
+          "line": 1758,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1766,
+          "macro": "assert"
+        },
+        {
+          "line": 1767,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1775,
+          "macro": "assert"
+        },
+        {
+          "line": 1776,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1783,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1785,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1786,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1792,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1798,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1799,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1803,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1811,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1821,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1830,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1840,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1845,
+          "macro": "assert"
+        },
+        {
+          "line": 1847,
+          "macro": "assert"
+        },
+        {
+          "line": 1849,
+          "macro": "assert"
+        },
+        {
+          "line": 1857,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1862,
+          "macro": "assert"
+        },
+        {
+          "line": 1863,
+          "macro": "assert"
+        },
+        {
+          "line": 1864,
+          "macro": "assert"
+        },
+        {
+          "line": 1869,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1874,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1876,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1892,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1898,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1900,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1903,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1916,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1920,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1925,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1931,
+          "macro": "assert"
+        },
+        {
+          "line": 1933,
+          "macro": "assert"
+        },
+        {
+          "line": 1947,
+          "macro": "assert"
+        },
+        {
+          "line": 1951,
+          "macro": "assert"
+        },
+        {
+          "line": 1961,
+          "macro": "assert"
+        },
+        {
+          "line": 1962,
+          "macro": "assert"
+        },
+        {
+          "line": 1965,
+          "macro": "assert"
+        },
+        {
+          "line": 1976,
+          "macro": "assert"
+        },
+        {
+          "line": 1980,
+          "macro": "assert"
+        },
+        {
+          "line": 1984,
+          "macro": "assert"
+        },
+        {
+          "line": 1985,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/run_trigger.rs",
+      "sha256": "52ab615b9bca7866f3050cffd6f64cad59fc10800aacbe6eed349e2536b05192",
+      "lines": 33,
+      "tests": [],
+      "assertion_candidates": []
+    },
+    {
+      "path": "crates/otto-channels/src/secrets_redact.rs",
+      "sha256": "9ee4cdef5d27c81eeff3af27440ceb6d37db5bb905894b99d88ea31910ddf700",
+      "lines": 359,
+      "tests": [
+        {
+          "name": "prose_and_plain_commands_are_untouched",
+          "line": 282,
+          "status": "mapped_scoped_green",
+          "go_test": "TestReceiveSecretsSourceCases"
+        },
+        {
+          "name": "authorization_headers_are_redacted",
+          "line": 295,
+          "status": "mapped_scoped_green",
+          "go_test": "TestReceiveSecretsSourceCases"
+        },
+        {
+          "name": "env_assignments_and_password_flags_are_redacted",
+          "line": 306,
+          "status": "mapped_scoped_green",
+          "go_test": "TestReceiveSecretsSourceCases"
+        },
+        {
+          "name": "url_userinfo_is_redacted",
+          "line": 330,
+          "status": "mapped_scoped_green",
+          "go_test": "TestReceiveSecretsSourceCases"
+        },
+        {
+          "name": "core_shapes_and_pem_are_redacted",
+          "line": 343,
+          "status": "mapped_scoped_green",
+          "go_test": "TestReceiveSecretsSourceCases"
+        },
+        {
+          "name": "emails_kept_only_when_asked",
+          "line": 353,
+          "status": "mapped_scoped_green",
+          "go_test": "TestReceiveSecretsSourceCases"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 291,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 298,
+          "macro": "assert"
+        },
+        {
+          "line": 299,
+          "macro": "assert"
+        },
+        {
+          "line": 301,
+          "macro": "assert"
+        },
+        {
+          "line": 303,
+          "macro": "assert"
+        },
+        {
+          "line": 308,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 312,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 316,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 320,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 326,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 327,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 332,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 337,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 346,
+          "macro": "assert"
+        },
+        {
+          "line": 347,
+          "macro": "assert"
+        },
+        {
+          "line": 349,
+          "macro": "assert"
+        },
+        {
+          "line": 350,
+          "macro": "assert"
+        },
+        {
+          "line": 356,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 357,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/seed.rs",
+      "sha256": "bcd5e91211152b58246f452a97be66e150b438b84273b69d131727bf5b882e5e",
+      "lines": 163,
+      "tests": [],
+      "assertion_candidates": []
+    },
+    {
+      "path": "crates/otto-channels/src/slack.rs",
+      "sha256": "264ad4cc198b1207f5e1de4c979794c51a4d418d18bc971a7766306f0b5790af",
+      "lines": 1652,
+      "tests": [
+        {
+          "name": "inbound_text_is_decoded_from_slack_wire_format",
+          "line": 1377,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceSlackInboundTextDecodedFromWire"
+        },
+        {
+          "name": "rejected_work_is_acknowledged_only_after_a_delivered_notice",
+          "line": 1415,
+          "status": "unreconciled"
+        },
+        {
+          "name": "sweep_removes_only_stale_slack_attachments",
+          "line": 1459,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceSlackSweepOnlyStaleOwnedPrefix"
+        },
+        {
+          "name": "dedup_window_evicts_oldest_not_everything",
+          "line": 1489,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceSlackDedupEvictsOldestOnly"
+        },
+        {
+          "name": "an_unfurl_is_not_a_user_edit_and_dedups_onto_the_original",
+          "line": 1503,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceSlackUnfurlHumanEditsAndGenerationDedup"
+        },
+        {
+          "name": "retry_after_is_parsed_without_shortening_the_cooldown",
+          "line": 1575,
+          "status": "unreconciled"
+        },
+        {
+          "name": "rejected_app_tokens_are_reported_as_failing_with_a_fix",
+          "line": 1585,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceSlackRejectedAppTokenHintsAndPermanentClassification"
+        },
+        {
+          "name": "membership_subtypes_are_skipped",
+          "line": 1600,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceSlackDropNonUserBeforeAdmissionAndMembershipPolicy"
+        },
+        {
+          "name": "content_subtypes_are_forwarded",
+          "line": 1607,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceSlackDropNonUserBeforeAdmissionAndMembershipPolicy"
+        },
+        {
+          "name": "drop_reason_skips_non_user_events_before_admission",
+          "line": 1625,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceSlackDropNonUserBeforeAdmissionAndMembershipPolicy"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 1380,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1385,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1387,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1391,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1392,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1396,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1401,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1406,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1407,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1409,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1425,
+          "macro": "assert"
+        },
+        {
+          "line": 1428,
+          "macro": "assert"
+        },
+        {
+          "line": 1433,
+          "macro": "assert"
+        },
+        {
+          "line": 1434,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1435,
+          "macro": "assert"
+        },
+        {
+          "line": 1443,
+          "macro": "assert"
+        },
+        {
+          "line": 1448,
+          "macro": "assert"
+        },
+        {
+          "line": 1482,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1483,
+          "macro": "assert"
+        },
+        {
+          "line": 1484,
+          "macro": "assert"
+        },
+        {
+          "line": 1485,
+          "macro": "assert"
+        },
+        {
+          "line": 1492,
+          "macro": "assert"
+        },
+        {
+          "line": 1493,
+          "macro": "assert"
+        },
+        {
+          "line": 1494,
+          "macro": "assert"
+        },
+        {
+          "line": 1495,
+          "macro": "assert"
+        },
+        {
+          "line": 1496,
+          "macro": "assert"
+        },
+        {
+          "line": 1497,
+          "macro": "assert"
+        },
+        {
+          "line": 1498,
+          "macro": "assert"
+        },
+        {
+          "line": 1499,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1500,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1520,
+          "macro": "assert"
+        },
+        {
+          "line": 1521,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1541,
+          "macro": "assert"
+        },
+        {
+          "line": 1546,
+          "macro": "assert"
+        },
+        {
+          "line": 1553,
+          "macro": "assert"
+        },
+        {
+          "line": 1554,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1559,
+          "macro": "assert_ne"
+        },
+        {
+          "line": 1563,
+          "macro": "assert_ne"
+        },
+        {
+          "line": 1565,
+          "macro": "assert"
+        },
+        {
+          "line": 1572,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1577,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1578,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1579,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1580,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1581,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1582,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1588,
+          "macro": "assert"
+        },
+        {
+          "line": 1592,
+          "macro": "assert"
+        },
+        {
+          "line": 1594,
+          "macro": "assert"
+        },
+        {
+          "line": 1595,
+          "macro": "assert"
+        },
+        {
+          "line": 1596,
+          "macro": "assert"
+        },
+        {
+          "line": 1597,
+          "macro": "assert"
+        },
+        {
+          "line": 1603,
+          "macro": "assert"
+        },
+        {
+          "line": 1610,
+          "macro": "assert"
+        },
+        {
+          "line": 1617,
+          "macro": "assert"
+        },
+        {
+          "line": 1639,
+          "macro": "assert"
+        },
+        {
+          "line": 1649,
+          "macro": "assert_eq"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/slack_directory.rs",
+      "sha256": "92ef07d08c03f7e8d13f5157f0fa2fa928148b5be0687a8d9593c9543ec41be9",
+      "lines": 272,
+      "tests": [
+        {
+          "name": "users_prefer_display_name_and_skip_deleted",
+          "line": 233,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSlackDirectorySourceParsing"
+        },
+        {
+          "name": "channels_keep_privacy_flag",
+          "line": 252,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSlackDirectorySourceParsing"
+        },
+        {
+          "name": "missing_scope_names_the_scope_to_add",
+          "line": 265,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSlackDirectorySourceParsing"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 244,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 248,
+          "macro": "assert"
+        },
+        {
+          "line": 249,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 260,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 261,
+          "macro": "assert"
+        },
+        {
+          "line": 262,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 268,
+          "macro": "assert"
+        },
+        {
+          "line": 270,
+          "macro": "assert_eq"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/swarm_trigger.rs",
+      "sha256": "9dc57619e4c10abb65f646b1260d8b722d74b7440b33cfb79788787171c4dd5a",
+      "lines": 34,
+      "tests": [],
+      "assertion_candidates": []
+    },
+    {
+      "path": "crates/otto-channels/src/telegram.rs",
+      "sha256": "a4b77899270341eb1bf6b9b1ea74455e9873d4b17961b731dd29d57cc356d187",
+      "lines": 1317,
+      "tests": [
+        {
+          "name": "permanent_notice_failure_does_not_block_the_next_chat",
+          "line": 855,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramConfirmedPrefixAndPermanentNotice"
+        },
+        {
+          "name": "failed_admission_retains_suffix_and_retry_does_not_duplicate_prefix",
+          "line": 884,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramConfirmedPrefixAndPermanentNotice"
+        },
+        {
+          "name": "http_clients_build",
+          "line": 914,
+          "status": "unreconciled"
+        },
+        {
+          "name": "long_poll_request_timeout_exceeds_poll_interval",
+          "line": 922,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramLongPollTimeoutExceedsPollInterval"
+        },
+        {
+          "name": "markdown_parse_error_400_falls_back_to_plain_text",
+          "line": 942,
+          "status": "unreconciled"
+        },
+        {
+          "name": "structured_retry_after_is_authoritative",
+          "line": 986,
+          "status": "unreconciled"
+        },
+        {
+          "name": "blocked_bare_file_notice_settles_actual_update_handler",
+          "line": 1012,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramBlockedBareFileNoticeSettlesActualUpdateHandler"
+        },
+        {
+          "name": "a_strangers_text_starts_no_session_and_is_listed_rejected",
+          "line": 1066,
+          "status": "unreconciled"
+        },
+        {
+          "name": "non_2xx_error_keeps_description_and_status",
+          "line": 1133,
+          "status": "unreconciled"
+        },
+        {
+          "name": "poll_cancelled_mid_request_does_not_dispatch",
+          "line": 1177,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramActualPollCancellationAndMonotoneGenerationOffset"
+        },
+        {
+          "name": "captions_are_read_and_bare_files_are_flagged",
+          "line": 1226,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramCaptionBareFileAndTextPriority"
+        },
+        {
+          "name": "replies_are_sent_even_without_the_replied_message",
+          "line": 1242,
+          "status": "unreconciled"
+        },
+        {
+          "name": "a_held_open_poll_ends_on_cancel",
+          "line": 1269,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramActualPollCancellationAndMonotoneGenerationOffset"
+        },
+        {
+          "name": "offsets_persist_across_generations_and_only_advance",
+          "line": 1297,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramActualPollCancellationAndMonotoneGenerationOffset"
+        },
+        {
+          "name": "new_generation_waits_for_previous_poller",
+          "line": 1307,
+          "status": "mapped_scoped_green",
+          "go_test": "TestSourceTelegramNewGenerationWaitsForPreviousPoller"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 875,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 876,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 879,
+          "macro": "assert"
+        },
+        {
+          "line": 880,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 881,
+          "macro": "assert"
+        },
+        {
+          "line": 899,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 900,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 910,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 911,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 926,
+          "macro": "assert"
+        },
+        {
+          "line": 982,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 983,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1006,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1048,
+          "macro": "assert"
+        },
+        {
+          "line": 1124,
+          "macro": "assert"
+        },
+        {
+          "line": 1169,
+          "macro": "assert"
+        },
+        {
+          "line": 1171,
+          "macro": "assert"
+        },
+        {
+          "line": 1173,
+          "macro": "assert"
+        },
+        {
+          "line": 1174,
+          "macro": "assert"
+        },
+        {
+          "line": 1203,
+          "macro": "assert"
+        },
+        {
+          "line": 1215,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1231,
+          "macro": "assert"
+        },
+        {
+          "line": 1232,
+          "macro": "assert"
+        },
+        {
+          "line": 1235,
+          "macro": "assert"
+        },
+        {
+          "line": 1236,
+          "macro": "assert"
+        },
+        {
+          "line": 1238,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1262,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1263,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1289,
+          "macro": "assert"
+        },
+        {
+          "line": 1290,
+          "macro": "assert"
+        },
+        {
+          "line": 1300,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1302,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1304,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1311,
+          "macro": "assert"
+        },
+        {
+          "line": 1313,
+          "macro": "assert"
+        },
+        {
+          "line": 1315,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/transcript.rs",
+      "sha256": "7aa77fbff5f29cf001d920495e5cc10567a26f50e98d99928ae16a31b4ffeba6",
+      "lines": 1130,
+      "tests": [
+        {
+          "name": "codex_final_waits_for_completion_and_uses_shared_message_parser",
+          "line": 683,
+          "status": "unreconciled"
+        },
+        {
+          "name": "codex_tail_delivers_a_completed_rollout_and_ignores_partial_lines",
+          "line": 705,
+          "status": "unreconciled"
+        },
+        {
+          "name": "codex_old_messages_and_aborted_turns_do_not_leak_a_reply",
+          "line": 756,
+          "status": "unreconciled"
+        },
+        {
+          "name": "abbreviate_home_replaces_prefix_with_tilde",
+          "line": 797,
+          "status": "unreconciled"
+        },
+        {
+          "name": "abbreviate_home_handles_exact_home_and_no_match_and_empty",
+          "line": 805,
+          "status": "unreconciled"
+        },
+        {
+          "name": "abbreviate_home_does_not_mangle_sibling_prefix",
+          "line": 818,
+          "status": "unreconciled"
+        },
+        {
+          "name": "abbreviate_home_replaces_every_occurrence_in_a_command",
+          "line": 829,
+          "status": "unreconciled"
+        },
+        {
+          "name": "read_summary_abbreviates_home",
+          "line": 835,
+          "status": "unreconciled"
+        },
+        {
+          "name": "bash_call_becomes_terminal_label_plus_code_block_preview",
+          "line": 852,
+          "status": "unreconciled"
+        },
+        {
+          "name": "terminal_preview_caps_long_multiline_commands",
+          "line": 875,
+          "status": "unreconciled"
+        },
+        {
+          "name": "non_path_tools_are_unchanged",
+          "line": 888,
+          "status": "unreconciled"
+        },
+        {
+          "name": "complete_lines_leaves_a_partial_trailing_line_unconsumed",
+          "line": 902,
+          "status": "unreconciled"
+        },
+        {
+          "name": "history_start_skips_only_lines_that_cannot_be_at_or_after_since",
+          "line": 913,
+          "status": "unreconciled"
+        },
+        {
+          "name": "line_at_or_after_compares_the_jsonl_timestamp",
+          "line": 958,
+          "status": "unreconciled"
+        },
+        {
+          "name": "reattached_tail_skips_history_and_waits_for_whole_lines",
+          "line": 977,
+          "status": "unreconciled"
+        },
+        {
+          "name": "poll_delay_backs_off_only_between_turns",
+          "line": 1045,
+          "status": "unreconciled"
+        },
+        {
+          "name": "idle_tailer_backs_off_and_wakes_on_a_new_turn",
+          "line": 1060,
+          "status": "unreconciled"
+        },
+        {
+          "name": "final_event_still_parses",
+          "line": 1113,
+          "status": "unreconciled"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 686,
+          "macro": "assert"
+        },
+        {
+          "line": 689,
+          "macro": "assert"
+        },
+        {
+          "line": 690,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 697,
+          "macro": "assert"
+        },
+        {
+          "line": 701,
+          "macro": "assert"
+        },
+        {
+          "line": 702,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 733,
+          "macro": "assert"
+        },
+        {
+          "line": 742,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 760,
+          "macro": "assert"
+        },
+        {
+          "line": 761,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 773,
+          "macro": "assert"
+        },
+        {
+          "line": 776,
+          "macro": "assert"
+        },
+        {
+          "line": 799,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 808,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 810,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 812,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 823,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 832,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 842,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 865,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 867,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 869,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 882,
+          "macro": "assert"
+        },
+        {
+          "line": 883,
+          "macro": "assert"
+        },
+        {
+          "line": 884,
+          "macro": "assert"
+        },
+        {
+          "line": 885,
+          "macro": "assert"
+        },
+        {
+          "line": 892,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 907,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 908,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 910,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 940,
+          "macro": "assert"
+        },
+        {
+          "line": 941,
+          "macro": "assert"
+        },
+        {
+          "line": 944,
+          "macro": "assert"
+        },
+        {
+          "line": 948,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 952,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 954,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 966,
+          "macro": "assert"
+        },
+        {
+          "line": 967,
+          "macro": "assert"
+        },
+        {
+          "line": 968,
+          "macro": "assert"
+        },
+        {
+          "line": 972,
+          "macro": "assert"
+        },
+        {
+          "line": 1033,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1041,
+          "macro": "assert"
+        },
+        {
+          "line": 1047,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1048,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1049,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1050,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1051,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1052,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 1092,
+          "macro": "assert"
+        },
+        {
+          "line": 1102,
+          "macro": "assert"
+        },
+        {
+          "line": 1123,
+          "macro": "assert_eq"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/webhook.rs",
+      "sha256": "576b7f462de1b39c3f19d598882ea4f8eb3814d0b2856104273812c4658a6211",
+      "lines": 198,
+      "tests": [
+        {
+          "name": "channel_is_webhook",
+          "line": 162,
+          "status": "unreconciled"
+        },
+        {
+          "name": "blank_callback_url_is_treated_as_none",
+          "line": 167,
+          "status": "unreconciled"
+        },
+        {
+          "name": "no_callback_url_sends_are_noops",
+          "line": 174,
+          "status": "unreconciled"
+        },
+        {
+          "name": "ssrf_guard_blocks_loopback_callback",
+          "line": 184,
+          "status": "unreconciled"
+        }
+      ],
+      "assertion_candidates": [
+        {
+          "line": 164,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 171,
+          "macro": "assert"
+        },
+        {
+          "line": 178,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 179,
+          "macro": "assert_eq"
+        },
+        {
+          "line": 189,
+          "macro": "assert"
+        },
+        {
+          "line": 196,
+          "macro": "assert"
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-channels/src/workflow_trigger.rs",
+      "sha256": "c03945a357f5dcf59227050f287c180e57bb0a9c5ce2e3a1810d8286a2444d4a",
+      "lines": 63,
+      "tests": [],
+      "assertion_candidates": []
+    }
+  ],
+  "test_cases": 148,
+  "assertion_candidates": 506,
+  "mapped_source_cases": 67
+}

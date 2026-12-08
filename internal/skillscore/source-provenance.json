@@ -1,0 +1,223 @@
+{
+  "source_ref": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_path": "crates/otto-core/src/eval_score.rs",
+  "source_sha256": "88954f2c26f86c44458a2560b2604ca02d3078d02be288fa882beca73c53f1eb",
+  "source_cases": [
+    {
+      "source_case": "composite_renormalizes_over_present_signals",
+      "source_line": 151,
+      "byte_start": 4881,
+      "byte_end": 5532,
+      "slice_sha256": "5eeee9c5c66a88177c761ea8ee9d06fe1ba0625a756e41aa8dfdd1cbf3beed24",
+      "assert_macro_sites": [
+        {
+          "line": 162,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceCompositeRenormalizesOverPresentSignals"
+    },
+    {
+      "source_case": "composite_blends_pass_and_fail",
+      "source_line": 165,
+      "byte_start": 5532,
+      "byte_end": 6060,
+      "slice_sha256": "dc52aa0107fc7c59fad8fb79ab301f372841f5bd162add4e0cf34413e56afb48",
+      "assert_macro_sites": [
+        {
+          "line": 176,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceCompositeBlendsPassAndFail"
+    },
+    {
+      "source_case": "composite_zero_when_nothing_ran",
+      "source_line": 179,
+      "byte_start": 6060,
+      "byte_end": 6375,
+      "slice_sha256": "902cd883dc573fdd3c72a9fbfcdac5e5072d07c6e4cd4ef3944c76d3c3d4c303",
+      "assert_macro_sites": [
+        {
+          "line": 188,
+          "macro": "assert_eq!"
+        }
+      ],
+      "go_test": "TestSourceCompositeZeroWhenNothingRan"
+    },
+    {
+      "source_case": "human_rating_maps_to_percent",
+      "source_line": 191,
+      "byte_start": 6375,
+      "byte_end": 6633,
+      "slice_sha256": "109c61b9e8c50c19bb1df8b87a7c7ce42dc081d6690c1e6aad473a8a3c96b652",
+      "assert_macro_sites": [
+        {
+          "line": 193,
+          "macro": "assert_eq!"
+        },
+        {
+          "line": 194,
+          "macro": "assert_eq!"
+        },
+        {
+          "line": 195,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceHumanRatingMapsToPercent"
+    },
+    {
+      "source_case": "diff_score_penalizes_risk",
+      "source_line": 198,
+      "byte_start": 6633,
+      "byte_end": 6889,
+      "slice_sha256": "50a0c58a8c0a36308bb56ea510e5e2ff407e3459163a05b0cebe12abbfbf2fd5",
+      "assert_macro_sites": [
+        {
+          "line": 200,
+          "macro": "assert_eq!"
+        },
+        {
+          "line": 201,
+          "macro": "assert_eq!"
+        },
+        {
+          "line": 202,
+          "macro": "assert_eq!"
+        }
+      ],
+      "go_test": "TestSourceDiffScorePenalizesRisk"
+    },
+    {
+      "source_case": "gate_blocks_low_score",
+      "source_line": 205,
+      "byte_start": 6889,
+      "byte_end": 7127,
+      "slice_sha256": "35fafc99b697a21026962621bb6e900d7848cabe5ff1752aa609aae421ca65c0",
+      "assert_macro_sites": [
+        {
+          "line": 208,
+          "macro": "assert!"
+        },
+        {
+          "line": 209,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceGateBlocksLowScore"
+    },
+    {
+      "source_case": "gate_blocks_unpassed_proof",
+      "source_line": 212,
+      "byte_start": 7127,
+      "byte_end": 7376,
+      "slice_sha256": "006f30607b91d5d70f026e0e88ea5f477b6d4071b210e8e5c42b95cdbb67cd08",
+      "assert_macro_sites": [
+        {
+          "line": 215,
+          "macro": "assert!"
+        },
+        {
+          "line": 216,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceGateBlocksUnpassedProof"
+    },
+    {
+      "source_case": "gate_allows_when_both_pass",
+      "source_line": 219,
+      "byte_start": 7376,
+      "byte_end": 7549,
+      "slice_sha256": "a39e7ae65880ab177699e5aad7bff681b3819e194011af18ba8c3f8c30c54f1c",
+      "assert_macro_sites": [
+        {
+          "line": 222,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceGateAllowsWhenBothPass"
+    },
+    {
+      "source_case": "gate_waived_proof_counts_as_ok",
+      "source_line": 225,
+      "byte_start": 7549,
+      "byte_end": 7716,
+      "slice_sha256": "19d029fe7f88b3c1b6916876c28643716f166ed0309063dde502cc268101263d",
+      "assert_macro_sites": [
+        {
+          "line": 228,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceGateWaivedProofCountsAsOK"
+    },
+    {
+      "source_case": "gate_ignores_proof_when_not_required",
+      "source_line": 231,
+      "byte_start": 7716,
+      "byte_end": 7877,
+      "slice_sha256": "b9ad70514522ba0d62e6aefa0cbaad7a534e48b33bf4f7a892a7724a1eca8f4d",
+      "assert_macro_sites": [
+        {
+          "line": 234,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceGateIgnoresProofWhenNotRequired"
+    },
+    {
+      "source_case": "gate_none_score_blocks",
+      "source_line": 237,
+      "byte_start": 7877,
+      "byte_end": 8030,
+      "slice_sha256": "5bb3b300d923c28bc8eccf99402806fe767eec9acb0f7da296698b22691b1d99",
+      "assert_macro_sites": [
+        {
+          "line": 240,
+          "macro": "assert!"
+        }
+      ],
+      "go_test": "TestSourceGateNoneScoreBlocks"
+    }
+  ],
+  "mapping_scope": "All11named source groups and their original literal predicates retained; authored static mapping, not independently certified or a Rust execution corpus. Slices are contiguous annotated test regions, not claimed AST extraction.",
+  "shared_models": "otto/internal/skillmodel; no duplicate score/weight DTOs or serializers",
+  "go_files": [
+    {
+      "path": "internal/skillscore/doc.go",
+      "sha256": "af9d958b9746b5c22158183cc0bd38cc868489642fe1e2d0acd90f4b9c36d221"
+    },
+    {
+      "path": "internal/skillscore/score.go",
+      "sha256": "b24e78b87852879fe3d4c47d31e0b4755ad31ec9f7e7825c9046657e5d96048a"
+    },
+    {
+      "path": "internal/skillscore/score_test.go",
+      "sha256": "6cbf333faca61eca6f1063c49f2d1d389f34dc16a497f122143158c37a356e3b"
+    }
+  ],
+  "observed_red": "undefined ComputeComposite/SignalFromCmd/SignalScore/DiffScore/HumanScore/PromoteGate",
+  "staged_private_race": {
+    "exit_code": 0,
+    "seconds": 1.232
+  },
+  "pending": [
+    "independent assertion review",
+    "actual Skill execution/HTTP/proof consumer integration (separate owners)"
+  ],
+  "physical_combined_race": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/skillscore ./internal/skillmodel ./internal/serdejson -count=1",
+    "exit_code": 0,
+    "seconds": {
+      "skillscore": 1.128,
+      "skillmodel": 1.129,
+      "serdejson": 1.271
+    }
+  },
+  "production_build": {
+    "command": "GOMAXPROCS=2 dev/go build -p 2 ./internal/skillscore",
+    "exit_code": 0
+  }
+}

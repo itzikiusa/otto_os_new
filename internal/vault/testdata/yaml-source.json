@@ -1,0 +1,731 @@
+[
+  {
+    "name": "duplicate",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": null,
+      "has_frontmatter": true,
+      "parse_error": true,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "integer",
+    "parsed": {
+      "title": "42",
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "title": 42,
+        "tags": [
+          123,
+          -2,
+          1.0,
+          true
+        ]
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "123",
+        "-2",
+        "1.0",
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "yaml12",
+    "parsed": {
+      "title": "yes",
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "title": "yes",
+        "no": "off",
+        "bool": true
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "bigint",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": null,
+      "has_frontmatter": true,
+      "parse_error": true,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "float",
+    "parsed": {
+      "title": "1.0",
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "title": 1.0,
+        "tags": [
+          1.0,
+          1000.0,
+          null,
+          null
+        ]
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "1.0",
+        "1000.0",
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "nonstring_keys",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": null,
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "complex_key",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": null,
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "tagged",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "title": {
+          "!custom": "tagged"
+        },
+        "other": "12"
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "merge",
+    "parsed": {
+      "title": "explicit",
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "base": {
+          "title": "base",
+          "tags": [
+            "a"
+          ]
+        },
+        "<<": {
+          "title": "base",
+          "tags": [
+            "a"
+          ]
+        },
+        "title": "explicit"
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "aliases",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "first": [
+          "a",
+          "b"
+        ],
+        "tags": [
+          "a",
+          "b"
+        ]
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "a",
+        "b",
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "nested",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "a": {
+          "b": [
+            1,
+            true,
+            null
+          ]
+        },
+        "tags": "foo, bar"
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "foo",
+        "bar",
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "empty",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": null,
+      "has_frontmatter": true,
+      "parse_error": true,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "nonmapping",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": null,
+      "has_frontmatter": true,
+      "parse_error": true,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "quoted",
+    "parsed": {
+      "title": "Σ",
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "title": "Σ",
+        "aliases": "a,b,a"
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [
+        "a",
+        "b"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "multidoc",
+    "parsed": {
+      "title": "first",
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "title": "first"
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 3
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 8
+    }
+  },
+  {
+    "name": "bad",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": null,
+      "has_frontmatter": true,
+      "parse_error": true,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "timestamp",
+    "parsed": {
+      "title": "2026-10-23",
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "title": "2026-10-23",
+        "date": "2026-10-23T12:34:56Z"
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "numbers",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "a": 255,
+        "b": 63,
+        "c": "012",
+        "d": 42,
+        "e": -0.0
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "nested_dupe",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": null,
+      "has_frontmatter": true,
+      "parse_error": true,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  },
+  {
+    "name": "null",
+    "parsed": {
+      "title": null,
+      "okf_type": null,
+      "description": null,
+      "frontmatter": {
+        "tags": null,
+        "alias": [
+          "a"
+        ],
+        "aliases": null
+      },
+      "has_frontmatter": true,
+      "parse_error": false,
+      "tags": [
+        "tag"
+      ],
+      "aliases": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Heading",
+          "line": 0
+        }
+      ],
+      "links": [
+        {
+          "raw_target": "Target",
+          "dst_path": null,
+          "kind": "wiki",
+          "anchor": null,
+          "alias": null
+        }
+      ],
+      "word_count": 4
+    }
+  }
+]

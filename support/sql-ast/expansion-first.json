@@ -1,0 +1,78 @@
+{
+  "binary": "/Users/otto-dev/claude_ade_new/.cache/rust/sql-ast/debug/otto-sql-ast",
+  "cases": [
+    {
+      "case": "literal-2MiB",
+      "sql_bytes": 2097152,
+      "elapsed_seconds": 0.12812300003133714,
+      "exit_code": 0,
+      "response_bytes": 2098912,
+      "sampled_owned_rss_bytes": 6602752,
+      "time_max_rss_bytes": 23592960,
+      "stopped": null,
+      "declared_response_bytes": 2098912
+    },
+    {
+      "case": "unicode-2MiB",
+      "sql_bytes": 2097151,
+      "elapsed_seconds": 0.13783124997280538,
+      "exit_code": 0,
+      "response_bytes": 2098911,
+      "sampled_owned_rss_bytes": 6619136,
+      "time_max_rss_bytes": 23592960,
+      "stopped": null,
+      "declared_response_bytes": 2098911
+    },
+    {
+      "case": "projection-16384",
+      "sql_bytes": 16384,
+      "elapsed_seconds": 0.26495945802889764,
+      "exit_code": 0,
+      "response_bytes": 3077068,
+      "sampled_owned_rss_bytes": 152076288,
+      "time_max_rss_bytes": 160677888,
+      "stopped": null,
+      "declared_response_bytes": 3077068
+    },
+    {
+      "case": "projection-65536",
+      "sql_bytes": 65536,
+      "elapsed_seconds": 0.4152756661642343,
+      "exit_code": -15,
+      "response_bytes": 0,
+      "sampled_owned_rss_bytes": 582025216,
+      "time_max_rss_bytes": null,
+      "stopped": "sampled RSS exceeded 512 MiB"
+    },
+    {
+      "case": "projection-262144",
+      "sql_bytes": 262144,
+      "elapsed_seconds": 0.29205675004050136,
+      "exit_code": -15,
+      "response_bytes": 0,
+      "sampled_owned_rss_bytes": 562528256,
+      "time_max_rss_bytes": null,
+      "stopped": "sampled RSS exceeded 512 MiB"
+    },
+    {
+      "case": "projection-1048576",
+      "sql_bytes": 1048576,
+      "elapsed_seconds": 0.5479955000337213,
+      "exit_code": -15,
+      "response_bytes": 0,
+      "sampled_owned_rss_bytes": 549502976,
+      "time_max_rss_bytes": null,
+      "stopped": "sampled RSS exceeded 512 MiB"
+    },
+    {
+      "case": "projection-2097152",
+      "sql_bytes": 2097152,
+      "elapsed_seconds": 0.6820047500077635,
+      "exit_code": -15,
+      "response_bytes": 0,
+      "sampled_owned_rss_bytes": 663928832,
+      "time_max_rss_bytes": null,
+      "stopped": "sampled RSS exceeded 512 MiB"
+    }
+  ]
+}

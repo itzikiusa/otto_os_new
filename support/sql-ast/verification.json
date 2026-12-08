@@ -1,0 +1,98 @@
+{
+  "scope": "focused syntax leaf and Go client only; no full-app target claim",
+  "go_actual_worker_race": {
+    "command": "OTTO_SQL_AST_TEST_BINARY=$PWD/.cache/rust/sql-ast/debug/otto-sql-ast GOMAXPROCS=2 dev/go test -p 2 -race ./internal/sqlast",
+    "result": "PASS",
+    "package_seconds": 2.57
+  },
+  "reviewer_overlay": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -count=1 -overlay=/tmp/otto-sqlast-review-overlay.json ./internal/sqlast -run TestReview(Chunked|Malformed|Compact)",
+    "result": "PASS",
+    "package_seconds": 0.235,
+    "retained_assertions": "chunks_validation_test.go and proof_validation_external_test.go"
+  },
+  "rust_final": {
+    "command": "CARGO_TARGET_DIR=$PWD/.cache/rust/sql-ast CARGO_BUILD_JOBS=2 CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_DEV_INCREMENTAL=false cargo test --locked --manifest-path support/sql-ast/Cargo.toml",
+    "result": "8 tests PASS",
+    "required_edit_build_seconds": 5.24,
+    "total_wall_seconds": 6.26,
+    "user_seconds": 9.92,
+    "sys_seconds": 0.61,
+    "maximum_rss_bytes": 663814144
+  },
+  "initial_cold": {
+    "build_seconds": 23.72,
+    "monitor_wall_seconds": 23.927,
+    "test_result": "terminated after compilation before test success at original advisory reservation",
+    "sampled_target_bytes": 272330846,
+    "original_reservation_bytes": 268435456,
+    "subsequent_approved_reservation_bytes": 536870912
+  },
+  "warm_run": {
+    "build_seconds": 0.06,
+    "total_wall_seconds": 0.72,
+    "maximum_rss_bytes": 38223872
+  },
+  "intermediate_feature_only_red": {
+    "build_seconds": 6.43,
+    "total_wall_seconds": 6.85,
+    "reason": "source replacement pattern missed rustfmt layout; feature enabled but deserializer limit was not yet disabled; corrected next run"
+  },
+  "probes": [
+    "expansion-first.json",
+    "expansion-streamed.json",
+    "expansion-chunked.json",
+    "parse-only.json",
+    "idle-worker.json",
+    "format-depth.json",
+    "artifacts.json"
+  ],
+  "unmeasured": [
+    "release/profile/distribution cost",
+    "combined full-app build and non-E2E wall budget",
+    "complete-app idle memory/CPU and load"
+  ],
+  "source_mutations": false,
+  "real_database_connections": false,
+  "regex_extension": {
+    "version": "1.13.1",
+    "rust_tests": 10,
+    "result": "PASS",
+    "dependency_expansion_build_seconds": 7.25,
+    "total_wall_seconds": 8.34,
+    "maximum_compiler_rss_bytes": 675299328,
+    "warm_build_wall_seconds": 0.11,
+    "actual_worker_go_race_seconds": 2.988,
+    "binary_bytes": 39706784,
+    "target_allocated_kib": 541424,
+    "prior_advisory_reservation_exceeded": true,
+    "logs": [
+      "reports/local/sql-regex-required-build-tests.log",
+      "reports/local/sql-regex-warm-build.log",
+      "reports/local/sql-regex-actual-worker-race.log"
+    ],
+    "unmeasured": [
+      "single-edit cost",
+      "complete-app acceptance",
+      "Go shared queue contention and long idle CPU"
+    ],
+    "worker_resources": {
+      "report": "support/sql-ast/regex-resources.json",
+      "sampled_peak_worker_rss_bytes": 11714560,
+      "idle_seconds": 3,
+      "idle_cpu_time_start": "0:00.07",
+      "idle_cpu_time_end": "0:00.07",
+      "mixed_latency_seconds": {
+        "mixed-sql": {
+          "median": 0.00023933348711580038,
+          "maximum": 0.009424332994967699
+        },
+        "mixed-regex": {
+          "median": 0.0004005000228062272,
+          "maximum": 0.0006156249437481165
+        }
+      },
+      "scope": "sequential syntax worker only, not Go queue or full app"
+    }
+  }
+}

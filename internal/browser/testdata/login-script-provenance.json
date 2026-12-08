@@ -1,0 +1,7 @@
+{
+  "source": "crates/otto-browser/src/cdp.rs",
+  "source_file_sha256": "568181e775299a8ab71dd121176d2fd93d155e10d54081162bed0c1f96a8ab84",
+  "source_function": "fill_and_submit_expr",
+  "transformation": "Copied exact Rust format string body, Rust escaped line continuations removed, doubled format braces unescaped; four placeholders retained and replaced with shared orderedjson source string serialization. No JS policy rewrite.",
+  "template_sha256": "fa2e833021c2aa520dfd0cd99c3f3aed689a5d3676cd62863b1fcb3d3c4bc4eb"
+}

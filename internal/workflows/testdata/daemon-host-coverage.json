@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "scope": "Actual daemon helper only; application mount/recovery/triggers still coordinator-owned pending",
+  "logs": [
+    {
+      "path": "internal/workflows/testdata/daemon-host-race.jsonl",
+      "sha256": "e77d04b9fe43c9370eb264ce96b75a8aa50a253bfca9dc8b7f75994371dd5d3b",
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/daemon -run '^TestWorkflowHost' -count=1",
+      "exit_code": 0,
+      "passing_test_events": 5,
+      "packages": [
+        {
+          "package": "otto/internal/daemon",
+          "seconds": 2.84
+        }
+      ],
+      "skipped_tests": []
+    },
+    {
+      "path": "internal/workflows/testdata/home-http-race.jsonl",
+      "sha256": "1cd7f7c77a68d6e35d3200c8df643162ae90b5f7c00c31acc66ce8973150c037",
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/workflowhttp -count=1",
+      "exit_code": 0,
+      "passing_test_events": 26,
+      "packages": [
+        {
+          "package": "otto/internal/workflowhttp",
+          "seconds": 7.35
+        }
+      ],
+      "skipped_tests": [
+        "TestActualLinkedWorktreeLocationPreflight"
+      ]
+    },
+    {
+      "path": "internal/workflows/testdata/post-review-race.jsonl",
+      "sha256": "6a3c64a09fc095efa9574112064ff8eaebf240640e0b204ee3f41adcb20db6c7",
+      "command": "GOMAXPROCS=2 dev/go test -p 2 -race -json ./internal/workflows ./internal/workflowhttp ./internal/providerresolve -count=1",
+      "exit_code": 0,
+      "passing_test_events": 109,
+      "packages": [
+        {
+          "package": "otto/internal/workflowhttp",
+          "seconds": 7.334
+        },
+        {
+          "package": "otto/internal/providerresolve",
+          "seconds": 1.577
+        },
+        {
+          "package": "otto/internal/workflows",
+          "seconds": 14.888
+        }
+      ],
+      "skipped_tests": [
+        "TestActualLinkedWorktreeLocationPreflight"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "internal/daemon/workflows.go",
+      "sha256": "283f405b2e0438331047abe95056cce572df4f679ff1255ab2a94cb405eca165"
+    },
+    {
+      "path": "internal/daemon/workflows_test.go",
+      "sha256": "204d6ed72a6e6abbf9cb20779b61ca6abefeb0f96f2bf450d7f5647967d77be2"
+    },
+    {
+      "path": "internal/workflowhttp/home_test.go",
+      "sha256": "86090265e2ea933bd96b325f637d85b079f886e5a3b687bbe6749111fc223630"
+    },
+    {
+      "path": "internal/workflowhttp/http.go",
+      "sha256": "17f424ee521affd9d80448b258204736124648646da2c4ef4ffd608ce63a2d35"
+    },
+    {
+      "path": "internal/workflowhttp/location.go",
+      "sha256": "279609fb62f955410d0fa7b860704fa12bab9c708be8786b6004448807d9a342"
+    },
+    {
+      "path": "internal/workflowhttp/location_native_test.go",
+      "sha256": "82a5cd18b358648b4ce4033e67d34cf91f396b120dc157883ac758e33490869a"
+    },
+    {
+      "path": "internal/workflows/service.go",
+      "sha256": "7c459d108521cfdfc97c8edfec64037f071356f8b3d0b883b66b4f7b0aa59b6e"
+    },
+    {
+      "path": "internal/workflows/review_nodes_test.go",
+      "sha256": "093c21942a3e42d1009a59271867b4ce11c05f9274a54f892d3a1f45f35ff284"
+    },
+    {
+      "path": "internal/workflows/DAEMON_HOST.md",
+      "sha256": "3c513c19104c81abb518ff8d55b794777f5f30122383f1d8a88d73cc23569b57"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "crates/otto-workflows/src/location.rs",
+      "sha256": "bb193a191f363d3de340d442b9579a34cdfd03a35a1bdf3624dd721dcb327825"
+    },
+    {
+      "path": "crates/otto-server/src/boot/recovery.rs",
+      "sha256": "8bd1bc90e7c40113b2354ac5244208a7e1c8dc8810075d3ecae60e45f41537f4"
+    },
+    {
+      "path": "crates/otto-server/src/boot/tasks.rs",
+      "sha256": "ac1a494c98c469ee64febb3b89d23cf43eb3fa7adb51c8a27233c64fee3521d8"
+    },
+    {
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "sha256": "5e246ee2116c5b7a1ac10390adcb7cc4c201b11591c58f96ab10eb2a372034f1"
+    }
+  ],
+  "immutable_inventory_sha256": "d42775a4d03ef48e597ef305850565f8f93e7ebee4ff44debb8fe1b9373cc2a7",
+  "native_git_fixture": "staged, opt-in skipped by worker; coordinator execution pending",
+  "supported_runtime_kinds": 8,
+  "unsupported_runtime_kinds": 18,
+  "http_method_bindings": 31,
+  "production_app_edits": false,
+  "automatic_recovery": false,
+  "automatic_trigger_consumers": false,
+  "review_fix": "Service.Cancel now uses existing beginAdmission context/admission lifetime; held actual SQLite Writer connection and closed-service regressions retained",
+  "limitations": [
+    "Unstarted actual usage Engine proves unavailable authority branches, not real ClickHouse spend",
+    "No provider CLI, actual Git, native process, remote API or user profile executed",
+    "No full source assertion/E2E/UI parity certification",
+    "Historical Phase2/Phase3/NODES hashes preserved as snapshots"
+  ]
+}

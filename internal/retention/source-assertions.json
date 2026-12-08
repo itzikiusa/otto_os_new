@@ -1,0 +1,862 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "actual source RetentionRepo/Policy/Report and migration regression; no daemon scheduler activation",
+  "not_certification": "Case and macro counts plus exact references are inventory only; runtime receipts and independent semantic review are separate.",
+  "source_files": {
+    "crates/otto-state/src/retention.rs": "c029cadf9c7a8974389addd943d1e9401a7bd1712698d8844803f179e921c034",
+    "crates/otto-state/src/retention/runs.rs": "ec7a4be10a16b5a00ea2dd607ca02ef98f0f1e0358d177a8b980ad1e642cd0ee"
+  },
+  "go_file_sha256": {
+    "internal/retention/retention_test.go": "25669631d572b6d36836df149240a3d9bf4073bac71c6f5c355d0ea5edb63729"
+  },
+  "cases": [
+    {
+      "source": "crates/otto-state/src/retention.rs",
+      "source_case": "policy_defaults_merge_and_floors",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourcePolicyDefaultsMergeAndFloors",
+      "assertions": [
+        {
+          "source": {
+            "line": 543,
+            "end_line": 546,
+            "expression": "assert_eq!(\n            RetentionPolicy::from_setting(None),\n            RetentionPolicy::default()\n        )",
+            "sha256": "fc76558e224f3c5100617d2d0b3b56eb2e2e8848df85870fbaed607c89926685"
+          },
+          "go": {
+            "line": 94,
+            "end_line": 94,
+            "expression": "same(t, FromSetting(nil), DefaultPolicy())",
+            "sha256": "a182570d890a9ddcdccf60d6bedbc132720e5c1785b6c0cd40364330912e1be4"
+          }
+        },
+        {
+          "source": {
+            "line": 550,
+            "end_line": 550,
+            "expression": "assert_eq!(p.mcp_audit_days, MIN_DAYS)",
+            "sha256": "20c76b753a626e59976cdb4017a288310d4d38523b74c85e69aabfcf74ca5e31"
+          },
+          "go": {
+            "line": 96,
+            "end_line": 96,
+            "expression": "same(t, p.MCPAuditDays, int64(MinDays))",
+            "sha256": "8d00b8ec4814370872e701a5c12a76462c327c9b0d025c6793392e952e3e3d20"
+          }
+        },
+        {
+          "source": {
+            "line": 551,
+            "end_line": 551,
+            "expression": "assert_eq!(p.audit_log_days, MIN_AUDIT_LOG_DAYS)",
+            "sha256": "b090d697fa53e6e4d75e044e7967171c2db65b31381f3f38a8b3545b91c31437"
+          },
+          "go": {
+            "line": 97,
+            "end_line": 97,
+            "expression": "same(t, p.AuditLogDays, int64(MinAuditLogDays))",
+            "sha256": "dbd20636a4f9e595e9d66e3d7c95a1b25a89d8309c0dd71635bf8aa30e1adc1c"
+          }
+        },
+        {
+          "source": {
+            "line": 552,
+            "end_line": 552,
+            "expression": "assert_eq!(p.work_events_keep_per_item, MIN_KEEP_PER_ITEM)",
+            "sha256": "1a598afde2bec6dedd58e7094b150182d5c16ff8c5bcc8c78ea8e1946ff2e993"
+          },
+          "go": {
+            "line": 98,
+            "end_line": 98,
+            "expression": "same(t, p.WorkEventsKeepPerItem, int64(MinKeepPerItem))",
+            "sha256": "e926ebfb14c30a8a82e01c5e9fe060dabdc640f590d630f116348a3846f054be"
+          }
+        },
+        {
+          "source": {
+            "line": 553,
+            "end_line": 553,
+            "expression": "assert_eq!(p.work_events_days, 30, \"unspecified keys keep defaults\")",
+            "sha256": "869e7985c9a1fb25886bdcad0414f18fc911d9d12e72fd678ea87204a08c587c"
+          },
+          "go": {
+            "line": 99,
+            "end_line": 99,
+            "expression": "same(t, p.WorkEventsDays, int64(30))",
+            "sha256": "5f0e936d60c9d817fcd1f818d6a5169700141fdafa32ae9e32abb9cf53bd7325"
+          }
+        },
+        {
+          "source": {
+            "line": 554,
+            "end_line": 554,
+            "expression": "assert_eq!(p.work_events_idle_days, DEFAULT_WORK_EVENTS_IDLE_DAYS)",
+            "sha256": "c8a0b6a641d015d540f459e9645bb2f512a4b3a5b9df740b50a96b24bc49e570"
+          },
+          "go": {
+            "line": 100,
+            "end_line": 100,
+            "expression": "same(t, p.WorkEventsIdleDays, int64(DefaultWorkEventsIdleDays))",
+            "sha256": "5e538a9b7d127a440c5181a9d78baca47a6731405bac31783a937725c5c3dd42"
+          }
+        },
+        {
+          "source": {
+            "line": 559,
+            "end_line": 559,
+            "expression": "assert_eq!(q.work_events_idle_days, 60)",
+            "sha256": "9a4dc320f81c70bb8d0af0563f79c4feb073e7920fba1c0832e8cca27726b1a6"
+          },
+          "go": {
+            "line": 101,
+            "end_line": 101,
+            "expression": "same(t, FromSetting(json.RawMessage(`{\"work_events_days\":60,\"work_events_idle_days\":10}`)).WorkEventsIdleDays, int64(60))",
+            "sha256": "99fbeae13663bd13f631aea4eb6d33a1ad9376536ba9d31e529435b9dce33cb2"
+          }
+        },
+        {
+          "source": {
+            "line": 562,
+            "end_line": 562,
+            "expression": "assert_eq!(bad, RetentionPolicy::default())",
+            "sha256": "a421ce8aa0e18d07650031ae89aa54228cd790df7ce998bb99cfdb5381bc4331"
+          },
+          "go": {
+            "line": 102,
+            "end_line": 102,
+            "expression": "same(t, FromSetting(json.RawMessage(`\"nope\"`)), DefaultPolicy())",
+            "sha256": "269cbfb5bf65cd80300e7085c18bd00cd11ed7957b2566d97ae8eb2ac93c6642"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention.rs",
+      "source_case": "work_events_keep_newest_per_item_and_young_rows",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceWorkEventsKeepNewestPerItemAndYoungRows",
+      "assertions": [
+        {
+          "source": {
+            "line": 597,
+            "end_line": 597,
+            "expression": "assert_eq!(r.work_events, 15 + 10)",
+            "sha256": "0a19fbe301df9d5e7341c6e633c2cc1862913be8b1b8eb09a345f1e78711af7d"
+          },
+          "go": {
+            "line": 122,
+            "end_line": 122,
+            "expression": "same(t, v.WorkEvents, uint64(25))",
+            "sha256": "9bc0c251637245295e0ae04ac61ae0427a0d3766c92014a3b6b64d3e03a81557"
+          }
+        },
+        {
+          "source": {
+            "line": 603,
+            "end_line": 603,
+            "expression": "assert_eq!(a, 50)",
+            "sha256": "4d845e584c309581624e02efdf86e7b715b1be64361630bb2910f4c79c530069"
+          },
+          "go": {
+            "line": 123,
+            "end_line": 123,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM work_events WHERE work_item_id='A'\"), int64(50))",
+            "sha256": "cb4eabc57a17cc16188c61adc266cbff773d4d22b22d47f4cc0833db19686236"
+          }
+        },
+        {
+          "source": {
+            "line": 604,
+            "end_line": 611,
+            "expression": "assert_eq!(\n            count(\n                &pool,\n                \"SELECT COUNT(*) FROM work_events WHERE id LIKE 'a-new-%'\"\n            )\n            .await,\n            5\n        )",
+            "sha256": "d5104724e91a90f73840a5b7eb530c68c6e16f15f90811cca248610e3d7170ef"
+          },
+          "go": {
+            "line": 124,
+            "end_line": 124,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM work_events WHERE id LIKE 'a-new-%'\"), int64(5))",
+            "sha256": "5960864c71fc62a8aefbe5425da928d948b522206576f35c238c43085d2e73ec"
+          }
+        },
+        {
+          "source": {
+            "line": 612,
+            "end_line": 619,
+            "expression": "assert_eq!(\n            count(\n                &pool,\n                \"SELECT COUNT(*) FROM work_events WHERE work_item_id='B'\"\n            )\n            .await,\n            70\n        )",
+            "sha256": "13a3ddacdb6fd568144d18b7ec5a6dd1fdd6f72bc6c5edb64e1d73466e94d8ec"
+          },
+          "go": {
+            "line": 125,
+            "end_line": 125,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM work_events WHERE work_item_id='B'\"), int64(70))",
+            "sha256": "3d2b150724be6ce9b5543d53ddb7def83caa53d46a7ae0891779ab46764c45ee"
+          }
+        },
+        {
+          "source": {
+            "line": 620,
+            "end_line": 628,
+            "expression": "assert_eq!(\n            count(\n                &pool,\n                \"SELECT COUNT(*) FROM work_events WHERE work_item_id='C'\"\n            )\n            .await,\n            0,\n            \"an idle item's history ages out with the window\"\n        )",
+            "sha256": "3f2b44b832712555d93971a3c8c07a169dacd4333d1c3691e4682fb465d6d897"
+          },
+          "go": {
+            "line": 126,
+            "end_line": 126,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM work_events WHERE work_item_id='C'\"), int64(0))",
+            "sha256": "7ae13d4249587fb5e3094843037589d1f6d95b1ad3b31ea18e2a4a35edfab9c1"
+          }
+        },
+        {
+          "source": {
+            "line": 629,
+            "end_line": 637,
+            "expression": "assert_eq!(\n            count(\n                &pool,\n                \"SELECT COUNT(*) FROM work_events WHERE work_item_id='D'\"\n            )\n            .await,\n            10,\n            \"a recently active item keeps its newest N\"\n        )",
+            "sha256": "b6aed9e40c188ed5e6e04ed43e308673a3d7e56af5c938514af6902438a5139f"
+          },
+          "go": {
+            "line": 127,
+            "end_line": 127,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM work_events WHERE work_item_id='D'\"), int64(10))",
+            "sha256": "7ba3a186db35929e792f2dd0d0036533d49156df637b98ac7c34fcc1d0bcf187"
+          }
+        },
+        {
+          "source": {
+            "line": 643,
+            "end_line": 643,
+            "expression": "assert_eq!(again.total(), 0)",
+            "sha256": "9b206bf242c5638c98ea061d67027ec5456179437503267ff035b67fa4a38016"
+          },
+          "go": {
+            "line": 128,
+            "end_line": 128,
+            "expression": "same(t, prune(t, r, p).Total(), uint64(0))",
+            "sha256": "ec4991f458b97ff660ba203c5d262bc28ffbf55ea95bb498bc7901db39d0ef9c"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention.rs",
+      "source_case": "age_windows_for_audit_tables_and_disable_switch",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceAgeWindowsAndDisableSwitch",
+      "assertions": [
+        {
+          "source": {
+            "line": 680,
+            "end_line": 680,
+            "expression": "assert_eq!(repo.prune(&off).await.unwrap().total(), 0)",
+            "sha256": "a5ed1ee683ed3130d7b7cab33b57f710dc2728c135e6fdc12385a3819c20ea19"
+          },
+          "go": {
+            "line": 142,
+            "end_line": 142,
+            "expression": "same(t, prune(t, r, off).Total(), uint64(0))",
+            "sha256": "5213337c372e284c4d1c2f339041de68a4db6cdcb3c79f4ab8c1fe5e31081a18"
+          }
+        },
+        {
+          "source": {
+            "line": 683,
+            "end_line": 683,
+            "expression": "assert_eq!((r.mcp_tool_calls, r.mcp_call_log, r.audit_log), (1, 1, 1))",
+            "sha256": "58fa392f90c1dd39435f03a3c266f21741abe162487cb374a99e51d297de5088"
+          },
+          "go": {
+            "line": 144,
+            "end_line": 144,
+            "expression": "same(t, []uint64{v.MCPToolCalls, v.MCPCallLog, v.AuditLog}, []uint64{1, 1, 1})",
+            "sha256": "9f960995a646c634a86ee878aa9afc252e09ec0eb8f046aa91769fbc63eda64e"
+          }
+        },
+        {
+          "source": {
+            "line": 690,
+            "end_line": 690,
+            "expression": "assert_eq!(ids, vec![\"young\".to_string()], \"{t}\")",
+            "sha256": "c02620849e97cb67af38d1f77da944f0727cd408882ab36c833186af654de118"
+          },
+          "go": {
+            "line": 146,
+            "end_line": 146,
+            "expression": "same(t, ids(t, s, \"SELECT id FROM \"+table), []string{\"young\"})",
+            "sha256": "54340e424ffd820966211793c75dba0c48b3003b18b5525ec19ae3e6591fa5f7"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention.rs",
+      "source_case": "review_artifacts_pruned_only_for_finished_old_reviews",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceReviewArtifactsOnlyFinishedOld",
+      "assertions": [
+        {
+          "source": {
+            "line": 734,
+            "end_line": 734,
+            "expression": "assert_eq!((r.review_agent_prompts, r.review_diffs), (2, 2))",
+            "sha256": "d3efc67653f4c2fda8d38818afcca765273f53c3d96d1167cb792312ad7b5c88"
+          },
+          "go": {
+            "line": 162,
+            "end_line": 162,
+            "expression": "same(t, []uint64{v.ReviewAgentPrompts, v.ReviewDiffs}, []uint64{2, 2})",
+            "sha256": "6ac4c42481aee731a1295a2e9e2fc8b74d4265e0139268276838e9c01f926628"
+          }
+        },
+        {
+          "source": {
+            "line": 742,
+            "end_line": 742,
+            "expression": "assert_eq!(ids, vec![\"err\".to_string(), \"run\".to_string()], \"{t}\")",
+            "sha256": "9e864a454a96d7e157774ac7ae143053e4f8de09a2130dd4f0d5caf822386c1c"
+          },
+          "go": {
+            "line": 164,
+            "end_line": 164,
+            "expression": "same(t, ids(t, s, \"SELECT review_id FROM \"+table), []string{\"err\", \"run\"})",
+            "sha256": "6f1ecf3ac9efb6d97eb647361ee99253b92b0922acc66a1213847e73010b3f5d"
+          }
+        },
+        {
+          "source": {
+            "line": 746,
+            "end_line": 746,
+            "expression": "assert_eq!(p.review_retry_days, MIN_REVIEW_RETRY_DAYS)",
+            "sha256": "14d0b3935a0981b5d890f69abacdfbeff025973cad70ce659b3d5bf7811ce7b9"
+          },
+          "go": {
+            "line": 166,
+            "end_line": 166,
+            "expression": "same(t, FromSetting(json.RawMessage(`{\"review_retry_days\":1}`)).ReviewRetryDays, int64(MinReviewRetryDays))",
+            "sha256": "4729b13c0a46982393420a615dc0799f48d2b1cef655e7b34aa8c19148edb6e5"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention.rs",
+      "source_case": "dedupe_migration_keeps_earliest_artifact_added",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceDedupeMigrationKeepsEarliestArtifactAdded",
+      "assertions": [
+        {
+          "source": {
+            "line": 787,
+            "end_line": 787,
+            "expression": "assert_eq!(ids, vec![\"d1\", \"d4\", \"d5\"])",
+            "sha256": "206cd6dbc786f7ffd462e94198bc6086672e996780fbfc482e86954ea11b0a74"
+          },
+          "go": {
+            "line": 187,
+            "end_line": 187,
+            "expression": "same(t, ids(t, s, \"SELECT id FROM work_events\"), []string{\"d1\", \"d4\", \"d5\"})",
+            "sha256": "7581336e168ce9beceb4291c9703172dc11de2d4ebfbdaa992e42cf9e9ccd041"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention.rs",
+      "source_case": "notifications_age_windows_and_row_cap",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceNotificationsAgeWindowsAndRowCap",
+      "assertions": [
+        {
+          "source": {
+            "line": 814,
+            "end_line": 814,
+            "expression": "assert_eq!(r.notifications, 2)",
+            "sha256": "d4a12142390570e0b58abae239540825b5cdb6195c6c35b4130fbaccac57ebad"
+          },
+          "go": {
+            "line": 197,
+            "end_line": 197,
+            "expression": "same(t, prune(t, r, DefaultPolicy()).Notifications, uint64(2))",
+            "sha256": "8114f99dc8073774c4c0a0f2350478fe751683f13b5ffc087cbecb2a8541c9b4"
+          }
+        },
+        {
+          "source": {
+            "line": 820,
+            "end_line": 820,
+            "expression": "assert_eq!(ids, vec![\"read-young\", \"unread-mid\"])",
+            "sha256": "390ab32451e0ba99d28ec571078fa046f2c27977b6f6c3a2103fc76fcd3c430e"
+          },
+          "go": {
+            "line": 198,
+            "end_line": 198,
+            "expression": "same(t, ids(t, s, \"SELECT id FROM notifications\"), []string{\"read-young\", \"unread-mid\"})",
+            "sha256": "cd135d9284abc59e09e2ac5109a356423210794db2f6336194eddea80307c449"
+          }
+        },
+        {
+          "source": {
+            "line": 837,
+            "end_line": 840,
+            "expression": "assert_eq!(\n            count(&pool, \"SELECT COUNT(*) FROM notifications\").await,\n            500\n        )",
+            "sha256": "464ad0bcc0c69fb978031d25bf19a6a37d2912dbb1b3601673e5e29bbf06e742"
+          },
+          "go": {
+            "line": 205,
+            "end_line": 205,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM notifications\"), int64(500))",
+            "sha256": "fcb549ab7e990011062131be7f22b654008fdcbe015e1e04cc1cfa464763c9e0"
+          }
+        },
+        {
+          "source": {
+            "line": 841,
+            "end_line": 849,
+            "expression": "assert_eq!(\n            count(\n                &pool,\n                \"SELECT COUNT(*) FROM notifications WHERE id >= 'cap-00701'\"\n            )\n            .await,\n            500,\n            \"the newest rows survive\"\n        )",
+            "sha256": "b5694b5f997f6cdfcde3cefb79dc5fe1a7a2a1b711484473999b0ddb209d4040"
+          },
+          "go": {
+            "line": 206,
+            "end_line": 206,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM notifications WHERE id>='cap-00701'\"), int64(500))",
+            "sha256": "18d8f38a888a9c5e6f326dfc5295433406a5e7a508cf475a2d65ae547847961a"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention.rs",
+      "source_case": "room_messages_capped_per_room",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceRoomMessagesCappedPerRoom",
+      "assertions": [
+        {
+          "source": {
+            "line": 894,
+            "end_line": 894,
+            "expression": "assert_eq!(r.room_messages, 0)",
+            "sha256": "aa655bf20ce84baf8ae988f3cffed9f88212c4f6dbf8f9ad391ad47359e95aa9"
+          },
+          "go": {
+            "line": 220,
+            "end_line": 220,
+            "expression": "same(t, prune(t, r, DefaultPolicy()).RoomMessages, uint64(0))",
+            "sha256": "b09604c9ba2d83be3c5c9dbb969631b3de0fbbfac6087c22ec9460a70ef7baad"
+          }
+        },
+        {
+          "source": {
+            "line": 895,
+            "end_line": 898,
+            "expression": "assert_eq!(\n            count(&pool, \"SELECT COUNT(*) FROM agent_room_messages\").await,\n            1320\n        )",
+            "sha256": "5dd402f06ebaf1104b976e0bcae6538673173340c07780c3a4ea8e5a474e4e07"
+          },
+          "go": {
+            "line": 221,
+            "end_line": 221,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM agent_room_messages\"), int64(1320))",
+            "sha256": "1dc2be05f5f956ffa96426592fc8cb4a58e66fc8a5693ed5a8d1cd0c63eb6c86"
+          }
+        },
+        {
+          "source": {
+            "line": 908,
+            "end_line": 908,
+            "expression": "assert_eq!(r.room_messages, 800)",
+            "sha256": "4e88a6723aae0691a261b2240b53fde1aca401b8a9245ad33950515bb270a416"
+          },
+          "go": {
+            "line": 226,
+            "end_line": 226,
+            "expression": "same(t, prune(t, r, p).RoomMessages, uint64(800))",
+            "sha256": "bc0be782a9f7af6d0fc7a7147816a13fa6564ab68bc895d02065f36f85b04a87"
+          }
+        },
+        {
+          "source": {
+            "line": 911,
+            "end_line": 914,
+            "expression": "assert!(\n            stmts.iter().all(|s| !s.contains(\"GROUP BY room_id\")),\n            \"{stmts:#?}\"\n        )",
+            "sha256": "62c93a36ad87baafdfae5306f9dcdd35facf78bba88d89db6a9747a1de23fc26"
+          },
+          "go": {
+            "line": 228,
+            "end_line": 230,
+            "expression": "if strings.Contains(statement, \"GROUP BY room_id\") {\n\t\t\tt.Fatal(statements)\n\t\t}",
+            "sha256": "ba9cb989858404b8527b83c12e8d29de68c4c45ef822ec7b84d5cc2a4cee8dc8"
+          }
+        },
+        {
+          "source": {
+            "line": 915,
+            "end_line": 922,
+            "expression": "assert_eq!(\n            count(\n                &pool,\n                \"SELECT COUNT(*) FROM agent_room_messages WHERE room_id='big' AND id >= 'big-00801'\"\n            )\n            .await,\n            500\n        )",
+            "sha256": "fd30f1f897810175e7ba0ab8434753179be2840e573742fbb2899e3bf0fe8135"
+          },
+          "go": {
+            "line": 232,
+            "end_line": 232,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM agent_room_messages WHERE room_id='big' AND id>='big-00801'\"), int64(500))",
+            "sha256": "2d151c46d1b3e1c817c79c568e38c0636fe6af39905cab1156eb58b5110dd978"
+          }
+        },
+        {
+          "source": {
+            "line": 923,
+            "end_line": 930,
+            "expression": "assert_eq!(\n            count(\n                &pool,\n                \"SELECT COUNT(*) FROM agent_room_messages WHERE room_id='small'\"\n            )\n            .await,\n            20\n        )",
+            "sha256": "f2fdf30f3be7e98cf231a9e8e371e25a3af9388b67a61af47b22b36bab8f9cc5"
+          },
+          "go": {
+            "line": 233,
+            "end_line": 233,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM agent_room_messages WHERE room_id='small'\"), int64(20))",
+            "sha256": "fdb42575bc9f98b83bf175542d5996ec2797a112d7f3fd5dca8fb5434a039bd3"
+          }
+        },
+        {
+          "source": {
+            "line": 931,
+            "end_line": 938,
+            "expression": "assert_eq!(\n            count(\n                &pool,\n                \"SELECT message_count FROM agent_rooms WHERE id='big'\"\n            )\n            .await,\n            500\n        )",
+            "sha256": "3138020d665d3d6fc39636422d173ff0af33777ad98c2809618c94bb6380c6f1"
+          },
+          "go": {
+            "line": 234,
+            "end_line": 234,
+            "expression": "same(t, count(t, s, \"SELECT message_count FROM agent_rooms WHERE id='big'\"), int64(500))",
+            "sha256": "fc413a8793ed89f6bb62180e4609dae8f3a396786d484bc7b43a9d84897effec"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention/runs.rs",
+      "source_case": "otto_runs_only_terminal_old_and_unproven",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceOttoRunsOnlyTerminalOldAndUnproven",
+      "assertions": [
+        {
+          "source": {
+            "line": 311,
+            "end_line": 311,
+            "expression": "assert_eq!(r.run_history.otto_runs, 2)",
+            "sha256": "33cec2d47eace7bf4ecebbe68a5e41591fd91bff12dcdf5b213e332317c79189"
+          },
+          "go": {
+            "line": 250,
+            "end_line": 250,
+            "expression": "same(t, v.RunHistory.OttoRuns, uint64(2))",
+            "sha256": "17c6b317f5a381c028b1341af7bdd33df28d80fb349c1c70b62242bc537ae189"
+          }
+        },
+        {
+          "source": {
+            "line": 312,
+            "end_line": 312,
+            "expression": "assert_eq!(r.run_history.otto_run_events, 2)",
+            "sha256": "4f770149f73315ef6bc0840cf6c87562912482674cd4b22c1795024dda907bbb"
+          },
+          "go": {
+            "line": 251,
+            "end_line": 251,
+            "expression": "same(t, v.RunHistory.OttoRunEvents, uint64(2))",
+            "sha256": "4a782b00736ff45ab4e07549a7caaa8a05c0fb5fd2d4e34fc6a5898c3292d6c9"
+          }
+        },
+        {
+          "source": {
+            "line": 314,
+            "end_line": 314,
+            "expression": "assert_eq!(left, [\"old-live\", \"old-proven\", \"young-done\"])",
+            "sha256": "72518298643b70156324d90bf6fbb55643947a9ca136d66203d4c7341f25e01a"
+          },
+          "go": {
+            "line": 252,
+            "end_line": 252,
+            "expression": "same(t, ids(t, s, \"SELECT id FROM otto_runs\"), []string{\"old-live\", \"old-proven\", \"young-done\"})",
+            "sha256": "876dd65cdc0bf9805659ab70b6d378526f6df7c648b3773e145fc3e9c0c649bc"
+          }
+        },
+        {
+          "source": {
+            "line": 316,
+            "end_line": 320,
+            "expression": "assert_eq!(\n            ev,\n            [\"old-live\", \"old-proven\", \"young-done\"],\n            \"events follow runs\"\n        )",
+            "sha256": "91660a726ff6055ee67882b985df3f0655b80ffe9ea9e0bab431b3ad579f8fbc"
+          },
+          "go": {
+            "line": 253,
+            "end_line": 253,
+            "expression": "same(t, ids(t, s, \"SELECT run_id FROM otto_run_events\"), []string{\"old-live\", \"old-proven\", \"young-done\"})",
+            "sha256": "bf44aaef5d545cfeb6bf8b4b088b1e9563e7a9449646b16417152369900c84f7"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention/runs.rs",
+      "source_case": "swarm_runs_roll_into_spend_before_pruning",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceSwarmRunsRollIntoSpendBeforePruning",
+      "assertions": [
+        {
+          "source": {
+            "line": 356,
+            "end_line": 356,
+            "expression": "assert_eq!(before.total_runs, 4)",
+            "sha256": "c19db1f8c565dc2db0c61f50b7254b8e7aa22112223d6501e3a2394742a1bc07"
+          },
+          "go": {
+            "line": 272,
+            "end_line": 272,
+            "expression": "same(t, before.TotalRuns, int64(4))",
+            "sha256": "1cc3593f31e82453b01e79aa41b22a86966468b6ca16f46b458113ab3d3a4469"
+          }
+        },
+        {
+          "source": {
+            "line": 362,
+            "end_line": 362,
+            "expression": "assert_eq!(r.run_history.swarm_runs, 2)",
+            "sha256": "c6703e6b51350a03454968957a79940abbe4565d0cff4d5327249fe6e54099db"
+          },
+          "go": {
+            "line": 273,
+            "end_line": 273,
+            "expression": "same(t, prune(t, r, opted()).RunHistory.SwarmRuns, uint64(2))",
+            "sha256": "8de504b8971550177b4c16a354b6259acb41e36fbc3a33b27749e614d53f7db0"
+          }
+        },
+        {
+          "source": {
+            "line": 364,
+            "end_line": 364,
+            "expression": "assert_eq!(left, [\"old-running\", \"young\"])",
+            "sha256": "6603364c93aeb4fdc3f444300dbfda6ee125cc6b31e62a4ecd01f065840142c3"
+          },
+          "go": {
+            "line": 274,
+            "end_line": 274,
+            "expression": "same(t, ids(t, s, \"SELECT id FROM swarm_runs\"), []string{\"old-running\", \"young\"})",
+            "sha256": "f2ef93071122a02be4d8878ad8351780ea75050e60079fb1d5db3611d7db9e1a"
+          }
+        },
+        {
+          "source": {
+            "line": 366,
+            "end_line": 366,
+            "expression": "assert_eq!(after.total_runs, before.total_runs, \"budget never refunded\")",
+            "sha256": "05ae726c125395b90ba357ede6e8ff24cc577c6fb9d0a83ef29be36e5c990cb7"
+          },
+          "go": {
+            "line": 279,
+            "end_line": 279,
+            "expression": "same(t, after.TotalRuns, before.TotalRuns)",
+            "sha256": "34ea12e3418114e2ee843dcd3db6321379a20f06507d7376857fa1a5edf5a2ee"
+          }
+        },
+        {
+          "source": {
+            "line": 367,
+            "end_line": 367,
+            "expression": "assert!((after.cost_usd - before.cost_usd).abs() < 1e-9)",
+            "sha256": "cbb795b3fae4e61a3c3faaa47bdcb8407263455990f2b2d7f3c2fc559254d7ec"
+          },
+          "go": {
+            "line": 280,
+            "end_line": 282,
+            "expression": "if math.Abs(after.CostUSD-before.CostUSD) >= 1e-9 {\n\t\tt.Fatal(after, before)\n\t}",
+            "sha256": "520a070ca3bee6661a5518f72de4790180553cb2c96564ef3a2fc74cf3675723"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention/runs.rs",
+      "source_case": "swarm_messages_age_out_and_finished_loops_keep_last_iteration",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceMessagesAgeOutFinishedLoopsKeepLastIteration",
+      "assertions": [
+        {
+          "source": {
+            "line": 420,
+            "end_line": 420,
+            "expression": "assert_eq!(r.run_history.swarm_messages, 1)",
+            "sha256": "34082c6655120ebc5b8fe4ec8210fa87facb4eab201838587226a773b80a5535"
+          },
+          "go": {
+            "line": 302,
+            "end_line": 302,
+            "expression": "same(t, v.RunHistory.SwarmMessages, uint64(1))",
+            "sha256": "23b4e72e63b9974303a253e83c6638aff344ff260992733b1e64be1de29dc6cb"
+          }
+        },
+        {
+          "source": {
+            "line": 421,
+            "end_line": 421,
+            "expression": "assert_eq!(r.run_history.goal_loop_iterations, 2)",
+            "sha256": "bc9d49ea94593a924e833a840af840c78e17176357198800d3de4c27246e9e07"
+          },
+          "go": {
+            "line": 303,
+            "end_line": 303,
+            "expression": "same(t, v.RunHistory.GoalLoopIterations, uint64(2))",
+            "sha256": "e9f9a8b347db4196a8abc9bcefa3f683fe09de6529f691aaf8973bc7b0cf8f89"
+          }
+        },
+        {
+          "source": {
+            "line": 422,
+            "end_line": 425,
+            "expression": "assert_eq!(\n            ids(&pool, \"SELECT id FROM swarm_messages\").await,\n            [\"m-young\"]\n        )",
+            "sha256": "5020be39d3834f287b170fbf5c0c0ed4eb3fa2f5c8bc18e761efb056c35ac8d1"
+          },
+          "go": {
+            "line": 304,
+            "end_line": 304,
+            "expression": "same(t, ids(t, s, \"SELECT id FROM swarm_messages\"), []string{\"m-young\"})",
+            "sha256": "bea10a37f5d80cea1c5db8bfcafa4cab12275223ed4c173a64ec030b1c04f341"
+          }
+        },
+        {
+          "source": {
+            "line": 427,
+            "end_line": 438,
+            "expression": "assert_eq!(\n            iters,\n            [\n                \"done-old-3\",\n                \"done-young-1\",\n                \"done-young-2\",\n                \"done-young-3\",\n                \"live-1\",\n                \"live-2\",\n                \"live-3\"\n            ]\n        )",
+            "sha256": "86bacdbf36a033026dc56c3c194060805900f7d50f5c29ab918973b869707b1d"
+          },
+          "go": {
+            "line": 305,
+            "end_line": 305,
+            "expression": "same(t, ids(t, s, \"SELECT id FROM goal_loop_iterations\"), []string{\"done-old-3\", \"done-young-1\", \"done-young-2\", \"done-young-3\", \"live-1\", \"live-2\", \"live-3\"})",
+            "sha256": "538bc22ab0988abd26df6fef3f616897e924ab1396bfbe0e56a5d3a5cc680dcc"
+          }
+        },
+        {
+          "source": {
+            "line": 444,
+            "end_line": 444,
+            "expression": "assert_eq!(again.run_history.total(), 0)",
+            "sha256": "db871b5339b513578d636a9bc35dc4255e4fa9175062b6064e64b66626acabee"
+          },
+          "go": {
+            "line": 306,
+            "end_line": 306,
+            "expression": "same(t, prune(t, r, opted()).RunHistory.Total(), uint64(0))",
+            "sha256": "fc394ba489a215ac071ecb2cfd51cc25fa08077d6ca7260d2aebcf675724bdfa"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention/runs.rs",
+      "source_case": "run_history_is_opt_in_with_a_floor",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceRunHistoryOptInFloor",
+      "assertions": [
+        {
+          "source": {
+            "line": 450,
+            "end_line": 450,
+            "expression": "assert_eq!(p.run_history_days, super::MIN_RUN_HISTORY_DAYS)",
+            "sha256": "1b62c9396f4bd847ff34de9c42bb5fcc8401527e86a002f2860b2acc0512411b"
+          },
+          "go": {
+            "line": 309,
+            "end_line": 309,
+            "expression": "same(t, FromSetting(json.RawMessage(`{\"run_history_days\":1}`)).RunHistoryDays, int64(MinRunHistoryDays))",
+            "sha256": "799f794ae2f244b42bb723f94ae14daf10fcadee51f103b3a82dafc1ddae699c"
+          }
+        },
+        {
+          "source": {
+            "line": 452,
+            "end_line": 452,
+            "expression": "assert_eq!(RetentionPolicy::default().run_history_days, 0)",
+            "sha256": "9217c0441552bbea01ca990a879d7ce834f541ae40f9903ec94d5594638f3397"
+          },
+          "go": {
+            "line": 310,
+            "end_line": 310,
+            "expression": "same(t, DefaultPolicy().RunHistoryDays, int64(0))",
+            "sha256": "7216b7e8b462de7e984393ae8036953e441054a8a9d8f0c86e8f0f25178c596c"
+          }
+        },
+        {
+          "source": {
+            "line": 453,
+            "end_line": 453,
+            "expression": "assert_eq!(super::DEFAULT_RUN_HISTORY_DAYS, 0)",
+            "sha256": "702a97f91d435377a80a4276efc51223f744cdfff94522bc6970aa94cea24619"
+          },
+          "go": {
+            "line": 311,
+            "end_line": 311,
+            "expression": "same(t, DefaultRunHistoryDays, int64(0))",
+            "sha256": "9b70b8ea897998bffe43cc9797ccab22f61dd653abdef0b4c87b1a4ef62be6e8"
+          }
+        },
+        {
+          "source": {
+            "line": 457,
+            "end_line": 457,
+            "expression": "assert_eq!(p.run_history_days, 0)",
+            "sha256": "3c8086c859944d626f24951877dbc0d6257189272dce3074e7c3d983a5a45ebe"
+          },
+          "go": {
+            "line": 313,
+            "end_line": 313,
+            "expression": "same(t, FromSetting(json.RawMessage(fmt.Sprintf(`{\"run_history_days\":%d}`, v))).RunHistoryDays, int64(0))",
+            "sha256": "7728d11ba346061a090038b1123b4cd0118cb5419ca2a60db623b0eee0a1a5ef"
+          }
+        }
+      ]
+    },
+    {
+      "source": "crates/otto-state/src/retention/runs.rs",
+      "source_case": "default_policy_keeps_run_history",
+      "go_file": "internal/retention/retention_test.go",
+      "go_case": "TestSourceDefaultKeepsRunHistory",
+      "assertions": [
+        {
+          "source": {
+            "line": 469,
+            "end_line": 469,
+            "expression": "assert_eq!(r.run_history.total(), 0)",
+            "sha256": "1cf6b649ca2ad8e61beabbdfc757e87f207852ab1834423213be73334b3c7a4d"
+          },
+          "go": {
+            "line": 319,
+            "end_line": 319,
+            "expression": "same(t, prune(t, r, DefaultPolicy()).RunHistory.Total(), uint64(0))",
+            "sha256": "9f6e1ddd203688a157f74d3ce18d170529a50fdab58c4b05371e61b38b3ee811"
+          }
+        },
+        {
+          "source": {
+            "line": 474,
+            "end_line": 474,
+            "expression": "assert_eq!(left, 1)",
+            "sha256": "9dc2e798b7d2aeb69e5c07ef5d0e0ab205eee255a85fdac95c3e5360f83cfe88"
+          },
+          "go": {
+            "line": 320,
+            "end_line": 320,
+            "expression": "same(t, count(t, s, \"SELECT COUNT(*) FROM otto_runs\"), int64(1))",
+            "sha256": "9b7497ca190223dffe581de6538268d33533e444b4e6b5eaa6cfe1192f23181a"
+          }
+        }
+      ]
+    }
+  ],
+  "case_count": 12,
+  "assertion_macro_count": 53,
+  "supplemental_cases": [
+    "TestReviewOverflowValidatedBeforeAnyDelete",
+    "TestReviewSettingValueStrictTypesDuplicateCollapseAndDisabled",
+    "TestReviewSwarmRollbackAndExactUnstartedPredicate",
+    "TestReviewProofReferenceAndExplicitEventCascade",
+    "TestReviewBatchesCommitBeforeCancellableYieldAndKeepBoundaryTies",
+    "TestReviewRunTransactionBeginErrorKeepsSourceContext"
+  ]
+}

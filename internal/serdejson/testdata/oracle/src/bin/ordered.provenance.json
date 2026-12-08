@@ -1,0 +1,35 @@
+{
+  "purpose": "Exact insertion-order regression oracle. Source snippets copied byte-for-byte; only standalone imports/harness added. No application linkage. Root must add exact sha2=0.11.0 and hex source dependency before building.",
+  "extractions": [
+    {
+      "source": "crates/otto-server/src/personal_agent_policy.rs",
+      "label": "sensitive constants + exact key_is_sensitive/find_sensitive",
+      "byte_start_inclusive": 3104,
+      "byte_end_exclusive": 5393,
+      "start_line": 66,
+      "end_line_inclusive": 152,
+      "sha256": "e9daaa9f00eb2045a0b29486b291a2fb1d86f97a5ebbae6783bd92684b9cb71c",
+      "full_source_sha256": "090b66daf5792c18c5d8ee031ca6053973a0ba4a38760e9e3fa28680f71ea9a1"
+    },
+    {
+      "source": "crates/otto-state/src/mcp_audit.rs",
+      "label": "audit constants and exact cap_args_json/cap_doc/truncate_str",
+      "byte_start_inclusive": 1640,
+      "byte_end_exclusive": 5081,
+      "start_line": 32,
+      "end_line_inclusive": 121,
+      "sha256": "655aea8f28632b2dfc628f4032ea598279ea4aa3b4db5b502bf9554618f1776f",
+      "full_source_sha256": "e449f5c489922a584e70000bb7e9641fc833310306e7fb7c24376c69f2c07bed"
+    },
+    {
+      "source": "crates/otto-state/src/workbench.rs",
+      "label": "exact content_digest_hex; requires source-pinned sha2 and hex",
+      "byte_start_inclusive": 7464,
+      "byte_end_exclusive": 7557,
+      "start_line": 198,
+      "end_line_inclusive": 200,
+      "sha256": "41b7acbb82159dbae46c8f293982fc75d41cc49d0ef8444520f531b86f3b64d5",
+      "full_source_sha256": "eed16ba0778a61bf94f05f5c10488509ed54aedecb79fd21278ec94478851c96"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "source_root": "/Users/otto-dev/claude_ade",
+  "oracle_file": "internal/workflows/testdata/pure_oracle.rs",
+  "oracle_sha256": "407f20c91f2c567a927cbf123c0801571a3ed5de7755d2e1005a9f128cb49f55",
+  "copied_ranges": [
+    {
+      "label": "retry_node_edge_graph_declarations",
+      "path": "crates/otto-core/src/workflows.rs",
+      "source_sha256": "cdfc862f0b13e8a1015687c1972b84c162cb10fcfeec76d4878c6e040b2e9576",
+      "byte_start": 887,
+      "byte_end_exclusive": 3562,
+      "copied_sha256": "b52c83390224fc46e3687309ffdc326e32bab5d4e8c98603b6b677dba70b1ca3"
+    },
+    {
+      "label": "NodeTypeSpec",
+      "path": "crates/otto-core/src/workflows.rs",
+      "source_sha256": "cdfc862f0b13e8a1015687c1972b84c162cb10fcfeec76d4878c6e040b2e9576",
+      "byte_start": 14306,
+      "byte_end_exclusive": 15254,
+      "copied_sha256": "2d5db2b4c1967cf1384c7ec91822e1313b41c623b7404d1c79b13822c4744692"
+    },
+    {
+      "label": "WorkflowTemplate",
+      "path": "crates/otto-core/src/workflows.rs",
+      "source_sha256": "cdfc862f0b13e8a1015687c1972b84c162cb10fcfeec76d4878c6e040b2e9576",
+      "byte_start": 17439,
+      "byte_end_exclusive": 17688,
+      "copied_sha256": "524ab9be6f7d9f334b24e1eaf49eadd223cde175294a0353b44e05fb681dac4f"
+    },
+    {
+      "label": "node_catalog",
+      "path": "crates/otto-workflows/src/catalog.rs",
+      "source_sha256": "a26649eafae635dea4015feaeb8b5682d3221ee5c634cce98664156e32b06cd0",
+      "byte_start": 438,
+      "byte_end_exclusive": 7357,
+      "copied_sha256": "a9e3ac3b4d18741d4d3caf8e35709a59f224e98ebf3cdb20fb4c6b44db48fba1"
+    },
+    {
+      "label": "output_schema_for",
+      "path": "crates/otto-workflows/src/catalog.rs",
+      "source_sha256": "a26649eafae635dea4015feaeb8b5682d3221ee5c634cce98664156e32b06cd0",
+      "byte_start": 7672,
+      "byte_end_exclusive": 10483,
+      "copied_sha256": "f0ea140cbecb673ba357f8aa5e8cbab1241ec458dd9a5452e533a8faffc27e41"
+    },
+    {
+      "label": "all_templates",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "source_sha256": "5e246ee2116c5b7a1ac10390adcb7cc4c201b11591c58f96ab10eb2a372034f1",
+      "byte_start": 35465,
+      "byte_end_exclusive": 35584,
+      "copied_sha256": "b5c27e3fafb9cfc1df53e7b99906c273097f2202c028c2fc3613e6fc2c6649b6"
+    },
+    {
+      "label": "game_templates",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "source_sha256": "5e246ee2116c5b7a1ac10390adcb7cc4c201b11591c58f96ab10eb2a372034f1",
+      "byte_start": 36666,
+      "byte_end_exclusive": 40137,
+      "copied_sha256": "4510a036537758249a017afc2b0a986422bfe086441b908d461497676ba503ee"
+    },
+    {
+      "label": "flow_templates",
+      "path": "crates/otto-server/src/routes/workflows.rs",
+      "source_sha256": "5e246ee2116c5b7a1ac10390adcb7cc4c201b11591c58f96ab10eb2a372034f1",
+      "byte_start": 40613,
+      "byte_end_exclusive": 62107,
+      "copied_sha256": "f0ea275d713d7561c05902e623289a0ca1fda0b80d8afae802264451520444ff"
+    },
+    {
+      "label": "expression_module",
+      "path": "crates/otto-core/src/expr.rs",
+      "source_sha256": "5e568e78dbfeff9169c82effbe86828615068743c534bbfc742ec20af950ef01",
+      "byte_start": 0,
+      "byte_end_exclusive": 35433,
+      "copied_sha256": "5e568e78dbfeff9169c82effbe86828615068743c534bbfc742ec20af950ef01"
+    }
+  ],
+  "execution_status": "not_run",
+  "note": "Exact source declarations/functions/modules copied by byte range; only imports and stdin/stdout harness added. Coordinator owns shared target build/run."
+}

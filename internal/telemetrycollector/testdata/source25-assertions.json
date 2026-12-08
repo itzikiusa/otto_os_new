@@ -1,0 +1,152 @@
+[
+  {
+    "index": 1,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:192",
+    "expression": "assert!(\n        usage.wait_ready(Duration::from_secs(30)).await,\n        \"isolated ClickHouse must become ready\"\n    )",
+    "sha256": "cf717c1f5ecff910b91ecbd009f396b3e464ec9faaf7745edd8fa60c9dd6eefe"
+  },
+  {
+    "index": 2,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:207",
+    "expression": "assert!(service.status().collector_ready, \"{:?}\", service.status())",
+    "sha256": "d669ac16606f3d99d0bec6010cd6c5be7430ee331dab4c47e2d8aa24d3ad3d8c"
+  },
+  {
+    "index": 3,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:213",
+    "expression": "assert!(service.record(span))",
+    "sha256": "26b956f1c378e382c1d8f00eb7ecc8bd2507b16a2892f781101ce4f6eb27d1f7"
+  },
+  {
+    "index": 4,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:225",
+    "expression": "assert!(\n            start.elapsed() < Duration::from_secs(30),\n            \"traces not delivered\"\n        )",
+    "sha256": "809e094c4489bcb0c0f45ba64391455c09198d37b16baec40ef2a90735d3459f"
+  },
+  {
+    "index": 5,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:242",
+    "expression": "assert!(\n            number(&rows[0], \"n\") > 0.0,\n            \"empty signal or rollup: {table}\"\n        )",
+    "sha256": "e4c8844d439cbd17ef68d27d6a9b9ad503d1e1b773c3ff4e4edd32955ef3de50"
+  },
+  {
+    "index": 6,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:248",
+    "expression": "assert_eq!(trace.len(), 4)",
+    "sha256": "ba93f72461d2401bd5bbe635e653996b09fe3285c2650bfdff837cfd5ed2e36e"
+  },
+  {
+    "index": 7,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:250",
+    "expression": "assert_eq!(overview.operations[0].count, 4)",
+    "sha256": "af8cda887d3ea5f97f40e3f92e29dd043c72c87e7ec1994c61e0a93d38f6e6ca"
+  },
+  {
+    "index": 8,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:251",
+    "expression": "assert_eq!(overview.operations[0].errors, 4)",
+    "sha256": "759fc8d1415326ff71757c9636f25cc3129573de7c723da14409c9a2b4dca498"
+  },
+  {
+    "index": 9,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:252",
+    "expression": "assert!(!overview.resources.is_empty())",
+    "sha256": "68c883460bea77d5d0b10cfdb3f88b80fc914d7a208276f9a678778d4a2d5cef"
+  },
+  {
+    "index": 10,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:254",
+    "expression": "assert_eq!(recommendations.len(), 1)",
+    "sha256": "0f813502f03428ea2731ed2e29d760ab72b9d9ddc82e53ffb8a137bcbadcb5fb"
+  },
+  {
+    "index": 11,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:255",
+    "expression": "assert_eq!(recommendations[0].count, 4)",
+    "sha256": "e4c1a2b6326518fdfe30ea3e58100675f638e3ea3851e915bc57d579a991b405"
+  },
+  {
+    "index": 12,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:258",
+    "expression": "assert!(service.analyze().await.unwrap().is_empty())",
+    "sha256": "082b8f1779bb50a4fc6ee188b04fde670e0fe57468d352721cadcf8bc722f29f"
+  },
+  {
+    "index": 13,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:263",
+    "expression": "assert!(\n            start.elapsed() < Duration::from_secs(40),\n            \"telemetry must release ClickHouse between flushes\"\n        )",
+    "sha256": "65d319aacec09dae76a505967ab3f12f22dc253c8bcda964dac7a6ccb0ea438e"
+  },
+  {
+    "index": 14,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:281",
+    "expression": "assert!(service.record(SpanRecord::new(\"after.park\", \"server\", 120.0)))",
+    "sha256": "bfc1cf7c9e9b3a85c83c304e702771578c355a72622df40e2da98748963c9fd6"
+  },
+  {
+    "index": 15,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:283",
+    "expression": "assert!(ch.is_parked(), \"buffering must not wake ClickHouse\")",
+    "sha256": "c5706f1e233b8d3155063b8434b6de21bde66ee6bd4d1a7723c3e5645151eb6e"
+  },
+  {
+    "index": 16,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:287",
+    "expression": "assert!(\n            start.elapsed() < Duration::from_secs(60),\n            \"{:?}\",\n            service.status()\n        )",
+    "sha256": "44fb9ab6ae4b61d10ccb03b9b05dd407172a6f5823311b206c1099b884bc19c9"
+  },
+  {
+    "index": 17,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:297",
+    "expression": "assert!(service.record(SpanRecord::new(\"after.recovery\", \"server\", 120.0)))",
+    "sha256": "5a61132eb1e6e7763cff30e3ed38cc1e66c4c330d3a48e5f021ed4e2ec377bef"
+  },
+  {
+    "index": 18,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:301",
+    "expression": "assert!(\n            start.elapsed() < Duration::from_secs(120),\n            \"ClickHouse replacement did not recover telemetry: {:?}\",\n            service.status()\n        )",
+    "sha256": "3294f7bfe6acb3ecb72855132b2174e3351481ecf8a8ae847ea6311a82d08e73"
+  },
+  {
+    "index": 19,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:314",
+    "expression": "assert!(!profile.frames.is_empty())",
+    "sha256": "7e50e23c7d42892eca7879f50c3d1b4a8daec48144430218046d41aa22204a07"
+  },
+  {
+    "index": 20,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:315",
+    "expression": "assert!(profile\n            .frames\n            .iter()\n            .all(|frame| !frame.contains('/') && !frame.contains(\"0x\")))",
+    "sha256": "07c61f6227426ed1e5ac4721261bf956849a2fe47cb926cf5a2605872afbe188"
+  },
+  {
+    "index": 21,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:319",
+    "expression": "assert_eq!(\n            service.latest_profile().unwrap().captured_at,\n            profile.captured_at\n        )",
+    "sha256": "c85983a8dbcac58f215a2d38e96c4f3a167fdfb2d21e4c31fd61a43cbaaaf40a"
+  },
+  {
+    "index": 22,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:323",
+    "expression": "assert!(\n            service.profile().await.is_err(),\n            \"profile cooldown must be enforced\"\n        )",
+    "sha256": "0ae2658a98f67665c57c63b6a00c244256c8219d2fcba52f4104f165fa7ecc76"
+  },
+  {
+    "index": 23,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:343",
+    "expression": "assert!(\n            string(&row, \"create_table_query\").contains(expected),\n            \"TTL mismatch: {row}\"\n        )",
+    "sha256": "3b20f858a245010f325035556d26770a862733d0b5d2bfa6e818a7f58094e9b3"
+  },
+  {
+    "index": 24,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:349",
+    "expression": "assert!(!service.status().collector_ready)",
+    "sha256": "6ab9d107f6cd1667c67e80bc50538d7b4c29539006bd3425bb03eae1057a9386"
+  },
+  {
+    "index": 25,
+    "source_ref": "crates/otto-telemetry-collector/src/tests.rs:350",
+    "expression": "assert!(\n        usage.clickhouse().unwrap().maybe_park(Duration::ZERO).await,\n        \"disable must release lease\"\n    )",
+    "sha256": "72817fcfba5dde8f133ef4991f2d5f7e978cabc838748f49ac7c690df928dbf8"
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "scope": "Only the source workflow canvas node and its artifact helpers, not the whole Canvas feature",
+  "sources": [
+    {
+      "path": "crates/otto-server/src/workflow_engine/nodes/canvas.rs",
+      "sha256": "c8cf5aec9c69bfa76e13692412387616786d26e0aeca19a81ade936edbb9aec8"
+    },
+    {
+      "path": "crates/otto-server/src/workflow_engine.rs",
+      "sha256": "ebc6a318988dc05654651d3897c1d3a1428f5801d45831f4a5d741b2bcf2e38f"
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_canvas_persist.rs",
+      "sha256": "4a8d2f077193794a23c2ebe2d93cd6299e6ea166625bd05e2d7134dc335be126"
+    },
+    {
+      "path": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "sha256": "f979f5a809aeaf86f94f8801a120d9b0c54a01ebb4afda07222d7cf6af8a53ad"
+    }
+  ],
+  "implementation": [
+    "internal/workflows/canvas_node.go",
+    "internal/workflows/driver.go::executePure canvas arm",
+    "internal/workflows/nodes_agent.go::runNodeAgent (existing shared actual runner)"
+  ],
+  "source_case_mapping": [
+    {
+      "source": "crates/otto-server/tests/unit/workflow_canvas_persist.rs",
+      "name": "a_canvas_step_id_cannot_leave_the_canvas_dir",
+      "destination": "TestSourceWorkflowCanvasExtensionAndPathAssertions",
+      "assertions": 3,
+      "status": "focused private race passed"
+    },
+    {
+      "source": "crates/otto-server/tests/unit/workflow_engine.rs",
+      "name": "canvas_node_ext_matches_mode",
+      "destination": "TestSourceWorkflowCanvasExtensionAndPathAssertions",
+      "assertions": 4,
+      "status": "focused private race passed"
+    }
+  ],
+  "additional_tests": [
+    "TestSourceWorkflowCanvasFenceFallbackAndEmpty",
+    "TestWorkflowCanvasPromptUsesSourceRulesAndOwnedFiles",
+    "TestCanvasWorkflowWithoutActualManagedHostIsExplicit"
+  ],
+  "root_only_actual_fixture": {
+    "name": "TestWorkflowCanvasPrivateManagedTranscriptAndArtifact",
+    "status": "coordinator actual private managed fixture passed",
+    "scope": "same private test-binary managed Claude transcript, real artifact file, source ID containment, UTF8 byte count, borrowed runner, suspend and no live process",
+    "evidence": {
+      "package_seconds": 3.249,
+      "report": "reports/local/workflow-canvas-actual-managed-artifact.log"
+    }
+  },
+  "observed_red": "undefined CanvasNodeExt/CanvasRel/ExtractCanvasCodeBlock/BuildCanvasTurn/writeCanvasArtifact before implementation",
+  "observed_green": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/workflows ./internal/workflowhttp -run '^Test(SourceWorkflowCanvas|WorkflowCanvasPrompt|CanvasWorkflowWithout)' -count=1",
+    "result": {
+      "workflows": "1.737s",
+      "workflowhttp": "1.559s [no selected HTTP tests]"
+    }
+  },
+  "pending": [
+    "mounted workflow Canvas path integration",
+    "complete workflow assertion/UI/native/resource parity"
+  ]
+}

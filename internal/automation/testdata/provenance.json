@@ -1,0 +1,465 @@
+{
+  "source_ref": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_map_sha256": "3bf8df93b02cb48f01f005851bf34c87882b9b25723e2d7fdc5db96a25f59800",
+  "scope": "Source author inventory; actual private pure/SQLite/admission tests plus root actual owned process fixtures. No Rust oracle/full application/background scheduler/UI/scale execution.",
+  "files": [
+    {
+      "path": "internal/automation/goal_budget.go",
+      "sha256": "edcbf87e88986f89699ce41645e43cbc350250a48b438595fc6d4c7dec9774fd"
+    },
+    {
+      "path": "internal/automation/goal_budget_test.go",
+      "sha256": "50731823ac05a9b2dccba6b746bac410e8cc8101405542b6eb3c2b0750309eb0"
+    },
+    {
+      "path": "internal/automation/goal_capture.go",
+      "sha256": "50cbe46a176ab39cab7437c5391be1d1c741661c90bcb784e840152e8f441b3c"
+    },
+    {
+      "path": "internal/automation/goal_capture_runtime_test.go",
+      "sha256": "2a3a9d2de32dc69091fd4b120aa937e10c9224641e6c7c88d91ef0b3a2ec2bf1"
+    },
+    {
+      "path": "internal/automation/goal_capture_test.go",
+      "sha256": "7f52bc60d93f0fe95959b6ba1863ac0cfb0f1423bebe698fe3993023d000f6f2"
+    },
+    {
+      "path": "internal/automation/goal_control.go",
+      "sha256": "d1b8721125c27440dd07dae3fc073da2f746bae03dc028847fe39f0c7d15f926"
+    },
+    {
+      "path": "internal/automation/goal_control_test.go",
+      "sha256": "a261a930560225198f9731f2416c62804a286f07651bdd96c2e5fb0c0254633d"
+    },
+    {
+      "path": "internal/automation/goal_controller.go",
+      "sha256": "9e5c539af563506fe6b44ffa16c626fc3eac2ac34046e4cfef8b6b1991f07045"
+    },
+    {
+      "path": "internal/automation/goal_controller_policy.go",
+      "sha256": "983e06c7802b025f6de7a54eb7f7ab1f62c151f0f924eabec68b78b35a0fd6fb"
+    },
+    {
+      "path": "internal/automation/goal_controller_policy_test.go",
+      "sha256": "219f485699f9c636a3f1254baf22126948462cae5deac1084813ae3e30e86d06"
+    },
+    {
+      "path": "internal/automation/goal_evidence.go",
+      "sha256": "85f50bb06af382d64901ee1489feaeb82ee5572384203d0e08fc02785a343353"
+    },
+    {
+      "path": "internal/automation/goal_executor.go",
+      "sha256": "c32bb6df79770a844b7869cc9a3b41b49261978f472dc3fc340e27194ef65d2f"
+    },
+    {
+      "path": "internal/automation/goal_executor_select.go",
+      "sha256": "9515893253da098a0b82f333fcc602417d73cf2165f384a25b10415181b3a9b3"
+    },
+    {
+      "path": "internal/automation/goal_executor_select_test.go",
+      "sha256": "e6987b9390a941a5dc6553164bf089ba29a050e08177da068d116caae5d64c05"
+    },
+    {
+      "path": "internal/automation/goal_float.go",
+      "sha256": "82ddd2ccb6a1b7d559ba1427a147d247334c11adad0388c9210636558525eee9"
+    },
+    {
+      "path": "internal/automation/goal_http.go",
+      "sha256": "8f94f62a0035b2de23b6b40d32cbcacde2a29733670c38890539a1f14a654ea4"
+    },
+    {
+      "path": "internal/automation/goal_http_actions.go",
+      "sha256": "dcc6cc52c3c3afa5b01bb07555594eb842100c049cd73b5154271c9df0d11c68"
+    },
+    {
+      "path": "internal/automation/goal_http_fields.go",
+      "sha256": "d7e5d491ee8d1e1fab3a381f9e2c557b77558129ee8f74853909b57054a50620"
+    },
+    {
+      "path": "internal/automation/goal_http_policy.go",
+      "sha256": "dda738b8e8f07223d980ad267da5cfd2ce51b614409a93291a99c041c514b2d5"
+    },
+    {
+      "path": "internal/automation/goal_http_test.go",
+      "sha256": "fae2a1398c169fddba5bd21b8430c8d66e21211fa8f339fa2b0dc5ee7705b954"
+    },
+    {
+      "path": "internal/automation/goal_models.go",
+      "sha256": "b4195d59c3c46a60899b47093b9362039952d86eae34094eb34c347b424934fe"
+    },
+    {
+      "path": "internal/automation/goal_owned_other.go",
+      "sha256": "97a770c3442d1840aa67dcfa5b7daa5754a49dc5fb98d893976d64fb90756733"
+    },
+    {
+      "path": "internal/automation/goal_owned_unix.go",
+      "sha256": "dff7527b3607cb8d4aea9c8f5a0087fa72584e32874c7666d22a6ff679a11a5d"
+    },
+    {
+      "path": "internal/automation/goal_parse.go",
+      "sha256": "9c22240ac0308ce44df70dc56cafb823a4a71a53c911945bdd2aab26d266baca"
+    },
+    {
+      "path": "internal/automation/goal_parse_test.go",
+      "sha256": "dc17f171408b04de0054920f33196844c5e9533400b8beb47563a19f3e7530bd"
+    },
+    {
+      "path": "internal/automation/goal_policy.go",
+      "sha256": "f3e94e78d2f5261b14172dab774b725ac7c6e0c4d38babea5551b8b0deb991a1"
+    },
+    {
+      "path": "internal/automation/goal_prompts.go",
+      "sha256": "dfdaa5a8c9729fa937a15b2af58df951eec8ff6aa520627186db5ca541b87a1d"
+    },
+    {
+      "path": "internal/automation/goal_prompts_test.go",
+      "sha256": "4a85a4082dfd23e14e8bfd6b1500dbdd06bb9a5ec5c7b7e33f2cdc6159bd2cbd"
+    },
+    {
+      "path": "internal/automation/goal_retry.go",
+      "sha256": "6f2575099d831e7861588cfb689335f8e6b48580465944e3554d004259323995"
+    },
+    {
+      "path": "internal/automation/goal_retry_test.go",
+      "sha256": "f99bc136d4138c74423550568c8a5c950cc3e11e41404be4382853947d8785bc"
+    },
+    {
+      "path": "internal/automation/goal_roles.go",
+      "sha256": "c88458323e7cd079e03997a62fd99e6b1747a76675383c70e5f196ec32f0eac5"
+    },
+    {
+      "path": "internal/automation/goal_roles_runtime_test.go",
+      "sha256": "462408c1dd493fd0d66d2a5e00ac924d3012f39902b324ded3398572427c155d"
+    },
+    {
+      "path": "internal/automation/goal_roles_test.go",
+      "sha256": "57d6f18c460502d35e6c1f71545037cc9290661932a396c7223d8e4604124a06"
+    },
+    {
+      "path": "internal/automation/goal_schemas.go",
+      "sha256": "e519be2c95a70aa15e3aeb83d184ba832c1519af5d256e072f73ab159d763bac"
+    },
+    {
+      "path": "internal/automation/goal_service.go",
+      "sha256": "5e4ec6e81ef897bbe81c47996240ce22848b07de9c6538b801fa1a33ec1f9e86"
+    },
+    {
+      "path": "internal/automation/goal_service_runtime_test.go",
+      "sha256": "0f4edcee8ad2c5b790cc843c18b80d4b3f22ef19020a970aa16fed8045791e34"
+    },
+    {
+      "path": "internal/automation/goal_service_test.go",
+      "sha256": "ebe149a96038544ef4ee889ea4ae0cd072bb4e91ce5e54d96361a88315a8e9b2"
+    },
+    {
+      "path": "internal/automation/goal_settle.go",
+      "sha256": "5eaf69c35be5c17433fffdfdaf1d3b3ebbc913b1ecf0261812322385324caa4f"
+    },
+    {
+      "path": "internal/automation/goal_settle_test.go",
+      "sha256": "3b0290c6421c551724219e1fe17d539ea19bd757e757e1c17cb760919956bfd1"
+    },
+    {
+      "path": "internal/automation/goal_workspace.go",
+      "sha256": "cec0afb81a8c38a3d61b0bf7130094b789d2cedfefecd5db3fb4919aa492ef87"
+    },
+    {
+      "path": "internal/automation/goal_workspace_runtime_test.go",
+      "sha256": "9b6c11cf66895f8e1045830a802aba61ec9da309661d90d5f6099733acf2a1b5"
+    },
+    {
+      "path": "internal/automation/goal_workspace_test.go",
+      "sha256": "20b586afeaeedac86080ae377087eebd8aff508f11da902f38e8628e3cfc4a7e"
+    },
+    {
+      "path": "internal/automation/goals_repo.go",
+      "sha256": "af11e3a6595cd53700d9af7d7091d321b93467a96c551fbbbf68e9994e7b26bf"
+    },
+    {
+      "path": "internal/automation/goals_test.go",
+      "sha256": "9a80eefb117198c2e25fe6eabdd6df5b4252d51b0367f9ee0d487311122e2550"
+    },
+    {
+      "path": "internal/automation/handoff.go",
+      "sha256": "4e25a5a8570cfd97cceb13902e3e9c7e46ec0236a1ff48921a0756a3897bf349"
+    },
+    {
+      "path": "internal/automation/handoff_test.go",
+      "sha256": "b622327f062237f57f29b3e2ac34f598f51ddaee3c63e5efe06669a2546ab65f"
+    },
+    {
+      "path": "internal/automation/repo.go",
+      "sha256": "aeffcb2bd71fcc869bbfdd1275d367200beb2916b16da8bbdd058747ff68ce4e"
+    },
+    {
+      "path": "internal/automation/report.go",
+      "sha256": "f84b4b051bf229dc97f84317316d5db5e2c00c5f4f0c1b2acf574a306b5d2483"
+    },
+    {
+      "path": "internal/automation/report_test.go",
+      "sha256": "aef83280e3e1015652fcc295e416a29dd2b63205e9d24791ecb79fad82d4a6a7"
+    },
+    {
+      "path": "internal/automation/run_notices.go",
+      "sha256": "e128e40d877b039732c83ee537298f642b6e4e531e6e5831825da03810ba7879"
+    },
+    {
+      "path": "internal/automation/run_notices_test.go",
+      "sha256": "e6ce716600a0914fc5c07c433486d5dca59fbc3fe48702813b41b6c3f86a8f63"
+    },
+    {
+      "path": "internal/automation/scheduled_agent.go",
+      "sha256": "fb078f0059a97d1db780a22fd1df957f4859cf95732bc63c1634d15796bef3a1"
+    },
+    {
+      "path": "internal/automation/scheduled_delivery_test.go",
+      "sha256": "8c0b6b33f33a82917c9b3f7fd3cfdb9246f17792768bd34e1f171b9bc0219426"
+    },
+    {
+      "path": "internal/automation/scheduled_http.go",
+      "sha256": "7436e46ce6d312c8fd38353e06d2d7f76adbb23c2b9b56fb1b9010bbf3c53d33"
+    },
+    {
+      "path": "internal/automation/scheduled_http_canonical_test.go",
+      "sha256": "1ca0693ea87e26cfd0e3ebe4e4748a3dc3355bc479fde59e5be08cbc984b63f2"
+    },
+    {
+      "path": "internal/automation/scheduled_http_convert.go",
+      "sha256": "ae0adcc4373c906495e75cc6995d09d1d26c00946457001eb8edfebfa0091e65"
+    },
+    {
+      "path": "internal/automation/scheduled_http_fields.go",
+      "sha256": "0c8b9a888857dfea75616b625c95a7b83134726ee234979ec65ebbd3b28b9ccf"
+    },
+    {
+      "path": "internal/automation/scheduled_http_policy.go",
+      "sha256": "364264d7078a30558866569aadb110fc50d51102040c77a39d1e9f3f69a0c3da"
+    },
+    {
+      "path": "internal/automation/scheduled_http_presets.go",
+      "sha256": "ccfd979f7d9ece9d17acb2edef1712b8017cc1fcf30b90182103954502d83bec"
+    },
+    {
+      "path": "internal/automation/scheduled_http_test.go",
+      "sha256": "10640cb3da17a73d3cd0666dce2da88e31691a25e95e6f8f988e96b662f98cb8"
+    },
+    {
+      "path": "internal/automation/scheduled_models.go",
+      "sha256": "a4b6506c35d36580c0b134c1beb5f62e042ffe7c86f87ff7f712b29f10f0d0e1"
+    },
+    {
+      "path": "internal/automation/scheduled_panic_test.go",
+      "sha256": "4fc81985a630bd659450dca144874e87055a911617d2aa6e270ef486fec54220"
+    },
+    {
+      "path": "internal/automation/scheduled_proof_notices_test.go",
+      "sha256": "9a32fd203e2aefaf37635d201e21f61fbc5c2914425b37f0f77b32ea5077a7bd"
+    },
+    {
+      "path": "internal/automation/scheduled_recovery.go",
+      "sha256": "2af3fd13997dc61b1eca03a292221d343828858fee862638c2c183cc84a2c4f1"
+    },
+    {
+      "path": "internal/automation/scheduled_recovery_test.go",
+      "sha256": "8e2f1631a0590aa99d43ae6452901a43af7a5e51651da47b55febb06adbeccdf"
+    },
+    {
+      "path": "internal/automation/scheduled_repo.go",
+      "sha256": "14ae20e9f24a4fc7e4635ceff4aeb321dac2133853829209f31a5968e7f7ac5f"
+    },
+    {
+      "path": "internal/automation/scheduled_repo_test.go",
+      "sha256": "e52f952aa27e5c4d8d202e6ab88cf7b778718b55ada3afd624c94f637eb455cb"
+    },
+    {
+      "path": "internal/automation/scheduled_result.go",
+      "sha256": "636747a2e52032efc09dca459f1d2810b494d895763e975351c0cb7a69055d80"
+    },
+    {
+      "path": "internal/automation/scheduled_runtime_test.go",
+      "sha256": "a02b3b1bb43ecefa34640afdf753590b5aed4d942b9f5106be0c37b358798b7a"
+    },
+    {
+      "path": "internal/automation/scheduled_scheduler.go",
+      "sha256": "6654a19f80a67f0af283cee2e1306bb66d6345484665f7a60f15a4e8cb0cca47"
+    },
+    {
+      "path": "internal/automation/scheduled_scheduler_test.go",
+      "sha256": "c379b91bc7ae1605c01dd576840eeb402bd504280a12a909161d2f1c41fa3e0b"
+    },
+    {
+      "path": "internal/automation/scheduled_service.go",
+      "sha256": "d09f871cb424a22e22a493d1638591e020cbb2de5920aa9aac709edfbd2a7de3"
+    },
+    {
+      "path": "internal/automation/scheduled_service_test.go",
+      "sha256": "f3a5c1867b48ac9654083578975062fc35e587acf376b391c23245c9250e758f"
+    },
+    {
+      "path": "internal/automation/scheduled_settle_test.go",
+      "sha256": "6df14b0a3c091f1b24ead001478176386e6b19bbc6dec6a7238adbf7f183522c"
+    },
+    {
+      "path": "internal/automation/scheduled_shell.go",
+      "sha256": "28a592a02195c75cb15b8c2f5c3b70beab538d5dc1ab6075a565b046c34e12f3"
+    },
+    {
+      "path": "internal/automation/scheduled_shell_test.go",
+      "sha256": "fa931a110e69504a863d065d42cbbe0efb51897978f6b97cdc5c04dbfe5014ad"
+    },
+    {
+      "path": "internal/automation/scheduled_source_test.go",
+      "sha256": "cf69244fe34755d44db77d551d03db22cc2614b7c68ff01724ad1abc87089596"
+    },
+    {
+      "path": "internal/automation/scheduled_workflow.go",
+      "sha256": "5c3933c468aad55e795132315fa0b6cd02d677fa8ec4c7158d2fe7e358a859f1"
+    },
+    {
+      "path": "internal/automation/scheduled_worktree.go",
+      "sha256": "efb74bf97fbb9e07f73ac1ac2cf4c680e1be31ae96050bd6f3bca77a7805e690"
+    },
+    {
+      "path": "internal/automation/scheduled_worktree_runtime_test.go",
+      "sha256": "bed600436d27d8238e80f989507f3765becea0b1a6af0d3e962971a35621a074"
+    },
+    {
+      "path": "internal/automation/scheduled_worktree_test.go",
+      "sha256": "a0194eec9ad326b38a328621e63a3bbfaaa98852a0c6de26df820c49643bfdab"
+    },
+    {
+      "path": "internal/automation/source_edges_test.go",
+      "sha256": "6cbe35e97ae41c8884cf8960039cf401bf34bd3297c133f3f82f37df436bccb8"
+    },
+    {
+      "path": "internal/automation/transaction_test.go",
+      "sha256": "6e9a49a920eccc1f0ea271f918b0d8c539f4399a4f03cd6ef65452ea22e13e9f"
+    }
+  ],
+  "post_observed_edit": "The two report canonical calls now delegate fsidentity after actual root case-alias RED; focused default pass preceded that substitution.",
+  "root_actual_runtime": {
+    "exit_code": 0,
+    "seconds": 6.019,
+    "tests": 5,
+    "log": "reports/local/automation-actual-private-runtime.log"
+  },
+  "root_report_case_alias": {
+    "red_seconds": 0.755,
+    "red_log": "reports/local/scheduled-report-actual-case-alias-red.log",
+    "repair": "two existing fsidentity.Canonical calls; unchanged root regression GREEN1.708s"
+  },
+  "latest_checkpoint": "Root Goal controller all3 actual private fixtures PASS16.672s after biased selection repair; selected Go race6.128s, production build exit0; three actualSQLite settlement failure controls PASS9.200s. Joint daemon composition is pending.",
+  "historical_storage_final": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/automation ./internal/cadence",
+    "observed": {
+      "exit_code": 0,
+      "automation_seconds": 17.244,
+      "cadence_seconds": 1.384,
+      "default_tag_go_test_functions": 71
+    }
+  },
+  "final_command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/automation ./internal/reportdelivery ./internal/channels ./internal/channelsrepo ./internal/channelmodel",
+  "observed_final": {
+    "exit_code": 0,
+    "automation_seconds": 21.472,
+    "reportdelivery_seconds": 2.636,
+    "channels_seconds": 1.352,
+    "channelsrepo_seconds": 1.983,
+    "channelmodel_seconds": 1.309
+  },
+  "root_goal_roles": {
+    "seconds": 4.877,
+    "tests": 2,
+    "exit_code": 0,
+    "log": "reports/local/goal-roles-actual-private-pty.log"
+  },
+  "root_goal_worktree": {
+    "seconds": 1.891,
+    "exit_code": 0,
+    "log": "reports/local/goal-workspace-actual-private-git.log"
+  },
+  "root_goal_capture": {
+    "seconds": 2.231,
+    "tests": 4,
+    "exit_code": 0,
+    "log": "reports/local/goal-capture-actual-private-source.log",
+    "red_log": "reports/local/goal-capture-actual-truncated-metadata-red.log",
+    "deviation": "source filter metadata unbounded; bounded8MiB reader refuses truncation before Diff"
+  },
+  "normal_production_build": {
+    "command": "GOMAXPROCS=2 dev/go build -p 2 ./internal/automation",
+    "exit_code": 0
+  },
+  "shared_authorized_budget_files": [
+    {
+      "path": "internal/usage/budget/service.go",
+      "sha256": "e7eaa9755d61d07e1ce62a0aa30a4d11758dfdb6e1302211f7cd6347737ebe20"
+    },
+    {
+      "path": "internal/usage/budget/ownership.go",
+      "sha256": "b7cbb711d61291ae2a8acf7ff1c1f5c3667cde7d4df00fb8f5f66f7ee4890ef5"
+    },
+    {
+      "path": "internal/usage/budget/ownership_test.go",
+      "sha256": "113b7ce4a4ceac4fe5678f51108c45d5e8f4271cccf580c9f9fa8a6d3dd863b2"
+    }
+  ],
+  "root_goal_controller": {
+    "seconds": 9.809,
+    "tests": 2,
+    "exit_code": 0,
+    "log": "reports/local/goal-controller-actual-private-pty-proof.log",
+    "snapshot": "before private Locked delegation to share HTTP mutation operation, root original2+HTTP third rerun pending"
+  },
+  "latest_default_gate": {
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race -tags sqlite_fts5 ./internal/automation ./internal/usage/budget",
+    "exit_code": 0,
+    "automation_seconds": 27.622,
+    "budget_seconds": 1.958
+  },
+  "root_goal_controller_http": {
+    "seconds": 16.672,
+    "tests": 3,
+    "exit_code": 0,
+    "log": "reports/local/goal-controller-http-actual-private-pty-proof.log",
+    "scope": "original2 unchanged plus actual HTTP Define/autostart/research command verification; latest biased cancellation selection included"
+  },
+  "settlement_controls": {
+    "seconds": 9.2,
+    "tests": 3,
+    "exit_code": 0,
+    "scope": "actual privateSQLite trigger failures, source backoffs/minimal error fallback; source test clock hold2s, production60s unchanged"
+  },
+  "joint_daemon_helper": {
+    "private_overlay_race_seconds": 5.84,
+    "test_functions": 6,
+    "exit_code": 0,
+    "production_build_command": "GOMAXPROCS=2 dev/go build -p 2 -tags sqlite_fts5 ./internal/daemon",
+    "production_build_exit_code": 0,
+    "scope": "actual private selectedStore/services and pure log-only workflow; constructor inert, explicit startup/recovery, same-state checks, body/startup cancel+join. No daemon mount/process/native/provider execution by worker.",
+    "files": [
+      {
+        "path": "internal/daemon/automation.go",
+        "sha256": "988f87624e25c107a19f82fb7d3235083a5fae85b0bebdae588415cdc9402d4f"
+      },
+      {
+        "path": "internal/daemon/automation_test.go",
+        "sha256": "4b9287360a9ea0cd43d5ecd5691a5fb7f562944bb6a0dd8a01944f236d2e41d7"
+      },
+      {
+        "path": "internal/notifications/ownership.go",
+        "sha256": "70fb301c0f5f14a4c2dfe1b41e5b0f257d6a09a3e37adc9e6ee4f5d072eca8ed"
+      },
+      {
+        "path": "internal/notifications/ownership_test.go",
+        "sha256": "99c23ac8ebfbf2e20ee6cf0353edef284a9bbbe75163c6f1767f7d2c20337be4"
+      }
+    ],
+    "independent_repairs": {
+      "initial_red_seconds": 1.717,
+      "unchanged_probe_and_host_race_seconds": 7.248,
+      "scheduled_http_race_seconds": 3.855,
+      "scope": "original writer deadline/Close join and exact GET-only versus fixedView Scheduled HEAD feature policy; unchanged independent probes retained byte-for-byte in automation_independent_review_test.go"
+    }
+  }
+}

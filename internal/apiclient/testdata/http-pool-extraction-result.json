@@ -1,0 +1,1015 @@
+{
+  "schema_version": 1,
+  "baseline_plan_sha256": "12fc2720ebdd38dfe8034f2e7537e7ac0af79a81af7c7e9d9a5c5ed1c2d6022b",
+  "source_to_destination": [
+    {
+      "from": "internal/apiclient/http_pool_test.go",
+      "proposed_to": "internal/sourcehttp/http_pool_test.go",
+      "sha256": "fc0b3e55ef48463c1063ac61fe77f5d36cea4387db22b4bda69d2d0c86f2c77b",
+      "declared_tests": [
+        "TestSourceHTTPPoolPrivatePolicy",
+        "TestSourceHTTPPoolUnknownDeliveryObservationNeverRetries"
+      ],
+      "literal_t_failure_call_count": 3,
+      "actual_to_sha256": "c1fee48a4426ccdf7bc2a44293a1d1fd2a7500fdaa651a935f429c864123f252"
+    },
+    {
+      "from": "internal/apiclient/http_pool_h2_test.go",
+      "proposed_to": "internal/sourcehttp/http_pool_h2_test.go",
+      "sha256": "8f7bdfc0030e0b43ed1d8406311c42504d6df2423500500a398c78e557b27dce",
+      "declared_tests": [
+        "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream"
+      ],
+      "literal_t_failure_call_count": 12,
+      "actual_to_sha256": "280240f07e51fe2b2d9f9a8f4341e502a3b419202be0c6cd2ed3c0c9ff10d7e1"
+    },
+    {
+      "from": "internal/apiclient/http_pool_lifecycle_test.go",
+      "proposed_to": "internal/sourcehttp/http_pool_lifecycle_test.go",
+      "sha256": "cc09842c1e2f037758c44387f724da7417fcd841aa106cf4a18382e43021de28",
+      "declared_tests": [
+        "TestSourceHTTPPoolRetainsMoreThan100IdleConnections",
+        "TestSourceHTTPPoolIdleExpiryPreservesActiveResponseThenCloses",
+        "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly",
+        "TestSourceHTTPPoolDoesNotReplayH1AcrossALPNTransition"
+      ],
+      "literal_t_failure_call_count": 19,
+      "actual_to_sha256": "b55500fa1c9ca4fe6e76a967380d0d8a3d5a1d8985fb1dcd8bf55362a6327c60"
+    },
+    {
+      "from": "internal/apiclient/http_leaf_test.go",
+      "proposed_to": "internal/sourcehttp/http_leaf_test.go",
+      "sha256": "718dbf9701ae24cb60ac97711c9068cfea1c55a20f8625a8c78f75eee165cac3",
+      "declared_tests": [
+        "TestCandidateHTTP2LeafPublicClientConnRegistration",
+        "TestCandidateHTTP2LeafGOAWAYCarriesUnprocessedProof",
+        "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode",
+        "TestCandidateHTTP2PoolNACKAndConcurrentStream",
+        "TestCandidateHTTP2PoolRetryBudgetAndDenials",
+        "TestCandidateHTTP2PoolCancellationBeforeRetryDial",
+        "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode",
+        "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites",
+        "TestCandidateHTTP2FactoryPreservesHTTP1ALPNTransition",
+        "TestCandidateHTTP2PoolCloseIdleJoinsActiveCleanup",
+        "TestCandidateHTTP2PoolGOAWAYPreservesIncludedActiveStream",
+        "TestCandidateHTTP2PoolUncloneableBodyNeverRetriesProof"
+      ],
+      "literal_t_failure_call_count": 35,
+      "actual_to_sha256": "bf820d5910c54ac74a7b7f75b023708f7b27d7251e989c0f98c07391ee01313f"
+    },
+    {
+      "from": "internal/apiclient/http_retry_policy_test.go",
+      "proposed_to": "internal/sourcehttp/http_retry_policy_test.go",
+      "sha256": "bbfc6070f6f4ae268c785eba7e627127ad6bd43c5f0f140a276b912b947ed1da",
+      "declared_tests": [
+        "TestRejectedTraceGateLosesNotDeliveredNegativeControl",
+        "TestHTTPRetryGateKeepsRedirectHopsPoolingAndCallerTrace"
+      ],
+      "literal_t_failure_call_count": 8,
+      "actual_to_sha256": "c4fd46f3753c276ff4f42d7e3d7afe03786ee7f5104ac0a3c504d8aff5f1d03d"
+    },
+    {
+      "from": "internal/apiclient/http_retry_prototype_test.go",
+      "proposed_to": "internal/sourcehttp/http_retry_prototype_test.go",
+      "sha256": "210eb4662d46a0ebc3b70950a1ccb23cbab98f1791889d5915abe2fe94c62ccc",
+      "declared_tests": [],
+      "literal_t_failure_call_count": 0,
+      "actual_to_sha256": "887d395d297ec61ba7b22948b3d9c58c9b3e2fd47177c9e93681ab2ffdd6cdbf"
+    },
+    {
+      "from": "internal/apiclient/http_clientconn_test.go",
+      "proposed_to": "internal/sourcehttp/http_clientconn_test.go",
+      "sha256": "a73114476d141b578568dee7ed8e88ad758089a2d7c767fc121aec2ddd5c33b4",
+      "declared_tests": [
+        "TestPublicClientConnSingleH1AttemptWireObservations"
+      ],
+      "literal_t_failure_call_count": 8,
+      "actual_to_sha256": "945cf0618ee7e3b6867a40d45776bb1324cf3c6a0d53703c4f27c469725ed45f"
+    }
+  ],
+  "normalized_ast": {
+    "tool": "internal/apiclient/testdata/http_pool_proof.go",
+    "tool_sha256": "873cfd7c3a4efe625e9b91babd38cf39d771e5904e6ea2420b5ce61a3364a52d",
+    "normalization": [
+      "Pool -> sourceHTTPPool",
+      "ConnectionFactory -> sourceHTTPConnectionFactory",
+      "HTTP2Implementation -> sourceHTTP2Implementation",
+      "package declaration excluded from function AST; no comments/positions included"
+    ],
+    "checks": [
+      {
+        "file": "http_clientconn_test.go",
+        "function": "*deliveryMeterConn.Write",
+        "normalized_ast_sha256": "58714c45452a176055a0b5f3f940eaa6b7b60d380f695fff3e2f411d79ea53e8"
+      },
+      {
+        "file": "http_clientconn_test.go",
+        "function": "TestPublicClientConnSingleH1AttemptWireObservations",
+        "normalized_ast_sha256": "f1d7e0f541dc1fe9f0f95cf6e8cb11ea046b1123d30f33e93e581997b04abe20"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2FactoryPreservesHTTP1ALPNTransition",
+        "normalized_ast_sha256": "241a58fe58cdaea78714a8ee89a13d714400f3cc41378419437e9244592fb336"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites",
+        "normalized_ast_sha256": "0b836ad8fc3fe631454de3703689b3cda57ccb8ae6916471c7c77354e720e2f1"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode",
+        "normalized_ast_sha256": "31df1f03b78323374fbd8aeb573921bdbadafe1992fd20d2fac6cc732979e0e4"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2LeafGOAWAYCarriesUnprocessedProof",
+        "normalized_ast_sha256": "9a016e63d157a6ce76aca1be5e32319b1503dfe71e4a852b864f57a2b9c8f46a"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2LeafPublicClientConnRegistration",
+        "normalized_ast_sha256": "51fd89632563f9687af4eed85d0226285bad776430fa5734d4f0519f7ed9e184"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2PoolCancellationBeforeRetryDial",
+        "normalized_ast_sha256": "8f3063c93d684214781e81353c6f4c1464b2aea9eda3ea138f5428be0969b10b"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2PoolCloseIdleJoinsActiveCleanup",
+        "normalized_ast_sha256": "8ffaf8219a13d29215dbb19ccf94b75cbf47cb25bd486395ec9d85f597e91bdd"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2PoolGOAWAYPreservesIncludedActiveStream",
+        "normalized_ast_sha256": "34624b51506dd04a1a58e4468c077c219a746f8c8ecc34f8f9bd6fccac1bde51"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2PoolNACKAndConcurrentStream",
+        "normalized_ast_sha256": "8a383eb8f30d85170bb63a61e24d5e35a54e442fbb399f64750a1176ca847937"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode",
+        "normalized_ast_sha256": "73166bc27183b1db46d3066b56a7e8f14b25d7e10f7f75c8912d2791b06a643b"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2PoolRetryBudgetAndDenials",
+        "normalized_ast_sha256": "3e58962d95a3c27ef094cd9b9e5074484bdb7af0d63a4a38623f0a5964aa2e06"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "TestCandidateHTTP2PoolUncloneableBodyNeverRetriesProof",
+        "normalized_ast_sha256": "9ea73e3908ebbb77f52b5ebd9fd1b03ec0a4346c4f334043dda07dad7b0cd0bb"
+      },
+      {
+        "file": "http_leaf_test.go",
+        "function": "candidateHTTP2Pool",
+        "normalized_ast_sha256": "a32f8fdee20510232b3e92979790cb7863d936e4962745dbe8b1057c9f240399"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "*sourceHTTPBody.Close",
+        "normalized_ast_sha256": "e88c4c18ea45468766c5339019e9c0a950bff8b789d12a5cbf6f6343502b06b2"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "*sourceHTTPBody.Read",
+        "normalized_ast_sha256": "b25e4cf66287c92bfeb70d4afc852001613970be2331b03e244ab281b650cd06"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "*sourceHTTPPool.CloseIdleConnections",
+        "normalized_ast_sha256": "94986b4a0d6af8aa0f33487d8781df09d1a38c679b4562d6d9bc58d66940cca5"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "*sourceHTTPPool.RoundTrip",
+        "normalized_ast_sha256": "b3a829ce683a1ddc1a75742b70a3c84518b8badcd4871423bc6d75050f582062"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "*sourceHTTPPool.acquire",
+        "normalized_ast_sha256": "6d0cef94dfac5e979838835f41785581c9259937ee483657be47f325f775505e"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "*sourceHTTPPool.expire",
+        "normalized_ast_sha256": "a5fc1fb9b74b904eb738b8e70def07ea49127ff2d7236edb8830c33949edacb8"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "*sourceHTTPPool.idle",
+        "normalized_ast_sha256": "9aa06c923d0d485da272c1612eb1b18166ae54d8f7c89607518bb359eafc3ca3"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "*sourceHTTPPool.removeLocked",
+        "normalized_ast_sha256": "382d7692358d685a1a9ea0f12a3cb1d8513a4e1c2513e0b83a8d31078d01bbab"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "sourceHTTP2Retry",
+        "normalized_ast_sha256": "98beaeaf1c6ac4bd8048893ad99023b09e36e0566f4dcac51d06b81a7c0c42da"
+      },
+      {
+        "file": "http_pool.go",
+        "function": "sourceHTTPConnectionFactory",
+        "normalized_ast_sha256": "53e63b10faabe4a01062ae66435b42bea759279b5ff723e0a16011899b8ada71"
+      },
+      {
+        "file": "http_pool_h2_test.go",
+        "function": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream",
+        "normalized_ast_sha256": "5084fefaf5e84cd013960a7cb5a9bfec27ec975c0eb5e6d573e69bc71f6d9f15"
+      },
+      {
+        "file": "http_pool_h2_test.go",
+        "function": "h2PolicyPeer",
+        "normalized_ast_sha256": "359e40faba380e2b64981d4fd9930df5e4d748509ce96c95cde8f6e212fff8f5"
+      },
+      {
+        "file": "http_pool_h2_test.go",
+        "function": "testHTTPPoolH2ProtocolNACKAndConcurrentStream",
+        "normalized_ast_sha256": "05e5089dfb798da7bca69a02f2263b7eda107d55c5a4991e36aa512f69facf84"
+      },
+      {
+        "file": "http_pool_lifecycle_test.go",
+        "function": "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly",
+        "normalized_ast_sha256": "e5a98c2a7dfc18c5e0e1c7c2d52135b41baa26d30763517a263208e310818f4a"
+      },
+      {
+        "file": "http_pool_lifecycle_test.go",
+        "function": "TestSourceHTTPPoolDoesNotReplayH1AcrossALPNTransition",
+        "normalized_ast_sha256": "6da5c1fe41cfea909cbe75b8884828e1a7906ecfe7fff4b33785e8a469813669"
+      },
+      {
+        "file": "http_pool_lifecycle_test.go",
+        "function": "TestSourceHTTPPoolIdleExpiryPreservesActiveResponseThenCloses",
+        "normalized_ast_sha256": "ad2d0303dc0d7730e68e34e3a5fc89290b58f569b1239f08579f4af6794e6233"
+      },
+      {
+        "file": "http_pool_lifecycle_test.go",
+        "function": "TestSourceHTTPPoolRetainsMoreThan100IdleConnections",
+        "normalized_ast_sha256": "937244d263196cc560e8cfc6b75bb83685ea97a778add4b737c6f3a8ab03eb8d"
+      },
+      {
+        "file": "http_pool_lifecycle_test.go",
+        "function": "testHTTPPoolDoesNotReplayH1AcrossALPNTransition",
+        "normalized_ast_sha256": "a9e93fa08f54246384f0a808ae138d48a8cbdc019940b9af6b1b56b616ec682b"
+      },
+      {
+        "file": "http_pool_test.go",
+        "function": "TestSourceHTTPPoolPrivatePolicy",
+        "normalized_ast_sha256": "fdb4fd8993dc0dfb223579cf654601051cc8ef8655bb04c2ec57955af1d5082a"
+      },
+      {
+        "file": "http_pool_test.go",
+        "function": "TestSourceHTTPPoolUnknownDeliveryObservationNeverRetries",
+        "normalized_ast_sha256": "989c3f35ad59e3633d4810228ba8e2b6e1758ce70e09fe3704a7899a9363c323"
+      },
+      {
+        "file": "http_retry_policy_test.go",
+        "function": "*retryFaultConn.Write",
+        "normalized_ast_sha256": "d19ec939b09dfb8d1950d7d4e37000334c1b6a3981f8ebf0932b5f6b0804a455"
+      },
+      {
+        "file": "http_retry_policy_test.go",
+        "function": "TestHTTPRetryGateKeepsRedirectHopsPoolingAndCallerTrace",
+        "normalized_ast_sha256": "7dd579e64223cae0873b6a645b4ed3279c3aa1b504f71b0b75e021c27777017c"
+      },
+      {
+        "file": "http_retry_policy_test.go",
+        "function": "TestRejectedTraceGateLosesNotDeliveredNegativeControl",
+        "normalized_ast_sha256": "dc910aceb6122133f912c3275e5059ceca91a5fa1fb15cb2d65b333b5c948426"
+      },
+      {
+        "file": "http_retry_policy_test.go",
+        "function": "retryFaultExchange",
+        "normalized_ast_sha256": "7a323caeda524540037da7ad62bcaa38a542ad0e9aaf1e91000a0569adefbad2"
+      },
+      {
+        "file": "http_retry_policy_test.go",
+        "function": "testRetryDeliveryPolicy",
+        "normalized_ast_sha256": "45534003f0458cf347a3b378052b3bc44469759cf5a054d2b3524b5b5c4db54a"
+      },
+      {
+        "file": "http_retry_prototype_test.go",
+        "function": "*retryResponseBody.Close",
+        "normalized_ast_sha256": "2d51229c3a8339072bcc88026597be5f704717ca5e334f730dd94798d3e67815"
+      },
+      {
+        "file": "http_retry_prototype_test.go",
+        "function": "*sourceRetryTransport.CloseIdleConnections",
+        "normalized_ast_sha256": "c33422f2196b982854434875d4e5e5a51cb95b2942a346b2148c30798a78ff7b"
+      },
+      {
+        "file": "http_retry_prototype_test.go",
+        "function": "*sourceRetryTransport.RoundTrip",
+        "normalized_ast_sha256": "0e6792eef463b6b7158ab5f4de86500a6dbe5699c9817cb6efe73769fc4b5e5e"
+      }
+    ],
+    "matched_count": 43,
+    "mismatch_count": 0,
+    "constructor_exception": "old newSourceHTTPPool replaced by validated Options/New/Factory; reviewed separately; only test compatibility wrapper retains old name"
+  },
+  "original_runtime_cases_preserved": [
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionMatcherContextAndErrorIdentity"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-word"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-digit"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-space"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/verbose"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/intersection"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/intersection-negative"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/difference"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/symmetric-difference"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-property"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/unicode-boundary"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/lazy-capture"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/reject-lookahead"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/reject-lookbehind"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/reject-backref"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus/reject-unclosed"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionActualRustAcceptRejectCorpus"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPCookieJarRetainedByCachedAndExecutingClients/cached"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPAdmissionBeforeDecodeAndReadRoles"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPCookieJarRetainedByCachedAndExecutingClients/executing"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPCookieJarRetainedByCachedAndExecutingClients"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPSavedSecretDefaultsProjectionAndCrossWorkspace"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPCancelledExecutionReleasesCookieJarLease"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/plain/zero"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/plain/partial"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/plain/delivered"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/tls/zero"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/tls/partial"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations/tls/delivered"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestPublicClientConnSingleH1AttemptWireObservations"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafPublicClientConnRegistration"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYCarriesUnprocessedProof"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-first"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-internal"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-first-internal"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-included"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/delivered-eof"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-repeated"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode/goaway-repeated-error"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2LeafGOAWAYBoundaryAndCode"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolNACKAndConcurrentStream/refused"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolNACKAndConcurrentStream/goaway"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolNACKAndConcurrentStream/cancel"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolNACKAndConcurrentStream"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/refused-always"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/goaway-always"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/goaway-internal"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/goaway-included"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/goaway-repeated-error"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials/delivered-eof"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRetryBudgetAndDenials"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPExecuteAndHistoryUseRealEngine"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolCancellationBeforeRetryDial"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/1"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/2"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/3"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/4"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/5"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/6"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/7"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/8"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/9"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/10"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/11"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/12"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode/13"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolRejectsEveryNonNoErrorCode"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites/zero/plain"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites/zero/tls"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites/partial/plain"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites/partial/tls"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ZeroAndPartialWrites"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2FactoryPreservesHTTP1ALPNTransition"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolCloseIdleJoinsActiveCleanup"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolGOAWAYPreservesIncludedActiveStream"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestCandidateHTTP2PoolUncloneableBodyNeverRetriesProof"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream/refused"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream/goaway"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream/cancel"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolH2ProtocolNACKAndConcurrentStream"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolRetainsMoreThan100IdleConnections"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPBodyRejectionsAndRealEnvironmentSecrets"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolIdleExpiryPreservesActiveResponseThenCloses"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly/finish"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly/cancel"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolCloseIdlePreservesActiveBodyAndCancelsCleanly"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolDoesNotReplayH1AcrossALPNTransition"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolPrivatePolicy/zero/plain"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolPrivatePolicy/zero/tls"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolPrivatePolicy/partial/plain"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolPrivatePolicy/partial/tls"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolPrivatePolicy"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSourceHTTPPoolUnknownDeliveryObservationNeverRetries"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestRejectedTraceGateLosesNotDeliveredNegativeControl/plain"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestRejectedTraceGateLosesNotDeliveredNegativeControl/tls"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestRejectedTraceGateLosesNotDeliveredNegativeControl"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestHTTPRetryGateKeepsRedirectHopsPoolingAndCallerTrace"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPHistoryMetadataAndAgentStampPreserveExtras"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/plain/empty/POST"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPPreservesNonNullFreeformJSONAndEmptyPatchNames"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/plain/empty/GET"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPStorageGaugeCacheAndConfiguredPrune"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/plain/body/POST"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPHistorySourceHeadersPreserveSessionPrecedence"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/plain/body/GET"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPActualChangedAndHistoryEventsFollowSuccessfulWrites"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/tls/empty/POST"
+    },
+    {
+      "package": "otto/internal/apiclienthttp",
+      "test": "TestHTTPHistoryInsertFailureDoesNotPublishSuccessEvent"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/tls/empty/GET"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/tls/body/POST"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse/tls/body/GET"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPDeliveredEmptyRequestIsNotReplayedAfterLostResponse"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPRealPrivateOptInRepeatedHeadersAndStatus"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPFormsCookiesIsolationRedirectAndCancellation"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPGraphQLAndMultipartValidation"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPRawBodyDownloadOwnershipAndCap"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPGuardedExplicitTLSOverrideAndCookieRedaction"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPStoredSecretHostBindingAndAgentCannotConfirm"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPEnvironmentSecretBindingUsesOriginalVariables"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPHistoryStripsMultipartAndUTF8Caps"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPSourceTimeoutZeroMeansDefaultAndLongTimeoutIsRetained"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPActualTraceAndMultipartContentType"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHTTPHistoryHeaderAttributionIsSeparateFromAgentAuthority"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestExecutorRequiresActualHostDependencies"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/simple_get"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/query"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/json_bearer"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/data_implies_post"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/urlencode"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/basic"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/get_data"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/ansi_c"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/attached"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/ignored_value_flags"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/multipart"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/json_flag"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/convenience"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/cookie_file"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures/basic_header"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCurlSourceFixtures"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestVariablesSourceSemantics"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestJSONPathSourceSubset"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAssertionsSourceOperatorsAndDescriptions"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestWireDefaultsAndOptionality"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestOpenAPIActualExport"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestSourceMalformedPercentAndRegexUnicode"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestWireSourceCaseAndDuplicateKnownFields"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestDomainWireDatesUseChronoUTCSerialization"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestJSONValueCoercionKeepsSourceNumbersAndHTML"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestJSONCoercionDoesNotMutateInput"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestOpenAPIExampleRetainsSourceNumberKinds"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestRepositoryCollectionsWorkspaceCyclesAndCascade"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestRepositoryRequestPatchAndScalarProjection"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAuthSecretsSourceOwnershipAndRedaction"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestSourceShortSecretsAndEnvironmentLifecycle"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestSavedRequestSecretBlobNeverInSQLiteAndNullKeeps"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCredentialReadFailuresAndSQLFailurePreserveBlob"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestAutomationAndHistoryWorkspaceOwnership"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestHistoryLiteralSearchAndStableOrder"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestCollectionValidationPrecedesCredentialWrites"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestSecureRequestProvenanceMergesInsideGuard"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestDurableRunHeaderStepDeltaAndLegacy"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestScriptAcceptanceCorpusIntegrity"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestStorageAndOptInPruneStayWorkspaceScoped"
+    },
+    {
+      "package": "otto/internal/apiclient",
+      "test": "TestRetentionSettingsRespectSourceIntegerKindsAndBounds"
+    }
+  ],
+  "mapped_original_count": 166,
+  "full_pass_count": 172,
+  "report_sha256": "5b184c60c1806333fac795007665d377c2717bab93a464b6110a50e702eff79c",
+  "additional_cases": [
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestNoGlobalTimeoutAndActiveResponseSurvivesIdleTTL"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestOptionsAreCopiedForDirectAndGuardBuilders"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestOptionsAreCopiedForDirectAndGuardBuilders/direct"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestOptionsAreCopiedForDirectAndGuardBuilders/guard-builder"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestOptionsRejectInvalidConfiguration"
+    },
+    {
+      "package": "otto/internal/sourcehttp",
+      "test": "TestSeparateIdleLifetimesDoNotShareConfiguration"
+    }
+  ]
+}

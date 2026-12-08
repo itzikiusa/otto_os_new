@@ -1,0 +1,157 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_path": "crates/otto-server/src/modules/review/routes.rs",
+  "source_sha256": "5ade24ce3879be786cae6272310006a7a6a5a9064fb28541fa4f230cf690aa57",
+  "bindings": [
+    {
+      "method": "POST",
+      "pattern": "/api/v1/repos/{id}/prs/{number}/review",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/repos/{id}/prs/{number}/review",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/repos/{id}/prs/{number}/reviews",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/repos/{id}/local-reviews",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/pr-review-comments/{cid}/approve",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/pr-review-comments/{cid}/decline",
+      "status": "physical"
+    },
+    {
+      "method": "PATCH",
+      "pattern": "/api/v1/pr-review-comments/{cid}",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/repos/{id}/local-review",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/repos/{id}/local-review",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/reviews/{review_id}",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/reviews/{review_id}/handoff",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/reviews/{review_id}/cancel",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/reviews/{review_id}/agents/{index}/retry",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/reviews/{review_id}/summarizer/retry",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/reviews/{review_id}/agents/{index}/stop",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/repos/{id}/pr/draft",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/repos/{id}/draft-commit-message",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/reviews/{review_id}/findings",
+      "status": "physical"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/reviews/{review_id}/findings/{fingerprint}/state",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/reviews/{review_id}/merge-readiness",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/repos/{id}/prs/{number}/readiness",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/settings/pr-review",
+      "status": "physical"
+    },
+    {
+      "method": "PUT",
+      "pattern": "/api/v1/settings/pr-review",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/settings/pr-review/presets",
+      "status": "physical"
+    },
+    {
+      "method": "PUT",
+      "pattern": "/api/v1/settings/pr-review/presets",
+      "status": "physical"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/repos/{id}/review-config",
+      "status": "physical"
+    },
+    {
+      "method": "PUT",
+      "pattern": "/api/v1/repos/{id}/review-config",
+      "status": "physical"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "/api/v1/repos/{id}/review-config",
+      "status": "physical"
+    }
+  ],
+  "implemented_explicit": 28,
+  "source_explicit": 28,
+  "source_get_implies_head": true,
+  "daemon_mounted": true,
+  "separate_legacy_proof_pack_owner": "inventory_ui",
+  "daemon_mount_evidence": {
+    "report": "reports/local/review-workflow-db-actual-mounted-shared-services.log",
+    "package_seconds": 2.569,
+    "scope": "Root-owned actual application 28 unauthenticated bindings, private root settings/HEAD, shared runtime pointers; not commercial-provider acceptance"
+  }
+}

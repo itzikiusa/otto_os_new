@@ -1,0 +1,124 @@
+--- a/pkg/kgo/config.go
++++ b/pkg/kgo/config.go
+@@ -132,6 +132,7 @@
+ 	defaultProduceTopic       string
+ 	defaultProduceTopicAlways bool
+ 	maxRecordBatchBytes       func(string) int32
++	maxRecordBatchRecords     int32 // Otto opt-in; zero preserves upstream byte-only batching.
+ 	maxBufferedRecords        int64
+ 	maxBufferedBytes          int64
+ 	produceTimeout            time.Duration
+@@ -224,6 +225,12 @@
+ }
+ 
+ func (cfg *cfg) validate() error {
++	// Otto: zero disables idle reaping; retain all positive upstream bounds.
++	connIdleForMinValidation := cfg.connIdleTimeout
++	if connIdleForMinValidation == 0 {
++		connIdleForMinValidation = 100 * time.Millisecond
++	}
++
+ 	if len(cfg.seedBrokers) == 0 {
+ 		return errors.New("config erroneously has no seed brokers")
+ 	}
+@@ -294,6 +301,13 @@
+ 	// InitProducerID; catch it here where the error can say why.
+ 	if cfg.txnID != nil && *cfg.txnID == "" {
+ 		return errors.New("invalid empty transactional id")
++	}
++
++	if cfg.maxRecordBatchRecords < 0 {
++		return errors.New("max record batch records must be positive when configured")
++	}
++	if cfg.maxRecordBatchRecords > 0 && cfg.streamCompression {
++		return errors.New("max record batch records cannot be combined with streaming compression")
+ 	}
+ 
+ 	i64lt := func(l, r int64) (bool, string) { return l < r, "less" }
+@@ -353,7 +367,7 @@
+ 		{name: "request timeout min overhead", v: int64(cfg.requestTimeoutOverhead), allowed: int64(100 * time.Millisecond), badcmp: i64lt, durs: true},
+ 
+ 		// 100ms <= conn idle <= 15m
+-		{name: "conn min idle timeout", v: int64(cfg.connIdleTimeout), allowed: int64(100 * time.Millisecond), badcmp: i64lt, durs: true},
++		{name: "conn min idle timeout", v: int64(connIdleForMinValidation), allowed: int64(100 * time.Millisecond), badcmp: i64lt, durs: true},
+ 		{name: "conn max idle timeout", v: int64(cfg.connIdleTimeout), allowed: int64(15 * time.Minute), badcmp: i64gt, durs: true},
+ 
+ 		// 10ms <= metadata <= 1hr
+@@ -795,7 +809,7 @@
+ 
+ // ConnIdleTimeout sets the amount of time after which an idle connection will
+ // not be reused, overriding the default 30s. The connection may be closed after
+-// this timeout.
++// this timeout. Zero disables idle connection reaping.
+ //
+ // In the worst case, a connection can be allowed to idle for up to 2x this
+ // time before being closed.
+@@ -1315,6 +1329,21 @@
+ 	return ProducerBatchMaxBytesFn(func(string) int32 { return v })
+ }
+ 
++// ProducerBatchMaxRecords is an Otto compatibility extension that limits the
++// number of records in each topic-partition batch. An explicit limit must be
++// positive; omitting this option preserves upstream's byte-only batching.
++// It cannot be combined with StreamingCompression, whose backlog merging
++// could recombine count-limited batches. Byte and broker limits still apply.
++func ProducerBatchMaxRecords(n int32) ProducerOpt {
++	return producerOpt{func(cfg *cfg) {
++		if n <= 0 {
++			cfg.maxRecordBatchRecords = -1
++		} else {
++			cfg.maxRecordBatchRecords = n
++		}
++	}}
++}
++
+ // ProducerBatchMaxBytesFn is the functional form of [ProducerBatchMaxBytes]:
+ // it returns the per-batch byte cap for the given topic, overriding the
+ // default 1,000,012 bytes. This is useful when different topics have
+--- a/pkg/kgo/client.go
++++ b/pkg/kgo/client.go
+@@ -360,6 +360,8 @@
+ 		return []any{cfg.streamCompression}
+ 	case namefn(ProducerBatchMaxBytes):
+ 		return []any{cfg.maxRecordBatchBytes("")}
++	case namefn(ProducerBatchMaxRecords):
++		return []any{cfg.maxRecordBatchRecords}
+ 	case namefn(ProducerBatchMaxBytesFn):
+ 		return []any{cfg.maxRecordBatchBytes}
+ 	case namefn(MaxBufferedRecords):
+--- a/pkg/kgo/sink.go
++++ b/pkg/kgo/sink.go
+@@ -2588,6 +2588,11 @@
+ }
+ 
+ func (b *recBatch) tryBuffer(pr promisedRec, produceVersion, maxBatchBytes int32, abortOnNewBatch bool) (appended, aborted bool) {
++	// Otto opts only its producer into the source librdkafka record ceiling.
++	// A zero default takes the original upstream path without a count bound.
++	if limit := b.owner.cl.cfg.maxRecordBatchRecords; limit > 0 && len(b.records) >= int(limit) {
++		return false, false
++	}
+ 	nums := b.calculateRecordNumbers(pr.Record)
+ 
+ 	batchWireLength, _, _ := b.wireLengthForProduceVersion(produceVersion)
+--- a/pkg/kgo/broker.go
++++ b/pkg/kgo/broker.go
+@@ -812,7 +812,7 @@
+ 
+ func (cl *Client) reapConnectionsLoop() {
+ 	idleTimeout := cl.cfg.connIdleTimeout
+-	if idleTimeout < 0 { // impossible due to cfg.validate, but just in case
++	if idleTimeout <= 0 { // zero disables idle connection reaping
+ 		return
+ 	}
+ 
+@@ -2058,6 +2058,10 @@
+ }
+ 
+ func (cxn *brokerCxn) isIdleTimeout(idleTimeout time.Duration) bool {
++	if idleTimeout == 0 {
++		return false
++	}
++
+ 	lastWrite := time.Unix(0, cxn.lastWrite.Load())
+ 	lastRead := time.Unix(0, cxn.lastRead.Load())
+ 

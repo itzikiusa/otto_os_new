@@ -1,0 +1,167 @@
+{
+  "id": "uuid-12",
+  "identifier": "ENG-12",
+  "title": "Fix login",
+  "url": "https://linear.app/acme/issue/ENG-12",
+  "description": "# Steps\n1. x",
+  "priority": 1,
+  "priorityLabel": "Urgent",
+  "estimate": 3.0,
+  "createdAt": "2026-09-01T00:00:00.000Z",
+  "updatedAt": "2026-10-01T00:00:00.000Z",
+  "dueDate": "2026-10-20",
+  "branchName": "dana/eng-12-fix-login",
+  "state": {
+    "id": "s2",
+    "name": "In Progress",
+    "type": "started"
+  },
+  "team": {
+    "id": "t1",
+    "key": "ENG",
+    "name": "Engineering"
+  },
+  "assignee": {
+    "id": "u1",
+    "name": "Dana",
+    "displayName": "dana",
+    "avatarUrl": null
+  },
+  "creator": {
+    "id": "u2",
+    "name": "Lee",
+    "displayName": "lee",
+    "avatarUrl": "https://a/x.png"
+  },
+  "parent": null,
+  "children": {
+    "nodes": [
+      {
+        "identifier": "ENG-13",
+        "title": "Sub",
+        "state": {
+          "name": "Todo"
+        }
+      }
+    ]
+  },
+  "labels": {
+    "nodes": [
+      {
+        "name": "Bug"
+      },
+      {
+        "name": "Auth"
+      }
+    ]
+  },
+  "project": {
+    "name": "Q4 Auth"
+  },
+  "cycle": {
+    "number": 7.0,
+    "name": null
+  },
+  "projectMilestone": null,
+  "relations": {
+    "nodes": [
+      {
+        "type": "blocks",
+        "relatedIssue": {
+          "identifier": "ENG-20",
+          "title": "Deploy",
+          "state": {
+            "name": "Todo"
+          }
+        }
+      }
+    ]
+  },
+  "inverseRelations": {
+    "nodes": [
+      {
+        "type": "blocks",
+        "issue": {
+          "identifier": "ENG-5",
+          "title": "Infra",
+          "state": {
+            "name": "Done"
+          }
+        }
+      }
+    ]
+  },
+  "attachments": {
+    "nodes": [
+      {
+        "id": "a1",
+        "title": "PR #44",
+        "subtitle": "Open",
+        "url": "https://github.com/acme/app/pull/44",
+        "sourceType": "github",
+        "updatedAt": "2026-10-02T00:00:00.000Z",
+        "metadata": {
+          "status": "open",
+          "repoName": "app"
+        }
+      },
+      {
+        "id": "a2",
+        "title": "Spec",
+        "subtitle": null,
+        "url": "https://docs.example/spec",
+        "sourceType": "api",
+        "updatedAt": "2026-10-02T00:00:00.000Z",
+        "metadata": {}
+      }
+    ]
+  },
+  "history": {
+    "nodes": [
+      {
+        "createdAt": "2026-09-03T00:00:00.000Z",
+        "actor": {
+          "name": "Dana"
+        },
+        "fromState": {
+          "name": "Todo"
+        },
+        "toState": {
+          "name": "In Progress"
+        },
+        "fromAssignee": null,
+        "toAssignee": null,
+        "fromPriority": null,
+        "toPriority": null,
+        "fromTitle": null,
+        "toTitle": null
+      },
+      {
+        "createdAt": "2026-09-02T00:00:00.000Z",
+        "actor": null,
+        "fromState": null,
+        "toState": null,
+        "fromAssignee": null,
+        "toAssignee": null,
+        "fromPriority": 3.0,
+        "toPriority": 1.0,
+        "fromTitle": null,
+        "toTitle": null
+      },
+      {
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "actor": {
+          "name": "Lee"
+        },
+        "fromState": null,
+        "toState": null,
+        "fromAssignee": null,
+        "toAssignee": null,
+        "fromPriority": null,
+        "toPriority": null,
+        "fromTitle": null,
+        "toTitle": null
+      }
+    ]
+  }
+}

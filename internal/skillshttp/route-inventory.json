@@ -1,0 +1,277 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_files": {
+    "crates/otto-server/src/skill_review.rs": "38b8d3a5aaa125ce52b227145b1ef6d9f6c5b66531eb46c53256b9f1ece69f36",
+    "crates/otto-server/src/skill_eval.rs": "8780730dd296bf8214fc023daab411f2630c4a99b45291911cd195f4cf114a6a",
+    "crates/otto-server/src/eval_lab_routes.rs": "0d98f4b0f3c335af5c921d48e8e5d38536baf9a38f2031c2ea3f27a076795f6a"
+  },
+  "explicit_methods": 33,
+  "templates": 24,
+  "implicit_HEAD": 14,
+  "routes": [
+    {
+      "method": "POST",
+      "pattern": "/api/v1/workspaces/{id}/skill-reviews",
+      "source_file": "crates/otto-server/src/skill_review.rs",
+      "source_line": 218,
+      "handler": "start_review",
+      "status": "concrete-conditional-review-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/workspaces/{id}/skill-reviews",
+      "source_file": "crates/otto-server/src/skill_review.rs",
+      "source_line": 218,
+      "handler": "list_reviews",
+      "status": "concrete-conditional-review-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/skill-reviews/{id}",
+      "source_file": "crates/otto-server/src/skill_review.rs",
+      "source_line": 222,
+      "handler": "get_review",
+      "status": "concrete-conditional-review-runtime"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "/api/v1/skill-reviews/{id}",
+      "source_file": "crates/otto-server/src/skill_review.rs",
+      "source_line": 222,
+      "handler": "delete_review",
+      "status": "concrete-conditional-review-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/skill-reviews/{id}/cancel",
+      "source_file": "crates/otto-server/src/skill_review.rs",
+      "source_line": 223,
+      "handler": "cancel_review",
+      "status": "concrete-conditional-review-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/skill-reviews/{id}/agents/{index}/retry",
+      "source_file": "crates/otto-server/src/skill_review.rs",
+      "source_line": 224,
+      "handler": "retry_agent",
+      "status": "concrete-conditional-review-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/skill-reviews/{id}/apply",
+      "source_file": "crates/otto-server/src/skill_review.rs",
+      "source_line": 228,
+      "handler": "apply_fixes",
+      "status": "concrete-conditional-review-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/workspaces/{id}/skill-evaluations",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3331,
+      "handler": "start_eval",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/workspaces/{id}/skill-evaluations",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3331,
+      "handler": "list_evals",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/workspaces/{id}/skill-sources",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3335,
+      "handler": "list_sources",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/skill-evaluations/{id}",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3336,
+      "handler": "get_eval",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "/api/v1/skill-evaluations/{id}",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3336,
+      "handler": "delete_eval",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/skill-evaluations/{id}/cancel",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3337,
+      "handler": "cancel_eval",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/skill-evaluations/{id}/promote",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3338,
+      "handler": "promote_skill",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/skill-evaluations/{id}/promote-gate",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3339,
+      "handler": "get_promote_gate",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/skill-evaluations/{id}/iterations/{iter_id}/diff",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3343,
+      "handler": "impl_diff",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/skill-evaluations/{id}/iterations/{iter_id}/score",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3347,
+      "handler": "get_iter_score",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/skill-evaluations/{id}/iterations/{iter_id}/proof-pack",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3351,
+      "handler": "get_iter_proof_pack",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/skill-evaluations/{id}/iterations/{iter_id}/rate",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3355,
+      "handler": "rate_iteration",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/skill-evaluations/{id}/iterations/{iter_id}/regression",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3359,
+      "handler": "iteration_regression",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/skill-evaluations/{id}/iterations/{iter_id}/agents/{index}/retry",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3363,
+      "handler": "retry_validation",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/settings/skill-eval",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3367,
+      "handler": "get_config",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "PUT",
+      "pattern": "/api/v1/settings/skill-eval",
+      "source_file": "crates/otto-server/src/skill_eval.rs",
+      "source_line": 3367,
+      "handler": "put_config",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/workspaces/{id}/golden-tasks",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 440,
+      "handler": "list_golden",
+      "status": "concrete-repository"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/workspaces/{id}/golden-tasks",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 440,
+      "handler": "create_golden",
+      "status": "concrete-repository"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/golden-tasks/{id}",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 444,
+      "handler": "get_golden",
+      "status": "concrete-repository"
+    },
+    {
+      "method": "PUT",
+      "pattern": "/api/v1/golden-tasks/{id}",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 444,
+      "handler": "update_golden",
+      "status": "concrete-repository"
+    },
+    {
+      "method": "DELETE",
+      "pattern": "/api/v1/golden-tasks/{id}",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 444,
+      "handler": "delete_golden",
+      "status": "concrete-repository"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/golden-tasks/{id}/run",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 448,
+      "handler": "run_golden",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/workspaces/{id}/eval-matrices",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 449,
+      "handler": "list_matrices",
+      "status": "concrete-repository"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/workspaces/{id}/eval-matrices",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 449,
+      "handler": "create_matrix",
+      "status": "concrete-conditional-eval-runtime"
+    },
+    {
+      "method": "GET",
+      "pattern": "/api/v1/eval-matrices/{id}",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 453,
+      "handler": "get_matrix",
+      "status": "concrete-repository"
+    },
+    {
+      "method": "POST",
+      "pattern": "/api/v1/eval-matrices/{id}/cancel",
+      "source_file": "crates/otto-server/src/eval_lab_routes.rs",
+      "source_line": 454,
+      "handler": "cancel_matrix",
+      "status": "concrete-conditional-eval-runtime"
+    }
+  ]
+}

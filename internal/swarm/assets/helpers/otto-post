@@ -1,0 +1,26 @@
+#!/bin/sh
+# otto-post — share a message on your swarm's shared board (visible to the team
+# and the user). Usage: otto-post [--to AGENT_ID] [--kind KIND] "message body"
+# kinds: message | idea | review_request | review | decision | status | concern | handoff
+BASE="${OTTO_INGEST_BASE:-http://127.0.0.1:7700}"
+TO=""; KIND="message"; BODY=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --to) TO="$2"; shift 2 ;;
+    --kind) KIND="$2"; shift 2 ;;
+    --) shift; BODY="$*"; break ;;
+    *) if [ -z "$BODY" ]; then BODY="$1"; else BODY="$BODY $1"; fi; shift ;;
+  esac
+done
+if [ -z "$BODY" ]; then echo "usage: otto-post [--to AGENT] [--kind KIND] \"message\"" >&2; exit 1; fi
+PAYLOAD=$(KIND="$KIND" TO="$TO" BODY="$BODY" python3 - <<'PY'
+import json, os
+to = os.environ.get("TO") or None
+print(json.dumps({"kind": os.environ.get("KIND", "message"), "to_agent_id": to, "body": os.environ.get("BODY", "")}))
+PY
+)
+curl -s -X POST "$BASE/api/v1/ingest/swarm/board" \
+  -H "Content-Type: application/json" \
+  -H "X-Otto-Session: $OTTO_SESSION_ID" \
+  -H "X-Otto-Token: $OTTO_INGEST_TOKEN" \
+  -d "$PAYLOAD" >/dev/null 2>&1

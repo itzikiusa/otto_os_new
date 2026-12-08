@@ -1,0 +1,309 @@
+--- a/client_server_test.go
++++ b/client_server_test.go
+@@ -24,6 +24,8 @@
+ 	"net/url"
+ 	"reflect"
+ 	"strings"
++	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ )
+@@ -49,8 +51,9 @@
+ 
+ type cstServer struct {
+ 	*httptest.Server
+-	URL string
+-	t   *testing.T
++	handlers sync.WaitGroup
++	URL      string
++	t        *testing.T
+ }
+ 
+ const (
+@@ -61,7 +64,11 @@
+ 
+ func newServer(t *testing.T) *cstServer {
+ 	var s cstServer
+-	s.Server = httptest.NewServer(cstHandler{t})
++	s.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		s.handlers.Add(1)
++		defer s.handlers.Done()
++		cstHandler{t}.ServeHTTP(w, r)
++	}))
+ 	s.Server.URL += cstRequestURI
+ 	s.URL = makeWsProto(s.Server.URL)
+ 	return &s
+@@ -69,11 +76,19 @@
+ 
+ func newTLSServer(t *testing.T) *cstServer {
+ 	var s cstServer
+-	s.Server = httptest.NewTLSServer(cstHandler{t})
++	s.Server = httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		s.handlers.Add(1)
++		defer s.handlers.Done()
++		cstHandler{t}.ServeHTTP(w, r)
++	}))
+ 	s.Server.URL += cstRequestURI
+ 	s.URL = makeWsProto(s.Server.URL)
+ 	return &s
+ }
++
++// httptest.Server.Close does not join hijacked WebSocket handlers. Keep every
++// original assertion alive until the owned handler has returned.
++func (s *cstServer) Close() { s.Server.Close(); s.handlers.Wait() }
+ 
+ func (t cstHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 	if r.URL.Path != cstPath {
+@@ -158,19 +173,28 @@
+ 	cstDialer := cstDialer // make local copy for modification on next line.
+ 	cstDialer.Proxy = http.ProxyURL(surl)
+ 
+-	connect := false
++	connect := atomic.Bool{}
++	tunnelClosed := make(chan struct{})
++	t.Cleanup(func() {
++		select {
++		case <-tunnelClosed:
++		case <-time.After(5 * time.Second):
++			t.Error("fixture CONNECT workers did not join")
++		}
++	})
+ 	origHandler := s.Server.Config.Handler
+ 
+ 	// Capture the request Host header.
+ 	s.Server.Config.Handler = http.HandlerFunc(
+ 		func(w http.ResponseWriter, r *http.Request) {
+ 			if r.Method == http.MethodConnect {
+-				connect = true
+-				w.WriteHeader(http.StatusOK)
++				connect.Store(true)
++				defer close(tunnelClosed)
++				ottoServeFixtureConnect(t, w, r)
+ 				return
+ 			}
+ 
+-			if !connect {
++			if !connect.Load() {
+ 				t.Log("connect not received")
+ 				http.Error(w, "connect not received", http.StatusMethodNotAllowed)
+ 				return
+@@ -196,7 +220,15 @@
+ 	cstDialer := cstDialer // make local copy for modification on next line.
+ 	cstDialer.Proxy = http.ProxyURL(surl)
+ 
+-	connect := false
++	connect := atomic.Bool{}
++	tunnelClosed := make(chan struct{})
++	t.Cleanup(func() {
++		select {
++		case <-tunnelClosed:
++		case <-time.After(5 * time.Second):
++			t.Error("fixture CONNECT workers did not join")
++		}
++	})
+ 	origHandler := s.Server.Config.Handler
+ 
+ 	// Capture the request Host header.
+@@ -205,12 +237,13 @@
+ 			proxyAuth := r.Header.Get("Proxy-Authorization")
+ 			expectedProxyAuth := "Basic " + base64.StdEncoding.EncodeToString([]byte("username:password"))
+ 			if r.Method == http.MethodConnect && proxyAuth == expectedProxyAuth {
+-				connect = true
+-				w.WriteHeader(http.StatusOK)
++				connect.Store(true)
++				defer close(tunnelClosed)
++				ottoServeFixtureConnect(t, w, r)
+ 				return
+ 			}
+ 
+-			if !connect {
++			if !connect.Load() {
+ 				t.Log("connect with proxy authorization not received")
+ 				http.Error(w, "connect with proxy authorization not received", http.StatusMethodNotAllowed)
+ 				return
+--- a/conn.go
++++ b/conn.go
+@@ -266,17 +266,18 @@
+ 	br      *bufio.Reader
+ 	// bytes remaining in current frame.
+ 	// set setReadRemaining to safely update this value and prevent overflow
+-	readRemaining int64
+-	readFinal     bool  // true the current message has more frames.
+-	readLength    int64 // Message size.
+-	readLimit     int64 // Maximum message size.
+-	readMaskPos   int
+-	readMaskKey   [4]byte
+-	handlePong    func(string) error
+-	handlePing    func(string) error
+-	handleClose   func(int, string) error
+-	readErrCount  int
+-	messageReader *messageReader // the current low-level reader
++	readRemaining  int64
++	readFinal      bool  // true the current message has more frames.
++	readLength     int64 // Message size.
++	readLimit      int64 // Maximum message size.
++	readFrameLimit int64 // Optional maximum frame payload size; zero preserves upstream behavior.
++	readMaskPos    int
++	readMaskKey    [4]byte
++	handlePong     func(string) error
++	handlePing     func(string) error
++	handleClose    func(int, string) error
++	readErrCount   int
++	messageReader  *messageReader // the current low-level reader
+ 
+ 	readDecompress         bool // whether last read frame had RSV1 set
+ 	newDecompressionReader func(io.Reader) io.ReadCloser
+@@ -897,6 +898,13 @@
+ 		if err := c.setReadRemaining(int64(binary.BigEndian.Uint64(p))); err != nil {
+ 			return noFrame, err
+ 		}
++	}
++
++	// Otto's opt-in frame cap is independent of the whole-message cap. Check
++	// the decoded header before reading/allocating any frame payload.
++	if c.readFrameLimit > 0 && c.readRemaining > c.readFrameLimit {
++		c.WriteControl(CloseMessage, FormatCloseMessage(CloseMessageTooBig, ""), time.Now().Add(writeWait))
++		return noFrame, ErrReadLimit
+ 	}
+ 
+ 	// 4. Handle frame masking.
+@@ -1111,6 +1119,15 @@
+ // and returns ErrReadLimit to the application.
+ func (c *Conn) SetReadLimit(limit int64) {
+ 	c.readLimit = limit
++}
++
++// SetReadFrameLimit sets an independent maximum frame payload size. A value
++// less than or equal to zero disables this opt-in bound, preserving upstream
++// defaults. Valid fragmented messages may exceed this frame limit provided each
++// frame and the independent SetReadLimit message bound permit them. Set this
++// before reading, under the same single-reader rule as SetReadLimit.
++func (c *Conn) SetReadFrameLimit(limit int64) {
++	c.readFrameLimit = limit
+ }
+ 
+ // CloseHandler returns the current close handler
+--- /dev/null
++++ b/otto_fixture_compat_test.go
+@@ -0,0 +1,51 @@
++// Copyright 2026 Otto contributors. Licensed under the upstream BSD-style LICENSE.
++package websocket
++
++import (
++	"io"
++	"net"
++	"net/http"
++	"testing"
++	"time"
++)
++
++// The original test returned a plain HTTP200 without taking ownership of the
++// CONNECT stream. Serve an actual private tunnel so the peer is valid under
++// current net/http framing, retaining the original proxy/auth assertions.
++func ottoServeFixtureConnect(t *testing.T, w http.ResponseWriter, r *http.Request) {
++	t.Helper()
++	host, _, err := net.SplitHostPort(r.Host)
++	if err != nil || !net.ParseIP(host).IsLoopback() {
++		t.Error("fixture CONNECT target must be owned loopback", r.Host)
++		http.Error(w, "fixture target", 400)
++		return
++	}
++	upstream, err := net.DialTimeout("tcp", r.Host, 5*time.Second)
++	if err != nil {
++		t.Error(err)
++		http.Error(w, "fixture upstream", 502)
++		return
++	}
++	defer upstream.Close()
++	client, rw, err := w.(http.Hijacker).Hijack()
++	if err != nil {
++		t.Error(err)
++		return
++	}
++	defer client.Close()
++	if _, err = rw.WriteString("HTTP/1.1 200 Connection Established\r\n\r\n"); err != nil {
++		t.Error(err)
++		return
++	}
++	if err = rw.Flush(); err != nil {
++		t.Error(err)
++		return
++	}
++	done := make(chan struct{}, 2)
++	go func() { _, _ = io.Copy(upstream, rw.Reader); done <- struct{}{} }()
++	go func() { _, _ = io.Copy(client, upstream); done <- struct{}{} }()
++	<-done
++	_ = client.Close()
++	_ = upstream.Close()
++	<-done
++}
+--- /dev/null
++++ b/otto_frame_limit_test.go
+@@ -0,0 +1,53 @@
++// Copyright 2026 Otto contributors. Licensed under the upstream BSD-style LICENSE.
++package websocket
++
++import (
++	"bytes"
++	"encoding/binary"
++	"errors"
++	"io"
++	"testing"
++)
++
++func ottoFixtureFrame(opcode byte, final bool, payload []byte) []byte {
++	if final {
++		opcode |= 0x80
++	}
++	out := []byte{opcode, 127}
++	out = binary.BigEndian.AppendUint64(out, uint64(len(payload)))
++	return append(out, payload...)
++}
++func TestOttoOptInFrameLimitKeepsUpstreamDefaultAndMessageLimit(t *testing.T) {
++	for _, v := range []struct {
++		name           string
++		frame, message int64
++		wire           []byte
++		wantError      bool
++		wantLength     int
++	}{{"upstream-default", 0, 0, ottoFixtureFrame(BinaryMessage, true, make([]byte, 513)), false, 513}, {"exact-frame", 512, 0, ottoFixtureFrame(BinaryMessage, true, make([]byte, 512)), false, 512}, {"oversize-frame", 512, 0, ottoFixtureFrame(BinaryMessage, true, make([]byte, 513)), true, 0}, {"fragmented-total-larger", 512, 1024, append(ottoFixtureFrame(BinaryMessage, false, make([]byte, 300)), ottoFixtureFrame(continuationFrame, true, make([]byte, 300))...), false, 600}, {"independent-message-limit", 512, 512, append(ottoFixtureFrame(BinaryMessage, false, make([]byte, 300)), ottoFixtureFrame(continuationFrame, true, make([]byte, 300))...), true, 0}} {
++		t.Run(v.name, func(t *testing.T) {
++			var reply bytes.Buffer
++			c := newTestConn(bytes.NewReader(v.wire), &reply, false)
++			c.SetReadFrameLimit(v.frame)
++			c.SetReadLimit(v.message)
++			_, raw, err := c.ReadMessage()
++			if v.wantError {
++				if !errors.Is(err, ErrReadLimit) {
++					t.Fatal(err)
++				}
++			} else if err != nil || len(raw) != v.wantLength {
++				t.Fatal(len(raw), err)
++			}
++		})
++	}
++}
++func TestOttoFrameLimitRejectsFromHeaderBeforeReadingPayload(t *testing.T) {
++	header := []byte{0x82, 127}
++	header = binary.BigEndian.AppendUint64(header, 17*1024*1024)
++	var reply bytes.Buffer
++	c := newTestConn(bytes.NewReader(header), &reply, false)
++	c.SetReadFrameLimit(16 * 1024 * 1024)
++	if _, _, err := c.ReadMessage(); !errors.Is(err, ErrReadLimit) || errors.Is(err, io.EOF) {
++		t.Fatal("payload read preceded frame bound", err)
++	}
++}
+--- a/prepared_test.go
++++ b/prepared_test.go
+@@ -33,6 +33,10 @@
+ }
+ 
+ func TestPreparedMessage(t *testing.T) {
++	// Go1.24 made Seed a no-op by default. Enable its original semantics only
++	// inside this test; testing restores the environment before any later test.
++	// Production RNG and every original wire-byte assertion remain unchanged.
++	t.Setenv("GODEBUG", "randseednop=0")
+ 	for _, tt := range preparedMessageTests {
+ 		var data = []byte("this is a test")
+ 		var buf bytes.Buffer

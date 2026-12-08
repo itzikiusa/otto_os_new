@@ -1,0 +1,120 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_file": "crates/otto-server/src/routes/telemetry.rs",
+  "source_file_sha256": "fdee5d764bdbe57abc25b47d8e3b930ba0576daac84581a72ffbb42ce002405b",
+  "go_file_sha256": "5bb6e31186525433def7bad61dd43e55915b5a96aded797af0e6cfb2e7a95ab0",
+  "source_cases": 2,
+  "source_assertion_macro_sites": 8,
+  "assertions": [
+    {
+      "id": 1,
+      "source_case": "producer_contract_accepts_mixed_batch_and_rejects_private_names",
+      "source_expression": "assert!(validate_ui(&spans).is_ok());",
+      "source_line": 237,
+      "source_expression_sha256": "5b659931ba2f327ce7996a2f903b1ad65f8b24ce3dfb558f9183145f5a2d4d27",
+      "go_test": "TestSourceProducerFixtureAndAtomicRouteNames",
+      "go_predicate": "if err = ValidateUI(spans); err != nil {",
+      "go_file": "internal/telemetryhttp/http_test.go",
+      "go_line": 187,
+      "status": "authored-private-race-pass",
+      "independent_review": "pending"
+    },
+    {
+      "id": 2,
+      "source_case": "producer_contract_accepts_mixed_batch_and_rejects_private_names",
+      "source_expression": "assert!(validate_ui(&spans).is_err(), \"accepted {name}\");",
+      "source_line": 240,
+      "source_expression_sha256": "9dbc514958fc2b2ff47166ace092118e1e949e43b1786b6f60f848c6b573c98b",
+      "go_test": "TestSourceProducerFixtureAndAtomicRouteNames",
+      "go_predicate": "if err = ValidateUI(spans); err == nil {",
+      "go_file": "internal/telemetryhttp/http_test.go",
+      "go_line": 192,
+      "status": "authored-private-race-pass",
+      "independent_review": "pending"
+    },
+    {
+      "id": 3,
+      "source_case": "producer_contract_accepts_mixed_batch_and_rejects_private_names",
+      "source_expression": "assert!(validate_ui(&spans).is_err());",
+      "source_line": 243,
+      "source_expression_sha256": "2df1b160a8b6761910439f1ba97cc467c2eee6d916a531ba8b9a65882c9f8bfe",
+      "go_test": "TestSourceProducerFixtureAndAtomicRouteNames",
+      "go_predicate": "if ValidateUI(spans) == nil {",
+      "go_file": "internal/telemetryhttp/http_test.go",
+      "go_line": 197,
+      "status": "authored-private-race-pass",
+      "independent_review": "pending"
+    },
+    {
+      "id": 4,
+      "source_case": "producer_contract_accepts_mixed_batch_and_rejects_private_names",
+      "source_expression": "assert!(validate_ui(&spans).is_err());",
+      "source_line": 246,
+      "source_expression_sha256": "2df1b160a8b6761910439f1ba97cc467c2eee6d916a531ba8b9a65882c9f8bfe",
+      "go_test": "TestSourceProducerFixtureAndAtomicRouteNames",
+      "go_predicate": "if ValidateUI(spans) == nil {",
+      "go_file": "internal/telemetryhttp/http_test.go",
+      "go_line": 202,
+      "status": "authored-private-race-pass",
+      "independent_review": "pending"
+    },
+    {
+      "id": 5,
+      "source_case": "ingestion_rejects_dynamic_names_and_routes_atomically",
+      "source_expression": "assert!(validate_ui(&[span.clone()]).is_ok());",
+      "source_line": 251,
+      "source_expression_sha256": "2563da0943d1db07039399d4ef806f67efc34a9fea95fe2b9149ee7e1e7366b9",
+      "go_test": "TestSourceProducerFixtureAndAtomicRouteNames",
+      "go_predicate": "if ValidateUI([]telemetry.SpanRecord{span}) != nil {",
+      "go_file": "internal/telemetryhttp/http_test.go",
+      "go_line": 206,
+      "status": "authored-private-race-pass",
+      "independent_review": "pending"
+    },
+    {
+      "id": 6,
+      "source_case": "ingestion_rejects_dynamic_names_and_routes_atomically",
+      "source_expression": "assert!(validate_ui(&[span.clone()]).is_err());",
+      "source_line": 253,
+      "source_expression_sha256": "432bbe29da99d59ea60c1572106dd1ae53aadcd89f04a954f0234bec9435c54b",
+      "go_test": "TestSourceProducerFixtureAndAtomicRouteNames",
+      "go_predicate": "if ValidateUI([]telemetry.SpanRecord{span}) == nil {",
+      "go_file": "internal/telemetryhttp/http_test.go",
+      "go_line": 210,
+      "status": "authored-private-race-pass",
+      "independent_review": "pending"
+    },
+    {
+      "id": 7,
+      "source_case": "ingestion_rejects_dynamic_names_and_routes_atomically",
+      "source_expression": "assert!(validate_ui(&[span]).is_err());",
+      "source_line": 257,
+      "source_expression_sha256": "ae460ec28d1eb5fe0b5cf4ea42adea5fbce9b9f075e2064595b1602cc3a529e1",
+      "go_test": "TestSourceProducerFixtureAndAtomicRouteNames",
+      "go_predicate": "if ValidateUI([]telemetry.SpanRecord{span}) == nil {",
+      "go_file": "internal/telemetryhttp/http_test.go",
+      "go_line": 215,
+      "status": "authored-private-race-pass",
+      "independent_review": "pending"
+    },
+    {
+      "id": 8,
+      "source_case": "ingestion_rejects_dynamic_names_and_routes_atomically",
+      "source_expression": "assert!(validate_ui(&vec![SpanRecord::new(\"ui.navigation\", \"agents\", 1.0); 101]).is_err());",
+      "source_line": 258,
+      "source_expression_sha256": "61b13de62eaf8240403105c13fdee60bb996b2f8b54056ef6066d4c1b22b7eab",
+      "go_test": "TestSourceProducerFixtureAndAtomicRouteNames",
+      "go_predicate": "if ValidateUI(batch) == nil {",
+      "go_file": "internal/telemetryhttp/http_test.go",
+      "go_line": 222,
+      "status": "authored-private-race-pass",
+      "independent_review": "pending"
+    }
+  ],
+  "scope": "Exact route-local pure UI validation source assertions only; not mounted HTTP/native/whole-feature certification.",
+  "production_files": {
+    "internal/telemetryhttp/http.go": "5fd9e8321a22d67cc3dcc3485211f15ff4cd31a53291a1662c694acae3b73b97",
+    "internal/telemetryhttp/response.go": "7d78e3d88d220d03a28a7336dffa2237f5faa24b6c69bcf9ae11d11825956e84",
+    "internal/telemetry/request_schema.go": "13dc1c775d090f22714e04c3245bb1c79d5399a3aa6e1246aa7655daa59fc9b4"
+  }
+}

@@ -1,0 +1,1315 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "scope": "27 direct annotated source cases /132 assert macro sites. Predicate mappings use exact source sites and Go function regions; grouped predicates are explicit, not claimed one-to-one AST extraction or independent certification. 26 unit cases private race;1 actual launch pending root.",
+  "files": [
+    {
+      "path": "crates/otto-insights/src/lib.rs",
+      "sha256": "933a5f27906eb7a6785d647323be1b17611d5de1019352c5a2322eb087a069e8",
+      "cases": [
+        {
+          "source_case": "concurrent_config_saves_never_tear",
+          "source_line": 1731,
+          "source_assertion_lines": [
+            1737,
+            1757,
+            1758,
+            1764
+          ],
+          "go_test": "TestSourceConcurrentConfigSavesNeverTear",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:38",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1737",
+              "go_test": "TestSourceConcurrentConfigSavesNeverTear",
+              "go_predicate_region": "internal/insights/files_test.go:38",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1757",
+              "go_test": "TestSourceConcurrentConfigSavesNeverTear",
+              "go_predicate_region": "internal/insights/files_test.go:38",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1758",
+              "go_test": "TestSourceConcurrentConfigSavesNeverTear",
+              "go_predicate_region": "internal/insights/files_test.go:38",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1764",
+              "go_test": "TestSourceConcurrentConfigSavesNeverTear",
+              "go_predicate_region": "internal/insights/files_test.go:38",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "scheduled_failures_are_recorded_and_cleared",
+          "source_line": 1769,
+          "source_assertion_lines": [
+            1773,
+            1792,
+            1793,
+            1802,
+            1803,
+            1806,
+            1807
+          ],
+          "go_test": "TestSourceScheduledFailuresAreRecordedAndCleared",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:68",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1773",
+              "go_test": "TestSourceScheduledFailuresAreRecordedAndCleared",
+              "go_predicate_region": "internal/insights/files_test.go:68",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1792",
+              "go_test": "TestSourceScheduledFailuresAreRecordedAndCleared",
+              "go_predicate_region": "internal/insights/files_test.go:68",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1793",
+              "go_test": "TestSourceScheduledFailuresAreRecordedAndCleared",
+              "go_predicate_region": "internal/insights/files_test.go:68",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1802",
+              "go_test": "TestSourceScheduledFailuresAreRecordedAndCleared",
+              "go_predicate_region": "internal/insights/files_test.go:68",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1803",
+              "go_test": "TestSourceScheduledFailuresAreRecordedAndCleared",
+              "go_predicate_region": "internal/insights/files_test.go:68",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1806",
+              "go_test": "TestSourceScheduledFailuresAreRecordedAndCleared",
+              "go_predicate_region": "internal/insights/files_test.go:68",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1807",
+              "go_test": "TestSourceScheduledFailuresAreRecordedAndCleared",
+              "go_predicate_region": "internal/insights/files_test.go:68",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "the_catch_up_cap_survives_restarts_and_honours_stop",
+          "source_line": 1810,
+          "source_assertion_lines": [
+            1818,
+            1821,
+            1823,
+            1827,
+            1829,
+            1832,
+            1833,
+            1834
+          ],
+          "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:101",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1818",
+              "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+              "go_predicate_region": "internal/insights/files_test.go:101",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1821",
+              "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+              "go_predicate_region": "internal/insights/files_test.go:101",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1823",
+              "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+              "go_predicate_region": "internal/insights/files_test.go:101",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1827",
+              "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+              "go_predicate_region": "internal/insights/files_test.go:101",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1829",
+              "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+              "go_predicate_region": "internal/insights/files_test.go:101",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1832",
+              "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+              "go_predicate_region": "internal/insights/files_test.go:101",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1833",
+              "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+              "go_predicate_region": "internal/insights/files_test.go:101",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1834",
+              "go_test": "TestSourceCatchUpCapSurvivesRestartsAndHonoursStop",
+              "go_predicate_region": "internal/insights/files_test.go:101",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "a_period_is_attempted_a_bounded_number_of_times",
+          "source_line": 1837,
+          "source_assertion_lines": [
+            1841,
+            1843,
+            1844,
+            1847,
+            1848
+          ],
+          "go_test": "TestSourcePeriodAttemptedBoundedNumberOfTimes",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/active_test.go:76",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1841",
+              "go_test": "TestSourcePeriodAttemptedBoundedNumberOfTimes",
+              "go_predicate_region": "internal/insights/active_test.go:76",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1843",
+              "go_test": "TestSourcePeriodAttemptedBoundedNumberOfTimes",
+              "go_predicate_region": "internal/insights/active_test.go:76",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1844",
+              "go_test": "TestSourcePeriodAttemptedBoundedNumberOfTimes",
+              "go_predicate_region": "internal/insights/active_test.go:76",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1847",
+              "go_test": "TestSourcePeriodAttemptedBoundedNumberOfTimes",
+              "go_predicate_region": "internal/insights/active_test.go:76",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1848",
+              "go_test": "TestSourcePeriodAttemptedBoundedNumberOfTimes",
+              "go_predicate_region": "internal/insights/active_test.go:76",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "run_liveness_follows_the_session_not_the_clock",
+          "source_line": 1854,
+          "source_assertion_lines": [
+            1861,
+            1862,
+            1863,
+            1867,
+            1871,
+            1872,
+            1876,
+            1881
+          ],
+          "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/active_test.go:53",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1861",
+              "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+              "go_predicate_region": "internal/insights/active_test.go:53",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1862",
+              "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+              "go_predicate_region": "internal/insights/active_test.go:53",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1863",
+              "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+              "go_predicate_region": "internal/insights/active_test.go:53",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1867",
+              "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+              "go_predicate_region": "internal/insights/active_test.go:53",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1871",
+              "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+              "go_predicate_region": "internal/insights/active_test.go:53",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1872",
+              "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+              "go_predicate_region": "internal/insights/active_test.go:53",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1876",
+              "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+              "go_predicate_region": "internal/insights/active_test.go:53",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1881",
+              "go_test": "TestSourceRunLivenessFollowsSessionNotClock",
+              "go_predicate_region": "internal/insights/active_test.go:53",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "pending_reservations_are_recognised",
+          "source_line": 1888,
+          "source_assertion_lines": [
+            1896,
+            1897
+          ],
+          "go_test": "TestSourcePendingReservationsAreRecognised",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/active_test.go:44",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1896",
+              "go_test": "TestSourcePendingReservationsAreRecognised",
+              "go_predicate_region": "internal/insights/active_test.go:44",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1897",
+              "go_test": "TestSourcePendingReservationsAreRecognised",
+              "go_predicate_region": "internal/insights/active_test.go:44",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "a_second_run_for_the_same_period_attaches_to_the_live_one",
+          "source_line": 1909,
+          "source_assertion_lines": [
+            1916,
+            1918,
+            1919,
+            1921,
+            1922
+          ],
+          "go_test": "TestSourceASecondRunForSamePeriodAttachesToLiveOne",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/active_test.go:13",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1916",
+              "go_test": "TestSourceASecondRunForSamePeriodAttachesToLiveOne",
+              "go_predicate_region": "internal/insights/active_test.go:13",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1918",
+              "go_test": "TestSourceASecondRunForSamePeriodAttachesToLiveOne",
+              "go_predicate_region": "internal/insights/active_test.go:13",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1919",
+              "go_test": "TestSourceASecondRunForSamePeriodAttachesToLiveOne",
+              "go_predicate_region": "internal/insights/active_test.go:13",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1921",
+              "go_test": "TestSourceASecondRunForSamePeriodAttachesToLiveOne",
+              "go_predicate_region": "internal/insights/active_test.go:13",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1922",
+              "go_test": "TestSourceASecondRunForSamePeriodAttachesToLiveOne",
+              "go_predicate_region": "internal/insights/active_test.go:13",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "active_runs_list_and_cancel_are_scoped_to_the_insights_dir",
+          "source_line": 1925,
+          "source_assertion_lines": [
+            1937,
+            1942,
+            1946,
+            1950
+          ],
+          "go_test": "TestSourceActiveRunsListAndCancelAreScopedToInsightsDir",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/active_test.go:27",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1937",
+              "go_test": "TestSourceActiveRunsListAndCancelAreScopedToInsightsDir",
+              "go_predicate_region": "internal/insights/active_test.go:27",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1942",
+              "go_test": "TestSourceActiveRunsListAndCancelAreScopedToInsightsDir",
+              "go_predicate_region": "internal/insights/active_test.go:27",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1946",
+              "go_test": "TestSourceActiveRunsListAndCancelAreScopedToInsightsDir",
+              "go_predicate_region": "internal/insights/active_test.go:27",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1950",
+              "go_test": "TestSourceActiveRunsListAndCancelAreScopedToInsightsDir",
+              "go_predicate_region": "internal/insights/active_test.go:27",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "status_io_is_constant_for_300_and_1000_reports_and_requires_new_html",
+          "source_line": 1953,
+          "source_assertion_lines": [
+            1977,
+            1987,
+            1996,
+            2008,
+            2009,
+            2010,
+            2012,
+            2024
+          ],
+          "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/reports_test.go:10",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1977",
+              "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+              "go_predicate_region": "internal/insights/reports_test.go:10",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1987",
+              "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+              "go_predicate_region": "internal/insights/reports_test.go:10",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:1996",
+              "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+              "go_predicate_region": "internal/insights/reports_test.go:10",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2008",
+              "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+              "go_predicate_region": "internal/insights/reports_test.go:10",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2009",
+              "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+              "go_predicate_region": "internal/insights/reports_test.go:10",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2010",
+              "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+              "go_predicate_region": "internal/insights/reports_test.go:10",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2012",
+              "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+              "go_predicate_region": "internal/insights/reports_test.go:10",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2024",
+              "go_test": "TestSourceStatusIOConstantFor300And1000ReportsAndRequiresNewHTML",
+              "go_predicate_region": "internal/insights/reports_test.go:10",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "previews_are_bounded_cached_and_refresh_after_external_edit",
+          "source_line": 2027,
+          "source_assertion_lines": [
+            2036,
+            2046,
+            2048,
+            2056
+          ],
+          "go_test": "TestSourcePreviewsBoundedCachedAndRefreshAfterExternalEdit",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/reports_test.go:63",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2036",
+              "go_test": "TestSourcePreviewsBoundedCachedAndRefreshAfterExternalEdit",
+              "go_predicate_region": "internal/insights/reports_test.go:63",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2046",
+              "go_test": "TestSourcePreviewsBoundedCachedAndRefreshAfterExternalEdit",
+              "go_predicate_region": "internal/insights/reports_test.go:63",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2048",
+              "go_test": "TestSourcePreviewsBoundedCachedAndRefreshAfterExternalEdit",
+              "go_predicate_region": "internal/insights/reports_test.go:63",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2056",
+              "go_test": "TestSourcePreviewsBoundedCachedAndRefreshAfterExternalEdit",
+              "go_predicate_region": "internal/insights/reports_test.go:63",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "pinned_collector_preserves_legacy_skill_and_concurrent_materialization",
+          "source_line": 2064,
+          "source_assertion_lines": [
+            2085,
+            2086,
+            2089,
+            2093,
+            2104,
+            2105,
+            2107,
+            2108
+          ],
+          "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/prompt_test.go:11",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2085",
+              "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+              "go_predicate_region": "internal/insights/prompt_test.go:11",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2086",
+              "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+              "go_predicate_region": "internal/insights/prompt_test.go:11",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2089",
+              "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+              "go_predicate_region": "internal/insights/prompt_test.go:11",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2093",
+              "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+              "go_predicate_region": "internal/insights/prompt_test.go:11",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2104",
+              "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+              "go_predicate_region": "internal/insights/prompt_test.go:11",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2105",
+              "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+              "go_predicate_region": "internal/insights/prompt_test.go:11",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2107",
+              "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+              "go_predicate_region": "internal/insights/prompt_test.go:11",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2108",
+              "go_test": "TestSourcePinnedCollectorPreservesLegacySkillAndConcurrentMaterialization",
+              "go_predicate_region": "internal/insights/prompt_test.go:11",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "manual_regeneration_overrides_existing_report_while_scheduler_keeps_idempotency",
+          "source_line": 2111,
+          "source_assertion_lines": [
+            2117,
+            2118,
+            2119,
+            2120,
+            2121
+          ],
+          "go_test": "TestSourceManualRegenerationOverridesExistingWhileSchedulerKeepsIdempotency",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/prompt_test.go:59",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2117",
+              "go_test": "TestSourceManualRegenerationOverridesExistingWhileSchedulerKeepsIdempotency",
+              "go_predicate_region": "internal/insights/prompt_test.go:59",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2118",
+              "go_test": "TestSourceManualRegenerationOverridesExistingWhileSchedulerKeepsIdempotency",
+              "go_predicate_region": "internal/insights/prompt_test.go:59",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2119",
+              "go_test": "TestSourceManualRegenerationOverridesExistingWhileSchedulerKeepsIdempotency",
+              "go_predicate_region": "internal/insights/prompt_test.go:59",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2120",
+              "go_test": "TestSourceManualRegenerationOverridesExistingWhileSchedulerKeepsIdempotency",
+              "go_predicate_region": "internal/insights/prompt_test.go:59",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2121",
+              "go_test": "TestSourceManualRegenerationOverridesExistingWhileSchedulerKeepsIdempotency",
+              "go_predicate_region": "internal/insights/prompt_test.go:59",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "requested_period_matches_collector_calendar_and_offset",
+          "source_line": 2124,
+          "source_assertion_lines": [
+            2131,
+            2132,
+            2133,
+            2134,
+            2137,
+            2141,
+            2142
+          ],
+          "go_test": "TestSourceRequestedPeriodMatchesCollectorCalendarAndOffset",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/calendar_test.go:60",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2131",
+              "go_test": "TestSourceRequestedPeriodMatchesCollectorCalendarAndOffset",
+              "go_predicate_region": "internal/insights/calendar_test.go:60",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2132",
+              "go_test": "TestSourceRequestedPeriodMatchesCollectorCalendarAndOffset",
+              "go_predicate_region": "internal/insights/calendar_test.go:60",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2133",
+              "go_test": "TestSourceRequestedPeriodMatchesCollectorCalendarAndOffset",
+              "go_predicate_region": "internal/insights/calendar_test.go:60",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2134",
+              "go_test": "TestSourceRequestedPeriodMatchesCollectorCalendarAndOffset",
+              "go_predicate_region": "internal/insights/calendar_test.go:60",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2137",
+              "go_test": "TestSourceRequestedPeriodMatchesCollectorCalendarAndOffset",
+              "go_predicate_region": "internal/insights/calendar_test.go:60",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2141",
+              "go_test": "TestSourceRequestedPeriodMatchesCollectorCalendarAndOffset",
+              "go_predicate_region": "internal/insights/calendar_test.go:60",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2142",
+              "go_test": "TestSourceRequestedPeriodMatchesCollectorCalendarAndOffset",
+              "go_predicate_region": "internal/insights/calendar_test.go:60",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "kind_period_and_word",
+          "source_line": 2145,
+          "source_assertion_lines": [
+            2147,
+            2148,
+            2149,
+            2150,
+            2151,
+            2152,
+            2153,
+            2154,
+            2155
+          ],
+          "go_test": "TestSourceKindPeriodAndWord",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/calendar_test.go:17",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2147",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2148",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2149",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2150",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2151",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2152",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2153",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2154",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2155",
+              "go_test": "TestSourceKindPeriodAndWord",
+              "go_predicate_region": "internal/insights/calendar_test.go:17",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "due_day_is_yesterday",
+          "source_line": 2158,
+          "source_assertion_lines": [
+            2161,
+            2162
+          ],
+          "go_test": "TestSourceDueDayIsYesterday",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/calendar_test.go:36",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2161",
+              "go_test": "TestSourceDueDayIsYesterday",
+              "go_predicate_region": "internal/insights/calendar_test.go:36",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2162",
+              "go_test": "TestSourceDueDayIsYesterday",
+              "go_predicate_region": "internal/insights/calendar_test.go:36",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "due_week_is_previous_iso_week_mon_sun",
+          "source_line": 2165,
+          "source_assertion_lines": [
+            2170,
+            2171,
+            2172,
+            2173
+          ],
+          "go_test": "TestSourceDueWeekIsPreviousISOWeekMonSun",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/calendar_test.go:39",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2170",
+              "go_test": "TestSourceDueWeekIsPreviousISOWeekMonSun",
+              "go_predicate_region": "internal/insights/calendar_test.go:39",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2171",
+              "go_test": "TestSourceDueWeekIsPreviousISOWeekMonSun",
+              "go_predicate_region": "internal/insights/calendar_test.go:39",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2172",
+              "go_test": "TestSourceDueWeekIsPreviousISOWeekMonSun",
+              "go_predicate_region": "internal/insights/calendar_test.go:39",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2173",
+              "go_test": "TestSourceDueWeekIsPreviousISOWeekMonSun",
+              "go_predicate_region": "internal/insights/calendar_test.go:39",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "due_week_on_a_monday_uses_the_full_prior_week",
+          "source_line": 2176,
+          "source_assertion_lines": [
+            2180,
+            2181
+          ],
+          "go_test": "TestSourceDueWeekOnAMondayUsesFullPriorWeek",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/calendar_test.go:46",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2180",
+              "go_test": "TestSourceDueWeekOnAMondayUsesFullPriorWeek",
+              "go_predicate_region": "internal/insights/calendar_test.go:46",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2181",
+              "go_test": "TestSourceDueWeekOnAMondayUsesFullPriorWeek",
+              "go_predicate_region": "internal/insights/calendar_test.go:46",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "due_month_is_previous_calendar_month",
+          "source_line": 2184,
+          "source_assertion_lines": [
+            2187,
+            2188
+          ],
+          "go_test": "TestSourceDueMonthIsPreviousCalendarMonth",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/calendar_test.go:49",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2187",
+              "go_test": "TestSourceDueMonthIsPreviousCalendarMonth",
+              "go_predicate_region": "internal/insights/calendar_test.go:49",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2188",
+              "go_test": "TestSourceDueMonthIsPreviousCalendarMonth",
+              "go_predicate_region": "internal/insights/calendar_test.go:49",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "due_month_january_rolls_to_previous_december",
+          "source_line": 2191,
+          "source_assertion_lines": [
+            2194,
+            2195
+          ],
+          "go_test": "TestSourceDueMonthJanuaryRollsToPreviousDecember",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/calendar_test.go:52",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2194",
+              "go_test": "TestSourceDueMonthJanuaryRollsToPreviousDecember",
+              "go_predicate_region": "internal/insights/calendar_test.go:52",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2195",
+              "go_test": "TestSourceDueMonthJanuaryRollsToPreviousDecember",
+              "go_predicate_region": "internal/insights/calendar_test.go:52",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "period_key_format",
+          "source_line": 2198,
+          "source_assertion_lines": [
+            2202
+          ],
+          "go_test": "TestSourcePeriodKeyFormat",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/calendar_test.go:55",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2202",
+              "go_test": "TestSourcePeriodKeyFormat",
+              "go_predicate_region": "internal/insights/calendar_test.go:55",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "config_round_trips_and_defaults_off",
+          "source_line": 2205,
+          "source_assertion_lines": [
+            2210,
+            2220,
+            2221,
+            2222,
+            2223
+          ],
+          "go_test": "TestSourceConfigRoundTripsAndDefaultsOff",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:23",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2210",
+              "go_test": "TestSourceConfigRoundTripsAndDefaultsOff",
+              "go_predicate_region": "internal/insights/files_test.go:23",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2220",
+              "go_test": "TestSourceConfigRoundTripsAndDefaultsOff",
+              "go_predicate_region": "internal/insights/files_test.go:23",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2221",
+              "go_test": "TestSourceConfigRoundTripsAndDefaultsOff",
+              "go_predicate_region": "internal/insights/files_test.go:23",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2222",
+              "go_test": "TestSourceConfigRoundTripsAndDefaultsOff",
+              "go_predicate_region": "internal/insights/files_test.go:23",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2223",
+              "go_test": "TestSourceConfigRoundTripsAndDefaultsOff",
+              "go_predicate_region": "internal/insights/files_test.go:23",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "recovery_period_done_requires_index_and_html_not_collection_artifacts",
+          "source_line": 2226,
+          "source_assertion_lines": [
+            2235,
+            2244,
+            2253,
+            2258
+          ],
+          "go_test": "TestSourceRecoveryPeriodDoneRequiresIndexAndHTMLNotCollectionArtifacts",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:132",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2235",
+              "go_test": "TestSourceRecoveryPeriodDoneRequiresIndexAndHTMLNotCollectionArtifacts",
+              "go_predicate_region": "internal/insights/files_test.go:132",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2244",
+              "go_test": "TestSourceRecoveryPeriodDoneRequiresIndexAndHTMLNotCollectionArtifacts",
+              "go_predicate_region": "internal/insights/files_test.go:132",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2253",
+              "go_test": "TestSourceRecoveryPeriodDoneRequiresIndexAndHTMLNotCollectionArtifacts",
+              "go_predicate_region": "internal/insights/files_test.go:132",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2258",
+              "go_test": "TestSourceRecoveryPeriodDoneRequiresIndexAndHTMLNotCollectionArtifacts",
+              "go_predicate_region": "internal/insights/files_test.go:132",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "recovery_html_publication_is_not_final_agent_completion",
+          "source_line": 2264,
+          "source_assertion_lines": [
+            2281,
+            2295,
+            2300,
+            2301
+          ],
+          "go_test": "TestSourceRecoveryHTMLPublicationIsNotFinalAgentCompletion",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:152",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2281",
+              "go_test": "TestSourceRecoveryHTMLPublicationIsNotFinalAgentCompletion",
+              "go_predicate_region": "internal/insights/files_test.go:152",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2295",
+              "go_test": "TestSourceRecoveryHTMLPublicationIsNotFinalAgentCompletion",
+              "go_predicate_region": "internal/insights/files_test.go:152",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2300",
+              "go_test": "TestSourceRecoveryHTMLPublicationIsNotFinalAgentCompletion",
+              "go_predicate_region": "internal/insights/files_test.go:152",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2301",
+              "go_test": "TestSourceRecoveryHTMLPublicationIsNotFinalAgentCompletion",
+              "go_predicate_region": "internal/insights/files_test.go:152",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "recovery_pending_manifest_keeps_interrupted_period_due",
+          "source_line": 2307,
+          "source_assertion_lines": [
+            2329
+          ],
+          "go_test": "TestSourceRecoveryPendingManifestKeepsInterruptedPeriodDue",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:175",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2329",
+              "go_test": "TestSourceRecoveryPendingManifestKeepsInterruptedPeriodDue",
+              "go_predicate_region": "internal/insights/files_test.go:175",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "list_reports_parses_and_sorts_newest_first",
+          "source_line": 2332,
+          "source_assertion_lines": [
+            2354,
+            2356,
+            2357,
+            2358,
+            2359,
+            2360,
+            2361,
+            2362
+          ],
+          "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:184",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2354",
+              "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+              "go_predicate_region": "internal/insights/files_test.go:184",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2356",
+              "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+              "go_predicate_region": "internal/insights/files_test.go:184",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2357",
+              "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+              "go_predicate_region": "internal/insights/files_test.go:184",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2358",
+              "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+              "go_predicate_region": "internal/insights/files_test.go:184",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2359",
+              "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+              "go_predicate_region": "internal/insights/files_test.go:184",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2360",
+              "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+              "go_predicate_region": "internal/insights/files_test.go:184",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2361",
+              "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+              "go_predicate_region": "internal/insights/files_test.go:184",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2362",
+              "go_test": "TestSourceListReportsParsesAndSortsNewestFirst",
+              "go_predicate_region": "internal/insights/files_test.go:184",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        },
+        {
+          "source_case": "parse_period_from_filename_accepts_all_three_prefixes",
+          "source_line": 2365,
+          "source_assertion_lines": [
+            2367,
+            2371,
+            2375,
+            2380,
+            2385
+          ],
+          "go_test": "TestSourceParsePeriodFromFilenameAcceptsAllThreePrefixes",
+          "status": "mapped_private_race",
+          "go_ref": "internal/insights/files_test.go:197",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2367",
+              "go_test": "TestSourceParsePeriodFromFilenameAcceptsAllThreePrefixes",
+              "go_predicate_region": "internal/insights/files_test.go:197",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2371",
+              "go_test": "TestSourceParsePeriodFromFilenameAcceptsAllThreePrefixes",
+              "go_predicate_region": "internal/insights/files_test.go:197",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2375",
+              "go_test": "TestSourceParsePeriodFromFilenameAcceptsAllThreePrefixes",
+              "go_predicate_region": "internal/insights/files_test.go:197",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2380",
+              "go_test": "TestSourceParsePeriodFromFilenameAcceptsAllThreePrefixes",
+              "go_predicate_region": "internal/insights/files_test.go:197",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/src/lib.rs:2385",
+              "go_test": "TestSourceParsePeriodFromFilenameAcceptsAllThreePrefixes",
+              "go_predicate_region": "internal/insights/files_test.go:197",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "crates/otto-insights/src/ctx.rs",
+      "sha256": "6ad037f2a6cbce157ecac8785f19f9dc7152fab3b156e282e07c8bf1a766c75b",
+      "cases": []
+    },
+    {
+      "path": "crates/otto-insights/tests/launch.rs",
+      "sha256": "e3479bc69f2d986afac9fcfc7b8fb5733d7641f5cb1532bdb92de9dadf4e108c",
+      "cases": [
+        {
+          "source_case": "manual_and_scheduled_runs_launch_in_the_allowed_report_directory",
+          "source_line": 47,
+          "source_assertion_lines": [
+            88,
+            100,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+          "status": "pending_root_actual_pty",
+          "go_ref": "internal/insights/private_pty_test.go:130",
+          "assertions": [
+            {
+              "source_ref": "crates/otto-insights/tests/launch.rs:88",
+              "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+              "go_predicate_region": "internal/insights/private_pty_test.go:130",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/tests/launch.rs:100",
+              "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+              "go_predicate_region": "internal/insights/private_pty_test.go:130",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/tests/launch.rs:111",
+              "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+              "go_predicate_region": "internal/insights/private_pty_test.go:130",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/tests/launch.rs:112",
+              "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+              "go_predicate_region": "internal/insights/private_pty_test.go:130",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/tests/launch.rs:113",
+              "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+              "go_predicate_region": "internal/insights/private_pty_test.go:130",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/tests/launch.rs:114",
+              "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+              "go_predicate_region": "internal/insights/private_pty_test.go:130",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/tests/launch.rs:115",
+              "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+              "go_predicate_region": "internal/insights/private_pty_test.go:130",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            },
+            {
+              "source_ref": "crates/otto-insights/tests/launch.rs:116",
+              "go_test": "TestCoordinatorManualAndScheduledRunsLaunchAllowedReportDirectory",
+              "go_predicate_region": "internal/insights/private_pty_test.go:130",
+              "mapping": "source predicate retained in this test; some conjunctions/loops group several original assert sites"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "private_race": "/tmp/otto-insights-full-portable-owned-final.log",
+    "insights_seconds": 4.097,
+    "skills_seconds": 1.169,
+    "root_actual_pty": "pending; portable fixture only compiled/skipped without flag",
+    "missing_api_reds": [
+      "/tmp/otto-insights-calendar-file-red.log",
+      "/tmp/otto-insights-files-red.log",
+      "/tmp/otto-insights-active-red.log",
+      "/tmp/otto-insights-prompt-red.log",
+      "/tmp/otto-insights-service-red.log",
+      "/tmp/otto-insights-http-red.log"
+    ],
+    "helper": {
+      "staged_files": [
+        "internal/daemon/insights.go.pending",
+        "internal/daemon/insights_test.go.pending"
+      ],
+      "overlay": "/tmp/otto-insights-helper-overlay.json",
+      "log": "/tmp/otto-insights-helper-green.log",
+      "exit_code": 0,
+      "seconds": 2.878,
+      "actual_application_mount": "pending root"
+    }
+  },
+  "production_snapshot": {
+    "internal/daemon/insights.go.pending": "bca3685825f32d643057cfcffb22bb10b18dfcbdeadbf06f4f8cb1ba52faacca",
+    "internal/daemon/insights_test.go.pending": "c3d7c1a62ebc0f00726f8bb185469c823c3eedde41cbb78430b16edc93c983af",
+    "internal/insights/active.go": "c62bf2d8dcb99625e0b87875af32db06ab0de7adb91e2d7097e6373c6ac6c379",
+    "internal/insights/active_test.go": "b2f98a161019f8e58af36356ccd85cd1f003877e84b71d012ce9a54edb89c9ba",
+    "internal/insights/calendar.go": "3249469131b1be562d0c661cc7ffc8da1d23e3bfdbd9343bc96c67bfc95e8811",
+    "internal/insights/calendar_test.go": "71db9ef9245b224b911b2a483ad6b95543c2631bb2d95f2ab55e0874a46e8455",
+    "internal/insights/files.go": "0fd179def6409391b75e751f7551c974a8a9c5077da4e8d6128d7d86518f764c",
+    "internal/insights/files_test.go": "1be99b18ef14906dbcf984415b801525d076e5094019fca48eb8536df64f15b1",
+    "internal/insights/http.go": "da69cd3a1ed8c8d24a1f3b6bd00320cbad7ae0cf32084947157198b900e4220d",
+    "internal/insights/http_test.go": "da7797d97b64ea479a52f8babea6a5f805088d4a5671fb34e6a77f95a6a17b43",
+    "internal/insights/ownership_test.go": "f35dfb8694d062124a408b83dc93520e7b0fa7b99b2efbe1c96d39f566f5ce23",
+    "internal/insights/private_pty_test.go": "38612b58132e40fdb8f081a715c7cfa401456aed6e367956ae21856765538375",
+    "internal/insights/prompt.go": "0c0e3eaaa27a56bcd28886d097d8105ed88012e4b4e584f4288dd3712e3ca4f4",
+    "internal/insights/prompt_test.go": "d934c2239dae062b07e9c9acdc90159e9734edf5b706160803fcae3a2bbe5f65",
+    "internal/insights/query.go": "97e2687f9ed7f2717731dead47b151179e1693f014a4925ad37f2e1b0f157d27",
+    "internal/insights/recovery_mode_test.go": "faa92b80a059c9bc813b8821ba0d07393beb907f0a584274600b52e5e7d23c94",
+    "internal/insights/reports.go": "5cc817c351d4e3b44351e24cc1c0b9e80a2c4962bfc4596fb55b64718d29bd4e",
+    "internal/insights/reports_test.go": "94c3e01284d378a0df2a92cbd47b4f74fa08faafa55c3b70617bebab2792c441",
+    "internal/insights/scheduler.go": "6cee1149d5b3900279102eef14c9952df036936b124dbcb17fc1882849e704e5",
+    "internal/insights/service.go": "21dc90175907c4944a640e70c375e805cebb465151b6feada9189c5133623fc0",
+    "internal/insights/service_test.go": "94077067ac3b6fb664a4eb4e5b31853bd85754c7695622509a103b74b03c32d5",
+    "internal/skills/file.go": "5b89671ae2aded70ef2e3d2ea7db403b7faca734ed006b5ad81305187d163238",
+    "internal/skills/file_test.go": "40bf8193f9a570ed9bd189f7e2f7a196f5d5377fe2575141cca721cf5119fcf9",
+    "internal/insights/raw_paths_test.go": "717aa020459f319bb26d4d0300c760de36ac3411b0f572e454ad94cf11fffb37",
+    "internal/insights/private_terminal_unix_test.go": "2837c18ae4f128662707a96b44ab7c4f9724aacbcc3557169b0139a9243f63e3",
+    "internal/insights/private_terminal_darwin_test.go": "6b3b86bb7f67dfb6f4631803f256ae94a23d2540f4f48d43a6d6d71028ee632c",
+    "internal/insights/private_terminal_linux_test.go": "8522ca37311891d278ff746efafe025a252ef8bd72c99801d603a8ad2f563750",
+    "internal/insights/private_terminal_other_test.go": "6b902f5fcb47743ca6ab9fba44e195bf19798ca1ce7abd97a328c96e41f38596",
+    "internal/insights/private_tui_test.go": "eb3f8fb8a84c47241df68d39399271b48cb41a816090425b884058c739052072"
+  },
+  "independent_path_fix": {
+    "source_ref": "crates/otto-insights/src/lib.rs:140-144 and downstream PathBuf::join calls",
+    "review_red": "/tmp/otto-insights-path-independent-red.log (0.681s)",
+    "downstream_red": "/tmp/otto-insights-downstream-path-red.log (0.289s after correcting test API arity)",
+    "unchanged_review_overlay": "/tmp/otto-insights-path-independent-overlay.json",
+    "promoted_full_private_race": "/tmp/otto-insights-raw-path-promoted-green.log (Insights4.076s, skills1.145s, exit0)",
+    "adaptation": "Use existing transcript.ParentPath/JoinPath for raw source path components; preserve OS symlink/.. resolution. Existing source132 predicates and explicit canonical HTML containment unchanged. Independent replay pending reviewer.",
+    "independent_replay": "/tmp/otto-insights-final-independent.log (Insights4.074s/skills1.251s, exit0; private process flags disabled)"
+  },
+  "root_private_pty_diagnostic": {
+    "failed_run": "reports/local/insights-actual-manual-diagnostics.log (10.777s)",
+    "cause": "Private helper used canonical terminal input, which truncated long bracketed paste at the terminal line buffer; observed BEL/raw escaped framing, helper ready but no stdin-line. Not production runtime evidence.",
+    "correction": "Fixture-only native Darwin/Linux raw termios before readiness; exact framed paste buffer, visible paste echo, explicit CR dispatch. No source predicates/deadlines changed.",
+    "worker_evidence": "/tmp/otto-insights-private-raw-framing-red.log missingAPI then /tmp/otto-insights-private-raw-framing-green.log race1.473s. Long full-byte prompt and incomplete framing/dispatch controls; actual private process flags remain disabled."
+  }
+}

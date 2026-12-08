@@ -1,0 +1,29 @@
+{
+  "captured_on": "2026-10-23",
+  "source_access": "read-only; no Git commands used to discover revision",
+  "source_files": [
+    {
+      "path": "crates/otto-server/src/repo_directory.rs",
+      "sha256": "c2ae3fe00b55aae6db6a8d925f9bf1ca76b0b51e09ac20f4698b3584bf83f57d"
+    },
+    {
+      "path": "crates/otto-core/src/paths.rs",
+      "sha256": "186f8706397885ce983ac0097a671c9b59c22e0ec934cbe71b6d98ef080f8620"
+    },
+    {
+      "path": "crates/otto-git/src/local.rs",
+      "sha256": "c21f107bbe30e3331bdd5b52d8a8f0250a0a679c58b048433920e04818663bcf"
+    },
+    {
+      "path": "crates/otto-state/src/git.rs",
+      "sha256": "829ab3f550187ac84ab6810844120d07015e27b1197a69de7e1815bb7896831b"
+    }
+  ],
+  "worker_validation": {
+    "command": "OTTO_REPODIRECTORY_GIT_TEST_BIN= GOMAXPROCS=2 dev/go test -race -p 2 -tags sqlite_fts5 ./internal/repodirectory",
+    "result": "PASS",
+    "package_seconds": 2.501,
+    "git_execution": "none",
+    "checkout_fallback": "coordinator-only explicit binary gate authored, deliberately skipped in worker validation"
+  }
+}

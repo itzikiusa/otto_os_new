@@ -1,0 +1,97 @@
+{
+  "source_version": "chrono0.4.45",
+  "source_files": [
+    {
+      "path": "/Users/otto-dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/chrono-0.4.45/src/format/parse.rs",
+      "sha256": "0114cc8f7cee11af7fd091f874c609c71e2ba094e2d793459f440150bb3cb1ed"
+    },
+    {
+      "path": "/Users/otto-dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/chrono-0.4.45/src/format/scan.rs",
+      "sha256": "100da6368c449f45b26c44ffe29892d91f814a3bc98ed0cd1c3679e2852b7b56"
+    },
+    {
+      "path": "/Users/otto-dev/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/chrono-0.4.45/src/format/mod.rs",
+      "sha256": "485fdb1e2a85d72114e41f15a632d0c53cc4114fd4c381014aaf91e9c2f691af"
+    }
+  ],
+  "source_table": "testdata/strict-rfc3339-source.json",
+  "table_scope": "56 literal original test_rfc3339 rows statically extracted from originalsource; not executed Rustoracle",
+  "legacy_pre_refactor": {
+    "parse_go_sha256": "0250f71d982d7450d874436d8e1b03984a0ced781876dbe4758c5a493b7c03b9",
+    "input_count": 4321,
+    "result_sha256": "1d545da85adc43c3a11a4e24193cc7fdc59e9c2a432334222c1ae211982a9393",
+    "seconds": 1.24,
+    "scope": "Observed current Go legacy acceptance/values/exact sentinels before refactor; not Chrono oracle data"
+  },
+  "source_mappings": {
+    "format/parse.rs154-278": "parseRFC3339Mode; original56rows TestStrictRFC3339DetailedOriginalSourceTable",
+    "format/scan.rs17-67,203-283": "existing fractionNanosMode/parseOffsetMode reused; strict trailing spaces remain invalid",
+    "format/mod.rs474-485": "existing ParseError.Error unchanged exact Display"
+  },
+  "compatibility": "Legacy strict parser returns original ErrSyntax/ErrRange stage; new detailed returns source first-failure ParseError and corresponding sentinel, which can differ for multiply-malformed input",
+  "pending": [
+    "independent per-assertion review",
+    "consumer integration separatelyowned"
+  ],
+  "observed_red": "undefined ParseRFC3339Detailed",
+  "source_regions": [
+    {
+      "file": "parse.rs",
+      "line_start": 154,
+      "byte_start": 5528,
+      "byte_end": 9345,
+      "slice_sha256": "fe93e7a349ea01ccd07b57fcf176235847ddd4b15e4d5654ee7c0c02395f2c6e",
+      "selection": "exact contiguous source marker boundaries; not claimed AST extraction"
+    },
+    {
+      "file": "scan.rs",
+      "line_start": 17,
+      "byte_start": 481,
+      "byte_end": 2217,
+      "slice_sha256": "2e53f7ed6975f3452cce922eb09d60a77e48bdb8cec2d4138e4a5d2ebcdf9019",
+      "selection": "exact contiguous source marker boundaries; not claimed AST extraction"
+    },
+    {
+      "file": "scan.rs",
+      "line_start": 203,
+      "byte_start": 7100,
+      "byte_end": 9203,
+      "slice_sha256": "5b14bd416ebeca3156f74151dbada58e7073691cc1082343b95bd53572b224bd",
+      "selection": "exact contiguous source marker boundaries; not claimed AST extraction"
+    },
+    {
+      "file": "mod.rs",
+      "line_start": 474,
+      "byte_start": 17866,
+      "byte_end": 18629,
+      "slice_sha256": "cd872c52945b773a02c4931212b6070d425442e298eadcfe4c4cd0a2614e0fcc",
+      "selection": "exact contiguous source marker boundaries; not claimed AST extraction"
+    }
+  ],
+  "go_files": [
+    {
+      "path": "internal/chronotime/parse.go",
+      "sha256": "450748387b833b8d0664f6ad13f559fd8cd63bd3a15dcf8d4c2b8b9acc0224c7"
+    },
+    {
+      "path": "internal/chronotime/parse_error.go",
+      "sha256": "8b4cae52416aae72ac1bbcfefab5e1ab7180341ba2611d52c5d053e38853f3be"
+    },
+    {
+      "path": "internal/chronotime/strict_diagnostic_test.go",
+      "sha256": "a5cf886eab9e938df409f33be7544cd608a27ea7060f71988d3394aabb8796f8"
+    },
+    {
+      "path": "internal/chronotime/strict_compatibility_test.go",
+      "sha256": "fe46ca6066e01c2691f97f5f34a08dc9adaf77784152c1ee8e60c2a6ae2bba67"
+    }
+  ],
+  "physical_full_race": {
+    "exit_code": 0,
+    "seconds": 1.242
+  },
+  "production_build": {
+    "command": "GOMAXPROCS=2 dev/go build -p 2 ./internal/chronotime",
+    "exit_code": 0
+  }
+}
