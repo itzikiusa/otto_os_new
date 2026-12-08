@@ -1,0 +1,8 @@
+{
+  "plugin": "aws",
+  "owned": ["modules/aws/"],
+  "routes": {
+    "aws": "modules/aws/AwsPage.svelte"
+  },
+  "host": ["modules/database/ResultsGrid.svelte"]
+}

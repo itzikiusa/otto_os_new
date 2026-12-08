@@ -1,0 +1,37 @@
+{
+  "plugin": "browser",
+  "owned": [
+    "modules/browser/",
+    "modules/panels/BrowserPanel.svelte",
+    "modules/panels/BrowserPanelV2.svelte",
+    "modules/panels/BrowserPanelTakeover.svelte",
+    "modules/settings/BrowserSettings.svelte"
+  ],
+  "routes": {
+    "browser": "modules/browser/BrowserView.svelte"
+  },
+  "embeds": {
+    "browserV1": {
+      "source": "modules/panels/BrowserPanel.svelte",
+      "export": "default",
+      "file": "browser-panel-v1.mjs"
+    },
+    "browserV2": {
+      "source": "modules/panels/BrowserPanelV2.svelte",
+      "export": "default",
+      "file": "browser-panel-v2.mjs"
+    },
+    "browserSettings": {
+      "source": "modules/settings/BrowserSettings.svelte",
+      "export": "default",
+      "file": "browser-settings.mjs"
+    }
+  },
+  "host": [
+    "modules/vault/vault.svelte.ts",
+    "modules/settings/SectionIntro.svelte",
+    "modules/settings/SettingsGroup.svelte",
+    "modules/settings/SettingToggle.svelte",
+    "modules/settings/sections.ts"
+  ]
+}

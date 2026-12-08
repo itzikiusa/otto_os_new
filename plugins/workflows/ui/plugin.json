@@ -1,0 +1,22 @@
+{
+  "plugin": "workflows",
+  "owned": [
+    "modules/workflows/",
+    "modules/loops/"
+  ],
+  "routes": {
+    "workflows": "modules/workflows/WorkflowsPage.svelte",
+    "loops": "modules/loops/LoopsPage.svelte"
+  },
+  "embeds": {
+    "workflow-step-conversation": {
+      "source": "modules/workflows/runs/StepConversation.svelte",
+      "export": "default",
+      "file": "workflow-step-conversation.mjs"
+    }
+  },
+  "host": [
+    "modules/agents/SessionView.svelte",
+    "modules/product/types.ts"
+  ]
+}

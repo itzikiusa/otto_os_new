@@ -1,0 +1,11 @@
+{
+  "plugin": "mcp",
+  "owned": ["modules/mcp/"],
+  "routes": {
+    "mcp": "modules/mcp/McpPage.svelte"
+  },
+  "host": [
+    "modules/home/LazyNeedsYouLink.svelte",
+    "shell/triageModel.ts"
+  ]
+}

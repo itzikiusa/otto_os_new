@@ -1,0 +1,587 @@
+{"value":true}
+{"value":"every 60 min"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.every_min must be at least 5 minutes"}
+{"value":"every 5 min"}
+{"value":"2026-06-26T08:05:00Z"}
+{"value":true}
+{"value":"every 60 min"}
+{"value":"2026-06-26T09:00:00Z"}
+{"value":true}
+{"value":"every 525600 min"}
+{"value":"2027-06-26T08:00:00Z"}
+{"error":"invalid: schedule.every_min must be at most 525600 minutes (one year)"}
+{"value":"every 525601 min"}
+{"value":"2027-06-26T08:01:00Z"}
+{"error":"invalid: schedule.every_min must be at most 525600 minutes (one year)"}
+{"value":"every 1000000000000 min"}
+{"value":null}
+{"error":"invalid: schedule.every_min must be at most 525600 minutes (one year)"}
+{"value":"every 9223372036854775807 min"}
+{"value":null}
+{"error":"invalid: schedule.every_min must be a whole number of minutes"}
+{"value":"every 60 min"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.every_min must be a whole number of minutes"}
+{"value":"every 60 min"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.every_min must be a whole number of minutes"}
+{"value":"every 60 min"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.every_min must be a whole number of minutes"}
+{"value":"every 60 min"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.cadence must be interval|daily|weekly|cron|once (got 'monthly')"}
+{"value":"monthly"}
+{"value":null}
+{"value":true}
+{"value":"every 60 min"}
+{"value":"2026-06-26T09:00:00Z"}
+{"value":true}
+{"value":"every 60 min"}
+{"value":"2026-06-26T09:00:00Z"}
+{"value":true}
+{"value":"daily at 09:00 UTC"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.at must be 'HH:MM' (got '25:00')"}
+{"value":"daily at 23:00 UTC"}
+{"value":"2026-06-26T23:00:00Z"}
+{"value":true}
+{"value":"daily at 09:00 UTC"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.at must be 'HH:MM' (got '9:0')"}
+{"value":"daily at 09:00 UTC"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.at must be 'HH:MM' (got '09:00:ignored')"}
+{"value":"daily at 09:00 UTC"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.at must be 'HH:MM' (got '+09:+00')"}
+{"value":"daily at 09:00 UTC"}
+{"value":"2026-06-26T09:00:00Z"}
+{"error":"invalid: schedule.weekday must be 0..=6 (Mon..Sun)"}
+{"value":"weekly Sun at 09:00 UTC"}
+{"value":"2026-06-28T09:00:00Z"}
+{"value":true}
+{"value":"weekly Mon at 09:00 UTC"}
+{"value":"2026-06-29T09:00:00Z"}
+{"error":"invalid: schedule.weekday must be 0..=6 (Mon..Sun)"}
+{"value":"weekly Mon at 09:00 UTC"}
+{"value":"2026-06-29T09:00:00Z"}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"error":"expected 5 fields, got 4"}
+{"error":"invalid: schedule.expr is not a valid cron expression: expected 5 fields, got 4"}
+{"error":"value out of range [0,59] in '99'"}
+{"error":"invalid: schedule.expr is not a valid cron expression: value out of range [0,59] in '99'"}
+{"error":"value out of range [0,7] in '9'"}
+{"error":"invalid: schedule.expr is not a valid cron expression: value out of range [0,7] in '9'"}
+{"value":true}
+{"error":"invalid: schedule.expr '0 0 31 2 *' never fires (no matching date)"}
+{"value":true}
+{"value":true}
+{"value":true}
+{"error":"invalid: schedule.expr '* * * * *' fires 1 minute(s) apart; scheduled runs must be at least 5 minutes apart"}
+{"value":true}
+{"error":"invalid: schedule.expr '*/2 * * * *' fires 2 minute(s) apart; scheduled runs must be at least 5 minutes apart"}
+{"value":true}
+{"error":"invalid: schedule.expr '0,1 9 * * *' fires 1 minute(s) apart; scheduled runs must be at least 5 minutes apart"}
+{"value":true}
+{"error":"invalid: schedule.expr '58,59 * * * *' fires 1 minute(s) apart; scheduled runs must be at least 5 minutes apart"}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"error":"step must be > 0"}
+{"error":"invalid: schedule.expr is not a valid cron expression: step must be > 0"}
+{"error":"empty field part"}
+{"error":"invalid: schedule.expr is not a valid cron expression: empty field part"}
+{"error":"value out of range [0,59] in '1-0'"}
+{"error":"invalid: schedule.expr is not a valid cron expression: value out of range [0,59] in '1-0'"}
+{"value":true}
+{"value":true}
+{"error":"bad step '4294967296'"}
+{"error":"invalid: schedule.expr is not a valid cron expression: bad step '4294967296'"}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":"2026-03-27T09:00:00Z"}
+{"value":"2026-03-27T09:00:00Z"}
+{"value":"2026-10-25T09:00:00Z"}
+{"value":"2026-10-25T09:00:00Z"}
+{"value":"2026-10-25T09:00:00Z"}
+{"value":"2026-03-27T01:30:00Z"}
+{"value":"2026-03-27T01:30:00Z"}
+{"value":"2026-10-25T01:30:00Z"}
+{"value":"2026-10-25T01:30:00Z"}
+{"value":"2026-10-25T01:30:00Z"}
+{"value":"2026-03-27T02:30:00Z"}
+{"value":"2026-03-27T02:30:00Z"}
+{"value":"2026-10-25T02:30:00Z"}
+{"value":"2026-10-25T02:30:00Z"}
+{"value":"2026-10-25T02:30:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T01:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-25T00:00:00Z"}
+{"value":"2026-03-26T12:15:00Z"}
+{"value":"2026-03-27T00:15:00Z"}
+{"value":"2026-10-24T22:15:00Z"}
+{"value":"2026-10-24T22:45:00Z"}
+{"value":"2026-10-24T23:15:00Z"}
+{"value":"2026-03-26T17:00:00Z"}
+{"value":"2026-03-27T09:00:00Z"}
+{"value":"2026-10-26T09:00:00Z"}
+{"value":"2026-10-26T09:00:00Z"}
+{"value":"2026-10-26T09:00:00Z"}
+{"value":"2026-03-27T06:00:00Z"}
+{"value":"2026-03-27T06:00:00Z"}
+{"value":"2026-10-25T07:00:00Z"}
+{"value":"2026-10-25T07:00:00Z"}
+{"value":"2026-10-25T07:00:00Z"}
+{"value":"2026-03-26T23:30:00Z"}
+{"value":"2026-03-27T22:30:00Z"}
+{"value":"2026-10-24T22:30:00Z"}
+{"value":"2026-10-25T23:30:00Z"}
+{"value":"2026-10-25T23:30:00Z"}
+{"value":"2026-03-27T00:00:00Z"}
+{"value":"2026-03-27T23:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T01:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-25T00:00:00Z"}
+{"value":"2026-03-26T12:15:00Z"}
+{"value":"2026-03-27T00:15:00Z"}
+{"value":"2026-10-24T22:15:00Z"}
+{"value":"2026-10-24T22:45:00Z"}
+{"value":"2026-10-24T23:15:00Z"}
+{"value":"2026-03-26T15:00:00Z"}
+{"value":"2026-03-27T06:00:00Z"}
+{"value":"2026-10-26T07:00:00Z"}
+{"value":"2026-10-26T07:00:00Z"}
+{"value":"2026-10-26T07:00:00Z"}
+{"value":"2026-03-27T08:00:00Z"}
+{"value":"2026-03-27T08:00:00Z"}
+{"value":"2026-10-25T08:00:00Z"}
+{"value":"2026-10-25T08:00:00Z"}
+{"value":"2026-10-25T08:00:00Z"}
+{"value":"2026-03-27T00:30:00Z"}
+{"value":"2026-03-27T00:30:00Z"}
+{"value":"2026-10-24T23:30:00Z"}
+{"value":"2026-10-24T23:30:00Z"}
+{"value":"2026-10-24T23:30:00Z"}
+{"value":"2026-03-27T01:30:00Z"}
+{"value":"2026-03-27T01:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T01:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-25T00:00:00Z"}
+{"value":"2026-03-26T12:15:00Z"}
+{"value":"2026-03-27T00:15:00Z"}
+{"value":"2026-10-24T22:15:00Z"}
+{"value":"2026-10-24T22:45:00Z"}
+{"value":"2026-10-24T23:15:00Z"}
+{"value":"2026-03-26T16:00:00Z"}
+{"value":"2026-03-27T08:00:00Z"}
+{"value":"2026-10-26T08:00:00Z"}
+{"value":"2026-10-26T08:00:00Z"}
+{"value":"2026-10-26T08:00:00Z"}
+{"value":"2026-03-27T09:00:00Z"}
+{"value":"2026-03-27T09:00:00Z"}
+{"value":"2026-10-25T09:00:00Z"}
+{"value":"2026-10-25T09:00:00Z"}
+{"value":"2026-10-25T09:00:00Z"}
+{"value":"2026-03-27T01:30:00Z"}
+{"value":"2026-03-27T01:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-10-25T00:30:00Z"}
+{"value":"2026-03-27T02:30:00Z"}
+{"value":"2026-03-27T02:30:00Z"}
+{"value":"2026-10-25T02:30:00Z"}
+{"value":"2026-10-25T02:30:00Z"}
+{"value":"2026-10-25T02:30:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T01:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-25T00:00:00Z"}
+{"value":"2026-03-26T12:15:00Z"}
+{"value":"2026-03-27T00:15:00Z"}
+{"value":"2026-10-24T22:15:00Z"}
+{"value":"2026-10-24T22:45:00Z"}
+{"value":"2026-10-24T23:15:00Z"}
+{"value":"2026-03-26T17:00:00Z"}
+{"value":"2026-03-27T09:00:00Z"}
+{"value":"2026-10-26T09:00:00Z"}
+{"value":"2026-10-26T09:00:00Z"}
+{"value":"2026-10-26T09:00:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T13:00:00Z"}
+{"value":"2026-10-25T13:00:00Z"}
+{"value":"2026-10-25T13:00:00Z"}
+{"value":"2026-10-25T13:00:00Z"}
+{"value":"2026-03-27T05:30:00Z"}
+{"value":"2026-03-27T05:30:00Z"}
+{"value":"2026-10-25T05:30:00Z"}
+{"value":"2026-10-25T05:30:00Z"}
+{"value":"2026-10-25T05:30:00Z"}
+{"value":"2026-03-27T06:30:00Z"}
+{"value":"2026-03-27T06:30:00Z"}
+{"value":"2026-10-25T06:30:00Z"}
+{"value":"2026-10-25T06:30:00Z"}
+{"value":"2026-10-25T06:30:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T01:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-25T00:00:00Z"}
+{"value":"2026-03-26T12:15:00Z"}
+{"value":"2026-03-27T00:15:00Z"}
+{"value":"2026-10-24T22:15:00Z"}
+{"value":"2026-10-24T22:45:00Z"}
+{"value":"2026-10-24T23:15:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T13:00:00Z"}
+{"value":"2026-10-26T13:00:00Z"}
+{"value":"2026-10-26T13:00:00Z"}
+{"value":"2026-10-26T13:00:00Z"}
+{"value":"2026-03-26T22:00:00Z"}
+{"value":"2026-03-27T22:00:00Z"}
+{"value":"2026-10-25T22:00:00Z"}
+{"value":"2026-10-25T22:00:00Z"}
+{"value":"2026-10-25T22:00:00Z"}
+{"value":"2026-03-26T14:30:00Z"}
+{"value":"2026-03-27T14:30:00Z"}
+{"value":"2026-10-25T14:30:00Z"}
+{"value":"2026-10-25T14:30:00Z"}
+{"value":"2026-10-25T14:30:00Z"}
+{"value":"2026-03-26T15:30:00Z"}
+{"value":"2026-03-27T15:30:00Z"}
+{"value":"2026-10-25T15:30:00Z"}
+{"value":"2026-10-25T15:30:00Z"}
+{"value":"2026-10-25T15:30:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T01:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-25T00:00:00Z"}
+{"value":"2026-03-26T12:15:00Z"}
+{"value":"2026-03-27T00:15:00Z"}
+{"value":"2026-10-24T22:15:00Z"}
+{"value":"2026-10-24T22:45:00Z"}
+{"value":"2026-10-24T23:15:00Z"}
+{"value":"2026-03-26T22:00:00Z"}
+{"value":"2026-03-27T06:00:00Z"}
+{"value":"2026-10-25T22:00:00Z"}
+{"value":"2026-10-25T22:00:00Z"}
+{"value":"2026-10-25T22:00:00Z"}
+{"value":"2026-03-26T20:00:00Z"}
+{"value":"2026-03-27T20:00:00Z"}
+{"value":"2026-10-25T20:00:00Z"}
+{"value":"2026-10-25T20:00:00Z"}
+{"value":"2026-10-25T20:00:00Z"}
+{"value":"2026-03-26T12:30:00Z"}
+{"value":"2026-03-27T12:30:00Z"}
+{"value":"2026-10-25T12:30:00Z"}
+{"value":"2026-10-25T12:30:00Z"}
+{"value":"2026-10-25T12:30:00Z"}
+{"value":"2026-03-26T13:30:00Z"}
+{"value":"2026-03-27T13:30:00Z"}
+{"value":"2026-10-25T13:30:00Z"}
+{"value":"2026-10-25T13:30:00Z"}
+{"value":"2026-10-25T13:30:00Z"}
+{"value":"2026-03-26T13:00:00Z"}
+{"value":"2026-03-27T01:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-24T23:00:00Z"}
+{"value":"2026-10-25T00:00:00Z"}
+{"value":"2026-03-26T12:15:00Z"}
+{"value":"2026-03-27T00:15:00Z"}
+{"value":"2026-10-24T22:15:00Z"}
+{"value":"2026-10-24T22:45:00Z"}
+{"value":"2026-10-24T23:15:00Z"}
+{"value":"2026-03-26T20:00:00Z"}
+{"value":"2026-03-27T04:00:00Z"}
+{"value":"2026-10-25T20:00:00Z"}
+{"value":"2026-10-25T20:00:00Z"}
+{"value":"2026-10-25T20:00:00Z"}
+{"value":"2026-03-29T01:00:00Z"}
+{"value":"2026-03-29T07:00:00Z"}
+{"value":"2026-10-26T01:30:00Z"}
+{"value":"2026-10-25T08:00:00Z"}
+{"value":"2026-10-25T02:30:00Z"}
+{"value":"2026-10-25T09:00:00Z"}
+{"value":"2026-11-01T07:30:00Z"}
+{"value":"2026-11-01T14:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":"2026-09-24T14:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T14:00:00Z"}
+{"value":"2026-09-24T21:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T21:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":"2026-09-24T14:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T14:00:00Z"}
+{"value":"2026-09-24T21:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T21:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-09-24T17:00:00Z"}
+{"value":true}
+{"value":"2026-03-08T02:30:00Z"}
+{"value":true}
+{"value":null}
+{"value":"2026-03-08T00:30:00Z"}
+{"value":true}
+{"value":null}
+{"value":"2026-03-08T07:00:00Z"}
+{"value":true}
+{"value":null}
+{"value":true}
+{"value":"2026-11-01T01:30:00Z"}
+{"value":false}
+{"value":"2026-11-01T01:30:00Z"}
+{"value":"2026-10-31T23:30:00Z"}
+{"value":false}
+{"value":"2026-10-31T23:30:00Z"}
+{"value":"2026-11-01T05:30:00Z"}
+{"value":false}
+{"value":"2026-11-01T05:30:00Z"}
+{"value":true}
+{"value":"2026-03-08T02:03:00Z"}
+{"value":true}
+{"value":null}
+{"value":"2026-03-08T00:03:00Z"}
+{"value":true}
+{"value":null}
+{"value":"2026-03-08T07:00:00Z"}
+{"value":true}
+{"value":null}
+{"value":true}
+{"value":"2026-03-08T02:30:15Z"}
+{"value":true}
+{"value":null}
+{"value":"2026-03-08T00:30:15Z"}
+{"value":true}
+{"value":null}
+{"value":"2026-03-08T07:00:15Z"}
+{"value":true}
+{"value":null}
+{"error":"invalid: schedule.run_at must be an RFC3339 instant or a local 'YYYY-MM-DDTHH:MM'"}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":true}
+{"value":"2016-12-31T23:59:60Z"}
+{"value":true}
+{"value":null}
+{"value":"2016-12-31T23:59:60Z"}
+{"value":true}
+{"value":null}
+{"value":"2016-12-31T23:59:60Z"}
+{"value":true}
+{"value":null}
+{"value":true}
+{"value":"2016-12-31T23:59:60Z"}
+{"value":true}
+{"value":null}
+{"value":"2016-12-31T21:59:60Z"}
+{"value":true}
+{"value":null}
+{"value":"2017-01-01T04:59:60Z"}
+{"value":true}
+{"value":null}
+{"error":"invalid: schedule.run_at must be an RFC3339 instant or a local 'YYYY-MM-DDTHH:MM'"}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"error":"invalid: schedule.run_at must be an RFC3339 instant or a local 'YYYY-MM-DDTHH:MM'"}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"error":"invalid: schedule.run_at must be an RFC3339 instant or a local 'YYYY-MM-DDTHH:MM'"}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"error":"invalid: schedule.run_at must be an RFC3339 instant or a local 'YYYY-MM-DDTHH:MM'"}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"error":"invalid: schedule.run_at must be an RFC3339 instant or a local 'YYYY-MM-DDTHH:MM'"}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":null}
+{"value":false}
+{"value":null}
+{"value":true}
+{"value":"2026-06-26T09:00:00Z"}
+{"value":true}
+{"value":"2026-06-26T09:05:00Z"}
+{"value":true}
+{"value":"2026-06-26T09:10:00Z"}
+{"value":true}
+{"value":"2026-06-25T12:00:00Z"}
+{"value":false}
+{"value":"2026-06-26T08:55:00Z"}
+{"value":true}
+{"value":"2026-06-26T09:00:00Z"}
+{"value":true}
+{"value":"2026-06-26T09:05:00Z"}
+{"value":true}
+{"value":"2026-06-26T09:10:00Z"}
+{"value":true}
+{"value":"2026-06-25T12:00:00Z"}
+{"value":false}
+{"value":"2026-06-26T08:55:00Z"}
+{"value":true}
+{"value":"2026-06-26T09:00:00Z"}
+{"value":false}
+{"value":"2026-06-26T09:05:00Z"}
+{"value":false}
+{"value":"2026-06-26T09:12:00Z"}
+{"value":true}
+{"value":"2026-06-25T09:00:00Z"}
+{"value":false}
+{"value":"2026-06-26T08:55:00Z"}
+{"value":false}
+{"value":"2026-06-26T09:02:00Z"}
+{"value":false}
+{"value":"2026-06-26T09:05:00Z"}
+{"value":false}
+{"value":"2026-06-26T09:12:00Z"}
+{"value":true}
+{"value":"2026-06-22T09:00:00Z"}
+{"value":false}
+{"value":"2026-06-26T08:55:00Z"}
+{"value":"2026-06-08T12:00:00Z"}
+{"value":false}
+{"value":true}
+{"value":"2026-06-08T12:00:00Z"}
+{"value":true}
+{"value":true}
+{"value":null}
+{"value":false}
+{"value":true}
+{"value":"2026-06-08T12:00:00Z"}
+{"value":true}
+{"value":true}
+{"value":null}
+{"value":true}
+{"value":true}
+{"value":"2026-06-01T09:00:00Z"}
+{"value":false}
+{"value":false}
+{"value":"2026-06-08T12:00:00Z"}
+{"value":true}
+{"value":true}
+{"value":"2026-06-08T12:00:00Z"}
+{"value":true}
+{"value":true}
+{"value":"1970-01-01T00:00:00Z"}
+{"value":"1970-01-01T00:59:30Z"}
+{"value":"2017-01-01T00:00:00Z"}
+{"value":"2017-01-01T00:59:59Z"}
+{"value":null}
+{"value":null}
+{"value":"-262143-01-01T00:05:00Z"}
+{"value":"-262143-01-01T01:00:00Z"}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":false}
+{"value":true}
+{"value":false}
+{"value":true}
+{"value":false}
+{"value":true}
+{"value":false}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}
+{"value":true}

@@ -1,0 +1,21 @@
+{
+  "plugin": "usage",
+  "owned": [
+    "modules/usage/"
+  ],
+  "routes": {
+    "usage": "modules/usage/UsagePage.svelte"
+  },
+  "embeds": {
+    "usageSheet": {
+      "source": "modules/usage/UsagePage.svelte",
+      "export": "default",
+      "file": "usage-sheet.mjs"
+    },
+    "usageLimitsText": {
+      "source": "modules/usage/limitsText.ts",
+      "export": "limitsBreakdown",
+      "file": "usage-limits-text.mjs"
+    }
+  }
+}

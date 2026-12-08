@@ -1,0 +1,20 @@
+{
+  "plugin": "home",
+  "owned": [
+    "modules/home/"
+  ],
+  "routes": {
+    "home": "modules/home/HomePage.svelte"
+  },
+  "embeds": {
+    "homeNeedsYouLink": {
+      "source": "modules/home/LazyNeedsYouLink.svelte",
+      "export": "default",
+      "file": "home-needs-you-link.mjs"
+    }
+  },
+  "host": [
+    "modules/kubernetes/k8s-util.ts",
+    "modules/kubernetes/monitor/monitor-util.ts"
+  ]
+}

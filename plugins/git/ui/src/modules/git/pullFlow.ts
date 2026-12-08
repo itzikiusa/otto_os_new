@@ -1,0 +1,59 @@
+// The one pull gesture, shared by the toolbar, the branch bar and the graph's
+// `Pull <branch>` menu entries. Pulling is now a DELIBERATE action everywhere —
+// a branch switch never pulls — so its reporting (conflicted merge, dirty-tree
+// retry, ff-only refusal) must read identically from all three call sites.
+import { isDirtyGitRefusal } from '../../lib/api/client';
+import { git } from '../../lib/stores/git.svelte';
+import { loadErrorText } from '../../lib/loadError';
+import type { PullMode, PullResp, RepoStatusResp } from '../../lib/api/types';
+import { toasts } from '../../lib/toast.svelte';
+import { confirmer } from '../../lib/confirm.svelte';
+import { pullReport } from '../../lib/api/git';
+
+/** Apply a pull response: propagate the status, then say what happened.
+ *  A pull whose merge conflicted comes back 200 with unmerged paths (the daemon
+ *  leaves the merge in progress) — that is not a failure, it needs the
+ *  resolver, and RepoView raises the banner off the same status. */
+export function reportPull(r: PullResp, onstatus: (s: RepoStatusResp) => void): void {
+  onstatus(r.status);
+  const m = pullReport(r);
+  toasts[m.tone](m.title, m.body);
+}
+
+/** `git pull` for `repoId`: POSTs `/pull`, offers "Stash, pull & restore" on a
+ *  dirty-tree 409 and retries with `auto_stash:true`, and turns an `ff_only`
+ *  refusal into an actionable toast instead of git's bare line. Never throws —
+ *  every outcome is reported through a toast. */
+export async function runPull(
+  repoId: string,
+  onstatus: (s: RepoStatusResp) => void,
+  opts?: { mode?: PullMode; autoStash?: boolean },
+): Promise<void> {
+  try {
+    // `git.pull` stores the status and bumps `refsRev` (the store's
+    // post-mutation contract); `onstatus` lets the caller follow along.
+    reportPull(await git.pull(repoId, opts?.autoStash ?? false, opts?.mode), onstatus);
+  } catch (e) {
+    const msg = loadErrorText(e);
+    // `ff_only` on a diverged branch is a 409 the user can act on — say which
+    // actions actually resolve it.
+    if (/not possible to fast-forward/i.test(msg)) {
+      toasts.error(
+        'Pull failed',
+        'Not possible to fast-forward — pull with merge or rebase, or push first.',
+      );
+      return;
+    }
+    // Dirty-tree refusal (409) → offer the stash → pull → restore retry instead
+    // of dead-ending on git's message.
+    if (isDirtyGitRefusal(e) && !opts?.autoStash) {
+      const ok = await confirmer.ask(
+        'Your uncommitted changes are in the way of the pull. Stash them, pull, then restore them?',
+        { title: 'Stash, pull & restore', confirmLabel: 'Stash & pull', danger: false },
+      );
+      if (ok) await runPull(repoId, onstatus, { ...opts, autoStash: true });
+      return;
+    }
+    toasts.error('Couldn’t pull', msg);
+  }
+}

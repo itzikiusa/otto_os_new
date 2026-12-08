@@ -1,0 +1,23 @@
+{
+  "plugin": "vault",
+  "owned": ["modules/vault/"],
+  "routes": {
+    "vault": "modules/vault/VaultPage.svelte"
+  },
+  "embeds": {
+    "vaultStore": {
+      "source": "modules/vault/vault.svelte.ts",
+      "export": "vault",
+      "file": "vault-store.mjs"
+    }
+  },
+  "host": ["modules/canvas/d2.ts"],
+  "workerOwned": [
+    "lib/hl.ts",
+    "lib/hlEngine.ts",
+    "lib/hlExtras.ts",
+    "lib/html.ts",
+    "lib/render/markdown.ts",
+    "lib/sanitize.ts"
+  ]
+}

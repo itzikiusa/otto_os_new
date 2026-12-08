@@ -1,0 +1,9 @@
+{
+  "plugin": "containers",
+  "owned": [
+    "modules/containers/"
+  ],
+  "routes": {
+    "containers": "modules/containers/ContainersPage.svelte"
+  }
+}

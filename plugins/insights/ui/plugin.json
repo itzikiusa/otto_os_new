@@ -1,0 +1,9 @@
+{
+  "plugin": "insights",
+  "owned": [
+    "modules/insights/"
+  ],
+  "routes": {
+    "insights": "modules/insights/InsightsPage.svelte"
+  }
+}

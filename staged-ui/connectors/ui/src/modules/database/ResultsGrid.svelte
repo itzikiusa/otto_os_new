@@ -1,0 +1,2820 @@
+<script lang="ts" module>
+  import { lazyComponent } from '../../lib/lazy-component.svelte';
+  // The grid's dialogs load on first open. Module-level: ONE loader per
+  // dialog, so a later open renders in the same frame, and a failed chunk
+  // surfaces through LazyMount (toast + the open flag reset, so the next
+  // click retries) instead of a silent, sticky no-op.
+  const DocEditorLazy = lazyComponent(() => import('./DocEditor.svelte'));
+  const RawDocViewerLazy = lazyComponent(() => import('./RawDocViewer.svelte'));
+  const ExportDialogLazy = lazyComponent(() => import('./ExportDialog.svelte'));
+  const RecordDiffLazy = lazyComponent(() => import('./RecordDiff.svelte'));
+  const AggregateBuilderLazy = lazyComponent(() => import('./AggregateBuilder.svelte'));
+  const ReviewModalLazy = lazyComponent(() => import('./ReviewModal.svelte'));
+  const ContextPacketDialogLazy = lazyComponent(() => import('../../lib/components/ContextPacketDialog.svelte'));
+  const VerticalViewLazy = lazyComponent(() => import('./VerticalView.svelte'));
+  const JsonViewLazy = lazyComponent(() => import('./JsonView.svelte'));
+  const CellViewerLazy = lazyComponent(() => import('./CellViewer.svelte'));
+  const MongoFilterBarLazy = lazyComponent(() => import('./MongoFilterBar.svelte'));
+</script>
+
+<script lang="ts">
+  import LazyMount from '../../lib/components/LazyMount.svelte';
+  import { formatBytes } from '../../lib/metric-format';
+  import { pluralNoun } from '../../lib/plural';
+  // Result view orchestrator (GridView / JsonView / VerticalView) with
+  // toolbar search, copy/export, quick-filter chips, selection, pending edits and footer.
+  import { onDestroy, untrack } from 'svelte';
+  import { stashGridState, takeGridState, type GridTabState } from '../../lib/database/grid-tab-state';
+  import Icon from '../../lib/components/Icon.svelte';
+  import { onTabKey } from '../../lib/tabKeys';
+  import EmptyState from '../../lib/components/EmptyState.svelte';
+  import { isReleased, releasedRows, resultBudget } from '../../lib/stores/db-result-budget';
+  import { findInPage } from '../../lib/findinpage.svelte';
+  import { toasts } from '../../lib/toast.svelte';
+  import { copyTextOrThrow } from '../../lib/clipboard';
+  import {
+    database,
+    effectiveViewMode,
+    viewModeReason,
+    type ViewMode,
+  } from '../../lib/stores/database.svelte';
+  import { ui } from '../../lib/stores/ui.svelte';
+  import { viewport } from '../../lib/stores/viewport.svelte';
+  import { isTouchFirst } from '../../lib/enterSends';
+  import { auth } from '../../lib/stores/auth.svelte';
+  import { ws } from '../../lib/stores/workspace.svelte';
+  import { ctxMenu } from '../../lib/contextmenu.svelte';
+  import { obviousWriteVerb } from '../../lib/database/sql-dialect';
+  import { buildFilteredQuery, type FilterMode } from './query-filter';
+  import { filterValMatches, type FilterVal } from '../../lib/database/filter-chips';
+  import { databaseAccessChild } from '../../lib/access-options';
+  import { resourceAccess } from '../../lib/stores/resource-access.svelte';
+  import type { QueryResult, DbForeignKey } from '../../lib/api/types';
+  import ErrorPanel from './ErrorPanel.svelte';
+  import GridView from './GridView.svelte';
+  // Alt views, CellViewer, MongoFilterBar and modal-only children load on first
+  // use through the module-level `lazyComponent`s above, so the default grid
+  // (and Home's DB widget) stays lean.
+  import { EditFlow, SET_EMPTY, SET_NULL, type RowPatch } from './EditFlow.svelte';
+  import { qid, valueLiteral } from './edit-sql';
+  import { ALT_BATCH, altBatchSize, cellStr, copyWithToast, isComplex } from './results-format';
+  import { newExpansionState } from '../../lib/jsonTree/expansion-plan';
+  import { cellMatchesFilter } from './grid-format';
+  import { exactIntTie } from './sort-keys';
+  import SortChip from './SortChip.svelte';
+  import { serverSortSql } from './server-sort';
+  import { carryOrDrop, carryScope, parkOpenEditors, restorePending } from './pending-carry';
+  import { hiddenCols } from './hidden-cols.svelte';
+  import { binaryFilterOff } from '../../lib/database/binary-cells';
+  import {
+    colCellAt,
+    dropColScans,
+    dropScan,
+    filterRowsChunked,
+    memoFilter,
+    memoSort,
+    prebuild,
+    scanRowAt,
+    type ViewRow,
+  } from './grid-view-cache';
+  import RowDetail from './RowDetail.svelte';
+  import AddRowButton from './AddRowButton.svelte';
+  import InsertRowHost from './InsertRowHost.svelte';
+  import type { MenuItem } from '../../lib/contextmenu.svelte';
+
+  // Menu actions capture cell values. Destroying this result (source switch,
+  // closure or access revocation) must release them without closing a newer
+  // menu opened elsewhere in the app.
+  let menuSeq: number | null = null;
+  function showMenu(event: MouseEvent | KeyboardEvent, items: MenuItem[]): void {
+    ctxMenu.show(event, items);
+    menuSeq = ctxMenu.seq;
+  }
+  onDestroy(() => {
+    if (ctxMenu.open && ctxMenu.seq === menuSeq) ctxMenu.close();
+  });
+
+  // ── Send-to-agent dialog (B2a) ────────────────────────────────────────────────
+  let sendToAgentOpen = $state(false);
+  let sendToAgentPayload = $state<unknown>(null);
+  // ── WP4: aggregate pipeline builder + compare-two-records ───────────────────
+  let pipelineOpen = $state(false);
+  // AggregateBuilder stays mounted once opened (it keeps its draft pipeline
+  // across close/reopen) but isn't loaded until the first open.
+  let pipelineMounted = $state(false);
+  $effect(() => {
+    if (pipelineOpen) pipelineMounted = true;
+  });
+  /** liveRows indices of the two records being compared (null = closed). */
+  let compare = $state<[number, number] | null>(null);
+  /** A record exactly as the Vertical/JSON views build it (uniqueColNames-keyed). */
+  function objRowAt(idx: number): Record<string, unknown> {
+    const o: Record<string, unknown> = {};
+    uniqueColNames.forEach((n, i) => (o[n] = liveRows[idx]?.[i]));
+    return o;
+  }
+
+  interface Props {
+    result: QueryResult | null;
+    error?: string | null;
+    /** Compact mode for dashboard widget mini-grids (no toolbar/footer). */
+    mini?: boolean;
+    /** Active statement — enables editability detection when set. */
+    statement?: string;
+    /** Connection id the result came from — required for inline editing. */
+    connectionId?: string | null;
+    /**
+     * The scope node the result RAN with (the tab's `ran_node`; `null` = no
+     * database selected at run time). Edits, "Copy as INSERT" and the
+     * post-apply refresh target it — never whatever the selector shows now.
+     * Omitted where there is no query tab (widgets, Athena).
+     */
+    ranNode?: string | null;
+    /** True while the active tab's query is in flight — drives the running overlay. */
+    running?: boolean;
+    /**
+     * When the in-flight run started (epoch ms, the tab's `pending.startedAt`).
+     * The overlay counts from it, so switching tab / connection / view or
+     * reloading doesn't restart the clock at 0s. Absent → counts from mount.
+     */
+    startedAt?: number | null;
+    /**
+     * Stable key of the query tab this grid currently shows (its uid). Sort,
+     * search, column filters and un-applied edits are kept per tab under it
+     * (grid-tab-state.ts) instead of leaking across tabs / being discarded.
+     */
+    tabKey?: string | null;
+    /** Active tab's current row offset (footer pager). */
+    offset?: number;
+    /**
+     * The result view to render, resolved by the owner (QueryEditor →
+     * `effectiveViewMode`: tab pick → column threshold → connection memory →
+     * engine default). Without it the component keeps a local grid/vertical/json
+     * state — dashboard mini widgets and the Athena view have no query tab.
+     */
+    viewMode?: ViewMode;
+    /** Why `viewMode` is what it is (the view switch's tooltip). */
+    viewReason?: string;
+    /** The tab's explicit pick, if any — shows the "Auto" chip that clears it. */
+    tabPick?: ViewMode | null;
+    /**
+     * User picked a view (`null` = back to automatic). The store write happens in
+     * the owner — this component is also mounted where there is no tab to write.
+     */
+    onviewmode?: (m: ViewMode | null) => void;
+    /**
+     * Cancel the in-flight query behind `running`. A DB Explorer tab (a
+     * `connectionId` is set) defaults to `database.abortQuery()`; a host with no
+     * tab (Athena) passes its own — without one the running card has no Cancel,
+     * rather than a button that would stop some OTHER query in the explorer.
+     */
+    oncancel?: () => void;
+  }
+  let {
+    result: resultProp,
+    error = null,
+    mini = false,
+    statement,
+    connectionId,
+    ranNode,
+    running = false,
+    startedAt = null,
+    tabKey = null,
+    offset = 0,
+    viewMode,
+    viewReason,
+    tabPick = null,
+    onviewmode,
+    oncancel,
+  }: Props = $props();
+
+  // A result from a DB Explorer query tab (vs a dashboard mini widget or the
+  // Athena view). Everything that reads or writes the explorer's store — its
+  // engine, quick-filter chips, pager, statement splicing, the DB Assistant —
+  // is gated on this, so another page's grid can't show the explorer's filter
+  // chips, label an Athena error "MYSQL", or rewrite the explorer's editor.
+  const hosted = $derived(!!connectionId);
+  /** The DB Assistant spawns an agent — the editor's Ask AI buttons need this too. */
+  const canAssist = $derived(auth.can('agents', 'edit'));
+  const cancelQuery = $derived.by<(() => void) | null>(() => {
+    const cancel = oncancel ?? (hosted ? () => void database.abortQuery() : null);
+    return cancel ? () => { cancelAsked = true; cancel(); } : null;
+  });
+
+  // ── Multi-result switcher (multi-statement batches) ──────────────────────────
+  // The server returns the first statement's result at top level and the rest in
+  // `more_results` (each with a statement preview + errored flag). The switcher
+  // picks which set is shown; everything below reads `result` (the SHOWN set), so
+  // Grid/Vertical/JSON, export, editing and the footer all follow the selection.
+  let resultIdx = $state(0);
+  const resultSets = $derived<QueryResult[]>(
+    resultProp ? [resultProp, ...(resultProp.more_results ?? [])] : [],
+  );
+  const result = $derived<QueryResult | null>(resultSets[resultIdx] ?? resultProp);
+  // A brand-new upstream result resets the selection to the first set.
+  $effect(() => {
+    void resultProp;
+    resultIdx = 0;
+  });
+
+  // What to say when a result carries no columns. SQL engines return column
+  // metadata even for an empty SELECT, so a column-less result there really is a
+  // bare statement ack — but Mongo is schemaless: its columns are inferred from
+  // the returned documents, so a `find` that matches NOTHING also arrives with
+  // zero columns. Labelling that "Statement OK" reads as "your query ran but the
+  // data is hidden". Distinguish by the write metadata the drivers do set:
+  // `rows_affected` (and a `message`) mark a write; their absence is a read that
+  // matched nothing.
+  const emptyResultLabel = $derived(
+    result?.message ??
+      (result?.rows_affected != null
+        ? `${result.rows_affected.toLocaleString()} ${pluralNoun(result.rows_affected, 'row')} affected`
+        : result
+          ? offset > 0 ? 'No more rows' : 'No rows returned'
+          : 'Statement OK'),
+  );
+
+  // ── Running overlay elapsed counter ──────────────────────────────────────────
+  // Ticks while the active tab's query is in flight so the overlay shows elapsed
+  // seconds; stops + resets when the query settles or the component unmounts.
+  let elapsed = $state(0);
+  $effect(() => {
+    if (!running) return;
+    const start = startedAt ?? Date.now();
+    const tick = (): void => {
+      elapsed = Math.max(0, Math.floor((Date.now() - start) / 1000));
+    };
+    // Immediately: no "0s" flash for a run that has been going for minutes.
+    tick();
+    // The label shows whole seconds: tick once per second, aligned to the next
+    // second boundary of the run (not 4×/s).
+    let iv: ReturnType<typeof setInterval> | undefined;
+    const align = setTimeout(() => {
+      tick();
+      iv = setInterval(tick, 1000);
+    }, 1000 - ((Date.now() - start) % 1000) + 5);
+    return () => {
+      clearTimeout(align);
+      if (iv !== undefined) clearInterval(iv);
+    };
+  });
+
+  // ── Run announcements (screen readers) ───────────────────────────────────────
+  // The ticking "Running… Ns" text is visual only: a live region holding it was
+  // re-read every second for the whole run. One always-mounted status says the
+  // EDGES instead — "Running query" once, then finished / failed / canceled.
+  let runAnnounce = $state('');
+  let wasRunning = false;
+  let cancelAsked = false;
+  $effect(() => {
+    const now = running;
+    untrack(() => {
+      if (now && !wasRunning) {
+        cancelAsked = false;
+        runAnnounce = 'Running query';
+      } else if (!now && wasRunning) {
+        runAnnounce = cancelAsked
+          ? 'Query canceled'
+          : error
+            ? 'Query failed'
+            : elapsed >= 1 ? `Query finished in ${elapsed} s` : 'Query finished';
+      }
+      wasRunning = now;
+    });
+  });
+
+  // ── Footer pager (single auto-limited result only) ───────────────────────────
+  // `auto_limited` (the server's applied LIMIT) lives on the top-level result and
+  // is present only for a single paginatable SELECT / Mongo find — never batches.
+  const pageSize = $derived(resultSets.length === 1 ? (resultProp?.auto_limited ?? 0) : 0);
+  const showPager = $derived(!mini && hosted && pageSize > 0 && !!result);
+  const pageRowCount = $derived(result?.rows.length ?? 0);
+  const pageFrom = $derived(pageRowCount === 0 ? 0 : offset + 1);
+  const pageTo = $derived(offset + pageRowCount);
+  // Drivers fetch one row past the page: `truncated` says a next page exists.
+  const hasNextPage = $derived(pageSize > 0 && !!result?.truncated);
+  const hasOrderBy = $derived(/\border\s+by\b/i.test(statement ?? ''));
+
+  // Mini widget grids are previews — cap their rendering. The main grid renders
+  // ALL fetched rows via windowed virtualization (only the visible slice is in
+  // the DOM), so there's no row cap there.
+  const MINI_MAX = 200;
+
+  // The rows we render/filter/sort over. Re-seeded whenever the upstream result
+  // changes (edits run against the DB and refresh via re-query, not in place).
+  // `$state.raw`: only ever REASSIGNED. A deep proxy made every filter / sort /
+  // search pass over 100k rows walk proxies (the first search key 0.7–0.9 s).
+  let liveRows = $state.raw<unknown[][]>([]);
+  // Column-name signature of the shown result. GridView takes it as its
+  // `resetToken` (widths + scroll reset only when it changes).
+  const colKey = $derived((result?.columns ?? []).map((c) => c.name).join('\u0001'));
+  // Signature of the last rendered result (non-reactive — used only to decide
+  // whether the view state should reset).
+  let prevColKey: string | null = null;
+  // The tab whose view state is live in this instance (non-reactive).
+  let prevTabKey: string | null = null;
+  // The result the live view state was built on (non-reactive): on a tab
+  // switch `resultProp` is already the INCOMING tab's when the effect runs.
+  let shownResult: unknown = null, shownScope: string | null = null; // + what produced it (carryScope)
+  /** The live view state, to park under the tab it belongs to. */
+  function currentGridState(): GridTabState<RowPatch> {
+    return {
+      result: shownResult,
+      colKey: prevColKey ?? '',
+      search: searchInput,
+      sortCol,
+      sortDir,
+      colFilters: colFiltersInput,
+      pending: parkOpenEditors(flow), // a half-typed cell / viewer edit survives the switch
+    };
+  }
+  // Park the shown tab's state when the grid goes away (view switch, page
+  // navigation) so coming back restores it.
+  onDestroy(() => {
+    if (prevTabKey) stashGridState(prevTabKey, untrack(currentGridState));
+  });
+  $effect(() => {
+    // Rows always re-seed (edits re-query, not patch in place); a new result of the SAME tab + shape carries its drafts by key (pending-carry.ts).
+    const scope = untrack(() => carryScope(statement, ranNode, connectionId)), moved = (tabKey ?? null) === prevTabKey && resultProp !== shownResult ? untrack(() => carryOrDrop(flow, liveRows, colKey === prevColKey && scope === shownScope)) : null;
+    liveRows = result ? (mini ? result.rows.slice(0, MINI_MAX) : result.rows) : [];
+    // A different query tab: park the outgoing tab's sort/search/filters and
+    // un-applied edits, and bring back the incoming tab's (when its result is
+    // still the one they were made on) — never carry one tab's onto another.
+    const key = tabKey ?? null;
+    // Viewing a tab keeps its result resident (least-recently-VIEWED goes first).
+    if (key) resultBudget.touch(key);
+    if (key !== prevTabKey) {
+      if (prevTabKey) stashGridState(prevTabKey, untrack(currentGridState));
+      prevTabKey = key;
+      const saved = key ? takeGridState<RowPatch>(key) : null;
+      if (saved && saved.colKey === colKey) {
+        setSearch(saved.search);
+        sortCol = saved.sortCol;
+        sortDir = saved.sortDir;
+        setColFilters(saved.colFilters);
+        filterRow = Object.values(saved.colFilters).some((v) => v.trim() !== '');
+        detailIdx = null; expansion = newExpansionState();
+        prevColKey = colKey;
+        flow.resetForResult();
+        if (saved.result === resultProp && saved.pending.size > 0) flow.pending = saved.pending;
+        compare = null;
+        shownResult = resultProp; shownScope = scope;
+        return;
+      }
+      // No parked state for this tab: start it clean (the shape check below
+      // would otherwise keep the previous tab's sort when columns match).
+      prevColKey = null;
+    }
+    // Preserve sort / search (and, in GridView, column widths / scroll) when the
+    // new result has the SAME columns (a re-run of the same query), so the grid
+    // doesn't jump; reset them only when the shape actually changes.
+    if (colKey !== prevColKey) {
+      setSearch('');
+      sortCol = null;
+      sortDir = null;
+      setColFilters({});
+      filterRow = false;
+      detailIdx = null; expansion = newExpansionState(); // a different shape invalidates every per-path toggle
+      prevColKey = colKey;
+    }
+    // A new result clears the selection and the (index-keyed) drafts; the carried ones come back on their rows.
+    flow.resetForResult();
+    if (moved && moved.dropped + (moved.carry ? untrack(() => restorePending(flow, moved.carry!, liveRows)) : 0) > 0) toasts.info('Some un-applied changes were dropped', moved.carry ? 'Their rows are no longer in the result.' : 'The query, its database or its connection changed, so they were not moved onto the new result.');
+    compare = null; shownResult = resultProp; shownScope = scope;
+  });
+
+  // Tell the store how many un-applied edits the active tab holds (a tab
+  // close asks before discarding them). Explorer grids only.
+  $effect(() => {
+    if (!hosted || mini) return;
+    database.livePendingEdits = flow.pendingCells;
+    return () => {
+      database.livePendingEdits = 0;
+    };
+  });
+
+  // Engine behind this result (drives dialect for inline edits).
+  const engine = $derived(hosted ? (database.capabilities?.engine ?? null) : null);
+
+  // "Expand JSON" mode pretty-prints complex grid cells inline (GridView grows
+  // its rows to a fixed taller height so the virtualization math stays exact).
+  let expandJson = $state(false);
+  // ── WP2: nested-document expansion (Vertical + JSON views) ──────────────────
+  // Node budget + sticky per-path toggles + Expand/Collapse all, shared by both
+  // alt views so a branch opened in one is open in the other. The views mutate
+  // it through `expansion-plan.ts`'s helpers (`setOverride`/`setExpansionMode`),
+  // which bump its `version` — that is what their derived plans key on.
+  let expansion = $state(newExpansionState());
+
+  // Result view mode: columnar grid, one JSON object per row, or a vertical
+  // row-per-record layout (like Postgres `\x` / ClickHouse FORMAT Vertical).
+  // Controlled by the `viewMode` prop when the owner has a query tab to keep it
+  // on; otherwise (mini widgets, Athena) a local pick that starts at Grid.
+  let localMode = $state<ViewMode>('grid');
+  // The owner resolves the view against the tab's FIRST result set, but a
+  // multi-statement batch shows one set at a time (the switcher above), each with
+  // its own width. Without a tab pick, re-resolve against the SHOWN set so the
+  // Settings → Appearance "Auto-Vertical by engine" threshold applies to Result 2
+  // as it does to Result 1 — and the tooltip says why for the set on screen.
+  const autoInputs = $derived({
+    tabPick: null,
+    connPick: database.connView,
+    columnCount: result?.columns.length ?? 0,
+    autoVerticalCols: ui.dbAutoVerticalFor(database.capabilities?.engine),
+    engine: database.capabilities?.engine ?? null,
+  });
+  const ownerAuto = $derived(!!onviewmode && viewMode !== undefined && tabPick === null);
+  const mode = $derived<ViewMode>(
+    ownerAuto ? effectiveViewMode(autoInputs) : (viewMode ?? localMode),
+  );
+  const modeReason = $derived(ownerAuto ? viewModeReason(autoInputs) : viewReason);
+  function pickView(m: ViewMode | null): void {
+    if (onviewmode) onviewmode(m);
+    else localMode = m ?? 'grid';
+  }
+  // The "Auto" chip only makes sense where a pick can be cleared back to the
+  // automatic resolution — i.e. a tab-owned grid with an explicit pick on it.
+  const showAutoChip = $derived(!!onviewmode && tabPick !== null);
+  // What clearing the pick would land on (same resolution minus the tab pick).
+  const VIEW_LABEL: Record<ViewMode, string> = { grid: 'Grid', vertical: 'Vertical', json: 'JSON' };
+  const autoTitle = $derived(
+    `Back to automatic: ${VIEW_LABEL[effectiveViewMode(autoInputs)]} (${viewModeReason(autoInputs)})`,
+  );
+  const VIEW_CAP = 500;
+  let altShown = $state(ALT_BATCH);
+  $effect(() => {
+    const r = result;
+    void mode;
+    altShown = altBatchSize(r?.columns.length ?? 1);
+  });
+
+  // ── Search / filter ─────────────────────────────────────────────────────────
+  // `searchInput` is what the box shows; `search` is what filters. Above
+  // SEARCH_DEBOUNCE_ROWS loaded rows the filter pass (every row, plus the
+  // highlight of every visible cell) runs once typing pauses, not per key —
+  // the box itself stays instant.
+  let searchInput = $state('');
+  let search = $state('');
+  const SEARCH_DEBOUNCE_ROWS = 20_000;
+  const SEARCH_DEBOUNCE_MS = 120;
+  let searchTimer: ReturnType<typeof setTimeout> | null = null;
+  function setSearch(value: string, debounce = false): void {
+    searchInput = value;
+    if (searchTimer !== null) clearTimeout(searchTimer);
+    searchTimer = null;
+    if (!debounce || value === '' || liveRows.length <= SEARCH_DEBOUNCE_ROWS) {
+      search = value;
+      return;
+    }
+    searchTimer = setTimeout(() => {
+      searchTimer = null;
+      search = value;
+    }, SEARCH_DEBOUNCE_MS);
+  }
+  $effect(() => () => {
+    if (searchTimer !== null) clearTimeout(searchTimer);
+  });
+  const searchLc = $derived(search.trim().toLowerCase());
+  const filtering = $derived(searchLc.length > 0);
+
+  // Per-row scan text, built ONCE per result rather than per keystroke (the
+  // old code re-serialized every cell on every character typed — megabytes of
+  // `JSON.stringify` per key on fat Mongo documents). It lives in
+  // grid-view-cache.ts, keyed by the rows array: it survives a tab switch while
+  // the tab's search is active, is pre-built in idle slices once the box is
+  // focused on a big result (so the first key finds it done), and is freed
+  // when the search is cleared or the box loses focus empty.
+  /** Big results pre-build their search / column text while the user aims at
+   *  the box (smaller ones build in one go on the first key, in < 20 ms). */
+  let cancelPrebuild: (() => void) | null = null;
+  function startPrebuild(target: 'search' | number): void {
+    cancelPrebuild?.();
+    cancelPrebuild = liveRows.length > SEARCH_DEBOUNCE_ROWS ? prebuild(liveRows, target, cellStr) : null;
+  }
+  function stopPrebuild(): void {
+    cancelPrebuild?.();
+    cancelPrebuild = null;
+  }
+  $effect(() => () => stopPrebuild());
+  function onSearchFocus(): void {
+    if (!filtering) startPrebuild('search');
+  }
+  function onSearchBlur(): void {
+    stopPrebuild();
+    if (!filtering && searchInput === '') dropScan(liveRows);
+  }
+  // A cleared search frees its text (a re-seed with no search does too).
+  $effect(() => {
+    const rows = liveRows;
+    if (!filtering) untrack(() => dropScan(rows));
+  });
+
+  // ── Quick-filter chips, applied CLIENT-SIDE over the loaded rows ─────────────
+  // "Filter:"/"Exclude:" (database.filters) narrow the grid IMMEDIATELY here — the
+  // same chips also rewrite the statement so pressing Run re-queries the server
+  // for the full (uncapped) set. `raw` chips are hand-written SQL we can't
+  // evaluate in the browser, so they're skipped client-side.
+  const colIndexByName = $derived.by<Map<string, number>>(() => {
+    const m = new Map<string, number>();
+    result?.columns.forEach((c, i) => {
+      if (!m.has(c.name)) m.set(c.name, i);
+    });
+    return m;
+  });
+  // A chip is "active" (worth filtering on) only when it has at least one value.
+  const activeChips = $derived(
+    (hosted ? database.filters : []).filter((c) => c.kind === 'col' && c.values.length > 0),
+  );
+  // Pre-compile each active filter chip into O(1) lookup Sets so filtering
+  // 100k rows never re-scans `c.values` per row.
+  interface CompiledChip {
+    ci: number;
+    op: 'in' | 'not_in';
+    hasNull: boolean;
+    bools: Set<boolean>;
+    strVals: Set<string>;
+    fallback: FilterVal[];
+  }
+  const compiledChips = $derived.by<CompiledChip[]>(() => {
+    const out: CompiledChip[] = [];
+    for (const c of activeChips) {
+      if (c.kind !== 'col') continue;
+      const ci = colIndexByName.get(c.column);
+      if (ci === undefined) continue;
+      const bools = new Set<boolean>();
+      const strVals = new Set<string>();
+      const fallback: FilterVal[] = [];
+      let hasNull = false;
+      for (const v of c.values) {
+        if (v === null || v === undefined) {
+          hasNull = true;
+        } else if (typeof v === 'boolean') {
+          bools.add(v);
+        } else if (typeof v === 'string' || typeof v === 'number') {
+          strVals.add(String(v));
+        } else {
+          fallback.push(v);
+        }
+      }
+      out.push({ ci, op: c.op, hasNull, bools, strVals, fallback });
+    }
+    return out;
+  });
+  function chipMatches(row: unknown[]): boolean {
+    for (const c of compiledChips) {
+      const cell = row[c.ci];
+      let inSet = false;
+      if (cell === null || cell === undefined) {
+        inSet = c.hasNull;
+      } else if (c.bools.size > 0 && typeof cell === 'boolean' && c.bools.has(cell)) {
+        inSet = true;
+      } else if (c.bools.size > 0 && typeof cell === 'number' && (cell === 0 || cell === 1) && c.bools.has(cell === 1)) {
+        inSet = true;
+      } else if (c.strVals.size > 0 && c.strVals.has(cellStr(cell))) {
+        inSet = true;
+      } else if (c.fallback.length > 0) {
+        inSet = c.fallback.some((v) => filterValMatches(cell, v, cellStr));
+      } else if (c.bools.size > 0 && typeof cell === 'string') {
+        const lc = cell.toLowerCase();
+        if ((lc === 'true' || lc === '1') && c.bools.has(true)) inSet = true;
+        else if ((lc === 'false' || lc === '0') && c.bools.has(false)) inSet = true;
+      }
+      if (c.op === 'in' && !inSet) return false;
+      if (c.op === 'not_in' && inSet) return false;
+    }
+    return true;
+  }
+
+  // ── Header filter row (per column, client-side) ──────────────────────────────
+  // Toggled from the toolbar; each column gets a "contains" box (plus =exact,
+  // >n / <n, NULL, !NULL). Keyed by ORIGINAL column index; cleared when the
+  // result's shape changes.
+  let filterRow = $state(false);
+  // `colFiltersInput` is what the boxes show; `colFilters` is what filters —
+  // the same split (and the same SEARCH_DEBOUNCE_ROWS rule) as the toolbar
+  // search, so typing into a header box over 100k rows doesn't run a full
+  // filter pass per key.
+  let colFiltersInput = $state.raw<Record<number, string>>({});
+  let colFilters = $state.raw<Record<number, string>>({});
+  let colFilterTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Replace BOTH maps at once (reset / tab restore) — never debounced. */
+  function setColFilters(next: Record<number, string>): void {
+    if (colFilterTimer !== null) clearTimeout(colFilterTimer);
+    colFilterTimer = null;
+    colFiltersInput = next;
+    colFilters = next;
+  }
+  function setColFilter(ci: number, text: string): void {
+    colFiltersInput = { ...colFiltersInput, [ci]: text };
+    if (colFilterTimer !== null) clearTimeout(colFilterTimer);
+    colFilterTimer = null;
+    // Clearing a box (or a small result) applies at once.
+    if (text.trim() === '' || liveRows.length <= SEARCH_DEBOUNCE_ROWS) {
+      colFilters = colFiltersInput;
+      return;
+    }
+    colFilterTimer = setTimeout(() => {
+      colFilterTimer = null;
+      colFilters = colFiltersInput;
+    }, SEARCH_DEBOUNCE_MS);
+  }
+  $effect(() => () => {
+    if (colFilterTimer !== null) clearTimeout(colFilterTimer);
+  });
+  const activeColFilters = $derived(
+    Object.entries(colFilters)
+      .filter(([, t]) => t.trim() !== '')
+      .map(([ci, t]) => [Number(ci), t] as const),
+  );
+  // Per-column display text, built on a column's FIRST filtered key (or in
+  // idle slices once its box is focused on a big result) and reused for every
+  // following key and every other box until the rows change — for a JSON
+  // column `cellStr` is a full `JSON.stringify` per document. Cached per rows
+  // array in grid-view-cache.ts; columns whose filter is cleared are freed.
+  let focusedFilterCol: number | null = null;
+  function onColFilterFocus(ci: number | null): void {
+    stopPrebuild();
+    focusedFilterCol = ci;
+    if (ci !== null && !activeColFilters.some(([c]) => c === ci)) startPrebuild(ci);
+    else if (ci === null) freeColScans(liveRows);
+  }
+  function freeColScans(rows: unknown[][]): void {
+    const keep = new Set(activeColFilters.map(([c]) => c));
+    if (focusedFilterCol !== null) keep.add(focusedFilterCol);
+    dropColScans(rows, keep);
+  }
+  $effect(() => {
+    const rows = liveRows;
+    void activeColFilters;
+    untrack(() => freeColScans(rows));
+  });
+  function colFilterMatches(rows: unknown[][], idx: number): boolean {
+    for (const [ci, text] of activeColFilters) {
+      const s = colCellAt(rows, ci, idx, cellStr);
+      const isNull = s === null || s === undefined;
+      if (!cellMatchesFilter(isNull ? '' : s, isNull, text)) return false;
+    }
+    return true;
+  }
+  function toggleFilterRow(): void {
+    filterRow = !filterRow;
+    if (!filterRow) setColFilters({});
+  }
+
+  const unfilteredMemo = new WeakMap<unknown[][], ViewRow[]>();
+  function unfilteredView(rows: unknown[][]): ViewRow[] {
+    let v = unfilteredMemo.get(rows);
+    if (!v) {
+      v = rows.map((row, idx) => ({ row, idx }));
+      unfilteredMemo.set(rows, v);
+    }
+    return v;
+  }
+
+  let asyncFiltered = $state.raw<{ key: string; rows: unknown[][]; view: ViewRow[] } | null>(null);
+  let filteringBusy = $state(false);
+  const filterKey = $derived.by(() => {
+    const hasChips = activeChips.length > 0;
+    const hasCols = activeColFilters.length > 0;
+    if (!filtering && !hasChips && !hasCols) return '';
+    return [filtering ? searchLc : '', JSON.stringify(activeColFilters), JSON.stringify(activeChips.map((c) => (c.kind === 'col' ? [c.column, c.op, c.values] : null)))].join('\u0001');
+  });
+  $effect(() => {
+    const rows = liveRows;
+    const key = filterKey;
+    const hasChips = activeChips.length > 0;
+    const hasCols = activeColFilters.length > 0;
+    const needle = searchLc;
+    if (!key || rows.length <= SEARCH_DEBOUNCE_ROWS || (!filtering && !hasCols)) {
+      asyncFiltered = null;
+      filteringBusy = false;
+      return;
+    }
+    filteringBusy = true;
+    return filterRowsChunked(
+      rows,
+      (row, idx) => (!hasChips || chipMatches(row)) && (!hasCols || colFilterMatches(rows, idx)) && (!needle || scanRowAt(rows, idx, cellStr).includes(needle)),
+      (view) => { asyncFiltered = { key, rows, view }; filteringBusy = false; },
+    );
+  });
+  // A large-result filter for the CURRENT key hasn't landed: viewRows is the unfiltered stand-in, so row actions wait.
+  const filterStale = $derived(!!filterKey && liveRows.length > SEARCH_DEBOUNCE_ROWS && (filtering || activeColFilters.length > 0)
+    && !(asyncFiltered && asyncFiltered.rows === liveRows && asyncFiltered.key === filterKey));
+  const filteredRows = $derived.by<ViewRow[]>(() => {
+    const rows = liveRows;
+    const key = filterKey;
+    if (!key) return unfilteredView(rows);
+    if (rows.length > SEARCH_DEBOUNCE_ROWS && (filtering || activeColFilters.length > 0)) {
+      // Only a result for THIS rows array AND filter key may stand in (else rows from an older filter show).
+      if (asyncFiltered && asyncFiltered.rows === rows && asyncFiltered.key === key) return asyncFiltered.view;
+      return unfilteredView(rows);
+    }
+    const hasChips = activeChips.length > 0;
+    const hasCols = activeColFilters.length > 0;
+    return memoFilter(rows, key, () => {
+      const all = unfilteredView(rows);
+      const needle = searchLc;
+      const out: ViewRow[] = [];
+      for (let idx = 0; idx < rows.length; idx++) {
+        const row = rows[idx];
+        if (hasChips && !chipMatches(row)) continue;
+        if (hasCols && !colFilterMatches(rows, idx)) continue;
+        if (needle && !scanRowAt(rows, idx, cellStr).includes(needle)) continue;
+        out.push(all[idx]);
+      }
+      return out;
+    });
+  });
+
+  // ── Row detail side panel (grid view) ────────────────────────────────────────
+  // The record under the grid's cursor, one field per line — TablePlus's
+  // "row detail". Remembered per device; the panel is user-toggled, so it never
+  // appears on its own and shifts the grid.
+  const DETAIL_KEY = 'db.rowDetail';
+  let showDetail = $state(
+    ((): boolean => {
+      try {
+        return localStorage.getItem(DETAIL_KEY) === '1';
+      } catch {
+        return false;
+      }
+    })(),
+  );
+  function toggleDetail(): void {
+    showDetail = !showDetail;
+    try {
+      localStorage.setItem(DETAIL_KEY, showDetail ? '1' : '0');
+    } catch {
+      /* storage unavailable — non-fatal */
+    }
+  }
+  /** liveRows index shown in the panel: the cursor row, else the first
+   *  selected row, else the first row in view. */
+  let detailIdx = $state<number | null>(null);
+  const detailRow = $derived.by<number | null>(() => {
+    if (detailIdx !== null && detailIdx < liveRows.length) return detailIdx;
+    const sel = flow.selected.size > 0 ? [...flow.selected][0] : null;
+    if (sel !== null && sel !== undefined) return sel;
+    return viewRows[0]?.idx ?? null;
+  });
+  function stepDetail(delta: number): void {
+    const cur = detailRow;
+    if (cur === null) return;
+    const pos = viewRows.findIndex((r) => r.idx === cur);
+    const next = viewRows[Math.max(0, Math.min(viewRows.length - 1, pos + delta))];
+    if (next) detailIdx = next.idx;
+  }
+
+  // ── Sort (client-side, over the filtered view) ───────────────────────────────
+  // One active sort column at a time, cycling none → asc → desc → none. Type-
+  // aware: numeric compare when both sides are numbers, else case-insensitive
+  // localeCompare; NULL/undefined/complex always sort last in either direction.
+  let sortCol = $state<number | null>(null);
+  let sortDir = $state<'asc' | 'desc' | null>(null);
+  const sorting = $derived(sortCol !== null && sortDir !== null);
+
+  function cycleSort(colIndex: number): void {
+    if (sortCol !== colIndex) {
+      sortCol = colIndex;
+      sortDir = 'asc';
+    } else if (sortDir === 'asc') {
+      sortDir = 'desc';
+    } else {
+      sortCol = null;
+      sortDir = null;
+    }
+  }
+
+  function numericVal(v: unknown): number | null {
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+    if (typeof v === 'bigint') return Number(v);
+    if (typeof v === 'string' && v.trim() !== '' && /^-?\d+(\.\d+)?$/.test(v.trim())) return Number(v);
+    return null;
+  }
+  /** NULL/undefined/objects are "empty" → always last regardless of direction. */
+  function isEmptyVal(v: unknown): boolean {
+    return v === null || v === undefined || isComplex(v);
+  }
+
+  // ONE collator for every comparison: `localeCompare(…, { sensitivity })`
+  // built a fresh collator per call in JSC — ~1.5 s to sort 100k strings.
+  const SORT_COLLATOR = new Intl.Collator(undefined, { sensitivity: 'base' });
+
+  // Final displayed rows: filter first, then sort (stable). Both in-memory.
+  // Each value's sort key (empty? / number / string) is computed ONCE per sort
+  // instead of per comparison (~1.7M comparisons at 100k rows).
+  // The last sorted view is kept per rows array: switching back to a sorted
+  // tab skips the 100k-string collator sort (150–400 ms in JSC).
+  const viewRows = $derived.by<{ row: unknown[]; idx: number }[]>(() => {
+    const base = filteredRows;
+    if (!sorting || sortCol === null || sortDir === null) return base;
+    const col = sortCol;
+    const factor = sortDir === 'asc' ? 1 : -1;
+    return memoSort(liveRows, base, `${col}|${sortDir}`, () => sortView(base, col, factor));
+  });
+  function sortView(base: { row: unknown[]; idx: number }[], col: number, factor: number): { row: unknown[]; idx: number }[] {
+    const n = base.length;
+    const empty = new Uint8Array(n);
+    const nums = new Float64Array(n);
+    const isNum = new Uint8Array(n);
+    const strs: string[] = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const v = base[i].row[col];
+      if (isEmptyVal(v)) {
+        empty[i] = 1;
+        strs[i] = '';
+        continue;
+      }
+      const num = numericVal(v);
+      if (num !== null) {
+        isNum[i] = 1;
+        nums[i] = num;
+      }
+      strs[i] = String(v);
+    }
+    const order = new Array<number>(n);
+    for (let i = 0; i < n; i++) order[i] = i;
+    order.sort((a, b) => {
+      // Empty values pinned to the bottom in BOTH directions.
+      if (empty[a] || empty[b]) {
+        if (empty[a] && empty[b]) return a - b;
+        return empty[a] ? 1 : -1;
+      }
+      // Equal doubles may be distinct 64-bit ids (exact digit strings): order those exactly.
+      const cmp = isNum[a] && isNum[b] ? nums[a] - nums[b] || exactIntTie(base[a].row[col], base[b].row[col]) : SORT_COLLATOR.compare(strs[a], strs[b]);
+      if (cmp !== 0) return cmp * factor;
+      return a - b; // stable tiebreak
+    });
+    const out = new Array<{ row: unknown[]; idx: number }>(n);
+    for (let i = 0; i < n; i++) out[i] = base[order[i]];
+    return out;
+  }
+
+  // Filtered/sorted rows as plain objects (for the JSON / vertical views),
+  // capped. `idx` is the ORIGINAL liveRows index so per-document edits can
+  // target the row's key regardless of filter/sort order.
+  /** How many records the alt views may draw right now (batch ∩ hard cap). */
+  const altCap = $derived(Math.min(altShown, VIEW_CAP));
+  // Duplicate column names (e.g. `SELECT a.id, b.id …` or `SELECT a, "a (2)", a`)
+  // must never silently collide when rows are objectified for JSON / Vertical views.
+  const uniqueColNames = $derived.by<string[]>(() => {
+    const used = new Set<string>();
+    return (result?.columns ?? []).map((c) => {
+      if (!used.has(c.name)) {
+        used.add(c.name);
+        return c.name;
+      }
+      let n = 2;
+      let candidate = `${c.name} (${n})`;
+      while (used.has(candidate)) {
+        n++;
+        candidate = `${c.name} (${n})`;
+      }
+      used.add(candidate);
+      return candidate;
+    });
+  });
+  const objRows = $derived.by<{ obj: Record<string, unknown>; idx: number }[]>(() => {
+    if (!result || mode === 'grid') return [];
+    const names = uniqueColNames;
+    return viewRows.slice(0, altCap).map(({ row, idx }) => {
+      const o: Record<string, unknown> = {};
+      names.forEach((n, i) => (o[n] = row[i]));
+      return { obj: o, idx };
+    });
+  });
+  /** Records still drawable below the current batch (excludes the hard-capped tail). */
+  const altRemaining = $derived(
+    mode === 'grid' ? 0 : Math.max(0, Math.min(viewRows.length, VIEW_CAP) - altCap),
+  );
+  const viewTruncated = $derived(mode !== 'grid' && viewRows.length > VIEW_CAP);
+  // Every record the JSON / Vertical views may draw, for ⌘F to search past the
+  // drawn batch (json-find.ts). Lazy: only a find reads it.
+  const findRows = $derived.by<Record<string, unknown>[]>(() => {
+    if (!result || mode === 'grid') return [];
+    const names = uniqueColNames;
+    return viewRows.slice(0, VIEW_CAP).map(({ row }) => {
+      const o: Record<string, unknown> = {};
+      names.forEach((n, i) => (o[n] = row[i]));
+      return o;
+    });
+  });
+
+  // ── Edit flow ────────────────────────────────────────────────────────────────
+  // Editability, cell drafts, selection, viewer / doc editor and the review
+  // modal live on ONE EditFlow instance. Its inputs are pushed from here (a
+  // `.svelte.ts` class must not create effects at construction); the views get
+  // `flow` as a prop and read/call it directly.
+  const accessChild = $derived(databaseAccessChild(connectionId === database.selectedConnId ? database.activeDb : undefined));
+  // Edits run in the scope the result RAN with (`ranNode`), so authorize them
+  // against that scope rather than the selector's current value.
+  const editAccessChild = $derived(
+    ranNode === undefined
+      ? accessChild
+      : databaseAccessChild(connectionId === database.selectedConnId ? ranNode : undefined),
+  );
+  const canModify = $derived(!!connectionId && resourceAccess.can('connection',connectionId,'db_data','database','edit',editAccessChild));
+  const canExport = $derived(!!connectionId && resourceAccess.can('connection',connectionId,'db_export','database','view',accessChild));
+  $effect(()=>{if(connectionId)void resourceAccess.load('connection',connectionId,accessChild);});
+  $effect(()=>{if(connectionId&&editAccessChild!==accessChild)void resourceAccess.load('connection',connectionId,editAccessChild);});
+
+  // `viewOrder` per view array (memoised like `unfilteredView`): a tab switch
+  // back to an unchanged 100k-row view reuses it instead of re-mapping.
+  const viewOrderMemo = new WeakMap<{ row: unknown[]; idx: number }[], number[]>();
+  function viewOrderOf(view: { row: unknown[]; idx: number }[]): number[] {
+    let o = viewOrderMemo.get(view);
+    if (!o) {
+      o = view.map((r) => r.idx);
+      viewOrderMemo.set(view, o);
+    }
+    return o;
+  }
+  const flow = new EditFlow();
+  // While an error is shown, `result` is still the PREVIOUS run's while
+  // `statement` is the failed one — never pair them (BUG-7: the edit flow and
+  // the PK lookup ran the old rows against the failed statement's table). The
+  // ErrorPanel / agent paths keep the failed `statement`.
+  const gridStatement = $derived(error ? undefined : statement);
+  $effect(() => {
+    flow.update({
+      result,
+      liveRows,
+      statement: gridStatement,
+      connectionId,
+      ranNode,
+      engine,
+      canModify,
+      uniqueColNames,
+      mini,
+      viewOrder: viewOrderOf(viewRows),
+      resultCount: resultSets.length,
+    });
+  });
+  // Resolve the primary key whenever statement/connection/result changes. The
+  // store fields are read here too (the old inline effect read them mid-body
+  // and therefore tracked them) so the target re-resolves when the active DB or
+  // the capabilities change — `resolveTarget` reads its inputs synchronously
+  // before the first await, so they're tracked as well.
+  $effect(() => {
+    void gridStatement;
+    void connectionId;
+    void ranNode;
+    void result?.columns;
+    void database.activeDb;
+    void database.capabilities?.sql;
+    void database.schemaRoot;
+    void flow.resolveTarget();
+  });
+
+  // "Query by value" / "Add to query": write the rebuilt query into the editor
+  // AND the clipboard — never run it (the user reviews + presses Run). The query
+  // is built from the active statement by the same WHERE/find-filter splicer the
+  // quick-filter chips use (see ./query-filter + the store's splitStatement).
+  function applyFilterQuery(query: string, mode: FilterMode): void {
+    // Sets the editor statement AND clears any quick-filter chips (the rewritten
+    // query now owns the WHERE) so the chip bar can't later discard the splice.
+    database.setStatementFromCellFilter(query); // reflects in the editor (CodeEditor rebuilds)
+    // Clipboard parity with the editor; a failed copy toasts its own error, so
+    // the confirmation only claims "copied" when the copy landed.
+    const title = mode === 'set' ? 'Query by value' : 'Added to query';
+    void copyWithToast(query).then((ok) =>
+      toasts.success(title, ok ? 'Query updated & copied — press Run to execute' : 'Query updated — press Run to execute'),
+    );
+  }
+
+  // ── Quick-filter context menus (cell + header) ───────────────────────────────
+  function shortLabel(v: unknown): string {
+    const s = v === null || v === undefined ? 'NULL' : cellStr(v);
+    return s.length > 28 ? s.slice(0, 28) + '…' : s;
+  }
+  /** All FKs whose `columns` include `col` — drives in-grid FK nav. */
+  function fksForColumn(col: string): DbForeignKey[] {
+    return flow.editFks.filter((fk) => fk.columns.includes(col));
+  }
+
+  /** Build `SELECT * FROM <ref_table> WHERE <ref_col> = <val> [AND …] LIMIT 1`
+   *  targeting the row a single-table FK points at. Every FK column is matched
+   *  to its referenced column using THIS row's values (composite-FK safe). A
+   *  NULL local value short-circuits to null (no navigable target). */
+  function fkTargetSql(fk: DbForeignKey, rowIdx: number): string | null {
+    if (!result) return null;
+    const conds: string[] = [];
+    for (let i = 0; i < fk.columns.length; i++) {
+      const localCol = fk.columns[i];
+      const refCol = fk.ref_columns[i] ?? fk.ref_columns[0];
+      const ci = result.columns.findIndex((c) => c.name === localCol);
+      if (ci < 0) return null;
+      const v = liveRows[rowIdx][ci];
+      if (v === null || v === undefined) return null; // no row referenced
+      conds.push(`${qid(engine, refCol)} = ${valueLiteral(engine, v, result.columns[ci]?.type_hint)}`);
+    }
+    if (conds.length === 0) return null;
+    const ref = fk.ref_schema
+      ? `${qid(engine, fk.ref_schema)}.${qid(engine, fk.ref_table)}`
+      : qid(engine, fk.ref_table);
+    return `SELECT * FROM ${ref} WHERE ${conds.join(' AND ')} LIMIT 1`;
+  }
+
+  function cellMenu(e: MouseEvent, ci: number, v: unknown, rowIdx: number): void {
+    if (mini) return;
+    const col = result?.columns[ci]?.name;
+    if (!col) return;
+    const short = shortLabel(v);
+    const binOff = binaryFilterOff(result?.columns[ci], v); // base64 text never matches the bytes
+    const items: import('../../lib/contextmenu.svelte').MenuItem[] = hosted
+      ? [
+          { label: `Filter:  ${col} = ${short}`, icon: 'search', action: () => database.addQuickFilter(col, v, 'include'), ...binOff },
+          { label: `Exclude:  ${col} ≠ ${short}`, icon: 'x', action: () => database.addQuickFilter(col, v, 'exclude'), ...binOff },
+        ]
+      : [];
+    // In-grid foreign-key navigation: offer ALL resolvable FK targets for this column.
+    const fks = fksForColumn(col);
+    for (const fk of fks) {
+      const sql = fkTargetSql(fk, rowIdx);
+      if (sql) {
+        const refLabel = fk.ref_schema ? `${fk.ref_schema}.${fk.ref_table}` : fk.ref_table;
+        items.push({
+          label: `→ Go to ${refLabel}`,
+          icon: 'external',
+          action: () =>
+            void database.openInNewTab(sql, {
+              run: true,
+              name: fk.ref_table,
+              // The scope the SOURCE rows ran in, not the selector's value now.
+              node: flow.scopeNode() ?? undefined,
+            }),
+        });
+      }
+    }
+    // "Query by value" / "Add to query": rebuild the ACTIVE query filtered by this
+    // cell, into the editor + clipboard (never run). SQL engines + Mongo `find`
+    // only; both items are hidden when the active statement can't be safely
+    // filtered (e.g. non-SELECT, multi-statement, a Mongo aggregate).
+    const fe =
+      engine === 'mysql' || engine === 'clickhouse' || engine === 'mongodb' || engine === 'postgres'
+        ? engine
+        : null;
+    if (fe) {
+      // The ACTIVE query is the editor's — what applyFilterQuery rewrites — not
+      // the ran `statement`: "Add to query" after an un-run "Query by value"
+      // must AND onto that WHERE. Read on right-click only (not reactive).
+      const base = (connectionId ? database.tab?.statement : undefined) || statement || '';
+      const setQ = buildFilteredQuery(fe, base, col, v, 'set');
+      const andQ = buildFilteredQuery(fe, base, col, v, 'and');
+      if (setQ || andQ) {
+        items.push({ separator: true });
+        if (setQ) {
+          items.push({ label: `Query by value:  ${col} = ${short}`, icon: 'search', action: () => applyFilterQuery(setQ, 'set'), ...binOff });
+        }
+        if (andQ) {
+          items.push({ label: `Add to query:  AND ${col} = ${short}`, icon: 'plus', action: () => applyFilterQuery(andQ, 'and'), ...binOff });
+        }
+      }
+    }
+    if (items.length > 0) items.push({ separator: true });
+    items.push(
+      { label: 'Expand value', icon: 'maximize', action: () => flow.openCell(v, rowIdx, ci) },
+      { label: 'Copy value', icon: 'file', action: () => copyWithToast(v === null || v === undefined ? '' : cellStr(v)) },
+      { label: flow.rawDocLabel, icon: 'eye', action: () => flow.openRawDoc(rowIdx) },
+    );
+    // Explicit NULL / '' — the typed editor can't express the difference (an
+    // empty draft parks as NULL). Both park a pending change, review-gated.
+    if (flow.isEditableCell(ci)) {
+      const isDirtyCell = flow.pendingValue(rowIdx, ci) !== undefined;
+      items.push(
+        { separator: true },
+        ...(isDirtyCell ? [{ label: 'Revert cell edit', icon: 'undo' as const, action: () => flow.revertCell(rowIdx, ci) }] : []),
+        { label: 'Set NULL', icon: 'x', disabled: v === null || v === undefined, action: () => flow.parkValue(rowIdx, ci, SET_NULL) },
+        { label: 'Set empty string', icon: 'edit', action: () => flow.parkValue(rowIdx, ci, SET_EMPTY) },
+      );
+    }
+    // Copy as INSERT — acts on the whole selection when this row is part of it,
+    // otherwise on just this row (so a single row needs no checkbox first).
+    if (flow.copyTarget) {
+      const rows = flow.selected.has(rowIdx) ? flow.selectedIndices() : [rowIdx];
+      items.push({
+        label: rows.length > 1 ? `Copy ${rows.length} rows as INSERT` : 'Copy row as INSERT',
+        icon: 'file',
+        action: () => flow.copyRowsAsInsert(rows),
+      });
+    }
+    // Delete actions — only for editable results (single table/collection with a
+    // resolved key). Builds a statement and opens the review modal; never runs
+    // immediately.
+    if (flow.editable) {
+      items.push({ separator: true });
+      if (flow.selected.size > 0) {
+        items.push({ label: `Delete selected (${flow.selected.size})…`, icon: 'trash', danger: true, action: () => flow.deleteSelected() });
+      }
+      if (!flow.selected.has(rowIdx)) {
+        items.push({ label: 'Delete this row…', icon: 'trash', danger: true, action: () => flow.deleteRows([rowIdx]) });
+      }
+    }
+    showMenu(e, items);
+  }
+  function copyColumnAsIn(ci: number): void {
+    const col = result?.columns[ci];
+    if (!col) return;
+    const rows = exportRows();
+    const seen = new Set<string>();
+    const literals: string[] = [];
+    for (const r of rows) {
+      const v = r[ci];
+      if (v === null || v === undefined) continue;
+      const lit = valueLiteral(engine, v, col.type_hint);
+      if (!seen.has(lit)) {
+        seen.add(lit);
+        literals.push(lit);
+      }
+    }
+    if (literals.length === 0) {
+      toasts.info('No non-NULL values', `Column “${col.name}” has no non-NULL values in the current view.`);
+      return;
+    }
+    void copyWithToast(`${qid(engine, col.name)} IN (${literals.join(', ')})`, [
+      'Copied',
+      `${literals.length.toLocaleString()} distinct values as IN (…)`,
+    ]);
+  }
+
+  function headerMenu(
+    e: MouseEvent,
+    ci: number,
+    layout?: {
+      pinned: boolean;
+      togglePin: () => void;
+      autoFit: () => void;
+      resetLayout: () => void;
+      hasCustomLayout: boolean;
+    },
+  ): void {
+    if (mini) return;
+    const col = result?.columns[ci]?.name;
+    if (!col) return;
+    showMenu(e, [
+      { label: 'Sort ascending', icon: 'arrowUp', action: () => { sortCol = ci; sortDir = 'asc'; } },
+      { label: 'Sort descending', icon: 'arrowDown', action: () => { sortCol = ci; sortDir = 'desc'; } },
+      { label: 'Clear sort', disabled: sortCol !== ci, action: () => { sortCol = null; sortDir = null; } },
+      { separator: true },
+      ...(hosted ? [{ label: `Filter by ${col}…`, icon: 'search' as const, action: () => database.addColumnFilter(col) }] : []),
+      { label: 'Copy column name', icon: 'file', action: () => copyWithToast(col) },
+      { label: 'Copy column values as IN (…)', icon: 'copy', action: () => copyColumnAsIn(ci) },
+      ...(layout
+        ? [
+            { separator: true as const },
+            { label: layout.pinned ? 'Unpin column' : 'Pin column left', icon: 'pin' as const, action: layout.togglePin },
+            { label: 'Auto-fit width', icon: 'columns' as const, action: layout.autoFit },
+            { label: 'Reset column layout', icon: 'undo' as const, disabled: !layout.hasCustomLayout, action: layout.resetLayout },
+          ]
+        : []),
+      ...(hosted && tabKey ? [{ separator: true as const }, { label: 'Hide column', icon: 'eyeOff' as const, disabled: hiddenCols.of(tabKey, colKey).length >= (result?.columns.length ?? 0) - 1, action: () => hiddenCols.hide(tabKey, colKey, col, (result?.columns ?? []).map((c) => c.name)) }] : []),
+      ...(hosted && hiddenCols.of(tabKey, colKey).length ? [{ label: `Show all columns (${hiddenCols.of(tabKey, colKey).length} hidden)`, icon: 'eye' as const, action: () => hiddenCols.showAll(tabKey, colKey) }] : []),
+    ]);
+  }
+
+  // Per-chip "add value" input text (keyed by chip index).
+  let addValText = $state<Record<number, string>>({});
+  function submitFilterValue(i: number): void {
+    const text = (addValText[i] ?? '').trim();
+    if (!text) return;
+    database.addFilterValue(i, text);
+    addValText[i] = '';
+  }
+
+  // ── Export / copy (reflect the current filtered + sorted view) ───────────────
+  function exportText(v: unknown): string {
+    if (v === null || v === undefined) return '';
+    // Same rendering as the grid: a BSON sentinel exports as its typed form
+    // (ObjectId("…")/ISODate("…")), never as "[object Object]".
+    return cellStr(v);
+  }
+  // Quick-filter chips narrow the grid too — exports must honor them (viewRows
+  // already carries chip + search filtering and the sort).
+  // (Header filter-row boxes count as chips here: they narrow the view too.)
+  const chipFiltering = $derived(activeChips.length > 0 || activeColFilters.length > 0);
+  function exportRows(): unknown[][] {
+    return filtering || sorting || chipFiltering ? viewRows.map((r) => r.row) : liveRows;
+  }
+  const CHUNKED_FROM = 20_000;
+  const CHUNK_ROWS = 5_000;
+  const yieldTask = (): Promise<void> => new Promise((res) => setTimeout(res, 0));
+  /** `header` + one line per row (joined by `sep`), as string parts. */
+  async function buildParts(header: string, line: (r: unknown[]) => string, sep = '\n', tail = ''): Promise<string[]> {
+    const rows = exportRows();
+    const parts: string[] = [header];
+    for (let i = 0; i < rows.length; i += CHUNK_ROWS) {
+      if (i > 0) await yieldTask();
+      const chunk = rows.slice(i, i + CHUNK_ROWS).map(line).join(sep);
+      parts.push(i > 0 ? sep + chunk : chunk);
+    }
+    if (tail) parts.push(tail);
+    return parts;
+  }
+  /** Run `work` behind a "Preparing…" toast when the export is large. */
+  async function withProgress<T>(what: string, work: () => Promise<T>): Promise<T> {
+    const big = exportRows().length > CHUNKED_FROM;
+    const id = big ? toasts.info(`Preparing ${what}…`, `${exportRows().length.toLocaleString()} rows`) : null;
+    try {
+      return await work();
+    } finally {
+      if (id !== null) toasts.dismiss(id);
+    }
+  }
+  function tsvLine(r: unknown[]): string {
+    return r.map((v) => exportText(v).replace(/\t/g, ' ').replace(/\n/g, ' ')).join('\t');
+  }
+  function tsvParts(): Promise<string[]> {
+    if (!result) return Promise.resolve(['']);
+    return buildParts(`${result.columns.map((c) => c.name).join('\t')}\n`, tsvLine);
+  }
+  function csvParts(): Promise<string[]> {
+    if (!result) return Promise.resolve(['']);
+    return buildParts(`${result.columns.map((c) => csvCell(c.name)).join(',')}\n`, (r) => r.map(csvCell).join(','));
+  }
+  function jsonParts(): Promise<string[]> {
+    if (!result || exportRows().length === 0) return Promise.resolve(['[]']);
+    const names = uniqueColNames;
+    // Each element pretty-printed and indented one level: byte-identical to
+    // JSON.stringify(array, null, 2).
+    return buildParts(
+      '[\n',
+      (r) => '  ' + JSON.stringify(Object.fromEntries(names.map((n, i) => [n, r[i] ?? null])), null, 2).replace(/\n/g, '\n  '),
+      ',\n',
+      '\n]',
+    );
+  }
+  /**
+   * Copy text that may take a while to build. WebKit only honours a clipboard
+   * write inside the click's activation, so the write starts NOW with a
+   * promised ClipboardItem; browsers without it fall back to writeText.
+   */
+  async function copyBuilt(build: () => Promise<string[]>): Promise<void> {
+    const text = build().then((p) => p.join(''));
+    const CI = (globalThis as { ClipboardItem?: typeof ClipboardItem }).ClipboardItem;
+    if (CI && navigator.clipboard?.write) {
+      try {
+        await navigator.clipboard.write([new CI({ 'text/plain': text.then((t) => new Blob([t], { type: 'text/plain' })) })]);
+        return;
+      } catch {
+        /* fall through to the shared copy (legacy path on insecure origins) */
+      }
+    }
+    await copyTextOrThrow(await text);
+  }
+  function csvCell(v: unknown): string {
+    let s = exportText(v);
+    // Formula-injection guard: a STRING cell starting with = + - @ executes when
+    // the CSV lands in a spreadsheet — neutralize with a leading apostrophe.
+    // Non-string values (a bare -5 is data, not a formula) are left alone.
+    if (typeof v === 'string' && /^[=+\-@]/.test(s)) s = `'${s}`;
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; // not-sql: CSV field quoting
+  }
+
+  const exportScope = $derived.by(() => {
+    const parts: string[] = [];
+    if (filtering || chipFiltering) parts.push('filtered');
+    if (sorting) parts.push('sorted');
+    return parts.length ? ` (${parts.join(' + ')} view)` : '';
+  });
+
+  async function copyTsv(): Promise<void> {
+    if (filterStale) return;
+    try {
+      await withProgress('TSV', () => copyBuilt(tsvParts));
+      toasts.success('Copied', `Result copied as TSV${exportScope}`);
+    } catch {
+      toasts.error('Couldn’t copy', 'Select the text and copy it manually.');
+    }
+  }
+  function download(parts: string[], name: string, mime: string): void {
+    const blob = new Blob(parts, { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  async function exportCsv(): Promise<void> {
+    if (!canExport) return;
+    download(await withProgress('CSV', csvParts), 'result.csv', 'text/csv');
+  }
+  async function exportJson(): Promise<void> {
+    if (!canExport) return;
+    download(await withProgress('JSON', jsonParts), 'result.json', 'application/json');
+  }
+  function mdCell(v: unknown): string {
+    return (v === null || v === undefined ? 'NULL' : exportText(v))
+      .replace(/\|/g, '\\|')
+      .replace(/\r?\n/g, ' ');
+  }
+  function markdownParts(): Promise<string[]> {
+    if (!result) return Promise.resolve(['']);
+    const headers = result.columns.map((c) => mdCell(c.name));
+    const head = `| ${headers.join(' | ')} |\n| ${headers.map(() => '---').join(' | ')} |\n`;
+    return buildParts(head, (r) => `| ${r.map(mdCell).join(' | ')} |`);
+  }
+  const copyScopeCount = $derived(exportRows().length);
+  const copyScopeLabel = $derived(
+    `${copyScopeCount.toLocaleString()} ${filtering || chipFiltering ? 'filtered ' : ''}${pluralNoun(copyScopeCount, 'row')}`,
+  );
+  async function copyAs(kind: 'csv' | 'json' | 'markdown' | 'columns'): Promise<void> {
+    try {
+      if (kind === 'columns') await copyTextOrThrow((result?.columns ?? []).map((c) => c.name).join(', '));
+      else await withProgress(kind.toUpperCase(), () => copyBuilt(kind === 'csv' ? csvParts : kind === 'markdown' ? markdownParts : jsonParts));
+      const what = kind === 'columns' ? 'Column names copied' : `${copyScopeLabel} copied as ${kind === 'markdown' ? 'Markdown' : kind.toUpperCase()}`;
+      toasts.success('Copied', what);
+    } catch {
+      toasts.error('Couldn’t copy', 'Select the text and copy it manually.');
+    }
+  }
+
+  // Focused column quick stats (sum · avg · distinct) for `.grid-foot`.
+  let focusCol = $state<number | null>(null);
+  let statsColOverride = $state<number | null>(null);
+  $effect(() => {
+    void colKey;
+    focusCol = null;
+    statsColOverride = null;
+  });
+  const activeStatsCol = $derived(
+    statsColOverride !== null && result?.columns[statsColOverride]
+      ? statsColOverride
+      : focusCol !== null && result?.columns[focusCol]
+        ? focusCol
+        : sortCol !== null && result?.columns[sortCol]
+          ? sortCol
+          : null,
+  );
+  const colStats = $derived.by(() => {
+    if (mini || !result || activeStatsCol === null) return null;
+    const col = result.columns[activeStatsCol];
+    if (!col) return null;
+    const rows = viewRows;
+    const maxSample = Math.min(rows.length, 25_000);
+    let sum = 0;
+    let numCount = 0;
+    let nonNull = 0;
+    const distinct = new Set<string>();
+    for (let i = 0; i < maxSample; i++) {
+      const v = rows[i].row[activeStatsCol];
+      if (v === null || v === undefined) continue;
+      nonNull++;
+      if (distinct.size <= 10_000) distinct.add(typeof v === 'object' ? JSON.stringify(v) : String(v));
+      const n = typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' && /^-?\d+(?:\.\d+)?$/.test(v.trim()) ? Number(v) : Number.NaN);
+      if (Number.isFinite(n)) {
+        sum += n;
+        numCount++;
+      }
+    }
+    const fmtNum = (n: number): string =>
+      Number.isInteger(n) ? n.toLocaleString() : n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const distinctText = distinct.size > 10_000 ? '10k+' : distinct.size.toLocaleString();
+    const summary =
+      numCount > 0 && numCount === nonNull
+        ? `sum ${fmtNum(sum)} · avg ${fmtNum(sum / numCount)} · ${distinctText} distinct`
+        : `${nonNull.toLocaleString()} non-null · ${distinctText} distinct`;
+    return { col: col.name, ci: activeStatsCol, summary, sampled: rows.length > maxSample };
+  });
+
+  function openStatsMenu(e: MouseEvent): void {
+    if (!result) return;
+    const items: MenuItem[] = [];
+    if (colStats) {
+      items.push(
+        { label: `Copy stats (${colStats.col})`, icon: 'copy', action: () => void copyWithToast(`${colStats.col}: ${colStats.summary}`, ['Copied column stats', colStats.col]) },
+        { label: `Copy ${colStats.col} values as IN (…)`, icon: 'copy', action: () => copyColumnAsIn(colStats.ci) },
+        { separator: true },
+      );
+    }
+    for (let i = 0; i < result.columns.length; i++) {
+      const c = result.columns[i];
+      items.push({
+        label: c.name,
+        checked: activeStatsCol === i,
+        action: () => (statsColOverride = i),
+      });
+    }
+    showMenu(e, items);
+  }
+
+  // ── Toolbar menus ────────────────────────────────────────────────────────────
+  // One row, fixed height: the rarely-used verbs live in two menus (Export:
+  // copy + download + export + import; ⋯) instead of a wrapping strip of
+  // buttons that re-flowed when the editability probe added items. 
+  function copyItems(): MenuItem[] {
+    const items: MenuItem[] = [
+      { label: `Copy ${copyScopeLabel} as TSV`, icon: 'copy', disabled: filterStale, action: () => void copyTsv() },
+      { label: `Copy ${copyScopeLabel} as CSV`, icon: 'copy', disabled: filterStale, action: () => void copyAs('csv') },
+      { label: `Copy ${copyScopeLabel} as JSON`, icon: 'copy', disabled: filterStale, action: () => void copyAs('json') },
+      { label: `Copy ${copyScopeLabel} as Markdown table`, icon: 'copy', disabled: filterStale, action: () => void copyAs('markdown') },
+      ...(activeStatsCol !== null && result?.columns[activeStatsCol]
+        ? [{ label: `Copy ${result.columns[activeStatsCol].name} as IN (…)`, icon: 'copy' as const, disabled: filterStale, action: () => copyColumnAsIn(activeStatsCol) }]
+        : []),
+      { label: 'Copy column names', icon: 'file', action: () => void copyAs('columns') },
+    ];
+    if (flow.copyTarget) {
+      const rows = flow.selected.size > 0 ? flow.selectedIndices() : viewRows.map((r) => r.idx);
+      items.push(
+        { separator: true },
+        {
+          label: engine === 'mongodb'
+            ? `Open ${flow.selected.size > 0 ? 'selected' : 'all'} as insertMany(…)`
+            : `Open ${flow.selected.size > 0 ? 'selected' : 'all'} as INSERT statements`,
+          icon: 'external',
+          disabled: filterStale,
+          action: () => flow.copyRowsAsInsert(rows),
+        },
+      );
+    }
+    return items;
+  }
+  function exportItems(): MenuItem[] {
+    const items: MenuItem[] = [
+      ...copyItems(),
+      { separator: true },
+      { label: `Download ${copyScopeLabel} as CSV`, icon: 'download', disabled: !canExport || filterStale, action: exportCsv },
+      { label: `Download ${copyScopeLabel} as JSON`, icon: 'download', disabled: !canExport || filterStale, action: exportJson },
+    ];
+    if (connectionId && statement) {
+      // Export RE-RUNS the statement uncapped — for an obvious write
+      // (`UPDATE … RETURNING *`) that would apply it twice, so it's disabled
+      // with the reason (the daemon runs exports read-only regardless).
+      const writeVerb = obviousWriteVerb(statement);
+      items.push(
+        { separator: true },
+        {
+          label: result?.truncated ? 'Export all rows… (result is capped)' : 'Export all rows…',
+          icon: 'arrowDown',
+          disabled: !canExport || !!writeVerb,
+          title: writeVerb ? `Export re-runs the statement — not available for a write (${writeVerb})` : undefined,
+          action: openExportDialog,
+        },
+      );
+    }
+    if (connectionId && (database.capabilities?.sql || database.capabilities?.engine === 'mongodb')) {
+      items.push({ separator: true }, { label: 'Import file…', icon: 'arrowUp', action: () => database.openImportDialog() });
+    }
+    return items;
+  }
+  const exportMenu = (e: MouseEvent): void => showMenu(e, exportItems());
+  function moreMenu(e: MouseEvent): void { // a phone keeps the view switch + filter in the toolbar, the rest here
+    const items: MenuItem[] = viewport.isPhone ? [...(mode === 'grid' ? [{ label: 'Filter row', icon: 'filter', checked: filterRow, action: toggleFilterRow }, { label: 'Row detail', icon: 'info', checked: showDetail, action: toggleDetail }] : []), ...(flow.insert.target ? [{ label: engine === 'mongodb' ? 'Insert document' : 'Add row', icon: 'plus', action: () => void flow.insert.open() }] : []), { separator: true }, ...exportItems(), { separator: true }] : [];
+    if (engine === 'mongodb' && connectionId) {
+      items.push({ label: 'Aggregate pipeline…', icon: 'layers', action: () => (pipelineOpen = true) });
+    }
+    if (mode !== 'grid') {
+      // Row checkboxes live in the Grid view only — here the per-record ⋯ menu
+      // ("Compare with…") is the way in, so a disabled item names it.
+      items.push({
+        label: flow.selected.size === 2 ? 'Compare two records…' : 'Compare two records… (use a record’s ⋯ → Compare with…)',
+        icon: 'columns',
+        disabled: flow.selected.size !== 2,
+        action: () => (compare = [...flow.selected] as [number, number]),
+      });
+    }
+    if (flow.insert.target && engine !== 'mongodb') items.push({ label: 'Insert row from JSON…', icon: 'plus', action: () => flow.openDocEditor(-1) });
+    if (mode === 'grid') {
+      items.push({
+        label: expandJson ? 'Collapse JSON cells' : 'Expand JSON cells',
+        icon: expandJson ? 'minimize' : 'maximize',
+        action: () => (expandJson = !expandJson),
+      });
+    }
+    items.push({ label: 'Find in results', icon: 'search', hint: '⌘F', action: () => findInPage.show() }, { separator: true });
+    items.push({ label: 'Send to running agent…', icon: 'send', action: sendToRunningAgent });
+    // Same gate as the editor's Ask AI buttons: the DB Assistant runs an agent.
+    if (connectionId && canAssist) items.push({ label: 'Examine with AI', icon: 'sparkle', action: examineWithAi });
+    showMenu(e, items);
+  }
+
+  // ── Large-batch streaming export to a local file ─────────────────────────────
+  // The dialog itself (format / folder / row limit / live progress) is
+  // ExportDialog.svelte; it mounts fresh on every open.
+  let showExportDialog = $state(false);
+
+  function openExportDialog(): void {
+    if (!canExport) return;
+    showExportDialog = true;
+  }
+
+  // Paste the query + result rows into the running agent's input (bracketed
+  // paste, not auto-submitted) so it can act on the real DB state.
+  // B2a: open the redacted-preview dialog instead of injecting raw text.
+  // The dialog runs the payload through the server-side redaction pass so the
+  // operator sees what the agent will receive before committing.
+  function sendToRunningAgent(): void {
+    if (!result || !ws.current) {
+      toasts.error('No result to send', 'Run a query first');
+      return;
+    }
+    if (filterStale) return;
+    const cols = result.columns.map((c) => c.name);
+    const cap = 50;
+    const rowsObj = viewRows.slice(0, cap).map(({ row }) => {
+      const o: Record<string, unknown> = {};
+      cols.forEach((c, i) => (o[c] = row[i]));
+      return o;
+    });
+    const connName =
+      (connectionId ? database.connections.find((c) => c.id === connectionId)?.name : null) ?? 'db';
+    const more = viewRows.length > cap ? `, first ${cap} shown` : '';
+    sendToAgentPayload = {
+      connection: connName,
+      statement: statement ?? null,
+      rows: rowsObj,
+      total_rows: viewRows.length,
+      note: more ? `first ${cap} of ${viewRows.length} rows` : null,
+    };
+    sendToAgentOpen = true;
+  }
+
+  // ── Examine with AI (investigate) ────────────────────────────────────────────
+  // Open the embedded DB Assistant in investigate mode, seeded with the current
+  // statement + a small sample of the result columns/rows. The agent runs in its
+  // own live shell beside the editor and can sample more data read-only.
+  function examineWithAi(): void {
+    if (!result) return;
+    const cols = result.columns.map((c) => c.name).join(', ');
+    const sample = (result.rows ?? []).slice(0, 8);
+    const lines: string[] = [];
+    if (statement) lines.push(`Statement:\n${statement}`);
+    lines.push(`Columns: ${cols}`);
+    lines.push(
+      `Rows returned: ${result.stats.row_count} in ${result.stats.duration_ms} ms`,
+    );
+    if (sample.length) lines.push(`Sample rows:\n${JSON.stringify(sample, null, 2)}`);
+    database.openAssist('investigate', lines.join('\n\n'));
+  }
+
+  // "Ask AI to fix" (from the error panel): open the DB Assistant in investigate
+  // mode seeded with the failed statement + the engine error, so the agent can
+  // diagnose and propose a corrected query. Same path as examineWithAi.
+  function askAiToFix(): void {
+    const parts: string[] = [];
+    if (statement) parts.push(`Statement:\n${statement}`);
+    if (error) parts.push(`Error:\n${error}`);
+    parts.push('Explain what is wrong and propose a corrected query.');
+    database.openAssist('investigate', parts.join('\n\n'));
+  }
+</script>
+
+{#snippet runningCard()}
+  <!-- Inline running card (mini grids only — the main grid keeps its frame). -->
+  <div class="rg-overlay rg-inline">
+    <div class="rg-overlay-card">
+      <span class="spinner" style="--spinner-size: 16px" aria-hidden="true"></span>
+      <span class="rg-overlay-text">Running… {elapsed}s</span>
+      {#if cancelQuery}
+        <button class="rg-cancel" onclick={cancelQuery} title="Cancel the running query">
+          <Icon name="x" size={12} />Cancel
+        </button>
+      {/if}
+    </div>
+  </div>
+{/snippet}
+
+{#snippet loadingFrame()}
+  <!-- First run on a tab (nothing to dim yet): draw the FINAL frame — toolbar,
+       grid box with its header band and row skeletons, status bar — at the
+       dimensions the loaded grid will have, so the rows land in place instead
+       of the whole results area re-laying out when the data arrives. -->
+  <div class="grid-wrap" data-state="loading">
+    <div class="grid-toolbar" aria-hidden="true">
+      <div class="gt-search skel-box"><Icon name="search" size={12} /></div>
+    </div>
+    <div class="grid-body">
+      <div class="grid-skeleton" data-grid-frame role="status" aria-live="polite" aria-label="Running query">
+        <div class="skel-head"></div>
+        {#each { length: 8 } as _, i (i)}
+          <div class="skel-row"><span class="skel-bar" style="width:{38 + ((i * 17) % 40)}%"></span></div>
+        {/each}
+      </div>
+    </div>
+    <div class="grid-foot">
+      <span class="spinner" style="--spinner-size: 11px" aria-hidden="true"></span>
+      <span class="rg-overlay-text">Running… {elapsed}s</span>
+      {#if cancelQuery}
+        <button class="pg-btn" onclick={cancelQuery} title="Cancel the running query">Cancel</button>
+      {/if}
+    </div>
+  </div>
+{/snippet}
+
+<span class="sr-only" role="status">{runAnnounce}</span>
+{#if !mini && resultSets.length > 1}
+  <!-- Multi-statement batch: a segmented switcher over the result sets. Errored
+       statements (execution stopped there) get a red dot; the tooltip previews
+       the statement that produced each set. Sits above the active view. -->
+  <div class="segmented rg-switch" role="tablist" aria-label="Result sets">
+    {#each resultSets as rs, i (i)}
+      <button
+        class="rg-seg"
+        class:on={resultIdx === i}
+        class:err={rs.errored}
+        role="tab"
+        aria-selected={resultIdx === i}
+        tabindex={resultIdx === i ? 0 : -1}
+        onkeydown={onTabKey}
+        title={rs.statement ?? `Result ${i + 1}`}
+        onclick={() => (resultIdx = i)}
+      >
+        {#if rs.errored}<span class="rg-seg-dot" aria-hidden="true"></span>{/if}
+        Result {i + 1}
+        <span class="rg-seg-meta">
+          ({rs.errored ? 'err' : rs.columns.length > 0 ? rs.stats.row_count.toLocaleString() : rs.rows_affected != null ? `${rs.rows_affected.toLocaleString()} aff` : 'ok'})
+        </span>
+        {#if rs.errored}<span class="sr-only">, failed</span>{/if}
+      </button>
+    {/each}
+  </div>
+{/if}
+{#if error}
+  {#if mini}
+    <div class="grid-error mono">
+      <Icon name="x" size={14} />
+      <span>{error}</span>
+    </div>
+  {:else}
+    <ErrorPanel {error} {engine} statement={statement ?? ''} onAskAi={hosted && canAssist ? askAiToFix : undefined} />
+  {/if}
+{:else if !resultProp}
+  {#if !mini}
+    {#if running}
+      {@render loadingFrame()}
+    {:else}
+      <div class="grid-empty idle">
+        <EmptyState icon="grid" title="No results yet" body={isTouchFirst() ? 'Run a query — the statement under the cursor, or your selection.' : 'Run a query with ⌘↵ — the statement under the cursor, or your selection.'} />
+      </div>
+    {/if}
+  {/if}
+{:else if isReleased(resultProp)}
+  <!-- The memory budget released this hidden tab's rows (db-result-budget.ts):
+       columns/stats survive, the rows come back by re-running the statement. -->
+  {#if running}
+    {#if !mini}{@render loadingFrame()}{/if}
+  {:else if !mini}
+    <div class="grid-released" data-testid="db-result-released">
+      <EmptyState
+        icon="refresh"
+        title="Result released to save memory"
+        body={`${releasedRows(resultProp).toLocaleString()} rows were dropped while this tab was in the background. Re-run the query to bring them back.`}
+        actionLabel={hosted && statement ? 'Re-run' : undefined}
+        actionIcon="play"
+        onaction={() => void database.rerunReleased()}
+      />
+    </div>
+  {/if}
+{:else if !result || result.columns.length === 0}
+  {#if running && !mini}
+    {@render loadingFrame()}
+  {:else if running}
+    <div class="grid-empty">{@render runningCard()}</div>
+  {:else}
+    <div class="grid-empty">
+      <Icon name="check" size={mini ? 16 : 24} />
+      <span>{emptyResultLabel}</span>
+      {#if !mini && result}
+        <span class="ge-meta">{result.stats.duration_ms} ms{#if result.rows_affected != null} · {result.rows_affected} affected{/if}</span>
+      {/if}
+      {#if !mini && result?.rows_affected == null && offset === 0}<AddRowButton {flow} variant="empty" />{/if}
+    </div>
+  {/if}
+{:else}
+  <div class="grid-wrap" class:mini data-state="ready">
+    {#if result.message && !mini}
+      <div class="grid-notice mono" title={result.message}>{result.message}</div>
+    {/if}
+    {#if !mini}
+      <div class="grid-toolbar">
+        <div class="gt-search">
+          <Icon name="search" size={12} />
+          <input dir="ltr"
+            class="gt-search-input mono"
+            type="text"
+            placeholder="Filter rows…"
+            aria-label="Filter rows"
+            value={searchInput}
+            oninput={(e) => setSearch(e.currentTarget.value, true)}
+            onfocus={onSearchFocus}
+            onblur={onSearchBlur}
+            spellcheck="false"
+            autocomplete="off"
+          />
+          {#if filtering || searchInput}
+            <button class="gt-search-clear" title="Clear filter" aria-label="Clear filter" onclick={() => setSearch('')}>
+              <Icon name="x" size={12} />
+            </button>
+          {/if}
+        </div>
+        <div class="view-seg" title={modeReason}>
+          <div class="view-tabs" role="group" aria-label="Result view">
+            <button class="vs" class:on={mode === 'grid'} aria-pressed={mode === 'grid'} onclick={() => pickView('grid')} title="Columnar grid">Grid</button>
+            <button class="vs" class:on={mode === 'vertical'} aria-pressed={mode === 'vertical'} onclick={() => pickView('vertical')} title="One record per block (field: value)">Vertical</button>
+            <button class="vs" class:on={mode === 'json'} aria-pressed={mode === 'json'} onclick={() => pickView('json')} title="One JSON object per row">JSON</button>
+          </div>
+          {#if showAutoChip}
+            <!-- Not a fourth tab: clears THIS tab's pick only (the connection memory stays). -->
+            <button class="vs auto" onclick={() => pickView(null)} title={autoTitle}>Auto</button>
+          {/if}
+        </div>
+        {#if mode === 'grid' && !viewport.isPhone}
+          <button
+            class="icon-btn tb-toggle"
+            class:on={filterRow}
+            aria-pressed={filterRow}
+            onclick={toggleFilterRow}
+            aria-label="Filter row"
+            title="Filter row — a filter box under every column header"
+          ><Icon name="filter" size={13} /></button>
+          <button
+            class="icon-btn tb-toggle"
+            class:on={showDetail}
+            aria-pressed={showDetail}
+            onclick={toggleDetail}
+            aria-label="Row detail"
+            title="Row detail — the selected record, one field per line (⌥⌘B)"
+          ><Icon name="info" size={13} /></button>
+        {/if}
+        <span class="grow"></span>
+        {#if !viewport.isPhone}<AddRowButton {flow} variant="toolbar" />
+        <button class="btn small" class:export-nudge={result?.truncated} onclick={exportMenu} title="Copy, download, export all rows, or import a file" aria-haspopup="menu">
+          <Icon name="download" size={12} /><span class="tb-label">Export</span><Icon name="chevronDown" size={12} />
+        </button>{/if}
+        <button class="icon-btn rg-more" onclick={moreMenu} aria-label="More result actions" title="More — find, pipeline, compare, insert, expand JSON, send to agent, examine with AI" aria-haspopup="menu">
+          <Icon name="more" size={14} />
+        </button>
+      </div>
+    {/if}
+
+    {#if !mini && flow.selected.size > 0}
+      <div class="sel-bar">
+        <span class="sel-count">{flow.selected.size} selected</span>
+        {#if flow.copyTarget}
+          <button
+            class="sel-gen"
+            onclick={() => flow.copySelectedAsInsert()}
+            title={engine === 'mongodb'
+              ? 'Open the selected rows as an insertMany(…) in a new tab (not run)'
+              : 'Open the selected rows as INSERT statements in a new tab (not run)'}
+          >
+            <Icon name="file" size={12} />Copy as INSERT
+          </button>
+        {/if}
+        {#if flow.editable && engine !== 'redis'}
+          <button
+            class="sel-gen"
+            onclick={() => flow.copySelectedWhere()}
+            title="Copy a `pk IN (…)` predicate for the selected rows to the clipboard"
+          >
+            <Icon name="file" size={12} />WHERE pk IN (…)
+          </button>
+        {/if}
+        {#if flow.selected.size === 2}
+          <button class="sel-gen" onclick={() => (compare = [...flow.selected] as [number, number])} title="Compare the two selected records side by side"><Icon name="split" size={12} />Compare</button>
+        {/if}
+        {#if flow.editable}
+        <button class="sel-del" onclick={() => flow.deleteSelected(filtering || chipFiltering ? new Set(viewRows.map((r) => r.idx)) : undefined)} disabled={filterStale} title={filterStale ? 'Still filtering…' : 'Delete selected rows (you review before it runs)'}>
+          <Icon name="trash" size={12} />Delete…
+        </button>
+        {/if}
+        <button class="sel-clear" onclick={() => flow.clearSelection()}>Clear</button>
+        {#if flow.editable}<span class="sel-hint">you’ll review the statement before it runs</span>{/if}
+      </div>
+    {/if}
+
+    {#if !mini && hosted && database.filters.length > 0}
+      <div class="filter-bar">
+        <span class="fb-label"><Icon name="search" size={12} />Filters</span>
+        {#each database.filters as cond, ci (ci)}
+          {#if cond.kind === 'raw'}
+            <span class="cond raw" title="Existing WHERE condition">
+              <span class="cond-text mono">{cond.text}</span>
+              <button class="cond-x" title="Remove" aria-label="Remove" onclick={() => database.removeFilterCond(ci)}><Icon name="x" size={12} /></button>
+            </span>
+          {:else}
+            <span class="cond" class:exclude={cond.op === 'not_in'}>
+              <button
+                class="cond-op"
+                title={cond.op === 'in' ? 'Include (click to exclude)' : 'Exclude (click to include)'}
+                onclick={() => database.toggleFilterMode(ci)}
+              >{cond.op === 'in' ? '=' : '≠'}</button>
+              <span class="cond-col mono">{cond.column}</span>
+              {#each cond.values as val, vi (vi)}
+                <span class="cond-val mono">
+                  {val.isNull ? 'NULL' : val.raw}
+                  <button class="val-x" aria-label="Remove value" title="Remove value" onclick={() => database.removeFilterValue(ci, vi)}><Icon name="x" size={12} /></button>
+                </span>
+              {/each}
+              <input dir="ltr"
+                class="cond-add mono"
+                placeholder="+ value"
+                aria-label="Add a value to the {cond.column} filter"
+                bind:value={addValText[ci]}
+                onkeydown={(e) => { if (e.key === 'Enter') submitFilterValue(ci); }}
+              />
+              <button class="cond-x" title="Remove filter" aria-label="Remove filter" onclick={() => database.removeFilterCond(ci)}><Icon name="x" size={12} /></button>
+            </span>
+          {/if}
+        {/each}
+        <button class="fb-clear" onclick={() => database.clearFilters()} title="Clear all filters">Clear all</button>
+        <span class="fb-hint">filtering loaded rows — press Run to re-query the server</span>
+      </div>
+    {/if}
+
+    {#if !mini && activeColFilters.length > 0 && (!filterRow || mode !== 'grid')}
+      <div class="filter-bar">
+        <span class="fb-label"><Icon name="filter" size={12} />Column filters</span>
+        {#each activeColFilters as [ci, text] (ci)}
+          <span class="cond">
+            <span class="cond-col mono">{result.columns[ci]?.name ?? `#${ci + 1}`}</span>
+            <span class="cond-val mono">{text}
+              <button class="val-x" aria-label="Clear filter on {result.columns[ci]?.name ?? 'column'}" title="Clear column filter" onclick={() => setColFilter(ci, '')}><Icon name="x" size={12} /></button>
+            </span>
+          </span>
+        {/each}
+        {#if mode === 'grid'}<button class="fb-clear" onclick={() => (filterRow = true)}>Edit</button>{/if}
+        <button class="fb-clear" onclick={() => setColFilters({})}>Clear</button>
+      </div>
+    {/if}
+
+    {#if !mini && liveRows.length === 0 && !running && offset === 0}<AddRowButton {flow} variant="cta" />{/if}
+    <!-- WP4: filter bar -->
+    {#if engine === 'mongodb' && !mini && statement}
+      <LazyMount
+        lazy={MongoFilterBarLazy}
+        what="the MongoDB filter bar"
+        quiet
+        props={{
+          statement,
+          columns: result.columns.map((c) => c.name),
+          onrun: (q: string) => { database.setStatementFromCellFilter(q); void database.runQuery(); },
+        }}
+      />
+    {/if}
+    {#if mode === 'json'}
+      <LazyMount
+        lazy={JsonViewLazy}
+        what="the JSON view"
+        variant="panel"
+        props={{
+          result,
+          objRows,
+          uniqueColNames,
+          engine,
+          flow,
+          mini,
+          altRemaining,
+          viewTruncated,
+          viewCap: VIEW_CAP,
+          totalRows: viewRows.length,
+          onshowmore: () => (altShown += altBatchSize(result?.columns.length ?? 1)),
+          oncopyall: () => void copyAs('json'),
+          expansion,
+          oncompare: (l: number, r: number) => (compare = [l, r]),
+          findRows,
+        }}
+      />
+    {:else if mode === 'vertical'}
+      <LazyMount
+        lazy={VerticalViewLazy}
+        what="the vertical view"
+        variant="panel"
+        props={{
+          result,
+          objRows,
+          uniqueColNames,
+          engine,
+          flow,
+          mini,
+          altRemaining,
+          viewTruncated,
+          viewCap: VIEW_CAP,
+          totalRows: viewRows.length,
+          onshowmore: () => (altShown += altBatchSize(result?.columns.length ?? 1)),
+          oncopyall: () => void copyAs('json'),
+          expansion,
+          oncompare: (l: number, r: number) => (compare = [l, r]),
+          findRows,
+        }}
+      />
+    {:else}
+      <div class="grid-body" class:mini>
+        <GridView
+          {result}
+          {liveRows}
+          {viewRows}
+          {mini}
+          {expandJson}
+          {flow}
+          {filtering}
+          {searchLc}
+          {sortCol}
+          {sortDir}
+          resetToken={colKey} hidden={hosted ? hiddenCols.of(tabKey, colKey) : []}
+          filterRow={filterRow && !mini}
+          colFilters={colFiltersInput}
+          oncolfilter={setColFilter}
+          oncolfocus={onColFilterFocus}
+          onfocusrow={(i) => { if (i !== null) detailIdx = i; }}
+          onfocuscol={(ci) => { if (ci !== null) focusCol = ci; }}
+          oncellmenu={cellMenu}
+          onheadermenu={headerMenu}
+          oncyclesort={cycleSort}
+        />
+        {#if !mini}
+          <RowDetail open={showDetail} ontoggle={toggleDetail}
+            {result}
+            row={detailRow === null ? null : (liveRows[detailRow] ?? null)}
+            rowIdx={detailRow}
+            position={detailRow === null ? -1 : viewRows.findIndex((r) => r.idx === detailRow)}
+            total={viewRows.length}
+            onstep={stepDetail}
+            onopen={(ci) => { if (detailRow !== null) flow.openCell(liveRows[detailRow]?.[ci], detailRow, ci); }}
+            onfilter={hosted ? (col, val) => database.addQuickFilter(col, val, 'include') : undefined}
+            rawLabel={flow.rawDocLabel}
+            onraw={() => { if (detailRow !== null) flow.openRawDoc(detailRow); }}
+            onclose={toggleDetail}
+          />
+        {/if}
+      </div>
+    {/if}
+    {#if flow.pendingCells > 0}
+      <div class="pending-bar" data-testid="pending-edits-bar">
+        <Icon name="edit" size={12} />
+        <span>
+          <strong>{flow.pendingCells}</strong> {pluralNoun(flow.pendingCells, 'pending change')} on
+          <strong>{flow.pendingEdits.size}</strong> {pluralNoun(flow.pendingEdits.size, 'row')} — nothing
+          is written until you review &amp; run.
+        </span>
+        <span class="pending-spacer"></span>
+        <button class="btn small ghost" onclick={() => flow.discardPending()}>Discard</button>
+        <button class="btn small primary" onclick={() => flow.reviewPending()}>Review &amp; apply</button>
+      </div>
+    {/if}
+    {#if !mini}
+      <!-- Status bar: one fixed-height line. Late-arriving facts (the edit
+           probe's verdict) land in its trailing slot without moving anything. -->
+      <div class="grid-foot">
+        {#if (filtering || chipFiltering) && showPager && pageRowCount > 0}
+          <span><strong>{viewRows.length.toLocaleString()}</strong> shown from rows {pageFrom.toLocaleString()}–{pageTo.toLocaleString()}</span>
+        {:else if filterStale}<span>Filtering {liveRows.length.toLocaleString()} {pluralNoun(liveRows.length, 'row')}…</span>
+        {:else if filtering || chipFiltering}
+          <span><strong>{viewRows.length.toLocaleString()}</strong> of {liveRows.length.toLocaleString()} {pluralNoun(liveRows.length, 'row')}{filteringBusy ? ' (filtering…)' : ''}</span>
+        {:else}
+          <span><strong>{result.stats.row_count.toLocaleString()}</strong> {pluralNoun(result.stats.row_count, 'row')}</span>
+        {/if}
+        {#if colStats}
+          <button
+            type="button"
+            class="foot-stats mono"
+            onclick={openStatsMenu}
+            aria-haspopup="menu"
+            title={`${colStats.col}: ${colStats.summary}${colStats.sampled ? ' (first 25k rows)' : ''} — click to copy or pick another column`}
+          >
+            {colStats.col}: {colStats.summary}
+          </button>
+        {/if}
+        {#if sorting && sortCol !== null && sortDir !== null}
+          <!-- A capped / paged result sorts only its loaded rows: the chip says so and offers an ORDER BY re-run. -->
+          <SortChip name={result.columns[sortCol].name} dir={sortDir} loaded={result.truncated || (showPager && (hasNextPage || offset > 0)) ? liveRows.length : null}
+            scopeLabel={ranNode}
+            serverSql={serverSortSql(database.tab?.statement, statement, result.columns, sortCol, sortDir, engine)} onclear={() => { sortCol = null; sortDir = null; }}
+            onserver={(q) => {
+              if (connectionId && database.selectedConnId !== connectionId) { toasts.info('Connection changed', 'Switch back to that connection before re-sorting on the server.'); return; }
+              sortCol = null; sortDir = null; database.setStatementFromCellFilter(q); void database.runQuery(undefined, ranNode);
+            }} />
+        {/if}
+        <span class="dot">·</span>
+        <span>{result.stats.duration_ms.toLocaleString()} ms</span>
+        {#if result.stats.bytes_read != null}
+          <span class="dot">·</span>
+          <span>{formatBytes(result.stats.bytes_read)} read</span>
+        {/if}
+        {#if result.rows_affected != null}
+          <span class="dot">·</span>
+          <span>{result.rows_affected.toLocaleString()} affected</span>
+        {/if}
+        {#if result.truncated && result.truncated_reason === 'bytes'}
+          <span
+            class="trunc-badge"
+            title="The response reached the 32 MB size budget. Narrow the query to retrieve omitted data."
+            >first {result.stats.row_count.toLocaleString()} rows (32 MB budget)</span
+          >
+        {:else if result.truncated}
+          <span
+            class="trunc-badge"
+            title="Row cap reached — more rows exist. Raise the row limit or narrow the query to fetch more."
+            >capped at {result.stats.row_count.toLocaleString()}</span
+          >
+        {/if}
+        {#if showPager}
+          <span class="dot">·</span>
+          <span class="pager">
+            <button class="pg-btn" disabled={offset <= 0} onclick={() => database.runPage(-1)} title="Previous page" aria-label="Previous page"><Icon name="chevronLeft" size={12} />Prev</button>
+            <span class="pg-range mono">rows {pageFrom.toLocaleString()}–{pageTo.toLocaleString()}</span>
+            <button class="pg-btn" disabled={!hasNextPage} onclick={() => database.runPage(1)} title="Next page" aria-label="Next page">Next<Icon name="chevronRight" size={12} /></button>
+            {#if !hasOrderBy}<span class="pg-unordered" title="Without an ORDER BY, row order can shift between pages">unordered</span>{/if}
+          </span>
+        {/if}
+        <span class="grow"></span>
+        {#if result?.masked}
+          <span class="tb-masked" title="Server-side PII masking was applied — sensitive values were redacted before leaving the server">
+            <Icon name="lock" size={12} />Masked
+          </span>
+        {/if}
+        {#if flow.editable}
+          <span
+            class="gt-edit-hint"
+            title={flow.engine === 'mongodb' ? 'Double-click a cell to edit (you review the statement before it runs). An _id change copies the document under the new _id, then deletes the old one.' : `Double-click a cell to edit (you review the SQL before it runs). Primary key ${flow.editPkCols.length > 1 ? 'columns' : 'column'} (${flow.editPkCols.join(', ')}) ${flow.editPkCols.length > 1 ? 'are' : 'is'} read-only.`}
+          >
+            <Icon name="edit" size={12} />Editable · double-click a cell
+          </span>
+        {:else if result.message}
+          <span class="msg" title={result.message}>{result.message}</span>
+        {:else if statement && flow.editReason}
+          <span class="edit-note" title={flow.editReason}>{flow.editReason}</span>
+        {/if}
+      </div>
+    {/if}
+    {#if running && !mini}
+      <!-- Running overlay: dims the stale grid while the active tab's query is in
+           flight, with an elapsed counter + inline Cancel (client + engine stop). -->
+      <div class="rg-overlay">
+        <div class="rg-overlay-card">
+          <span class="spinner" style="--spinner-size: 16px" aria-hidden="true"></span>
+          <span class="rg-overlay-text">Running… {elapsed}s</span>
+          {#if cancelQuery}
+            <button class="rg-cancel" onclick={cancelQuery} title="Cancel the running query">
+              <Icon name="x" size={12} />Cancel
+            </button>
+          {/if}
+        </div>
+      </div>
+    {/if}
+  </div>
+{/if}
+
+{#if flow.viewer}
+  <LazyMount lazy={CellViewerLazy} what="the cell viewer" quiet onerror={() => (flow.viewer = null)} props={{ flow }} />
+{/if}
+
+{#if flow.docEditor}
+  <LazyMount lazy={DocEditorLazy} what="the document editor" quiet props={{ flow }} onerror={() => (flow.docEditor = null)} />
+{/if}
+
+<InsertRowHost {flow} active={hosted && !mini} {running} result={resultProp ?? null} failed={!!error} {canModify} />
+{#if flow.rawDoc}
+  <LazyMount lazy={RawDocViewerLazy} what="the document viewer" quiet props={{ flow }} onerror={() => (flow.rawDoc = null)} />
+{/if}
+
+{#if showExportDialog && connectionId && statement}
+  <LazyMount
+    lazy={ExportDialogLazy}
+    what="the export dialog"
+    quiet
+    props={{ statement, connectionId, node: ranNode, canExport, mask: !!(result?.masked ?? database.tab?.mask), onclose: () => (showExportDialog = false) }}
+    onerror={() => (showExportDialog = false)}
+  />
+{/if}
+
+{#if compare && result}
+  <LazyMount
+    lazy={RecordDiffLazy}
+    what="the row comparison"
+    quiet
+    props={{
+      left: objRowAt(compare[0]),
+      right: objRowAt(compare[1]),
+      leftLabel: `#${compare[0] + 1}`,
+      rightLabel: `#${compare[1] + 1}`,
+      onclose: () => (compare = null),
+    }}
+    onerror={() => (compare = null)}
+  />
+{/if}
+
+{#if connectionId && pipelineMounted}
+  <LazyMount
+    lazy={AggregateBuilderLazy}
+    what="the pipeline builder"
+    quiet
+    props={{
+      collection: engine === 'mongodb' ? flow.editTable : null,
+      open: pipelineOpen,
+      connId: connectionId,
+      onclose: () => (pipelineOpen = false),
+      oninsert: (stmt: string) => database.setStatement(stmt),
+      onrun: (stmt: string) => { database.setStatement(stmt); void database.runQuery(stmt); },
+    }}
+    onerror={() => { pipelineOpen = false; pipelineMounted = false; }}
+  />
+{/if}
+
+{#if flow.reviewSql}
+  <LazyMount
+    lazy={ReviewModalLazy}
+    what="the write review"
+    quiet
+    props={{
+      title: flow.reviewSql.title,
+      sql: flow.reviewSql.sql,
+      diff: flow.reviewSql.diff,
+      target: flow.reviewSql.target,
+      error: flow.reviewError,
+      running: flow.runningReview,
+      onsql: (s: string) => flow.setReviewSql(s),
+      onrun: () => void flow.runReview(),
+      onclose: () => flow.closeReview(),
+    }}
+    onerror={() => flow.closeReview()}
+  />
+{/if}
+
+{#if sendToAgentOpen && ws.current && sendToAgentPayload !== null}
+  <LazyMount
+    lazy={ContextPacketDialogLazy}
+    what="the send-to-agent dialog"
+    quiet
+    props={{
+      workspaceId: ws.current.id,
+      sessionId: ws.targetAgentId,
+      kind: 'db',
+      payload: sendToAgentPayload,
+      onclose: () => (sendToAgentOpen = false),
+    }}
+    onerror={() => (sendToAgentOpen = false)}
+  />
+{/if}
+
+<style>
+  .grid-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    height: 100%;
+    /* Anchors the running overlay. */
+    position: relative;
+    /* The toolbar collapses its labels against the RESULTS width (a docked
+       pane is narrower than the viewport). */
+    container-type: inline-size;
+  }
+  /* ── Multi-result switcher ── */
+  .rg-switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: wrap;
+    padding: 2px 2px 8px;
+    flex-shrink: 0;
+  }
+  .rg-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-dim);
+    font-size: var(--fs-s);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rg-seg:hover {
+    color: var(--text);
+  }
+  .rg-seg.on {
+    border-color: var(--accent-line-strong);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .rg-seg.err {
+    border-color: color-mix(in srgb, var(--status-exited) 45%, transparent);
+  }
+  .rg-seg-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--status-exited);
+    flex-shrink: 0;
+  }
+  /* ── Running overlay ── */
+  .rg-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    /* Opaque-ish scrim, no blur: a table under a dimmer stays crisp (tables are never frosted). */
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    z-index: 5;
+  }
+  /* Inline variant for the no-result branches — same card, no dimmer. */
+  .rg-overlay.rg-inline {
+    position: static;
+    inset: auto;
+    background: none;
+  }
+  .rg-overlay-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    box-shadow: var(--glass-shadow);
+    font-size: var(--fs-m);
+    color: var(--text);
+  }
+  
+  .rg-overlay-text {
+    font-variant-numeric: tabular-nums;
+  }
+  .rg-cancel {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid color-mix(in srgb, var(--status-exited) 55%, transparent);
+    background: color-mix(in srgb, var(--status-exited) 14%, transparent);
+    color: var(--danger);
+    border-radius: var(--radius-s);
+    font-size: var(--fs-s);
+    font-weight: 600;
+    padding: 2px 8px;
+    cursor: pointer;
+  }
+  .rg-cancel:hover {
+    background: color-mix(in srgb, var(--status-exited) 24%, transparent);
+  }
+  /* ── Footer pager ── */
+  .pager {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: var(--radius-s);
+    font-size: var(--fs-xs);
+    padding: 1px 8px;
+    cursor: pointer;
+  }
+  .pg-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .pg-btn:disabled {
+    opacity: var(--disabled-opacity);
+    cursor: default;
+  }
+  .pg-range {
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .pg-unordered {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--warning);
+    background: var(--status-warn-soft);
+    border-radius: 999px;
+    padding: 1px 6px;
+  }
+  .grid-empty,
+  .grid-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 28px 16px;
+    color: var(--text-dim);
+    font-size: var(--fs-s);
+  }
+  .grid-released {
+    display: flex;
+    justify-content: center;
+    padding-block-start: 10vh;
+  }
+  .grid-empty.idle {
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12vh;
+    text-align: center;
+  }
+  .ge-meta {
+    font-size: var(--fs-s);
+    color: var(--text-dim);
+  }
+  .grid-error {
+    color: var(--danger);
+    justify-content: flex-start;
+    align-items: flex-start;
+    white-space: pre-wrap;
+    word-break: break-word;
+    user-select: text;
+  }
+  /* One row, fixed height — see the toolbar-menus note in the script. */
+  .grid-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 0 6px;
+    box-sizing: content-box;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+  /* Grid + the row detail (its Detail pane), side by side. */
+  .grid-body {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+  }
+  .grid-body.mini {
+    display: contents;
+  }
+  .tb-toggle.on {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .tb-label {
+    white-space: nowrap;
+  }
+  /* ── Loading frame (first run on a tab) ── */
+  .grid-skeleton {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+  }
+  .skel-head {
+    height: 40px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .skel-row {
+    display: flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  }
+  .skel-bar {
+    height: 8px;
+    border-radius: var(--radius-s);
+    background: linear-gradient(
+      90deg,
+      var(--surface-2) 0%,
+      color-mix(in srgb, var(--text-dim) 14%, var(--surface-2)) 50%,
+      var(--surface-2) 100%
+    );
+    background-size: 200% 100%;
+    animation: otto-shimmer 1.5s ease-in-out infinite;
+  }
+  .skel-box {
+    opacity: 0.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skel-bar {
+      animation: none;
+    }
+  }
+  /* Notice shown above results (e.g. the Mongo command a SQL query translated to). */
+  .grid-notice {
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-soft-strong);
+    border-radius: var(--radius-s);
+    padding: 4px 8px;
+    margin-bottom: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* ── Quick-filter bar ── */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+    border-radius: var(--radius-s);
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface-2));
+  }
+  .fb-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+  .cond {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding-block: 0; padding-inline: 0 4px;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: var(--fs-xs);
+  }
+  .cond.exclude {
+    border-color: color-mix(in srgb, var(--status-exited) 45%, transparent);
+  }
+  .cond.raw {
+    padding-block: 0; padding-inline: 8px 4px;
+    border-style: dashed;
+  }
+  .cond-op {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-block: 0; margin-inline: 1px 0;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cond.exclude .cond-op {
+    background: color-mix(in srgb, var(--status-exited) 16%, transparent);
+    color: var(--danger);
+  }
+  .cond-col {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .cond-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding-block: 0; padding-inline: 6px 2px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-dim) 12%, transparent);
+    color: var(--text);
+  }
+  .val-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    padding: 0;
+  }
+  .val-x:hover {
+    background: color-mix(in srgb, var(--status-exited) 20%, transparent);
+    color: var(--danger);
+  }
+  .cond-add {
+    width: 64px;
+    height: 18px;
+    border: none;
+    border-bottom: 1px dashed var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: var(--fs-xs);
+    outline: none;
+  }
+  .cond-text {
+    color: var(--text-dim);
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cond-x {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  .cond-x:hover {
+    background: color-mix(in srgb, var(--status-exited) 20%, transparent);
+    color: var(--danger);
+  }
+  .fb-clear {
+    height: 20px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: var(--fs-xs);
+    cursor: pointer;
+  }
+  .fb-clear:hover {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--status-exited) 40%, transparent);
+  }
+  .fb-hint {
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    font-style: italic;
+    margin-inline-start: auto;
+  }
+  .gt-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 26px;
+    box-sizing: border-box;
+    padding: 0 8px;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-dim);
+    flex: 0 1 240px;
+    min-width: 96px;
+  }
+  .gt-search:focus-within {
+    border-color: var(--accent-line-strong);
+    color: var(--accent-text);
+  }
+  .gt-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: var(--fs-s);
+    outline: none;
+    padding: 0;
+  }
+  .gt-search-input::placeholder {
+    color: var(--text-dim);
+  }
+  .gt-search-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border: none;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  .gt-search-clear:hover {
+    color: var(--text);
+    background: var(--hover);
+  }
+  .gt-edit-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    cursor: help;
+  }
+  /* Segmented control: selection is a surface lift, never accent/green. */
+  .view-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 26px;
+    box-sizing: border-box;
+    padding: 2px;
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+    flex-shrink: 0;
+  }
+  /* The tablist wraps only the three real views (a11y: the Auto chip is a
+     button, not a tab); `contents` keeps the chips in one flex row. */
+  .view-tabs {
+    display: contents;
+  }
+  .vs {
+    height: 22px;
+    padding: 0 8px;
+    border: none;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: var(--fs-s);
+    cursor: pointer;
+    transition: background var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+  }
+  .vs:hover {
+    color: var(--text);
+  }
+  .vs.on {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: var(--shadow-xs);
+  }
+  /* "Auto" is an escape hatch, not a fourth view — dimmed and italic so it
+     reads as "clear my pick" next to the three real modes. */
+  .vs.auto {
+    font-style: italic;
+    opacity: 0.7;
+  }
+  .vs.auto:hover {
+    opacity: 1;
+    color: var(--accent-text);
+  }
+  /* Nudge the user toward the full export when the shown result is capped. */
+  .export-nudge {
+    border-color: var(--accent-line-strong);
+    color: var(--accent-text);
+  }
+  /* Server-side masking badge — shown in toolbar when result.masked is true. */
+  .tb-masked {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--accent-line-strong);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: var(--fs-s);
+    font-weight: 600;
+  }
+  /* Selection action bar (shown when ≥1 row is selected). */
+  .sel-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface-2));
+    font-size: var(--fs-xs);
+  }
+  .sel-count {
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+  .sel-del {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-s);
+    border: 1px solid color-mix(in srgb, var(--danger) 50%, transparent);
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    color: var(--danger);
+    cursor: pointer;
+  }
+  .sel-del:hover {
+    background: color-mix(in srgb, var(--danger) 24%, transparent);
+  }
+  /* Generate-SQL-from-selection actions (0003b) — neutral chips next to Delete. */
+  .sel-gen {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  .sel-gen:hover {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  }
+  .sel-clear {
+    padding: 2px 8px;
+    border-radius: var(--radius-s);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  .sel-clear:hover {
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  }
+  .sel-hint {
+    color: var(--text-dim);
+    font-size: var(--fs-xs);
+  }
+  .pending-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border: 1px solid color-mix(in srgb, var(--status-warn) 45%, transparent);
+    background: color-mix(in srgb, var(--status-warn) 10%, transparent);
+    border-radius: var(--radius-s);
+    font-size: var(--fs-s);
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .pending-bar strong {
+    font-variant-numeric: tabular-nums;
+  }
+  .pending-spacer {
+    flex: 1;
+  }
+  /* Status bar: ONE fixed-height line (24px + top gap), never wraps. */
+  .grid-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    margin-top: 4px;
+    padding: 0 2px;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .grid-foot > * {
+    flex-shrink: 0;
+  }
+  .grid-foot .edit-note,
+  .grid-foot .msg {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .grid-foot strong {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .dot {
+    opacity: 0.5;
+  }
+  .trunc-badge {
+    padding: 0 6px;
+    height: 16px;
+    line-height: 16px;
+    border-radius: 999px;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--warning);
+    background: var(--warning-soft);
+  }
+  .msg { color: var(--text-dim); font-style: italic; }
+  .edit-note { color: var(--text-dim); font-style: italic; opacity: 0.85; }
+  .grow { flex: 1; }
+  .rg-seg-meta { color: var(--text-dim); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; margin-inline-start: var(--sp-1); }
+  .foot-stats { border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface-2); color: var(--text); padding: 0 var(--sp-2); height: 18px; font-size: var(--fs-xs); font-variant-numeric: tabular-nums; cursor: pointer; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .foot-stats:hover { border-color: var(--accent-line); color: var(--accent-text); }
+  @container (max-width: 560px) {
+    .tb-label { display: none; }
+    .grid-foot { height: auto; min-height: 24px; flex-wrap: wrap; overflow: visible; }
+    .grid-foot > * { max-inline-size: 100%; }
+    .grid-foot .grow { display: none; }
+    .grid-foot .pager { flex-wrap: wrap; flex-shrink: 1; }
+    .grid-foot .gt-edit-hint { white-space: normal; }
+  }
+  @media (max-width: 640px) {
+    .grid-toolbar { flex-wrap: wrap; row-gap: 6px; height: auto; }
+    .gt-search { flex: 1 1 100%; min-height: 44px; }
+    .view-seg { height: 48px; }
+    .vs, .rg-more { height: 44px; min-width: 44px; }
+    .rg-more::after { inset: 0; }
+    .gt-search-input { font-size: var(--fs-m); align-self: stretch; }
+    .grid-empty, .grid-error { font-size: var(--fs-m); }
+  }
+</style>

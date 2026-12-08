@@ -1,0 +1,114 @@
+{
+  "plugin": "agents",
+  "owned": [
+    "modules/agents/",
+    "modules/share/SharePage.svelte"
+  ],
+  "routes": {
+    "agents": "modules/agents/AgentsPage.svelte",
+    "s": "modules/share/SharePage.svelte"
+  },
+  "embeds": {
+    "agentSession": {
+      "source": "modules/agents/SessionView.svelte",
+      "export": "default",
+      "file": "agent-session.mjs"
+    },
+    "agentSplits": {
+      "source": "modules/agents/Splits.svelte",
+      "export": "default",
+      "file": "agent-splits.mjs"
+    },
+    "agentConversation": {
+      "source": "modules/agents/conversation/ConversationView.svelte",
+      "export": "default",
+      "file": "agent-conversation.mjs"
+    },
+    "agentMarkdown": {
+      "source": "modules/agents/conversation/Markdown.svelte",
+      "export": "default",
+      "file": "agent-markdown.mjs"
+    },
+    "agentContextPreview": {
+      "source": "modules/agents/ContextPreview.svelte",
+      "export": "default",
+      "file": "agent-context-preview.mjs"
+    },
+    "attachIssue": {
+      "source": "modules/agents/AttachIssue.svelte",
+      "export": "default",
+      "file": "attach-issue.mjs"
+    },
+    "attachProductStory": {
+      "source": "modules/agents/AttachProductStory.svelte",
+      "export": "default",
+      "file": "attach-product-story.mjs"
+    },
+    "handover": {
+      "source": "modules/agents/Handover.svelte",
+      "export": "default",
+      "file": "handover.mjs"
+    },
+    "jiraIssuePicker": {
+      "source": "modules/agents/JiraIssuePicker.svelte",
+      "export": "default",
+      "file": "jira-issue-picker.mjs"
+    },
+    "newSession": {
+      "source": "modules/agents/NewSession.svelte",
+      "export": "default",
+      "file": "new-session.mjs"
+    },
+    "shareSession": {
+      "source": "modules/agents/ShareModal.svelte",
+      "export": "default",
+      "file": "share-session.mjs"
+    },
+    "agentConversationParts": {
+      "source": "modules/agents/conversation/index.ts",
+      "export": "TurnItem",
+      "file": "agent-conversation-parts.mjs"
+    },
+    "conversationFormatting": {
+      "source": "modules/agents/conversation/format.ts",
+      "export": "fmtDuration",
+      "file": "conversation-formatting.mjs"
+    },
+    "conversationContext": {
+      "source": "modules/agents/conversation/context.ts",
+      "export": "CONV_CTX",
+      "file": "conversation-context.mjs"
+    },
+    "conversationMarkdown": {
+      "source": "modules/agents/conversation/chatMarkdown.ts",
+      "export": "renderChatMarkdown",
+      "file": "conversation-markdown.mjs"
+    },
+    "conversationInlineDiff": {
+      "source": "modules/agents/conversation/inlineDiffLazy.ts",
+      "export": "inlineDiff",
+      "file": "conversation-inline-diff.mjs"
+    }
+  },
+  "host": [
+    "modules/canvas/d2.ts",
+    "modules/connections/NetworkProfilePicker.svelte",
+    "modules/connections/SessionNetworkStatus.svelte",
+    "modules/product/types.ts",
+    "modules/rooms/StartRoomModal.svelte",
+    "modules/threads/ThreadDetailsCard.svelte",
+    "modules/threads/ThreadUsageMeter.svelte",
+    "modules/threads/runtime/runtimeMenu.ts",
+    "modules/threads/runtime/runtimeThreads.svelte.ts",
+    "modules/threads/threadFamilies.ts",
+    "modules/threads/threadInbox.svelte.ts",
+    "modules/threads/threadNav.svelte.ts",
+    "shell/openTabsCheck.ts",
+    "shell/closeConfirm.ts",
+    "shell/lazyDialogs.ts",
+    "shell/overlays.svelte.ts",
+    "shell/pages.svelte.ts",
+    "shell/workspaceActions.ts",
+    "shell/workspaceSwitch.ts"
+  ]
+}

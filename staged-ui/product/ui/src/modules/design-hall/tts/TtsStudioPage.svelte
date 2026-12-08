@@ -1,0 +1,794 @@
+<script lang="ts">
+  // Built-in Voice / TTS Studio (`#/design/tts`) under unified Product:
+  // macOS Built-in Voices out-of-the-box + extensible HTTP TTS providers,
+  // character voice presets for game NPCs/narrator, dialogue script batch
+  // synthesis, interactive waveform player, clip history, and 1-click export to workspace.
+  import { onDestroy, untrack } from 'svelte';
+  import { announceShown } from '../../../lib/announce.svelte';
+  import ListDetail from '../../../lib/components/side/ListDetail.svelte';
+  import Icon from '../../../lib/components/Icon.svelte';
+  import LoadState from '../../../lib/components/LoadState.svelte';
+  import PageBody from '../../../lib/components/PageBody.svelte';
+  import PageHeader from '../../../lib/components/PageHeader.svelte';
+  import ProductModeTabs from '../../../lib/components/ProductModeTabs.svelte';
+  import { confirmer } from '../../../lib/confirm.svelte';
+  import { downloadBlob } from '../../../lib/downloadBlob';
+  import { loadErrorText } from '../../../lib/loadError';
+  import { plural } from '../../../lib/plural';
+  import { auth } from '../../../lib/stores/auth.svelte';
+  import { keyboard } from '../../../lib/stores/keyboard.svelte';
+  import { ws } from '../../../lib/stores/workspace.svelte';
+  import { toasts } from '../../../lib/toast.svelte';
+  import { toastError } from '../../../lib/toastError';
+  import * as mapi from '../../../lib/api/media';
+  import type { TtsClip, TtsFormat, TtsProvider, TtsVoice } from '../../../lib/api/types';
+  import WorkspaceExportModal from '../studio3d/WorkspaceExportModal.svelte';
+  import TtsProviderManagerModal from './TtsProviderManagerModal.svelte';
+  import TtsFields from './TtsFields.svelte';
+  import TtsBatchFeedback from './TtsBatchFeedback.svelte';
+  import TtsVoicesSidebar from './TtsVoicesSidebar.svelte';
+  import WaveformPlayer from './WaveformPlayer.svelte';
+  import {
+    formatAudioBytes,
+    formatDurationMs,
+    loadCharacterPresets,
+    parseDialogueScript,
+    saveCharacterPresets,
+    resolveVoiceId,
+    slugifyClipName,
+    uniqueVoices,
+    type CharacterVoicePreset,
+  } from './ttsPresets';
+  import {
+    CLIP_PAGE,
+    MAX_CLIPS,
+    TtsAudioCache,
+    executeBatchSynthesis,
+    getActiveProviderIssue,
+    getBatchProviderIssues,
+    type DialogueLine,
+    type FailedBatchLine,
+  } from './ttsStudioHelpers';
+
+  const canEdit = $derived(auth.can('product', 'edit') || auth.can('design', 'edit'));
+  const canAdmin = $derived(auth.can('product', 'admin') || auth.can('design', 'admin'));
+  const wsId = $derived(ws.currentId);
+
+  let providers = $state<TtsProvider[]>([]);
+  let voices = $state<TtsVoice[]>([]);
+  let clips = $state<TtsClip[]>([]);
+  let loadingInit = $state(true);
+  let loadingVoices = $state(false);
+  let voicesError = $state<string | null>(null);
+  let initError = $state<string | null>(null);
+  let manageOpen = $state(false);
+  let exportClip = $state<TtsClip | null>(null);
+
+  // Synthesis controls
+  let providerId = $state<string>('macos-say');
+  let voiceId = $state<string>('Samantha');
+  let speed = $state<number>(1.0);
+  let format = $state<TtsFormat>('wav');
+  let title = $state('');
+  let characterName = $state('');
+  let scriptText = $state('');
+  let batchMode = $state(false);
+  let generating = $state(false);
+  let batchProgress = $state<{ done: number; total: number } | null>(null);
+  let batchStopping = $state(false);
+  let batchStopRequested = false;
+  let stoppedBatchLines = $state<DialogueLine[]>([]);
+
+  // Character voice presets
+  let presets = $state<CharacterVoicePreset[]>([]);
+  // A phone shows the editor first; "‹ Voices" goes to the presets and clips.
+  let phoneOpen = $state(true);
+  let activePresetId = $state<string | null>(null);
+
+  // Active clip audio playback (LRU blob URL cache + resolved clip ID binding — Codex UX #97)
+  const audioCache = new TtsAudioCache();
+  let selectedClipId = $state<string | null>(null);
+  let loadedClipId = $state<string | null>(null);
+  let activeAudioUrl = $state<string | null>(null);
+  let activeAudioBlob = $state<Blob | null>(null);
+  let loadingAudio = $state(false);
+  let audioError = $state<string | null>(null);
+  let clipLimit = $state(CLIP_PAGE);
+  let hasMoreClips = $state(false);
+  let loadingMoreClips = $state(false);
+  let failedBatchLines = $state<FailedBatchLine[]>([]);
+  let batchSummary = $state<{ ok: number; failed: number } | null>(null);
+  let audioSeq = 0;
+  let audioAbort: AbortController | null = null;
+  // Bumped per load, so a late answer for a previous workspace/provider is dropped.
+  let loadSeq = 0;
+  let voiceSeq = 0;
+
+  const activeProvider = $derived(providers.find((p) => p.id === providerId) ?? providers[0] ?? null);
+  const supportedFormats = $derived<TtsFormat[]>(activeProvider?.supported_formats?.length ? activeProvider.supported_formats : ['wav', 'm4a', 'aiff']);
+  const selectedClip = $derived(clips.find((c) => c.id === selectedClipId) ?? null);
+  const resolvedAudioUrl = $derived(selectedClip && loadedClipId === selectedClip.id ? activeAudioUrl : null);
+  const resolvedAudioBlob = $derived(selectedClip && loadedClipId === selectedClip.id ? activeAudioBlob : null);
+  const parsedLines = $derived(batchMode ? parseDialogueScript(scriptText) : []);
+
+  // Codex UX #100: validate active & preset provider readiness.
+  const providerById = $derived(new Map(providers.map((p) => [p.id, p])));
+  const activeProviderIssue = $derived(getActiveProviderIssue(activeProvider, providers.length));
+  const batchProviderIssues = $derived(
+    batchMode ? getBatchProviderIssues(parsedLines, presets, providerId, providerById) : [],
+  );
+  const blockingProviderIssue = $derived(batchMode ? (batchProviderIssues[0] ?? null) : activeProviderIssue);
+
+  function clearActiveAudio(): void {
+    loadedClipId = null;
+    activeAudioUrl = null;
+    activeAudioBlob = null;
+    audioError = null;
+    loadingAudio = false;
+  }
+
+  function clearAudioCache(): void {
+    audioCache.clear();
+    clearActiveAudio();
+  }
+
+  // A load still in flight answers a page that is gone: drop it (no blob URL to leak, no toast).
+  onDestroy(() => {
+    loadSeq++;
+    audioSeq++;
+    clearAudioCache();
+  });
+
+  let pendingPresetVoice: string | null = null;
+
+  async function loadAll(targetWsId: string | null = wsId): Promise<void> {
+    const my = ++loadSeq;
+    loadingMoreClips = false;
+    loadingInit = true;
+    initError = null;
+    try {
+      const ps = await mapi.listTtsProviders();
+      if (my !== loadSeq) return;
+      providers = ps;
+      if (!ps.some((p) => p.id === providerId)) {
+        const ready = ps.find((p) => p.enabled && p.ready) ?? ps[0];
+        if (ready) providerId = ready.id;
+      }
+      if (targetWsId) {
+        clipLimit = CLIP_PAGE;
+        const list = await mapi.listTtsClips({ workspace_id: targetWsId, limit: CLIP_PAGE });
+        if (my !== loadSeq) return;
+        clips = list;
+        hasMoreClips = list.length >= CLIP_PAGE && CLIP_PAGE < MAX_CLIPS;
+        if (!selectedClipId && list[0]) void selectClip(list[0]);
+      }
+    } catch (e) {
+      if (my === loadSeq) initError = loadErrorText(e);
+    } finally {
+      if (my === loadSeq) loadingInit = false;
+    }
+  }
+
+  async function loadOlderClips(): Promise<void> {
+    const targetWsId = wsId;
+    if (!targetWsId || loadingMoreClips || !hasMoreClips) return;
+    const my = loadSeq;
+    const nextLimit = Math.min(MAX_CLIPS, clipLimit + CLIP_PAGE);
+    loadingMoreClips = true;
+    try {
+      const list = await mapi.listTtsClips({ workspace_id: targetWsId, limit: nextLimit });
+      if (my !== loadSeq || wsId !== targetWsId) return;
+      const prevIds = new Set(clips.map((c) => c.id));
+      const appended = list.filter((c) => !prevIds.has(c.id));
+      const prevLen = clips.length;
+      if (appended.length > 0) clips = [...clips, ...appended];
+      clipLimit = nextLimit;
+      hasMoreClips = list.length >= nextLimit && nextLimit < MAX_CLIPS && clips.length > prevLen;
+    } catch (e) {
+      if (my === loadSeq) toastError('Couldn’t load older clips', e);
+    } finally {
+      if (my === loadSeq) loadingMoreClips = false;
+    }
+  }
+
+  async function loadVoices(pid: string): Promise<void> {
+    if (!pid) { voices = []; voiceId = ''; loadingVoices = false; return; }
+    const my = ++voiceSeq, preferredVoice = pendingPresetVoice;
+    pendingPresetVoice = null;
+    loadingVoices = true; voicesError = null; voices = []; voiceId = '';
+    try {
+      const list = uniqueVoices(await mapi.listTtsVoices(pid));
+      if (my !== voiceSeq) return;
+      voices = list;
+      if (list.length > 0) {
+        voiceId = resolveVoiceId(list, preferredVoice) ?? resolveVoiceId(list, activeProvider?.default_voice) ?? list[0].id;
+      }
+    } catch (e) {
+      if (my !== voiceSeq) return;
+      voices = []; voiceId = ''; voicesError = loadErrorText(e);
+    } finally {
+      if (my === voiceSeq) loadingVoices = false;
+    }
+  }
+
+  $effect(() => {
+    const id = wsId;
+    untrack(() => {
+      selectedClipId = null;
+      clips = [];
+      clipLimit = CLIP_PAGE;
+      hasMoreClips = false;
+      loadingMoreClips = false;
+      failedBatchLines = [];
+      batchSummary = null;
+      audioSeq++;
+      audioAbort?.abort();
+      audioAbort = null;
+      clearAudioCache();
+      stoppedBatchLines = [];
+      batchStopping = false;
+      batchStopRequested = false;
+      presets = loadCharacterPresets(id);
+      void loadAll(id);
+    });
+  });
+
+  $effect(() => {
+    void scriptText;
+    void batchMode;
+    untrack(() => {
+      if (failedBatchLines.length > 0 || stoppedBatchLines.length > 0 || batchSummary) {
+        failedBatchLines = [];
+        stoppedBatchLines = [];
+        batchSummary = null;
+      }
+    });
+  });
+
+  $effect(() => {
+    const pid = providerId;
+    if (!pid || providers.length === 0) return;
+    untrack(() => {
+      if (!supportedFormats.includes(format)) format = supportedFormats[0] ?? 'wav';
+      void loadVoices(pid);
+    });
+  });
+
+  async function selectClip(clip: TtsClip): Promise<void> {
+    selectedClipId = clip.id;
+    const my = ++audioSeq;
+    audioAbort?.abort();
+    audioAbort = null;
+    audioError = null;
+    const cached = audioCache.get(clip.id);
+    if (cached) {
+      loadedClipId = clip.id;
+      activeAudioBlob = cached.blob;
+      activeAudioUrl = cached.url;
+      loadingAudio = false;
+      return;
+    }
+    const ac = (audioAbort = new AbortController());
+    loadingAudio = true;
+    try {
+      const blob = await mapi.fetchTtsClipAudioBlob(clip.id, ac.signal);
+      if (my !== audioSeq || selectedClipId !== clip.id || ac.signal.aborted) return;
+      const entry = audioCache.put(clip.id, blob, selectedClipId);
+      loadedClipId = clip.id;
+      activeAudioBlob = entry.blob;
+      activeAudioUrl = entry.url;
+      audioError = null;
+    } catch (e) {
+      if (ac.signal.aborted || (e instanceof Error && e.name === 'AbortError')) return;
+      if (my === audioSeq && selectedClipId === clip.id) {
+        loadedClipId = null;
+        activeAudioBlob = null;
+        activeAudioUrl = null;
+        audioError = loadErrorText(e);
+      }
+    } finally {
+      if (audioAbort === ac) audioAbort = null;
+      if (my === audioSeq) loadingAudio = false;
+    }
+  }
+
+  function applyPreset(p: CharacterVoicePreset): void {
+    activePresetId = p.id;
+    characterName = p.name;
+    const pr = providerById.get(p.provider_id);
+    if (pr) {
+      if (providerId !== p.provider_id) {
+        pendingPresetVoice = p.voice_id;
+        providerId = p.provider_id;
+      } else {
+        voiceId = resolveVoiceId(voices, p.voice_id) ?? p.voice_id;
+      }
+      if (!pr.enabled || !pr.ready) {
+        toasts.warn(`Preset provider “${pr.name}” isn’t ready`, pr.status_detail || 'Configure or enable it in Providers before generating.');
+      }
+    } else {
+      toasts.warn('Preset provider not found', `“${p.provider_id}” is no longer configured — using ${activeProvider?.name ?? providerId}.`);
+      voiceId = resolveVoiceId(voices, p.voice_id) ?? p.voice_id;
+    }
+    speed = p.speed;
+    format = p.format;
+  }
+
+  async function saveCurrentAsPreset(): Promise<void> {
+    const name = await confirmer.promptText('Name this game character or narrator preset.', {
+      title: 'Save character preset',
+      confirmLabel: 'Save preset',
+      initial: characterName || '',
+      placeholder: 'Tavern Keeper',
+    });
+    if (!name) return;
+    const id = slugifyClipName(name, `preset_${Date.now()}`);
+    const next: CharacterVoicePreset = {
+      id,
+      name,
+      role: 'Custom character voice',
+      provider_id: providerId,
+      voice_id: voiceId,
+      speed,
+      format,
+      style_notes: '',
+    };
+    const updated = [...presets.filter((p) => p.id !== id), next];
+    presets = updated;
+    activePresetId = id;
+    characterName = name;
+    saveCharacterPresets(wsId, updated);
+    toasts.success('Saved character preset', name);
+  }
+
+  function requestBatchStop(): void {
+    if (!generating || !batchProgress) return;
+    batchStopRequested = true;
+    batchStopping = true;
+  }
+
+  async function runBatchLines(ws: string, lines: DialogueLine[]): Promise<void> {
+    batchStopRequested = false;
+    batchStopping = false;
+    const { okCount, failed, remaining, stopped, last } = await executeBatchSynthesis({
+      workspaceId: ws,
+      lines,
+      presets,
+      providerId,
+      voiceId,
+      speed,
+      format,
+      characterName,
+      providerById,
+      isCurrentWorkspace: () => wsId === ws,
+      shouldStop: () => batchStopRequested,
+      onClip: (clip) => (clips = [clip, ...clips]),
+      onProgress: (done, total) => (batchProgress = { done, total }),
+    });
+    batchStopping = false;
+    if (wsId !== ws) return;
+    failedBatchLines = failed;
+    stoppedBatchLines = stopped ? remaining : [];
+    batchSummary = { ok: okCount, failed: failed.length };
+    if (last) void selectClip(last);
+    if (stopped) {
+      toasts.info('Dialogue batch paused', `${plural(okCount, 'clip')} generated · ${plural(remaining.length, 'line')} remaining.`);
+    } else if (failed.length === 0 && okCount > 0) {
+      toasts.success('Dialogue script generated', plural(okCount, 'voice clip'));
+    } else if (okCount > 0 && failed.length > 0) {
+      toasts.warn('Dialogue script partially generated', `${plural(okCount, 'clip')} succeeded, ${plural(failed.length, 'line')} failed — use Retry remaining.`);
+    } else if (failed.length > 0) {
+      toasts.error('Couldn’t generate dialogue lines', failed[0].error);
+    }
+  }
+
+  async function retryFailedBatchLines(): Promise<void> {
+    const ws = wsId;
+    if (!ws || generating || failedBatchLines.length === 0) return;
+    const toRetry = failedBatchLines.map((f) => f.line);
+    generating = true;
+    try {
+      await runBatchLines(ws, toRetry);
+    } finally {
+      generating = false;
+      batchProgress = null;
+    }
+  }
+
+  async function resumeStoppedBatchLines(): Promise<void> {
+    const ws = wsId;
+    if (!ws || generating || stoppedBatchLines.length === 0) return;
+    const toResume = [...stoppedBatchLines];
+    stoppedBatchLines = [];
+    generating = true;
+    try {
+      await runBatchLines(ws, toResume);
+    } finally {
+      generating = false;
+      batchProgress = null;
+    }
+  }
+
+  async function synthesizeOne(): Promise<void> {
+    const ws = wsId;
+    if (!ws) {
+      toasts.warn('Pick a workspace first', 'Generated voice clips belong to the active workspace.');
+      return;
+    }
+    if (blockingProviderIssue) {
+      toasts.warn('Provider isn’t ready', blockingProviderIssue);
+      return;
+    }
+    if (loadingVoices || (!batchMode && !voiceId)) {
+      toasts.warn('Voice not ready', 'Wait for this provider’s voices to finish loading before generating.');
+      return;
+    }
+    const text = scriptText.trim();
+    if (!text || generating) return;
+    generating = true;
+    failedBatchLines = [];
+    stoppedBatchLines = [];
+    batchSummary = null;
+    try {
+      if (batchMode) {
+        const lines = parseDialogueScript(text);
+        if (lines.length === 0) {
+          toasts.warn('No dialogue lines found', 'Write lines as CHARACTER: Dialogue text.');
+          return;
+        }
+        await runBatchLines(ws, lines);
+      } else {
+        const clip = await mapi.synthesizeTts({
+          workspace_id: ws,
+          provider_id: providerId,
+          voice_id: voiceId,
+          text,
+          speed,
+          format,
+          title: title.trim() || text.slice(0, 48),
+          character_name: characterName.trim() || null,
+        });
+        if (wsId !== ws) return;
+        clips = [clip, ...clips];
+        await selectClip(clip);
+        toasts.success('Voice clip generated', clip.title);
+      }
+    } catch (e) {
+      toastError('Couldn’t generate speech', e);
+    } finally {
+      generating = false;
+      batchProgress = null;
+    }
+  }
+
+  async function deleteClip(clip: TtsClip): Promise<void> {
+    const ok = await confirmer.ask(`Delete “${clip.title}”? This removes the saved audio clip.`, {
+      title: 'Delete audio clip',
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      await mapi.deleteTtsClip(clip.id);
+      clips = clips.filter((c) => c.id !== clip.id);
+      audioCache.delete(clip.id);
+      if (selectedClipId === clip.id) {
+        selectedClipId = null;
+        clearActiveAudio();
+      }
+      toasts.success('Deleted clip', clip.title);
+    } catch (e) {
+      toastError('Couldn’t delete the clip', e);
+    }
+  }
+
+  // Keyboard up over the script field: keep the counter and Generate in view under it
+  // (Chrome scrolls only the field itself into view, after its own resize).
+  let ebarEl = $state<HTMLElement | null>(null);
+  function showGenerate(): void {
+    if (keyboard.open && document.activeElement?.id === 'tts-script') ebarEl?.scrollIntoView({ block: 'nearest' });
+  }
+  $effect(() => {
+    if (!keyboard.open) return;
+    const t = setTimeout(showGenerate, 350);
+    return () => clearTimeout(t);
+  });
+
+  onDestroy(() => {
+    audioSeq++;
+    audioAbort?.abort();
+    audioAbort = null;
+    clearAudioCache();
+  });
+
+  function downloadSelected(): void {
+    if (!selectedClip || !resolvedAudioBlob) return;
+    const stem = slugifyClipName(selectedClip.title);
+    downloadBlob(resolvedAudioBlob, `${stem}.${selectedClip.format}`);
+  }
+</script>
+
+<div class="tts-page" data-testid="tts-studio-page">
+  <PageHeader title="Product" subtitle="Game dialogue, character voices and narration" tabsPlacement="start">
+    {#snippet tabs()}
+      <ProductModeTabs active="voice" />
+    {/snippet}
+    {#snippet actions()}
+      <button type="button" class="btn small" onclick={() => (manageOpen = true)} data-testid="tts-manage-providers">
+        <Icon name="gear" size={12} /> Providers
+      </button>
+    {/snippet}
+  </PageHeader>
+
+  <PageBody fill padded={false}>
+    <LoadState what="Voice Studio" loading={loadingInit} error={initError} empty={providers.length === 0} onretry={() => void loadAll()}>
+      <ListDetail module="design" pane="voice" name="Voices" open={phoneOpen} onback={() => (phoneOpen = false)} testid="tts-grid">
+        {#snippet list()}
+          <TtsVoicesSidebar
+            {presets}
+            {activePresetId}
+            {clips}
+            {selectedClipId}
+            {canEdit}
+            {hasMoreClips}
+            {loadingMoreClips}
+            onSavePreset={() => void saveCurrentAsPreset()}
+            onSelectPreset={(p) => { applyPreset(p); phoneOpen = true; }}
+            onSelectClip={(clip) => { void selectClip(clip); phoneOpen = true; }}
+            onDeleteClip={(clip) => void deleteClip(clip)}
+            onLoadOlder={() => void loadOlderClips()}
+          />
+        {/snippet}
+
+        <section class="tts-main" aria-label="Voice synthesis editor">
+          <TtsFields
+            {providers}
+            {voices}
+            {loadingVoices}
+            {voicesError}
+            onretryvoices={() => void loadVoices(providerId)}
+            {supportedFormats}
+            bind:providerId
+            bind:voiceId
+            bind:characterName
+            bind:title
+            bind:speed
+            bind:format
+          />
+
+          {#if blockingProviderIssue}
+            <div class="tts-warn" use:announceShown={blockingProviderIssue} data-testid="tts-provider-issue">
+              <Icon name="warning" size={13} />
+              <span>{blockingProviderIssue}</span>
+              <button type="button" class="btn small ghost" onclick={() => (manageOpen = true)}>Manage providers…</button>
+            </div>
+          {/if}
+
+          <div class="tts-editor">
+            <div class="tts-shead">
+              <label class="k" for="tts-script">Dialogue / narration script</label>
+              <label class="tts-check">
+                <input type="checkbox" bind:checked={batchMode} />
+                <span>Script mode (CHARACTER: line)</span>
+              </label>
+            </div>
+            <textarea
+              id="tts-script"
+              class="input"
+              dir="auto"
+              rows="6"
+              maxlength="10000"
+              bind:value={scriptText}
+              oninput={showGenerate}
+              placeholder={batchMode
+                ? 'Narrator: Beyond the northern ridge lies the sunken forge.\nHero: Keep your lantern lit — something moves in the mist.'
+                : 'Enter dialogue, NPC barks, or narration to synthesize…'}
+              data-testid="tts-script-input"
+            ></textarea>
+            <div class="tts-ebar" bind:this={ebarEl}>
+              <span class="tts-dim">
+                {#if batchProgress}
+                  Generating line {batchProgress.done} of {batchProgress.total}…
+                {:else if batchMode}
+                  {plural(parsedLines.length, 'dialogue line')} ready · matches Character Presets automatically
+                {:else}
+                  {scriptText.length.toLocaleString()} / 10,000 chars
+                {/if}
+              </span>
+              {#if batchProgress}
+                <button
+                  type="button"
+                  class="btn"
+                  disabled={batchStopping}
+                  onclick={requestBatchStop}
+                  data-testid="tts-batch-stop"
+                >
+                  {batchStopping ? 'Stopping…' : 'Stop after current line'}
+                </button>
+              {/if}
+              <button
+                type="button"
+                class="btn primary"
+                disabled={!canEdit || !wsId || !scriptText.trim() || generating || loadingVoices || (!batchMode && !voiceId) || !!blockingProviderIssue}
+                onclick={() => void synthesizeOne()}
+                data-testid="tts-generate-btn"
+              >
+                <Icon name="volume" size={13} />
+                {generating ? 'Synthesizing…' : batchMode ? `Generate ${plural(parsedLines.length, 'line')}` : 'Generate speech'}
+              </button>
+            </div>
+            <TtsBatchFeedback
+              stoppedLines={stoppedBatchLines}
+              failedLines={failedBatchLines}
+              {batchSummary}
+              {generating}
+              onResume={() => void resumeStoppedBatchLines()}
+              onRetryFailed={() => void retryFailedBatchLines()}
+            />
+          </div>
+
+          {#if selectedClip}
+            {#if audioError}
+              <LoadState
+                what="clip audio"
+                variant="compact"
+                error={audioError}
+                empty
+                onretry={() => selectedClip && void selectClip(selectedClip)}
+              />
+            {:else}
+              <WaveformPlayer
+                src={resolvedAudioUrl}
+                title={selectedClip.title}
+                subtitle={`${selectedClip.character_name ? `${selectedClip.character_name} · ` : ''}${selectedClip.voice_id} · ${selectedClip.format.toUpperCase()} · ${formatAudioBytes(selectedClip.size_bytes)}${selectedClip.visemes?.cues?.length ? ` · ${plural(selectedClip.visemes.cues.length, 'viseme cue')}` : ''}${loadingAudio && !resolvedAudioUrl ? ' · Loading audio…' : ''}`}
+                ondownload={resolvedAudioBlob ? downloadSelected : undefined}
+                onexport={() => (exportClip = selectedClip)}
+              />
+            {/if}
+          {/if}
+        </section>
+      </ListDetail>
+    </LoadState>
+  </PageBody>
+</div>
+
+{#if manageOpen}
+  <TtsProviderManagerModal {canAdmin} onclose={() => (manageOpen = false)} onchanged={() => void loadAll()} />
+{/if}
+
+{#if exportClip}
+  {@const c = exportClip}
+  <WorkspaceExportModal
+    title="Export audio clip to workspace"
+    defaultPath={`assets/audio/${slugifyClipName(c.character_name ? `${c.character_name}_${c.title}` : c.title)}.${c.format}`}
+    hint="Writes the audio file safely inside the active workspace root."
+    onexport={(rel, overwrite) => mapi.exportTtsClipToWorkspace(c.id, { relative_path: rel, overwrite })}
+    onexported={(resp) => {
+      clips = clips.map((row) => (row.id === c.id ? { ...row, exported_path: resp.path } : row));
+    }}
+    onclose={() => (exportClip = null)}
+  />
+{/if}
+
+<style>
+  .tts-page {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-block-size: 0;
+    container-type: inline-size;
+  }
+  /* Main TTS editor surface; sidebar styles live in TtsVoicesSidebar.svelte. */
+  .tts-warn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    border-radius: var(--radius-s);
+    background: var(--warning-soft);
+    color: var(--warning);
+    font-size: var(--fs-s);
+  }
+  .tts-main {
+    container: tts-main / inline-size;
+    flex: 1;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+  }
+  .tts-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tts-editor textarea {
+    inline-size: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-m);
+  }
+  /* Keyboard up: a shorter field, so it and Generate fit the strip of screen left, with a
+     few pixels between Generate and the keyboard. */
+  :global(html[data-kb='open']) .tts-editor textarea {
+    max-block-size: max(72px, calc(var(--app-h, 100vh) * 0.3));
+  }
+  .tts-ebar {
+    scroll-margin-block-end: 6px;
+  }
+  /* Only a short strip left over the keyboard: the label row steps aside; on a wide one (a
+     phone on its side keeps ~70 px) the field and its counter + Generate sit side by side. */
+  :global(html[data-kb-short]) .tts-main {
+    padding-block: 4px;
+  }
+  :global(html[data-kb-short]) .tts-editor .tts-shead {
+    display: none;
+  }
+  @container tts-main (min-width: 560px) {
+    :global(html[data-kb-short]) .tts-editor {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2px 8px;
+    }
+    :global(html[data-kb-short]) .tts-editor textarea {
+      max-block-size: calc(var(--app-h, 100vh) - 14px);
+    }
+    :global(html[data-kb-short]) .tts-ebar {
+      flex-direction: column;
+      align-items: end;
+      gap: 2px;
+      scroll-margin-block-end: 0;
+    }
+  }
+  .tts-ebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tts-dim {
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+  }
+  .tts-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-s);
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+  @container tts-main (max-width: 560px) {
+    .tts-main {
+      padding-block: 12px;
+      padding-inline: 14px;
+    }
+  }
+  @media (pointer: coarse) {
+    .tts-page :global(.input:not(textarea)) {
+      block-size: 40px;
+    }
+    .tts-editor textarea {
+      resize: none;
+    }
+    .tts-check {
+      min-block-size: 40px;
+    }
+    .tts-check input {
+      inline-size: 20px;
+      block-size: 20px;
+    }
+    .tts-page :global(.btn) {
+      min-block-size: 40px;
+    }
+    .tts-page :global(.icon-btn) {
+      min-inline-size: 40px;
+      min-block-size: 40px;
+    }
+  }
+</style>

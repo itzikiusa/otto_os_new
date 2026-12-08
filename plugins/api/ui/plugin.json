@@ -1,0 +1,14 @@
+{
+  "plugin": "api",
+  "owned": ["modules/api/"],
+  "routes": {
+    "api": "modules/api/ApiPage.svelte"
+  },
+  "embeds": {
+    "apiPanel": {
+      "source": "modules/api/ApiPanel.svelte",
+      "export": "default",
+      "file": "api-panel.mjs"
+    }
+  }
+}

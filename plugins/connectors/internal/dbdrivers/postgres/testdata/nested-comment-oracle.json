@@ -1,0 +1,194 @@
+{
+  "request": {
+    "op": "tokenize",
+    "dialect": "generic",
+    "options": {
+      "unescape": true,
+      "retain_partial": false
+    },
+    "sql": "SELECT id /* outer /* inner */ LIMIT */ FROM t"
+  },
+  "hello": {
+    "result": {
+      "parser_version": "0.63.0",
+      "dialects": [
+        "mysql",
+        "postgres",
+        "generic",
+        "clickhouse"
+      ]
+    }
+  },
+  "response": {
+    "result": {
+      "parser_version": "0.63.0",
+      "tokens": [
+        {
+          "token": {
+            "Word": {
+              "value": "SELECT",
+              "quote_style": null,
+              "keyword": "SELECT"
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 1,
+              "column": 7
+            }
+          },
+          "display": "SELECT"
+        },
+        {
+          "token": {
+            "Whitespace": "Space"
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 7
+            },
+            "end": {
+              "line": 1,
+              "column": 8
+            }
+          },
+          "display": " "
+        },
+        {
+          "token": {
+            "Word": {
+              "value": "id",
+              "quote_style": null,
+              "keyword": "ID"
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 8
+            },
+            "end": {
+              "line": 1,
+              "column": 10
+            }
+          },
+          "display": "id"
+        },
+        {
+          "token": {
+            "Whitespace": "Space"
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 10
+            },
+            "end": {
+              "line": 1,
+              "column": 11
+            }
+          },
+          "display": " "
+        },
+        {
+          "token": {
+            "Whitespace": {
+              "MultiLineComment": " outer /* inner */ LIMIT "
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 11
+            },
+            "end": {
+              "line": 1,
+              "column": 40
+            }
+          },
+          "display": "/* outer /* inner */ LIMIT */"
+        },
+        {
+          "token": {
+            "Whitespace": "Space"
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 40
+            },
+            "end": {
+              "line": 1,
+              "column": 41
+            }
+          },
+          "display": " "
+        },
+        {
+          "token": {
+            "Word": {
+              "value": "FROM",
+              "quote_style": null,
+              "keyword": "FROM"
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 41
+            },
+            "end": {
+              "line": 1,
+              "column": 45
+            }
+          },
+          "display": "FROM"
+        },
+        {
+          "token": {
+            "Whitespace": "Space"
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 45
+            },
+            "end": {
+              "line": 1,
+              "column": 46
+            }
+          },
+          "display": " "
+        },
+        {
+          "token": {
+            "Word": {
+              "value": "t",
+              "quote_style": null,
+              "keyword": "NoKeyword"
+            }
+          },
+          "span": {
+            "start": {
+              "line": 1,
+              "column": 46
+            },
+            "end": {
+              "line": 1,
+              "column": 47
+            }
+          },
+          "display": "t"
+        }
+      ],
+      "lex_error": null
+    }
+  },
+  "worker_sha256": "23f9a27a41b79686f0379b5bdc331384b0a1f742d9d890ab950a814a3f8ddf8f",
+  "scope": "actual pinned worker token fixture; no live database"
+}

@@ -1,0 +1,26 @@
+{
+  "plugin": "rooms",
+  "owned": [
+    "modules/rooms/",
+    "shell/RoomsRoute.svelte"
+  ],
+  "routes": {
+    "rooms": "shell/RoomsRoute.svelte",
+    "room": "modules/rooms/RoomGuest.svelte",
+    "room-host": "modules/rooms/RoomHost.svelte"
+  },
+  "embeds": {
+    "startRoom": {
+      "source": "modules/rooms/StartRoomModal.svelte",
+      "export": "default",
+      "file": "start-room.mjs"
+    }
+  },
+  "host": [
+    "modules/agents/conversation/index.ts"
+  ],
+  "externalOwned": [
+    "modules/rooms/room-access.ts",
+    "modules/rooms/room-window.ts"
+  ]
+}

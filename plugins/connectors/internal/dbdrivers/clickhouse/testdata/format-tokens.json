@@ -1,0 +1,966 @@
+{
+  "parser_version": "0.63.0",
+  "source": "clickhouse/tests.rs output_format_preserves_settings_comments_and_literals",
+  "cases": [
+    {
+      "sql": "SELECT x FROM format csv",
+      "want": "SELECT x FROM format csv\nFORMAT JSONCompact",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "x",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "x"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FROM",
+                "quote_style": null,
+                "keyword": "FROM"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 14
+              }
+            },
+            "display": "FROM"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 14
+              },
+              "end": {
+                "line": 1,
+                "column": 15
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "format",
+                "quote_style": null,
+                "keyword": "FORMAT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 15
+              },
+              "end": {
+                "line": 1,
+                "column": 21
+              }
+            },
+            "display": "format"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 21
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "csv",
+                "quote_style": null,
+                "keyword": "CSV"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 25
+              }
+            },
+            "display": "csv"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "sql": "SELECT 1 FORMAT CSV",
+      "want": "SELECT 1 FORMAT JSONCompact",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "1"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FORMAT",
+                "quote_style": null,
+                "keyword": "FORMAT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "FORMAT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "CSV",
+                "quote_style": null,
+                "keyword": "CSV"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 20
+              }
+            },
+            "display": "CSV"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "sql": "SELECT '\u00e9 FORMAT CSV' FORMAT CSV SETTINGS max_threads=1",
+      "want": "SELECT '\u00e9 FORMAT CSV' FORMAT JSONCompact SETTINGS max_threads=1",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "SingleQuotedString": "\u00e9 FORMAT CSV"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 22
+              }
+            },
+            "display": "'\u00e9 FORMAT CSV'"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 22
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FORMAT",
+                "quote_style": null,
+                "keyword": "FORMAT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 23
+              },
+              "end": {
+                "line": 1,
+                "column": 29
+              }
+            },
+            "display": "FORMAT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 29
+              },
+              "end": {
+                "line": 1,
+                "column": 30
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "CSV",
+                "quote_style": null,
+                "keyword": "CSV"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 30
+              },
+              "end": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "display": "CSV"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 33
+              },
+              "end": {
+                "line": 1,
+                "column": 34
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "SETTINGS",
+                "quote_style": null,
+                "keyword": "SETTINGS"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 34
+              },
+              "end": {
+                "line": 1,
+                "column": 42
+              }
+            },
+            "display": "SETTINGS"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 42
+              },
+              "end": {
+                "line": 1,
+                "column": 43
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "max_threads",
+                "quote_style": null,
+                "keyword": "NoKeyword"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 43
+              },
+              "end": {
+                "line": 1,
+                "column": 54
+              }
+            },
+            "display": "max_threads"
+          },
+          {
+            "token": "Eq",
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 54
+              },
+              "end": {
+                "line": 1,
+                "column": 55
+              }
+            },
+            "display": "="
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 55
+              },
+              "end": {
+                "line": 1,
+                "column": 56
+              }
+            },
+            "display": "1"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "sql": "SELECT 1 -- FORMAT CSV",
+      "want": "SELECT 1 -- FORMAT CSV\nFORMAT JSONCompact",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "1"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Whitespace": {
+                "SingleLineComment": {
+                  "comment": " FORMAT CSV",
+                  "prefix": "--"
+                }
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 23
+              }
+            },
+            "display": "-- FORMAT CSV\n"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "sql": "SELECT 1 AS format",
+      "want": "SELECT 1 AS format\nFORMAT JSONCompact",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "1"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "AS",
+                "quote_style": null,
+                "keyword": "AS"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 12
+              }
+            },
+            "display": "AS"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 12
+              },
+              "end": {
+                "line": 1,
+                "column": 13
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "format",
+                "quote_style": null,
+                "keyword": "FORMAT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 13
+              },
+              "end": {
+                "line": 1,
+                "column": 19
+              }
+            },
+            "display": "format"
+          }
+        ],
+        "lex_error": null
+      }
+    },
+    {
+      "sql": "SELECT 1 FORMAT /* wire */ CSV",
+      "want": "SELECT 1 FORMAT /* wire */ JSONCompact",
+      "result": {
+        "parser_version": "0.63.0",
+        "tokens": [
+          {
+            "token": {
+              "Word": {
+                "value": "SELECT",
+                "quote_style": null,
+                "keyword": "SELECT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 1
+              },
+              "end": {
+                "line": 1,
+                "column": 7
+              }
+            },
+            "display": "SELECT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 7
+              },
+              "end": {
+                "line": 1,
+                "column": 8
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Number": [
+                "1",
+                false
+              ]
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 8
+              },
+              "end": {
+                "line": 1,
+                "column": 9
+              }
+            },
+            "display": "1"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 9
+              },
+              "end": {
+                "line": 1,
+                "column": 10
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "FORMAT",
+                "quote_style": null,
+                "keyword": "FORMAT"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 10
+              },
+              "end": {
+                "line": 1,
+                "column": 16
+              }
+            },
+            "display": "FORMAT"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 16
+              },
+              "end": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Whitespace": {
+                "MultiLineComment": " wire "
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 17
+              },
+              "end": {
+                "line": 1,
+                "column": 27
+              }
+            },
+            "display": "/* wire */"
+          },
+          {
+            "token": {
+              "Whitespace": "Space"
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 27
+              },
+              "end": {
+                "line": 1,
+                "column": 28
+              }
+            },
+            "display": " "
+          },
+          {
+            "token": {
+              "Word": {
+                "value": "CSV",
+                "quote_style": null,
+                "keyword": "CSV"
+              }
+            },
+            "span": {
+              "start": {
+                "line": 1,
+                "column": 28
+              },
+              "end": {
+                "line": 1,
+                "column": 31
+              }
+            },
+            "display": "CSV"
+          }
+        ],
+        "lex_error": null
+      }
+    }
+  ]
+}

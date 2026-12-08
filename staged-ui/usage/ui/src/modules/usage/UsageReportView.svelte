@@ -1,0 +1,273 @@
+<script lang="ts">
+  // Usage report: daily / monthly / per-model / per-session tables for the
+  // page's window, tokens first and cost as the last (secondary) column — in
+  // the style of ccusage. "Download HTML" saves the same tables as one
+  // self-contained file (reportHtml.ts). Root also gets the opt-in ccusage
+  // cross-check below the tables.
+  import { onMount } from 'svelte';
+  import Icon from '../../lib/components/Icon.svelte';
+  import LoadState from '../../lib/components/LoadState.svelte';
+  import EmptyState from '../../lib/components/EmptyState.svelte';
+  import { toasts } from '../../lib/toast.svelte';
+  import { downloadText } from '../../lib/components/exporters';
+  import { usage } from '../../lib/api/usage.svelte';
+  import { buildReportHtml, reportFileName, tokenCells, TOKEN_HEADERS } from './reportHtml';
+  import { scrollFocus } from './scrollFocus';
+  import CcusagePanel from './CcusagePanel.svelte';
+
+  let { admin }: { admin: boolean } = $props();
+
+  const SESSION_PAGE = 100;
+  /** Daemon-side session list cap (matches `otto_usage::REPORT_SESSION_LIMIT`). */
+  const REPORT_SESSION_CAP = 1000;
+  /** Model rows rendered (a provider can record thousands of model names). */
+  const MODEL_CAP = 50;
+  let sessionLimit = $state(SESSION_PAGE);
+
+  onMount(() => {
+    void usage.loadReport();
+  });
+
+  const report = $derived(usage.report);
+  // A slim report (a range switch after "Show more") shows the first page again.
+  const limit = $derived(usage.reportFull ? sessionLimit : SESSION_PAGE);
+  const sessions = $derived(report ? report.sessions.slice(0, limit) : []);
+  // UX #120: slim load requests `SESSION_PAGE` rows, so a full first page has
+  // `sessions.length === SESSION_PAGE` (never `> SESSION_PAGE`) while more rows
+  // may exist in the full report.
+  const hasMoreSessions = $derived(
+    !!report && ((!usage.reportFull && report.sessions.length >= SESSION_PAGE) || report.sessions.length > limit),
+  );
+  const sessionsCapped = $derived(!!report && usage.reportFull && report.sessions.length >= REPORT_SESSION_CAP);
+
+  interface TableRow {
+    key: string;
+    lead: string[];
+    cells: string[];
+  }
+  const totalCells = $derived(report ? tokenCells(report.totals) : undefined);
+  const dailyRows = $derived<TableRow[]>(
+    report ? report.daily.map((d) => ({ key: d.day, lead: [d.day], cells: tokenCells(d) })) : [],
+  );
+  const monthlyRows = $derived<TableRow[]>(
+    report ? report.monthly.map((m) => ({ key: m.month, lead: [m.month], cells: tokenCells(m) })) : [],
+  );
+  const modelRows = $derived<TableRow[]>(
+    report
+      ? report.models.slice(0, MODEL_CAP).map((m) => ({
+          key: m.provider + '\u0000' + m.model,
+          lead: [m.model || 'unknown', m.provider],
+          cells: tokenCells(m),
+        }))
+      : [],
+  );
+  const sessionRows = $derived<TableRow[]>(
+    sessions.map((s) => ({
+      key: s.session_id,
+      lead: [
+        s.title ?? (s.kind != null ? s.session_id.slice(0, 12) : 'Session outside Otto'),
+        s.workspace_name ?? '—',
+        `${s.provider} · ${s.model || 'unknown'}`,
+        s.last_active.slice(0, 16),
+      ],
+      cells: tokenCells(s),
+    })),
+  );
+
+  async function download(): Promise<void> {
+    // The page holds the slim report; the export needs every session and the
+    // day×model table, fetched once on demand.
+    const full = await usage.fullReport();
+    if (!full) {
+      toasts.error('Couldn’t load the full usage report', usage.reportError ?? undefined);
+      return;
+    }
+    const file = reportFileName(full);
+    let html = buildReportHtml(full);
+    // UX #121: note when the session table hit the daemon's 1,000-row cap while
+    // summary totals above still reflect the full date range.
+    if (full.sessions.length >= REPORT_SESSION_CAP) {
+      const note = `<p class="dim">Session list is capped at the top ${REPORT_SESSION_CAP.toLocaleString('en-US')} sessions; totals above cover the full range.</p>`;
+      html = html.includes('</main>') ? html.replace('</main>', `${note}</main>`) : html.replace('</body>', `${note}</body>`);
+    }
+    downloadText(html, file, 'text/html');
+    toasts.success('Saved the usage report', file);
+  }
+
+  async function showMore(): Promise<void> {
+    const from = limit;
+    if (!usage.reportFull && !(await usage.fullReport())) return;
+    sessionLimit = from + SESSION_PAGE;
+  }
+
+  function scopeLabel(): string {
+    if (!report) return '';
+    if (report.scope === 'own') return 'Your sessions';
+    return report.otto_only ? 'Otto sessions' : 'All sessions on this Mac';
+  }
+</script>
+
+<div class="report" data-testid="usage-report">
+  <div class="report-bar">
+    <span class="dim small">
+      {#if report}{scopeLabel()} · last {report.days} days · cost estimated at rates as of {report.priced_as_of}{/if}
+    </span>
+    <button class="btn small" disabled={!report || usage.reportLoading} onclick={() => void download()} title={report ? 'Save this report as one HTML file' : 'Load the report first'}>
+      <Icon name="download" size={12} /> Download HTML
+    </button>
+  </div>
+
+  {#if usage.reportError && !report}
+    <LoadState what="the usage report" error={usage.reportError} empty onretry={() => void usage.loadReport()} loading={usage.reportLoading} />
+  {:else if !report}
+    <LoadState what="the usage report" loading empty rows={6} />
+  {:else if report.totals.total_tokens === 0 && report.daily.length === 0}
+    <EmptyState icon="chart" title="No usage in this window" body="Pick a longer window, or switch to All to include sessions run outside Otto." />
+  {:else}
+    {#if usage.reportError}
+      <LoadState what="the usage report" error={usage.reportError} onretry={() => void usage.loadReport()} loading={usage.reportLoading} />
+    {/if}
+    {#snippet tokenTable(id: string, caption: string, lead: string[], rows: TableRow[], total?: string[])}
+      <section class="panel card" aria-labelledby="usage-report-{id}">
+        <h3 id="usage-report-{id}">{caption}</h3>
+        {#if rows.length === 0}
+          <p class="dim small">No usage in this window.</p>
+        {:else}
+          <div class="tbl-scroll" use:scrollFocus role="region" aria-label="{caption} usage table">
+            <table aria-labelledby="usage-report-{id}">
+              <thead>
+                <tr>
+                  {#each lead as h (h)}<th scope="col">{h}</th>{/each}
+                  {#each TOKEN_HEADERS as h (h)}<th scope="col" class="num">{h}</th>{/each}
+                </tr>
+              </thead>
+              <tbody>
+                {#each rows as row (row.key)}
+                  <tr>
+                    {#each row.lead as c, i (i)}<td class:lead-cell={i === 0}>{c}</td>{/each}
+                    {#each row.cells as c, i (i)}<td class="num" class:dim={i === 5} class:strong={i === 4}>{c}</td>{/each}
+                  </tr>
+                {/each}
+              </tbody>
+              {#if total}
+                <tfoot>
+                  <tr>
+                    <th scope="row" colspan={lead.length}>Total</th>
+                    {#each total as c, i (i)}<td class="num" class:dim={i === 5}>{c}</td>{/each}
+                  </tr>
+                </tfoot>
+              {/if}
+            </table>
+          </div>
+        {/if}
+      </section>
+    {/snippet}
+
+    {@render tokenTable('daily', 'Daily', ['Date'], dailyRows, totalCells)}
+    {@render tokenTable('monthly', 'Monthly', ['Month'], monthlyRows, totalCells)}
+    {@render tokenTable('model', 'By model', ['Model', 'Provider'], modelRows, totalCells)}
+    {#if report.models.length > MODEL_CAP}
+      <p class="dim small" data-testid="usage-report-models-more">{report.models.length - MODEL_CAP} smaller models are in the total · Download HTML lists every one</p>
+    {/if}
+    {@render tokenTable('session', 'By session', ['Session', 'Workspace', 'Model', 'Last active'], sessionRows)}
+    {#if hasMoreSessions}
+      <div class="more">
+        <button class="btn small" disabled={usage.reportLoading} onclick={() => void showMore()}>
+          {#if usage.reportFull}Show more sessions ({report.sessions.length - limit} hidden){:else}Show more sessions{/if}
+        </button>
+      </div>
+    {:else if sessionsCapped}
+      <p class="dim small" data-testid="usage-report-sessions-cap">Showing the top {REPORT_SESSION_CAP.toLocaleString('en-US')} sessions · totals above cover every session in this window</p>
+    {/if}
+  {/if}
+
+  {#if admin}
+    <CcusagePanel />
+  {/if}
+</div>
+
+<style>
+  .report {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .report-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .panel {
+    padding: 14px 16px;
+    min-width: 0;
+  }
+  h3 {
+    font-size: var(--fs-m);
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .tbl-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    border-radius: var(--radius-s);
+  }
+  .tbl-scroll:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-s);
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 4px 8px;
+    border-bottom: 1px solid var(--separator);
+    text-align: start;
+    white-space: nowrap;
+  }
+  thead th {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+  tfoot th,
+  tfoot td {
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: none;
+    border-top: 1px solid var(--border);
+  }
+  .num {
+    text-align: end;
+  }
+  .lead-cell {
+    color: var(--text);
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .dim {
+    color: var(--text-dim);
+  }
+  .small {
+    font-size: var(--fs-s);
+  }
+  p.small {
+    margin: 0;
+  }
+  .more {
+    display: flex;
+    justify-content: center;
+  }
+</style>

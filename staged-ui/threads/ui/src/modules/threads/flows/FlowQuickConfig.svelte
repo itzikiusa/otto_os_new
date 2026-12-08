@@ -1,0 +1,217 @@
+<script lang="ts">
+  // The picked preset's one-glance launch config: who runs it, what it will
+  // do, skills, links (pprof / OTel / trace URLs stand out for Performance
+  // Optimization), the four knobs people change most, Edit preset and Launch.
+  import type { FlowPreset, FlowRoleAssignment } from '../../../lib/api/types';
+  import Icon from '../../../lib/components/Icon.svelte';
+  import { clampInt, presetIcon, presetSummary, shortcutLabel, type QuickConfig } from './flowModel';
+  import { roleLabel } from './flowProviders';
+
+  interface Props {
+    preset: FlowPreset;
+    quick: QuickConfig;
+    /** Starting (worktree, folder check, the flow itself): Launch spins and waits. */
+    busy: boolean;
+    viaShortcut: boolean;
+    onpick?: (e: MouseEvent) => void;
+    onedit: () => void;
+    onclear: () => void;
+    onlaunch: () => void;
+  }
+  let { preset, quick = $bindable(), busy, viaShortcut, onpick, onedit, onclear, onlaunch }: Props = $props();
+
+  let optionsOpen = $state(false);
+  const c = $derived(preset.config);
+  const perf = $derived(c.capture_before_after || preset.category === 'performance');
+  const summary = $derived(presetSummary({ ...c, ...quick, skills: c.skills }));
+  // An unset role inherits: say so, so "Claude · Opus" is never mistaken for a pin.
+  const who = (a: FlowRoleAssignment | null | undefined): string => `${roleLabel(a)}${a?.provider ? '' : ' (default)'}`;
+
+  /** A knob left (blur / Enter): clamped, and the box shows the clamped value
+   *  even when the knob already held it (`value` alone wouldn't repaint). */
+  function knob(e: Event & { currentTarget: HTMLInputElement }, k: 'max_parallel_agents' | 'max_worktrees' | 'review_fix_iterations', min: number, max: number): void {
+    const v = clampInt(e.currentTarget.value, min, max, c[k]);
+    quick[k] = v;
+    e.currentTarget.value = String(v);
+  }
+</script>
+
+<section class="fqc" aria-label="{preset.name} launch settings" data-testid="flow-quick-config">
+  <header class="fqc-head">
+    {#if onpick}
+      <button type="button" class="fqc-pick" aria-haspopup="menu" data-testid="flow-picker" onclick={onpick}>
+        <Icon name={presetIcon(preset.icon)} size={13} />
+        <strong class="ellipsis">{preset.name}</strong>
+        <Icon name="chevronDown" size={12} />
+      </button>
+    {:else}
+      <Icon name={presetIcon(preset.icon)} size={13} />
+      <strong class="ellipsis">{preset.name}</strong>
+    {/if}
+    {#if viaShortcut && preset.shortcut}<span class="fqc-via">via {shortcutLabel(preset.shortcut)}</span>{/if}
+    <span class="fqc-sum ellipsis" data-testid="flow-quick-summary">{summary}</span>
+    <span class="fqc-grow"></span>
+    <button
+      type="button"
+      class="btn small ghost"
+      aria-expanded={optionsOpen}
+      data-testid="flow-quick-options-toggle"
+      onclick={() => (optionsOpen = !optionsOpen)}
+    >
+      Options <Icon name={optionsOpen ? 'chevronUp' : 'chevronDown'} size={12} />
+    </button>
+    <button type="button" class="btn small primary" disabled={busy} aria-busy={busy} data-testid="flow-launch" onclick={onlaunch}>
+      {#if busy}<span class="spinner" aria-hidden="true"></span>{:else}<Icon name="play" size={12} />{/if}
+      Launch
+    </button>
+    <button type="button" class="icon-btn" aria-label="Clear flow preset" title="Clear flow preset" onclick={onclear}><Icon name="x" size={12} /></button>
+  </header>
+  {#if optionsOpen}
+    <div class="fqc-more">
+      <div class="fqc-models-row">
+        <p class="fqc-models" title="(default) = your default agent on its most capable model. Change it in Edit preset." data-testid="flow-quick-models">
+          Plan · {who(c.roles.planner)} &nbsp;·&nbsp; Build · {who(c.roles.implementer)} &nbsp;·&nbsp; Review · {who(c.roles.lens_reviewer)}
+        </p>
+        <button type="button" class="btn small ghost" data-testid="flow-quick-edit" onclick={onedit}>Edit preset</button>
+      </div>
+      <div class="fqc-grid">
+        <label class="fqc-field">
+          <span>Skills</span>
+          <input class="input" dir="ltr" placeholder="golang-testing, svelte-component" bind:value={quick.skills} data-testid="flow-quick-skills" />
+        </label>
+        <label class="fqc-field" class:fqc-hl={perf}>
+          <span>{perf ? 'Profiles & traces (pprof, OTel, URLs)' : 'Links'}</span>
+          <input class="input fqc-links" dir="ltr" placeholder={perf ? 'https://…/pprof, trace or dashboard URLs' : 'Tickets, docs, PRs'} bind:value={quick.links} data-testid="flow-quick-links" />
+        </label>
+      </div>
+      <div class="fqc-knobs">
+        {#if !c.read_only}
+          <label>Agents <input class="input fqc-num" type="number" min="1" max="12" value={quick.max_parallel_agents} onchange={(e) => knob(e, 'max_parallel_agents', 1, 12)} /></label>
+          <label>Worktrees <input class="input fqc-num" type="number" min="1" max="12" value={quick.max_worktrees} onchange={(e) => knob(e, 'max_worktrees', 1, 12)} /></label>
+          <label>Review rounds <input class="input fqc-num" type="number" min="0" max="10" value={quick.review_fix_iterations} onchange={(e) => knob(e, 'review_fix_iterations', 0, 10)} /></label>
+        {/if}
+        <label class="fqc-check"><input type="checkbox" bind:checked={quick.delegate_questions_to_ai} /> Let AI answer questions</label>
+      </div>
+    </div>
+  {/if}
+</section>
+
+<style>
+  .fqc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+  }
+  .fqc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-inline-size: 0;
+    font-size: var(--fs-s);
+    color: var(--text);
+  }
+  .fqc-pick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-inline-size: 0;
+    max-inline-size: 240px;
+    padding-block: 2px;
+    padding-inline: 2px 6px;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .fqc-pick:hover {
+    background: var(--hover);
+  }
+  .fqc-head :global(svg) {
+    color: var(--accent-text);
+    flex: none;
+  }
+  .fqc-pick :global(svg:last-child) {
+    color: var(--text-dim);
+  }
+  .fqc-via {
+    font-size: var(--fs-xs);
+    color: var(--accent-text);
+  }
+  .fqc-sum {
+    min-inline-size: 0;
+    max-inline-size: 280px;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+  }
+  .fqc-grow {
+    flex: 1;
+  }
+  .fqc-more {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block-start: 8px;
+    border-block-start: 1px solid var(--border);
+  }
+  .fqc-models-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .fqc-models {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    overflow-wrap: anywhere;
+  }
+  .fqc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .fqc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-inline-size: 0;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+  }
+  .fqc-hl span {
+    color: var(--warning);
+    font-weight: 500;
+  }
+  .fqc-hl .fqc-links {
+    border-color: var(--warning);
+  }
+  .fqc-knobs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+  }
+  .fqc-knobs label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .fqc-num {
+    inline-size: 52px;
+  }
+  @media (max-width: 1024px) {
+    .fqc input {
+      font-size: 16px; /* ui-guards: allow — 16px stops iOS zoom-on-focus */
+    }
+  }
+</style>

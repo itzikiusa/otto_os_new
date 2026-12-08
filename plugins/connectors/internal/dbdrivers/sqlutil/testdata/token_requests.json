@@ -1,0 +1,114 @@
+[
+  {
+    "dialect": "generic",
+    "sql": "SELECT * FROM t",
+    "paging_sql": "SELECT * FROM t;",
+    "limited": true
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT 'LIMIT ALL' AS note FROM t",
+    "paging_sql": "SELECT 'LIMIT ALL' AS note FROM t",
+    "limited": true
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT `limit` FROM t",
+    "paging_sql": "SELECT `limit` FROM t",
+    "limited": true
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT id /* LIMIT (2) */ FROM t",
+    "paging_sql": "SELECT id /* LIMIT (2) */ FROM t",
+    "limited": true
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT id FROM t -- comment",
+    "paging_sql": "SELECT id FROM t -- comment",
+    "limited": true
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT * FROM t LIMIT ALL",
+    "paging_sql": "SELECT * FROM t LIMIT ALL",
+    "limited": false
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT * FROM t FETCH FIRST 2 ROWS ONLY",
+    "paging_sql": "SELECT * FROM t FETCH FIRST 2 ROWS ONLY",
+    "limited": false
+  },
+  {
+    "dialect": "generic",
+    "sql": "WITH x AS (SELECT 1) DELETE FROM t",
+    "paging_sql": "WITH x AS (SELECT 1) DELETE FROM t",
+    "limited": false
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT 'unterminated",
+    "paging_sql": "SELECT 'unterminated",
+    "limited": false
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT x #comment",
+    "paging_sql": "SELECT x #comment",
+    "limited": false
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT [limit] FROM t",
+    "paging_sql": "SELECT [limit] FROM t",
+    "limited": false
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT $$LIMIT ALL$$ AS text",
+    "paging_sql": "SELECT $$LIMIT ALL$$ AS text",
+    "limited": true
+  },
+  {
+    "dialect": "clickhouse",
+    "sql": "SELECT 1",
+    "route": "Read"
+  },
+  {
+    "dialect": "clickhouse",
+    "sql": "((SELECT 1))",
+    "route": "Read"
+  },
+  {
+    "dialect": "clickhouse",
+    "sql": "--c\nSHOW TABLES",
+    "route": "Read"
+  },
+  {
+    "dialect": "clickhouse",
+    "sql": "SELECT 'unterminated",
+    "route": "Unknown"
+  },
+  {
+    "dialect": "clickhouse",
+    "sql": "DROP TABLE t",
+    "route": "Write"
+  },
+  {
+    "dialect": "clickhouse",
+    "sql": "",
+    "route": "Unknown"
+  },
+  {
+    "dialect": "clickhouse",
+    "sql": "\"SELECT\" 1",
+    "route": "Unknown"
+  },
+  {
+    "dialect": "clickhouse",
+    "sql": "SELECT `a\\`b` FROM t",
+    "route": "Unknown"
+  }
+]

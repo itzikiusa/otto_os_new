@@ -1,0 +1,131 @@
+[
+  {
+    "name": "IDE preview README",
+    "input": {
+      "path": "/fixture/README.md",
+      "source": "# Otto Preview Fixture\n\nIntro with a [guide link](docs/guide.md) and an [external link](https://example.com/otto).\n\n| Name | Value |\n| --- | --- |\n| alpha | 1 |\n| beta | 2 |\n\n- [x] done task\n- [ ] open task\n\n```go\nfunc main() { fmt.Println(\"hi\") }\n```\n\n```mermaid\nflowchart LR\n  A[Start] --> B[Finish]\n```\n\n![one pixel](./pixel.png)\n\n## Usage\n\nRun it.\n"
+    },
+    "symbols": [
+      {
+        "name": "Otto Preview Fixture",
+        "kind": "h1",
+        "line": 1,
+        "end_line": 1,
+        "children": []
+      },
+      {
+        "name": "Usage",
+        "kind": "h2",
+        "line": 24,
+        "end_line": 24,
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "CRLF, bare CR, Unicode and EOF",
+    "input": {
+      "path": "readme.MD",
+      "source": "# Gr\u00fc\u00dfe\r\n\r\n\u2002####\u00a0\u6771\u4eac\u3000\r\n## before\rafter\r\n##\u202fhi\u0085\r"
+    },
+    "symbols": [
+      {
+        "name": "Gr\u00fc\u00dfe",
+        "kind": "h1",
+        "line": 1,
+        "end_line": 1,
+        "children": []
+      },
+      {
+        "name": "\u6771\u4eac",
+        "kind": "h4",
+        "line": 3,
+        "end_line": 3,
+        "children": []
+      },
+      {
+        "name": "before\rafter",
+        "kind": "h2",
+        "line": 4,
+        "end_line": 4,
+        "children": []
+      },
+      {
+        "name": "hi",
+        "kind": "h2",
+        "line": 5,
+        "end_line": 5,
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "heading syntax and code fences as parsed by Otto",
+    "input": {
+      "path": "readme.md",
+      "source": "#no separator\n  ## trailing #\n####### ignored\n###### Heading six\n###\u2003\nNot a Setext outline\n=======\n\n```sh\n# heading inside a fence\n```\n> # quotation\n"
+    },
+    "symbols": [
+      {
+        "name": "no separator",
+        "kind": "h1",
+        "line": 1,
+        "end_line": 1,
+        "children": []
+      },
+      {
+        "name": "trailing #",
+        "kind": "h2",
+        "line": 2,
+        "end_line": 2,
+        "children": []
+      },
+      {
+        "name": "Heading six",
+        "kind": "h6",
+        "line": 4,
+        "end_line": 4,
+        "children": []
+      },
+      {
+        "name": "heading inside a fence",
+        "kind": "h1",
+        "line": 10,
+        "end_line": 10,
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "UTF-8 BOM is not whitespace",
+    "input": {
+      "path": "readme.md",
+      "source": "\ufeff# hidden\n# seen\n"
+    },
+    "symbols": [
+      {
+        "name": "seen",
+        "kind": "h1",
+        "line": 2,
+        "end_line": 2,
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "no headings gives an empty array",
+    "input": {
+      "path": "readme.md",
+      "source": "Plain text\n---\n###\n"
+    },
+    "symbols": []
+  },
+  {
+    "name": "unsaved empty buffer",
+    "input": {
+      "path": "",
+      "source": ""
+    },
+    "symbols": []
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "plugin": "product",
+  "owned": [
+    "modules/product/",
+    "modules/design-hall/",
+    "modules/canvas/",
+    "modules/panels/CanvasPanel.svelte",
+    "modules/agents/AttachProductStory.svelte"
+  ],
+  "routes": {
+    "product": "modules/product/ProductPage.svelte"
+  }
+}

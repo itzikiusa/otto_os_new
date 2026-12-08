@@ -1,0 +1,38 @@
+[
+  {
+    "dialect": "generic",
+    "sql": "SELECT a, b FROM users WHERE age > 21 AND status = 'active' ORDER BY age DESC LIMIT 10"
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT * FROM players WHERE country IN ('US','CA') AND name LIKE 'jo%'"
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT COUNT(*) FROM events WHERE kind = 'bet'"
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT country, COUNT(*) AS n FROM players GROUP BY country ORDER BY n DESC LIMIT 5"
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT COUNT(*) AS total, AVG(amount) AS avg_amt FROM bets WHERE status = 'won'"
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT * FROM c WHERE NOT (status = 'x')"
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT p.name, a.amount FROM players p JOIN accounts a ON p.id = a.player_id WHERE a.amount > 100"
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT * FROM orders o LEFT JOIN customers c ON o.cust_id = c.id"
+  },
+  {
+    "dialect": "generic",
+    "sql": "SELECT * FROM a RIGHT JOIN b ON a.id = b.id"
+  }
+]

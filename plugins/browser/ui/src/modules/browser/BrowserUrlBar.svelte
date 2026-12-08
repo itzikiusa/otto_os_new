@@ -1,0 +1,462 @@
+<script module lang="ts">
+  import type { BrowserCredential, BrowserTab, SimDevice } from '../../lib/api/types';
+  import type { LiveNav } from './liveWebviews';
+  import type { LiveViewState } from './live/protocol';
+
+  export interface BrowserUrlBarLive {
+    activeLive: BrowserTab | null;
+    activeRemote: BrowserTab | null;
+    remoteState: LiveViewState | null;
+    remoteDown: boolean;
+    liveCapable: boolean;
+    pickMode: boolean;
+    canAutofill: boolean;
+    matchedCredential: BrowserCredential | null;
+    matchedCredentialsCount?: number;
+    filling: boolean;
+  }
+
+  export interface BrowserUrlBarTools {
+    vaultSaving: boolean;
+    emulationEnabled: boolean;
+    inspectorOpen: boolean;
+    mirroredSim: SimDevice | null;
+    canShowMarksRail?: boolean;
+    showMarksRail?: boolean;
+    showAgent?: boolean;
+    readerCanBack?: boolean;
+    readerCanForward?: boolean;
+    readerMark?: boolean;
+  }
+
+  export interface BrowserUrlBarActions {
+    onUrlInput: (v: string) => void;
+    onUrlFocus: (focused: boolean) => void;
+    go: () => void;
+    liveNav: (nav: LiveNav) => void;
+    readerNav?: (nav: 'back' | 'forward' | 'reload') => void;
+    toggleMode: (mode: 'reader' | 'live') => void;
+    chooseRenderer: (anchor: HTMLElement) => void;
+    setGuard?: (on: boolean) => boolean;
+    togglePick: () => void;
+    autofill: (anchor: HTMLElement) => void;
+    toggleDevice: () => void;
+    toggleInspector: () => void;
+    screenshot: () => void;
+    /** Offered here only where no page header hosts it (the docked panel). */
+    simulators?: () => void;
+    summarize: () => void;
+    vaultSave: (anchor: HTMLElement) => void;
+    toggleMarksRail?: () => void;
+    toggleReaderMark: () => void;
+    openExternal?: () => void;
+    /** The page's agent (the Detail pane's Agent view). */
+    toggleAgent?: () => void;
+  }
+</script>
+
+<script lang="ts">
+  // Address bar & page tools for BrowserView. One calm row: navigation, the
+  // address, mode and the per-page panes stay inline; everything else
+  // (device preview, inspector, screenshot, bookmarks, summarize, vault) lives
+  // in the `⋯` menu. On phone / narrow panes the inline extras fold in too.
+  import Icon from '../../lib/components/Icon.svelte';
+  import { ctxMenu, type MenuItem } from '../../lib/contextmenu.svelte';
+  import { toasts } from '../../lib/toast.svelte';
+  import { nativeBrowserAvailable } from '../../lib/nativeBrowser';
+  import { browser } from '../../lib/stores/browser.svelte';
+  import { browserLive } from '../../lib/stores/browserLive.svelte';
+  import { browserBookmarks } from './bookmarks.svelte';
+  import { pagePrefs } from '../../lib/stores/pagePrefs.svelte';
+  import { browserView } from './browserView';
+  import SpaGuardToggle from './live/SpaGuardToggle.svelte';
+
+  interface Props {
+    urlInput: string;
+    customizable?: boolean;
+    live: BrowserUrlBarLive;
+    tools: BrowserUrlBarTools;
+    actions: BrowserUrlBarActions;
+  }
+
+  let { urlInput, customizable = false, live, tools, actions }: Props = $props();
+  const pinned = $derived(customizable ? pagePrefs.pinnedActions(browserView.pageId, browserView.defaultActions) : browserView.defaultActions);
+  const liveReady = $derived(!!live.activeLive || (!!live.activeRemote && browserLive.ready));
+  const liveMark = $derived(liveReady && (customizable || !!live.activeLive));
+  const canMark = $derived(liveMark || tools.readerMark !== undefined);
+  const marking = $derived(liveMark ? live.pickMode : !!tools.readerMark);
+  const markLabel = $derived(liveMark ? (marking ? 'Stop picking elements' : 'Pick an element to mark') : 'Mark passage');
+  const hasNotes = $derived(!!browser.activeTab && tools.canShowMarksRail && !!actions.toggleMarksRail);
+  let moreEl = $state<HTMLButtonElement | null>(null);
+  function toggleMark(): void { if (liveMark) actions.togglePick(); else actions.toggleReaderMark(); }
+
+  let urlEl = $state<HTMLInputElement | null>(null);
+  let barEl = $state<HTMLDivElement | null>(null);
+  let marksBtnEl = $state<HTMLButtonElement | null>(null);
+  let readerMarkButton = $state<HTMLButtonElement | null>(null);
+  const isBookmarked = $derived(browserBookmarks.has(browser.activeTab?.url));
+
+  export function focusUrl(): void {
+    urlEl?.focus();
+    urlEl?.select();
+  }
+
+  export function focusMarksToggle(): void {
+    (marksBtnEl?.offsetWidth ? marksBtnEl : moreEl)?.focus();
+  }
+
+  export function focusReaderMark(): void {
+    (readerMarkButton?.offsetWidth ? readerMarkButton : moreEl)?.focus();
+  }
+
+  function onSubmit(e: SubmitEvent): void {
+    e.preventDefault();
+    actions.go();
+  }
+
+  const isReaderMode = $derived(
+    !!browser.activeTab && !((live.activeRemote && browserLive.ready) || live.activeLive),
+  );
+
+  function openBookmarksMenu(anchor: HTMLElement | null): void {
+    const tab = browser.activeTab;
+    const items: MenuItem[] = [];
+    if (tab?.url) {
+      items.push({
+        label: isBookmarked ? 'Remove bookmark for this page' : 'Bookmark this page',
+        icon: 'star',
+        action: () => {
+          const added = browserBookmarks.toggle(tab.url, tab.title);
+          toasts.info(added ? 'Bookmarked' : 'Removed bookmark', tab.title || tab.url);
+        },
+      });
+    }
+    for (const bm of browserBookmarks.items) {
+      items.push({
+        label: bm.title,
+        icon: 'globe',
+        action: () => {
+          actions.onUrlInput(bm.url);
+          actions.go();
+        },
+      });
+    }
+    if (items.length === 0) {
+      toasts.info('No bookmarks yet', 'Open a page and click the star to save quick dev URLs.');
+      return;
+    }
+    ctxMenu.showAt(anchor, items, { filter: items.length > 8, filterPlaceholder: 'Filter bookmarks…' });
+  }
+
+  function openCompactTools(e: MouseEvent): void {
+    const tab = browser.activeTab;
+    const items: MenuItem[] = [];
+    const anchor = e.currentTarget as HTMLElement;
+    // Compact = the CSS below hid the inline extras (phone, short or narrow bar).
+    const probe = barEl?.querySelector<HTMLElement>('.desktop-tool');
+    const compact = !!probe && getComputedStyle(probe).display === 'none';
+    if (compact) addCompactNav(items);
+    if (canMark && (!pinned.includes('mark') || compact || (!customizable && !!live.activeLive))) {
+      items.push({ label: markLabel, icon: 'target', checked: marking, action: toggleMark });
+    }
+    if (hasNotes && (!pinned.includes('notes') || compact)) {
+      items.push({ label: tools.showMarksRail ? 'Hide marks' : `Show marks (${browser.annotations.length})`, icon: 'note', action: actions.toggleMarksRail });
+    }
+    if (!pinned.includes('reload') && (liveReady || (isReaderMode && actions.readerNav && tab))) {
+      items.push({
+        label: 'Reload page', icon: 'refresh',
+        disabled: liveReady ? live.remoteDown : !tab?.url || browser.loadingPage,
+        action: () => liveReady ? actions.liveNav('reload') : actions.readerNav?.('reload'),
+      });
+    }
+    if (live.canAutofill) {
+      const count = live.matchedCredentialsCount ?? 1;
+      items.push({
+        label: live.filling ? 'Autofilling…' : count > 1 ? `Autofill saved credentials (${count} accounts)…` : 'Autofill saved credentials',
+        icon: 'key',
+        disabled: live.filling,
+        title: count === 1 && live.matchedCredential ? `${live.matchedCredential.username} for ${live.matchedCredential.domain}` : undefined,
+        action: () => actions.autofill(anchor),
+      });
+    }
+    if (nativeBrowserAvailable && tab?.mode === 'live') {
+      items.push({
+        label: 'Live engine',
+        icon: 'globe',
+        hint: browserLive.renderer === 'native' ? 'This Mac’s web view' : 'Otto’s Chromium',
+        action: () => actions.chooseRenderer(anchor),
+      });
+    }
+    if (actions.openExternal) items.push({ label: 'Open in new browser tab', icon: 'globe', action: actions.openExternal });
+    if (live.activeRemote && browserLive.ready) {
+      items.push(
+        {
+          label: tools.emulationEnabled ? 'Exit device preview' : 'Device preview (iPhone / Android / iPad)',
+          icon: 'layout',
+          action: actions.toggleDevice,
+        },
+        {
+          label: tools.inspectorOpen ? 'Hide inspector' : 'Page inspector (Console / Network / Element)',
+          icon: 'bug',
+          action: actions.toggleInspector,
+        },
+        {
+          label: 'Capture screenshot (PNG)',
+          icon: 'image',
+          action: actions.screenshot,
+        },
+      );
+    }
+    if (actions.simulators) {
+      items.push({
+        label: tools.mirroredSim ? `Simulators (${tools.mirroredSim.name})` : 'iOS Simulators & Android Emulators…',
+        icon: 'phone',
+        action: actions.simulators,
+      });
+    }
+    if (tab?.url) {
+      items.push(
+        {
+          label: browser.summarizing ? 'Summarizing…' : 'Summarize this page',
+          icon: 'sparkle',
+          disabled: browser.summarizing,
+          action: actions.summarize,
+        },
+        {
+          label: tools.vaultSaving ? 'Saving to vault…' : 'Save to vault',
+          icon: 'book',
+          disabled: tools.vaultSaving,
+          action: () => actions.vaultSave(anchor),
+        },
+      );
+    }
+    if (tab?.url || browserBookmarks.items.length > 0) {
+      items.push({ separator: true }, { label: isBookmarked ? 'Bookmarks (page saved)…' : 'Bookmarks…', icon: 'star', action: () => openBookmarksMenu(anchor) });
+    }
+    ctxMenu.showAt(anchor, items, { align: 'end' });
+  }
+
+  /** What the inline row shows on a wide bar: the menu repeats it only when compact. */
+  function addCompactNav(items: MenuItem[]): void {
+    if (actions.toggleAgent) items.push({ label: tools.showAgent ? 'Hide agent' : 'Show agent', icon: 'assistant', action: actions.toggleAgent });
+    if ((live.activeRemote && browserLive.ready) || live.activeLive) {
+      const remote = live.activeRemote ? live.remoteState?.session : undefined;
+      items.push(
+        {
+          label: 'Back',
+          icon: 'chevronLeft',
+          disabled: live.remoteDown || (!!live.activeRemote && !remote?.can_go_back),
+          action: () => actions.liveNav('back'),
+        },
+        {
+          label: 'Forward',
+          icon: 'chevronRight',
+          disabled: live.remoteDown || (!!live.activeRemote && !remote?.can_go_forward),
+          action: () => actions.liveNav('forward'),
+        },
+      );
+      if (live.activeLive) {
+        items.push({
+          label: 'Stop loading',
+          icon: 'stop',
+          action: () => actions.liveNav('stop'),
+        });
+      }
+    } else if (isReaderMode && actions.readerNav) {
+      items.push(
+        {
+          label: 'Back',
+          icon: 'chevronLeft',
+          disabled: !tools.readerCanBack,
+          action: () => actions.readerNav?.('back'),
+        },
+        {
+          label: 'Forward',
+          icon: 'chevronRight',
+          disabled: !tools.readerCanForward,
+          action: () => actions.readerNav?.('forward'),
+        },
+      );
+    }
+    if (items.length) items.push({ separator: true });
+  }
+</script>
+
+<div class="urlbar" bind:this={barEl}>
+  {#if (live.activeRemote && browserLive.ready) || live.activeLive}
+    {@const remote = live.activeRemote ? live.remoteState?.session : undefined}
+    <button class="icon-btn desktop-tool" onclick={() => actions.liveNav('back')} disabled={live.remoteDown || (!!live.activeRemote && !remote?.can_go_back)} aria-label="Back" title="Back">
+      <Icon name="chevronLeft" size={14} />
+    </button>
+    <button class="icon-btn desktop-tool" onclick={() => actions.liveNav('forward')} disabled={live.remoteDown || (!!live.activeRemote && !remote?.can_go_forward)} aria-label="Forward" title="Forward">
+      <Icon name="chevronRight" size={14} />
+    </button>
+    {#if pinned.includes('reload')}
+      <button class="icon-btn" onclick={() => actions.liveNav('reload')} disabled={live.remoteDown} aria-label="Reload page" title="Reload page (⌘R)">
+        <Icon name="refresh" size={14} />
+      </button>
+    {/if}
+    {#if live.activeLive}
+      <button class="icon-btn desktop-tool" onclick={() => actions.liveNav('stop')} aria-label="Stop loading" title="Stop loading">
+        <Icon name="stop" size={14} />
+      </button>
+    {/if}
+  {:else if isReaderMode && actions.readerNav}
+    <button class="icon-btn desktop-tool" onclick={() => actions.readerNav?.('back')} disabled={!tools.readerCanBack} aria-label="Back" title="Back">
+      <Icon name="chevronLeft" size={14} />
+    </button>
+    <button class="icon-btn desktop-tool" onclick={() => actions.readerNav?.('forward')} disabled={!tools.readerCanForward} aria-label="Forward" title="Forward">
+      <Icon name="chevronRight" size={14} />
+    </button>
+    {#if pinned.includes('reload')}
+      <button class="icon-btn" onclick={() => actions.readerNav?.('reload')} disabled={!browser.activeTab?.url || browser.loadingPage} aria-label="Reload page" title="Reload page">
+        <Icon name="refresh" size={14} />
+      </button>
+    {/if}
+  {/if}
+  <form class="url-form" onsubmit={onSubmit}>
+    <input
+      class="input address"
+      type="text"
+      dir="ltr"
+      placeholder="e.g. https://example.com"
+      aria-label="Address"
+      enterkeyhint="go"
+      inputmode="url"
+      autocapitalize="off"
+      spellcheck="false"
+      bind:this={urlEl}
+      value={urlInput}
+      oninput={(e) => actions.onUrlInput((e.currentTarget as HTMLInputElement).value)}
+      onfocus={() => actions.onUrlFocus(true)}
+      onblur={() => actions.onUrlFocus(false)}
+    />
+    <button type="submit" class="icon-btn go-btn" title="Go" aria-label="Go" disabled={!urlInput.trim()}>
+      <Icon name="chevronRight" size={14} />
+    </button>
+  </form>
+  {#if browser.activeTab}
+    <div class="segmented mode-picker" role="group" aria-label="Tab mode">
+      <button
+        class:active={browser.activeTab.mode === 'reader'}
+        onclick={() => actions.toggleMode('reader')}
+        aria-label="Reader mode"
+        aria-pressed={browser.activeTab.mode === 'reader'}
+        title="Reader mode — fetched and rendered as clean markdown"
+      >
+        <Icon name="file" size={13} /><span class="mode-label">Reader</span>
+      </button>
+      <button
+        class:active={live.liveCapable && browser.activeTab.mode === 'live'}
+        onclick={() => actions.toggleMode('live')}
+        aria-label={live.liveCapable ? 'Live mode' : 'Open in a new browser tab'}
+        aria-pressed={live.liveCapable && browser.activeTab.mode === 'live'}
+        title={live.liveCapable
+          ? 'Live mode — a real browser'
+          : 'Open this page in a new browser tab. This Otto daemon has no live browser.'}
+      >
+        <Icon name="globe" size={13} /><span class="mode-label">Live</span>
+      </button>
+    </div>
+  {/if}
+  {#if live.activeRemote && browserLive.ready && actions.setGuard}
+    <SpaGuardToggle tabId={live.activeRemote.id} session={live.remoteState?.session} disabled={live.remoteDown} onsetguard={actions.setGuard} />
+  {/if}
+  {#if actions.toggleAgent}
+    <button class="icon-btn desktop-tool agent-toggle" onclick={actions.toggleAgent} aria-pressed={!!tools.showAgent}
+      aria-label={tools.showAgent ? 'Hide agent' : 'Show agent'} title={tools.showAgent ? 'Hide agent (⌥⌘B)' : 'Show agent (⌥⌘B)'}><Icon name="assistant" size={14} /></button>
+  {/if}
+  {#if browser.activeTab}
+    {#if hasNotes && pinned.includes('notes')}
+      <button
+        class="icon-btn desktop-tool marks-toggle"
+        class:has-count={browser.annotations.length > 0}
+        bind:this={marksBtnEl}
+        onclick={actions.toggleMarksRail}
+        aria-label={tools.showMarksRail ? 'Hide marks' : 'Show marks'}
+        aria-pressed={!!tools.showMarksRail}
+        title={tools.showMarksRail ? 'Hide marks' : `Show marks (${browser.annotations.length})`}
+      >
+        <Icon name="note" size={14} />
+        {#if browser.annotations.length > 0}<span class="marks-count num">{browser.annotations.length}</span>{/if}
+      </button>
+    {/if}
+  {/if}
+  <button
+    class="icon-btn compact-more"
+    bind:this={moreEl}
+    onclick={openCompactTools}
+    aria-label="More browser tools"
+    aria-haspopup="menu"
+    title="More browser tools"
+  >
+    <Icon name="more" size={14} />
+  </button>
+  {#if canMark && pinned.includes('mark') && (customizable || !liveMark)}
+    <button type="button" class="icon-btn desktop-tool reader-mark" bind:this={readerMarkButton} onclick={toggleMark}
+      aria-label={markLabel} aria-pressed={marking} title={markLabel}>
+      <Icon name="target" size={14} />
+    </button>
+  {/if}
+</div>
+
+<style>
+  .urlbar {
+    /* Its own query container: the page's Detail pane sheet (position: fixed)
+       must not sit inside a container (containment makes it the sheet's box). */
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: var(--chrome-row-h);
+    padding-inline: 12px;
+    border-block-end: 1px solid var(--separator);
+    background: var(--surface);
+    min-width: 0;
+  }
+  .url-form {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .address { flex: 1; min-inline-size: 0; }
+  .mode-picker { flex: none; }
+  .mode-picker > button { display: inline-flex; align-items: center; gap: 4px; }
+  .reader-mark[aria-pressed='true'], .marks-toggle[aria-pressed='true'], .agent-toggle[aria-pressed='true'] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .marks-toggle.has-count {
+    width: auto;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .marks-count {
+    font-size: var(--fs-xs);
+  }
+  @media (max-width: 640px), (max-height: 500px) {
+    .urlbar {
+      padding-inline: 8px;
+      gap: 4px;
+    }
+    .desktop-tool,
+    .go-btn {
+      display: none;
+    }
+    .mode-label { display: none; }
+  }
+  @container (max-width: 560px) {
+    .desktop-tool { display: none; }
+  }
+  @media (pointer: coarse) {
+    .address {
+      min-block-size: var(--hit-min);
+      font-size: var(--fs-xl); /* Keep focused fields above Safari’s auto-zoom threshold. */
+    }
+  }
+  @media (pointer: coarse), (max-width: 640px) {
+    .mode-picker > button, .urlbar > :global(button.icon-btn) { min-inline-size: var(--hit-min); min-block-size: var(--hit-min); }
+  }
+</style>

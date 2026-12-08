@@ -1,0 +1,27 @@
+{
+  "plugin": "personal-agents",
+  "owned": [
+    "modules/personal-agents/",
+    "modules/scheduled-tasks/"
+  ],
+  "routes": {
+    "personal-agents": "modules/personal-agents/PersonalAgentsPage.svelte",
+    "scheduled-tasks": "modules/scheduled-tasks/ScheduledTasksPage.svelte"
+  },
+  "embeds": {
+    "personal-agent-edit-sheet": {
+      "source": "modules/personal-agents/AgentEditSheet.svelte",
+      "export": "default",
+      "file": "personal-agent-edit-sheet.mjs"
+    },
+    "personal-agent-k8s-watchdog-marker": {
+      "source": "modules/personal-agents/templates.ts",
+      "export": "K8S_WATCHDOG_MARK",
+      "file": "personal-agent-k8s-watchdog-marker.mjs"
+    }
+  },
+  "assets": [
+    "docs/contracts/personal-agent-templates.json",
+    "docs/contracts/personal-agent-personalities.json"
+  ]
+}

@@ -1,0 +1,2008 @@
+{
+  "source": "371648f89e213d9667ba26be26a30b00f07b5054:crates/otto-server/tests/fixtures/workflows/compat",
+  "replays": [
+    {
+      "name": "a/failed",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n4",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          },
+          {
+            "id": "n11",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n4"
+          },
+          {
+            "id": "e4",
+            "source": "n4",
+            "target": "n11"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          },
+          {
+            "id": "e11",
+            "source": "n11",
+            "target": "n12"
+          },
+          {
+            "id": "e12",
+            "source": "n12",
+            "target": "n5"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n4": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e6"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n11": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 11,
+        "n11": 5,
+        "n12": 6,
+        "n2": 2,
+        "n3": 3,
+        "n4": 4,
+        "n5": 7,
+        "n6": 10,
+        "n7": 8,
+        "n9": 9
+      }
+    },
+    {
+      "name": "a/passed",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n4",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          },
+          {
+            "id": "n11",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n4"
+          },
+          {
+            "id": "e4",
+            "source": "n4",
+            "target": "n11"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          },
+          {
+            "id": "e11",
+            "source": "n11",
+            "target": "n12"
+          },
+          {
+            "id": "e12",
+            "source": "n12",
+            "target": "n5"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n4": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e7"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n11": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 11,
+        "n11": 5,
+        "n12": 6,
+        "n2": 2,
+        "n3": 3,
+        "n4": 4,
+        "n5": 7,
+        "n6": 10,
+        "n7": 8,
+        "n8": 9
+      }
+    },
+    {
+      "name": "b/failed",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n4",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          },
+          {
+            "id": "n11",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n4"
+          },
+          {
+            "id": "e4",
+            "source": "n4",
+            "target": "n11"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          },
+          {
+            "id": "e11",
+            "source": "n11",
+            "target": "n12"
+          },
+          {
+            "id": "e12",
+            "source": "n12",
+            "target": "n5"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n4": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e6"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n11": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 11,
+        "n11": 5,
+        "n12": 6,
+        "n2": 2,
+        "n3": 3,
+        "n4": 4,
+        "n5": 7,
+        "n6": 10,
+        "n7": 8,
+        "n9": 9
+      }
+    },
+    {
+      "name": "b/passed",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n4",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          },
+          {
+            "id": "n11",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n4"
+          },
+          {
+            "id": "e4",
+            "source": "n4",
+            "target": "n11"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          },
+          {
+            "id": "e11",
+            "source": "n11",
+            "target": "n12"
+          },
+          {
+            "id": "e12",
+            "source": "n12",
+            "target": "n5"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n4": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e6"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n11": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 11,
+        "n11": 5,
+        "n12": 6,
+        "n2": 2,
+        "n3": 3,
+        "n4": 4,
+        "n5": 7,
+        "n6": 10,
+        "n7": 8,
+        "n9": 9
+      }
+    },
+    {
+      "name": "c/failed",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n12"
+          },
+          {
+            "id": "e4",
+            "source": "n12",
+            "target": "n5"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e6"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 9,
+        "n12": 4,
+        "n2": 2,
+        "n3": 3,
+        "n5": 5,
+        "n6": 8,
+        "n7": 6,
+        "n9": 7
+      }
+    },
+    {
+      "name": "c/passed-with-files",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n12"
+          },
+          {
+            "id": "e4",
+            "source": "n12",
+            "target": "n5"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e7"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 9,
+        "n12": 4,
+        "n2": 2,
+        "n3": 3,
+        "n5": 5,
+        "n6": 8,
+        "n7": 6,
+        "n8": 7
+      }
+    },
+    {
+      "name": "c/passed",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n12"
+          },
+          {
+            "id": "e4",
+            "source": "n12",
+            "target": "n5"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e7"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 9,
+        "n12": 4,
+        "n2": 2,
+        "n3": 3,
+        "n5": 5,
+        "n6": 8,
+        "n7": 6,
+        "n8": 7
+      }
+    },
+    {
+      "name": "d/failed",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n4",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          },
+          {
+            "id": "n11",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n4"
+          },
+          {
+            "id": "e4",
+            "source": "n4",
+            "target": "n11"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          },
+          {
+            "id": "e11",
+            "source": "n11",
+            "target": "n12"
+          },
+          {
+            "id": "e12",
+            "source": "n12",
+            "target": "n5"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n4": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e6"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n11": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 11,
+        "n11": 5,
+        "n12": 6,
+        "n2": 2,
+        "n3": 3,
+        "n4": 4,
+        "n5": 7,
+        "n6": 10,
+        "n7": 8,
+        "n9": 9
+      }
+    },
+    {
+      "name": "d/passed",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n4",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "review_run"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n7",
+            "kind": "condition"
+          },
+          {
+            "id": "n8",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n9",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n10",
+            "kind": "log"
+          },
+          {
+            "id": "n11",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n12",
+            "kind": "agent_prompt"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n3"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n4"
+          },
+          {
+            "id": "e4",
+            "source": "n4",
+            "target": "n11"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n7"
+          },
+          {
+            "id": "e6",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n9"
+          },
+          {
+            "id": "e8",
+            "source": "n8",
+            "target": "n6"
+          },
+          {
+            "id": "e9",
+            "source": "n9",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n6",
+            "target": "n10"
+          },
+          {
+            "id": "e11",
+            "source": "n11",
+            "target": "n12"
+          },
+          {
+            "id": "e12",
+            "source": "n12",
+            "target": "n5"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n4": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": [
+            "e6"
+          ]
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n11": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n12": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 11,
+        "n11": 5,
+        "n12": 6,
+        "n2": 2,
+        "n3": 3,
+        "n4": 4,
+        "n5": 7,
+        "n6": 10,
+        "n7": 8,
+        "n9": 9
+      }
+    },
+    {
+      "name": "e/no-ticket",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n4",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n7",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n8",
+            "kind": "log"
+          },
+          {
+            "id": "n9",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n10",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n11",
+            "kind": "agent_prompt"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n9"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n4"
+          },
+          {
+            "id": "e4",
+            "source": "n4",
+            "target": "n5"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n10"
+          },
+          {
+            "id": "e6",
+            "source": "n6",
+            "target": "n7"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e8",
+            "source": "n9",
+            "target": "n3"
+          },
+          {
+            "id": "e9",
+            "source": "n10",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n5",
+            "target": "n11"
+          },
+          {
+            "id": "e11",
+            "source": "n11",
+            "target": "n6"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n4": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n11": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n10": 7,
+        "n11": 8,
+        "n2": 2,
+        "n3": 4,
+        "n4": 5,
+        "n5": 6,
+        "n6": 9,
+        "n7": 10,
+        "n8": 11,
+        "n9": 3
+      }
+    },
+    {
+      "name": "e/ticket-unreadable",
+      "graph": {
+        "nodes": [
+          {
+            "id": "n1",
+            "kind": "manual_trigger"
+          },
+          {
+            "id": "n2",
+            "kind": "prepare_context"
+          },
+          {
+            "id": "n3",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n4",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n5",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n6",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n7",
+            "kind": "channel_notify"
+          },
+          {
+            "id": "n8",
+            "kind": "log"
+          },
+          {
+            "id": "n9",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n10",
+            "kind": "agent_prompt"
+          },
+          {
+            "id": "n11",
+            "kind": "agent_prompt"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "n1",
+            "target": "n2"
+          },
+          {
+            "id": "e2",
+            "source": "n2",
+            "target": "n9"
+          },
+          {
+            "id": "e3",
+            "source": "n3",
+            "target": "n4"
+          },
+          {
+            "id": "e4",
+            "source": "n4",
+            "target": "n5"
+          },
+          {
+            "id": "e5",
+            "source": "n5",
+            "target": "n10"
+          },
+          {
+            "id": "e6",
+            "source": "n6",
+            "target": "n7"
+          },
+          {
+            "id": "e7",
+            "source": "n7",
+            "target": "n8"
+          },
+          {
+            "id": "e8",
+            "source": "n9",
+            "target": "n3"
+          },
+          {
+            "id": "e9",
+            "source": "n10",
+            "target": "n6"
+          },
+          {
+            "id": "e10",
+            "source": "n5",
+            "target": "n11"
+          },
+          {
+            "id": "e11",
+            "source": "n11",
+            "target": "n6"
+          }
+        ]
+      },
+      "outcomes": {
+        "n1": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n2": {
+          "Errored": true,
+          "HasOutput": false,
+          "InactiveEdges": []
+        },
+        "n3": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n4": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n5": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n6": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n7": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n8": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n9": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n10": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        },
+        "n11": {
+          "Errored": false,
+          "HasOutput": true,
+          "InactiveEdges": []
+        }
+      },
+      "numbered": {
+        "n1": 1,
+        "n2": 2
+      }
+    }
+  ]
+}

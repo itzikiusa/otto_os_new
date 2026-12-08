@@ -1,0 +1,22 @@
+{
+  "source_revision": "371648f89e213d9667ba26be26a30b00f07b5054",
+  "source_path": "crates/otto-core/src/cadence.rs",
+  "source_sha256": "66e1dbaaf7bf9f02a44f29c9cd5909a37730cd21af76cdb1c15c480aac16fab2",
+  "harness_sha256": "7926c0a7194700f1c867cb0b6b450499a2193f5e99212844853e5c6028043a82",
+  "input_sha256": "d3d083382be1363526c0b8272041e02c4d3c09b029a5ede4d45c96eed87e84d8",
+  "output_sha256": "392e68c2da538c62d450f02b568ebcece0ac26b128525034dea5e29fc694e00a",
+  "historical_output_sha256": "339e01caa7781ab6f532dfce05b4840303f2408b24eb2144850c532a8f4e627f",
+  "rows": 587,
+  "changed_rows": [
+    "cadence-0051",
+    "cadence-0054",
+    "cadence-0057"
+  ],
+  "compile": "rustc 1.99.1 with the existing Otto debug dependency artifacts",
+  "deps_artifacts": [
+    "libchrono-5112492fb5f983f7.rlib",
+    "libchrono_tz-f1db470f1b32092a.rlib",
+    "libserde_json-8563421c7bd7d49a.rlib"
+  ],
+  "timezone_note": "Go and chrono-tz may differ outside these fixture instants."
+}

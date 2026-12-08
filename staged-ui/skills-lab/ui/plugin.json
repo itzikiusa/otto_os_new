@@ -1,0 +1,7 @@
+{
+  "plugin": "skills-lab",
+  "owned": ["modules/skills-lab/", "modules/skills-eval/"],
+  "routes": {
+    "skills-eval": "modules/skills-lab/SkillsLabPage.svelte"
+  }
+}

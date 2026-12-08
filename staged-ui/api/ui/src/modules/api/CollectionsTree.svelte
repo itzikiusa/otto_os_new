@@ -1,0 +1,686 @@
+<script lang="ts">
+  import { untrack, type Snippet } from 'svelte';
+  import { rowMenu } from '../../lib/rowMenu';
+  // Saved requests, grouped into collections and nested folders (parent_id).
+  // Click a request to open it (an already-open or edited tab is never
+  // overwritten — see apiClient.placeDraft). Row actions live in one ⋯ /
+  // right-click menu per row instead of four always-visible icons.
+  import Icon from '../../lib/components/Icon.svelte';
+  import { plural } from '../../lib/plural';
+  import { toastError } from '../../lib/toastError';
+  import EmptyState from '../../lib/components/EmptyState.svelte';
+  import VirtualList from '../../lib/components/VirtualList.svelte';
+  import ListPane from '../../lib/components/side/ListPane.svelte';
+  import { viewport } from '../../lib/stores/viewport.svelte';
+  import MethodTag, { methodWord } from './MethodTag.svelte';
+  import { apiClient } from '../../lib/stores/apiClient.svelte';
+  import { authedBlobUrl } from '../../lib/api/client';
+  import { ws } from '../../lib/stores/workspace.svelte';
+  import { confirmer } from '../../lib/confirm.svelte';
+  import { toasts } from '../../lib/toast.svelte';
+  import { ctxMenu, type MenuItem } from '../../lib/contextmenu.svelte';
+  import type { ApiCollection, ApiRequestItem as ApiRequest } from '../../lib/api/types';
+  import {
+    buildMoveToMenuItems,
+    copySavedRequestCurl,
+    duplicateSavedRequest,
+    moveSavedRequest,
+    renameSavedRequest,
+  } from './requestActions';
+
+  interface Props {
+    /** The pane's views (Collections | Automations | History), its header. */
+    views?: Snippet;
+    /** Render ListPane's own header (false when ApiPage hosts the persistent tablist header). */
+    head?: boolean;
+    /** Report this pane's current ⋯ menu builder to a persistent parent header. */
+    onmenu?: (fn: (() => MenuItem[]) | undefined) => void;
+    /** A request was opened / created (the page shows the editor). */
+    onopen?: () => void;
+  }
+  let { views, head = true, onmenu, onopen }: Props = $props();
+
+  interface TreeNode {
+    col: ApiCollection;
+    items: ApiRequest[];
+    children: TreeNode[];
+    /** Requests in this node + all descendants (as shown — filtered while searching). */
+    count: number;
+  }
+  /** One flattened, fixed-height row of the windowed tree. */
+  type Row =
+    | { kind: 'col'; id: string; node: TreeNode; depth: number; open: boolean }
+    | { kind: 'req'; id: string; r: ApiRequest; depth: number }
+    | { kind: 'empty'; id: string; col: ApiCollection; depth: number }
+    | { kind: 'section'; id: string };
+  // The shared row (30 px, 40 px on touch screens) + a 1 px gap.
+  const ROW_H = $derived(viewport.isMobile ? 41 : 31);
+  /** ⌘F text of a tree row — what it shows, in DOM order. */
+  function rowFindText(row: Row): string {
+    if (row.kind === 'col') return `${row.node.col.name}\n${row.node.count}`;
+    if (row.kind === 'req') return `${methodWord(row.r.method)}\n${row.r.name}`;
+    if (row.kind === 'empty') return 'Empty — add a request';
+    return 'Ungrouped';
+  }
+
+  let collapsed: Record<string, boolean> = $state({});
+  let collapsedWs: string | null = null;
+  function collapsedStorageKey(wid: string | null): string {
+    return `otto_api_col_collapsed:${wid ?? ''}`;
+  }
+  function saveCollapsed(): void {
+    const wid = ws.currentId;
+    if (!wid) return;
+    try { localStorage.setItem(collapsedStorageKey(wid), JSON.stringify(collapsed)); }
+    catch { /* quota / private browsing */ }
+  }
+  // Load persisted folder collapse state per workspace (U43).
+  $effect(() => {
+    const wid = ws.currentId;
+    if (wid === collapsedWs) return;
+    collapsedWs = wid;
+    if (!wid) { collapsed = {}; return; }
+    try {
+      const raw = localStorage.getItem(collapsedStorageKey(wid));
+      const parsed = raw ? JSON.parse(raw) : null;
+      collapsed = parsed && typeof parsed === 'object' ? (parsed as Record<string, boolean>) : {};
+    } catch {
+      collapsed = {};
+    }
+  });
+  const canEdit = $derived(ws.myRole !== 'viewer');
+  // Rows compare against this derived, NOT `apiClient.draft.requestId`: the
+  // draft is replaced on every keystroke in the builder, and a derived only
+  // notifies when its value changes — so typing no longer re-runs every row.
+  const activeRequestId = $derived(apiClient.draft.requestId ?? null);
+
+  // Search + method filter chips: every whitespace-separated token must match
+  // the request's method/name/url. A collection whose own name matches keeps
+  // its requests (still respecting any active method chip).
+  const METHOD_CHIPS = ['ALL', 'GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
+  let methodFilter = $state<(typeof METHOD_CHIPS)[number]>('ALL');
+  let search = $state('');
+  let query = $state('');
+  let _searchTimer: ReturnType<typeof setTimeout> | undefined;
+  $effect(() => {
+    const v = search;
+    clearTimeout(_searchTimer);
+    // Clearing is instant; typing settles for 120 ms.
+    if (!v.trim()) query = '';
+    else _searchTimer = setTimeout(() => { query = v; }, 120);
+    return () => clearTimeout(_searchTimer);
+  });
+  const tokens = $derived(query.trim().toLowerCase().split(/\s+/).filter(Boolean));
+  const isFiltering = $derived(tokens.length > 0 || methodFilter !== 'ALL');
+  function matchesTokens(hay: string): boolean {
+    return tokens.every((t) => hay.includes(t));
+  }
+  // Haystacks aligned with `apiClient.requests` (a raw array: plain reads).
+  const hay = $derived(apiClient.requests.map((r) => `${r.method} ${r.name} ${r.url}`.toLowerCase()));
+  // The matching request ids, computed ONCE per query in one plain loop — the
+  // tree filter below then only does Set lookups (it used to read two derived
+  // signals per request per filter pass: ~25 ms of a 50 ms frame at 3k).
+  const matched = $derived.by(() => {
+    if (tokens.length === 0 && methodFilter === 'ALL') return null;
+    const toks = tokens;
+    const mFilter = methodFilter;
+    const h = hay;
+    const reqs = apiClient.requests;
+    const out = new Set<string>();
+    for (let i = 0; i < reqs.length; i++) {
+      if (mFilter !== 'ALL' && reqs[i].method.toUpperCase() !== mFilter) continue;
+      if (toks.length > 0) {
+        const s = h[i];
+        let ok = true;
+        for (const t of toks) if (!s.includes(t)) { ok = false; break; }
+        if (!ok) continue;
+      }
+      out.add(reqs[i].id);
+    }
+    return out;
+  });
+
+  // Index once per list change: O(R log R + C log C), instead of re-filtering
+  // every request and collection for every collection (O(C·(R+C))).
+  const byOrder = <T extends { position: number; name: string }>(a: T, b: T): number =>
+    a.position - b.position || a.name.localeCompare(b.name);
+  const childCols = $derived.by(() => {
+    const m = new Map<string | null, ApiCollection[]>();
+    for (const c of apiClient.collections) {
+      const k = c.parent_id ?? null;
+      const list = m.get(k);
+      if (list) list.push(c);
+      else m.set(k, [c]);
+    }
+    for (const list of m.values()) list.sort(byOrder);
+    return m;
+  });
+  const reqsByCol = $derived.by(() => {
+    const m = new Map<string, ApiRequest[]>();
+    for (const r of apiClient.requests) {
+      if (!r.collection_id) continue;
+      const list = m.get(r.collection_id);
+      if (list) list.push(r);
+      else m.set(r.collection_id, [r]);
+    }
+    for (const list of m.values()) list.sort(byOrder);
+    return m;
+  });
+
+  function buildTree(parentId: string | null, seen: Set<string>): TreeNode[] {
+    return (childCols.get(parentId) ?? []).flatMap((col) => {
+      if (seen.has(col.id)) return []; // a parent_id cycle must not recurse forever
+      seen.add(col.id);
+      const items = reqsByCol.get(col.id) ?? [];
+      const children = buildTree(col.id, seen);
+      return [{ col, items, children, count: items.length + children.reduce((n, c) => n + c.count, 0) }];
+    });
+  }
+  // Prune the tree to matching branches: keep a node when its own name matches
+  // (all items kept, unless a method filter is active), when any of its
+  // requests match (only those kept), or when a descendant survives — so
+  // ancestor folders stay visible as context.
+  function filterTree(nodes: TreeNode[], hit: Set<string>): TreeNode[] {
+    return nodes.flatMap((node) => {
+      if (tokens.length > 0 && methodFilter === 'ALL' && matchesTokens(node.col.name.toLowerCase())) return [node];
+      const items = node.items.filter((r) => hit.has(r.id));
+      const children = filterTree(node.children, hit);
+      if (items.length === 0 && children.length === 0) return [];
+      return [{ col: node.col, items, children, count: items.length + children.reduce((n, c) => n + c.count, 0) }];
+    });
+  }
+  const fullTree = $derived(buildTree(null, new Set()));
+  const tree = $derived(matched ? filterTree(fullTree, matched) : fullTree);
+  const ungrouped = $derived(
+    apiClient.requests
+      .filter((r) => !r.collection_id && (matched === null || matched.has(r.id)))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+  );
+  const isEmpty = $derived(apiClient.collections.length === 0 && apiClient.requests.length === 0);
+  // Big workspaces open with folders collapsed (an explicit toggle wins).
+  const defaultCollapsed = $derived(apiClient.requests.length > 500);
+  function isCollapsed(id: string): boolean {
+    return collapsed[id] ?? defaultCollapsed;
+  }
+
+  // Flatten the visible tree for the windowed list (only ~viewport rows mount).
+  const rows = $derived.by(() => {
+    const out: Row[] = [];
+    const filtering = isFiltering;
+    const walk = (nodes: TreeNode[], depth: number): void => {
+      for (const node of nodes) {
+        // While filtering, force branches open so matches are never hidden.
+        const open = filtering || !isCollapsed(node.col.id);
+        out.push({ kind: 'col', id: `c:${node.col.id}`, node, depth, open });
+        if (!open) continue;
+        walk(node.children, depth + 1);
+        for (const r of node.items) out.push({ kind: 'req', id: `r:${r.id}`, r, depth: depth + 1 });
+        if (node.items.length === 0 && node.children.length === 0 && !filtering) {
+          out.push({ kind: 'empty', id: `e:${node.col.id}`, col: node.col, depth: depth + 1 });
+        }
+      }
+    };
+    walk(tree, 0);
+    if (ungrouped.length > 0) {
+      out.push({ kind: 'section', id: 'ungrouped' });
+      for (const r of ungrouped) out.push({ kind: 'req', id: `r:${r.id}`, r, depth: 0 });
+    }
+    return out;
+  });
+  const reqCount = $derived(rows.reduce((n, row) => n + (row.kind === 'req' ? 1 : 0), 0));
+  // Keep the open request's row mounted (and its highlight) while scrolled away.
+  const activeIndex = $derived(activeRequestId ? rows.findIndex((row) => row.kind === 'req' && row.r.id === activeRequestId) : -1);
+
+  function toggle(id: string): void {
+    collapsed[id] = !isCollapsed(id);
+    saveCollapsed();
+  }
+  function setAllCollapsed(state: boolean): void {
+    const next: Record<string, boolean> = {};
+    for (const c of apiClient.collections) next[c.id] = state;
+    collapsed = next;
+    saveCollapsed();
+  }
+  function paneMenu(): MenuItem[] {
+    const items: MenuItem[] = [];
+    if (canEdit) items.push({ label: 'New collection…', icon: 'folder', action: () => void newCollection(null) });
+    if (apiClient.collections.length > 0) {
+      if (items.length > 0) items.push({ separator: true });
+      items.push(
+        { label: 'Expand all folders', icon: 'chevronDown', action: () => setAllCollapsed(false) },
+        { label: 'Collapse all folders', icon: 'chevronRight', action: () => setAllCollapsed(true) },
+      );
+    }
+    return items;
+  }
+
+  async function newCollection(parentId: string | null): Promise<void> {
+    if (!canEdit) return;
+    const name = await confirmer.promptText(parentId ? 'Folder name' : 'Collection name', {
+      title: parentId ? 'New folder' : 'New collection',
+      confirmLabel: 'Create',
+    });
+    if (!name) return;
+    const saved = await apiClient.saveCollection({ name, parent_id: parentId }, undefined);
+    if (saved && parentId) collapsed[parentId] = false;
+  }
+
+  async function renameCollection(col: ApiCollection): Promise<void> {
+    const name = await confirmer.promptText('Name', {
+      title: col.parent_id ? 'Rename folder' : 'Rename collection',
+      confirmLabel: 'Rename',
+      initial: col.name,
+    });
+    if (!name || name === col.name) return;
+    await apiClient.saveCollection({ name, parent_id: col.parent_id }, col.id);
+  }
+
+  async function deleteCollection(col: ApiCollection): Promise<void> {
+    const kind = col.parent_id ? 'folder' : 'collection';
+    if (!(await confirmer.ask(
+      `Delete ${kind} “${col.name}”? Folders inside it are deleted too. Its requests are kept and move to “Ungrouped”.`,
+      { title: `Delete ${kind}` },
+    ))) return;
+    await apiClient.deleteCollection(col.id);
+  }
+
+  async function deleteRequest(r: ApiRequest): Promise<void> {
+    if (!(await confirmer.ask(`Delete the saved request “${r.name}”? Its stored credentials are removed from the Keychain. History entries stay.`, { title: 'Delete request' }))) return;
+    await apiClient.deleteRequest(r.id);
+  }
+
+  // The tree holds summaries; the full row is fetched on open (perf2 N1).
+  // Generation fence guarantees a slow fetch for click A never overrides a newer click B (UX #79).
+  let openGen = 0;
+  async function openRequest(r: ApiRequest): Promise<void> {
+    const gen = ++openGen;
+    if ((await apiClient.openRequest(r.id)) && gen === openGen) onopen?.();
+  }
+
+  function newRequestIn(col: ApiCollection): void {
+    collapsed[col.id] = false;
+    apiClient.newDraft(col.id);
+    onopen?.();
+  }
+
+  // Export the collection to OpenAPI directly as a Blob without parsing and
+  // re-stringifying the entire specification in the webview.
+  let exportingColId = $state<string | null>(null);
+  async function exportOpenApi(col: ApiCollection): Promise<void> {
+    const wsId = ws.currentId;
+    if (!wsId || exportingColId === col.id) return;
+    exportingColId = col.id;
+    let url = '';
+    try {
+      url = await authedBlobUrl(`/workspaces/${wsId}/api-client/collections/${encodeURIComponent(col.id)}/openapi`);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${col.name.replace(/[^\w.-]+/g, '_') || 'collection'}.openapi.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toasts.success('Exported as OpenAPI', a.download);
+    } catch (e) {
+      toastError('Couldn’t export the collection', e);
+    } finally {
+      exportingColId = null;
+      if (url) setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+  }
+
+  function collectionMenu(e: MouseEvent | KeyboardEvent, col: ApiCollection): void {
+    const items: MenuItem[] = [
+      { label: 'New request here', icon: 'plus', action: () => newRequestIn(col) },
+      ...(canEdit ? [{ label: 'New folder…', icon: 'folder', action: () => void newCollection(col.id) }] : []),
+      { label: 'Export as OpenAPI', icon: 'download', action: () => void exportOpenApi(col) },
+      ...(canEdit
+        ? [
+            { separator: true },
+            { label: 'Rename…', icon: 'edit', action: () => void renameCollection(col) },
+            { label: 'Delete…', icon: 'trash', danger: true, action: () => void deleteCollection(col) },
+          ]
+        : []),
+    ];
+    ctxMenu.show(e, items);
+  }
+
+  function expandAncestors(colId: string | null | undefined): void {
+    let cur = colId ?? null;
+    const seen = new Set<string>();
+    while (cur && !seen.has(cur)) {
+      seen.add(cur);
+      collapsed[cur] = false;
+      cur = apiClient.collections.find((c) => c.id === cur)?.parent_id ?? null;
+    }
+  }
+
+  function requestMenu(e: MouseEvent | KeyboardEvent, r: ApiRequest): void {
+    const items: MenuItem[] = [
+      { label: 'Open', icon: 'external', action: () => void openRequest(r) },
+      ...(canEdit
+        ? [
+            { label: 'Rename…', icon: 'edit', action: () => void renameSavedRequest(r) },
+            {
+              label: 'Duplicate',
+              icon: 'copy',
+              action: () => {
+                expandAncestors(r.collection_id);
+                void duplicateSavedRequest(r, onopen);
+              },
+            },
+            {
+              label: 'Move to…',
+              icon: 'folder',
+              children: buildMoveToMenuItems(r.collection_id ?? null, (colId) => {
+                void moveSavedRequest(r.id, colId);
+                expandAncestors(colId);
+              }),
+            },
+          ]
+        : []),
+      { label: 'Copy as cURL', icon: 'terminal', action: () => void copySavedRequestCurl(r) },
+      ...(canEdit
+        ? [{ separator: true }, { label: 'Delete…', icon: 'trash', danger: true, action: () => void deleteRequest(r) }]
+        : []),
+    ];
+    ctxMenu.show(e, items);
+  }
+
+  // ── Drag-and-drop requests into collections / Ungrouped ───────────────────
+  const DRAG_MIME = 'application/x-otto-api-req';
+  let draggedReqId = $state<string | null>(null);
+  let draggedFromCol = $state<string | null>(null);
+  let dropTarget = $state<string | null>(null);
+
+  function onReqDragStart(e: DragEvent, r: ApiRequest): void {
+    if (!canEdit) return;
+    draggedReqId = r.id;
+    draggedFromCol = r.collection_id ?? null;
+    e.dataTransfer?.setData(DRAG_MIME, r.id);
+    if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+  }
+  function onReqDragEnd(): void {
+    draggedReqId = null;
+    draggedFromCol = null;
+    dropTarget = null;
+  }
+  function canDropOn(targetColId: string | null): boolean {
+    return canEdit && !!draggedReqId && draggedFromCol !== targetColId;
+  }
+  function onDropZoneOver(e: DragEvent, targetColId: string | null): void {
+    if (!canDropOn(targetColId)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+    dropTarget = targetColId ?? '__ungrouped__';
+  }
+  function onDropZoneLeave(e: DragEvent, key: string): void {
+    const cur = e.currentTarget as HTMLElement | null;
+    const related = e.relatedTarget as Node | null;
+    if (cur && related && cur.contains(related)) return;
+    if (dropTarget === key) dropTarget = null;
+  }
+  const activePaneMenu = $derived(canEdit || apiClient.collections.length > 0 ? paneMenu : undefined);
+  $effect(() => {
+    const fn = activePaneMenu;
+    const cb = onmenu;
+    untrack(() => cb?.(fn));
+    return () => untrack(() => cb?.(undefined));
+  });
+
+  function onDropZoneDrop(e: DragEvent, targetColId: string | null): void {
+    if (!canEdit) return;
+    const id = draggedReqId || e.dataTransfer?.getData(DRAG_MIME) || null;
+    const fromCol = draggedFromCol;
+    onReqDragEnd();
+    if (!id || fromCol === targetColId) return;
+    e.preventDefault();
+    e.stopPropagation();
+    void moveSavedRequest(id, targetColId);
+    expandAncestors(targetColId);
+  }
+</script>
+
+{#snippet searchField()}
+  <label class="input-group">
+    <Icon name="search" size={12} />
+    <input dir="auto" placeholder="Filter requests…" bind:value={search} aria-label="Search collections and requests" />
+    {#if search}
+      <button class="icon-btn clear" onclick={() => (search = '')} aria-label="Clear search" title="Clear search"><Icon name="x" size={12} /></button>
+    {/if}
+  </label>
+{/snippet}
+
+{#snippet methodChips()}
+  <div class="method-chips" role="group" aria-label="Filter by HTTP method">
+    {#each METHOD_CHIPS as m (m)}
+      <button
+        type="button"
+        class="mchip"
+        class:on={methodFilter === m}
+        aria-pressed={methodFilter === m}
+        onclick={() => (methodFilter = m)}
+      >{m === 'ALL' ? 'All' : m}</button>
+    {/each}
+  </div>
+{/snippet}
+
+<ListPane
+  {views}
+  {head}
+  menu={activePaneMenu}
+  searchRow={isEmpty ? undefined : searchField}
+  filterRow={isEmpty ? undefined : methodChips}
+  loading={isEmpty && apiClient.listsPending}
+  error={isEmpty ? apiClient.requestsLoadError : null}
+  onretry={() => void apiClient.loadAll()}
+>
+  <div
+    class="tree-wrap"
+    class:root-drop={dropTarget === '__ungrouped__'}
+    role="tree"
+    tabindex="-1"
+    aria-label="Collections"
+    style:--request-row-height={`${ROW_H - 1}px`}
+    ondragover={(e) => onDropZoneOver(e, null)}
+    ondragleave={(e) => onDropZoneLeave(e, '__ungrouped__')}
+    ondrop={(e) => onDropZoneDrop(e, null)}
+  >
+    {#if isEmpty}
+      <EmptyState
+        icon="folder"
+        title="No saved requests yet"
+        body="Press ⌘S in a request to save it here. Collections group requests by API or feature."
+      >
+        {#if canEdit}
+          <button class="btn ghost small" onclick={() => newCollection(null)}><Icon name="folder" size={12} />New collection</button>
+        {/if}
+      </EmptyState>
+    {:else if isFiltering && rows.length === 0}
+      <div class="state no-match">
+        No requests match{query.trim() ? ` “${query.trim()}”` : ''}{methodFilter !== 'ALL' ? ` (${methodFilter})` : ''}.
+        <button class="btn ghost small" onclick={() => { search = ''; methodFilter = 'ALL'; }}>Clear filters</button>
+      </div>
+    {:else}
+      <VirtualList items={rows} estimateHeight={ROW_H} class="tree" key={(r) => r.id} pinnedIndex={activeIndex} findText={rowFindText}>
+        {#snippet row(item: Row)}
+          {#if item.kind === 'col'}
+            {@render collectionNode(item.node, item.depth, item.open)}
+          {:else if item.kind === 'req'}
+            {@render requestRow(item.r, item.depth)}
+          {:else if item.kind === 'empty'}
+            <div class="vrow" role="none" ondragover={(e) => onDropZoneOver(e, item.col.id)} ondragleave={(e) => onDropZoneLeave(e, item.col.id)} ondrop={(e) => onDropZoneDrop(e, item.col.id)}>
+              <button class="side-row-main empty-folder" class:drop-target={dropTarget === item.col.id} data-side-row style:--side-depth={item.depth + 1} onclick={() => newRequestIn(item.col)}>
+                Empty — add a request
+              </button>
+            </div>
+          {:else}
+            <div class="vrow" role="none" ondragover={(e) => onDropZoneOver(e, null)} ondragleave={(e) => onDropZoneLeave(e, '__ungrouped__')} ondrop={(e) => onDropZoneDrop(e, null)}>
+              <div class="side-section-head ungrouped" class:drop-target={dropTarget === '__ungrouped__'}><span class="ssh-title">Ungrouped</span></div>
+            </div>
+          {/if}
+        {/snippet}
+      </VirtualList>
+    {/if}
+    <!-- Always mounted (A11y-5-15): a live region inserted WITH its text is silent. -->
+    <span class="sr-only" role="status">{isFiltering ? plural(reqCount, 'matching request') : ''}</span>
+  </div>
+</ListPane>
+
+{#snippet collectionNode(node: TreeNode, depth: number, isOpen: boolean)}
+  <div class="vrow" role="none" ondragover={(e) => onDropZoneOver(e, node.col.id)} ondragleave={(e) => onDropZoneLeave(e, node.col.id)} ondrop={(e) => onDropZoneDrop(e, node.col.id)}>
+    <div class="side-row col-head" class:drop-target={dropTarget === node.col.id} style:--side-depth={depth}>
+      <button use:rowMenu class="side-row-main col-toggle" data-side-row data-side-toggle role="treeitem" aria-level={depth + 1} aria-selected="false" aria-expanded={isOpen} onclick={() => toggle(node.col.id)} oncontextmenu={(e) => collectionMenu(e, node.col)}>
+        <Icon name={isOpen ? 'chevronDown' : 'chevronRight'} size={12} />
+        <Icon name="folder" size={14} />
+        <span class="side-row-title col-name" title={node.col.name}>{node.col.name}</span>
+        <span class="side-row-trailing count" title="{node.count} requests">{node.count}</span>
+      </button>
+      <button class="icon-btn side-row-more" tabindex="-1" title="Actions for {node.col.name}" aria-label="Actions for {node.col.name}" onclick={(e) => collectionMenu(e, node.col)}>
+        <Icon name="more" size={14} />
+      </button>
+    </div>
+  </div>
+{/snippet}
+
+{#snippet requestRow(r: ApiRequest, depth: number)}
+  <div class="vrow" role="none">
+    <div class="side-row req-row" class:selected={activeRequestId === r.id} class:dragging={draggedReqId === r.id} style:--side-depth={depth + 1}>
+      <button
+        use:rowMenu
+        class="side-row-main req-open"
+        data-side-row
+        role="treeitem"
+        aria-level={depth + 1}
+        aria-selected={activeRequestId === r.id}
+        draggable={canEdit}
+        ondragstart={(e) => onReqDragStart(e, r)}
+        ondragend={onReqDragEnd}
+        onclick={() => openRequest(r)}
+        oncontextmenu={(e) => requestMenu(e, r)}
+        title="{r.method} {r.url}"
+      >
+        <MethodTag method={r.method} fixed />
+        <span class="side-row-title rname">{r.name}</span>
+      </button>
+      <button class="icon-btn side-row-more" tabindex="-1" title="Actions for {r.name}" aria-label="Actions for {r.name}" onclick={(e) => requestMenu(e, r)}>
+        <Icon name="more" size={14} />
+      </button>
+    </div>
+  </div>
+{/snippet}
+
+<style>
+  .tree-wrap {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    min-height: 0;
+  }
+  .clear {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+  @media (pointer: coarse) {
+    .clear {
+      inline-size: var(--hit-min);
+      block-size: var(--hit-min);
+    }
+  }
+  .state {
+    font-size: var(--fs-s);
+    padding: 8px;
+  }
+  .no-match {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    color: var(--text-dim);
+  }
+  /* Windowed list: every row is a fixed slot (the row + 1 px gap), the row's
+     height set here so it always matches the list's estimate. */
+  .tree-wrap :global(.tree) {
+    flex: 1;
+    min-height: 0;
+  }
+  .vrow {
+    height: calc(var(--request-row-height) + 1px);
+    border-block-end: 1px solid var(--separator);
+    box-sizing: border-box;
+  }
+  .vrow .side-row { border-radius: 0; }
+  .req-row.selected {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .req-row.selected:not(:focus-within) { box-shadow: none; }
+  .req-row.selected .rname { color: var(--accent-text); }
+  .vrow .side-row-main {
+    block-size: var(--request-row-height);
+    min-block-size: 0;
+  }
+  .ungrouped {
+    align-items: flex-end;
+    block-size: 100%;
+    padding-block-end: 4px;
+    box-sizing: border-box;
+  }
+  .col-name {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .count {
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .empty-folder {
+    inline-size: 100%;
+    color: var(--text-dim);
+    font-size: var(--fs-s);
+  }
+  .empty-folder:hover {
+    color: var(--accent-text);
+    background: var(--hover);
+  }
+  .req-row.dragging {
+    opacity: 0.5;
+  }
+  .drop-target {
+    background: var(--accent-soft);
+    outline: 1px solid var(--accent-line);
+    outline-offset: -1px;
+    border-radius: var(--radius-s);
+  }
+  .tree-wrap.root-drop {
+    outline: 1px dashed var(--accent-line);
+    outline-offset: -2px;
+    border-radius: var(--radius-s);
+  }
+  .method-chips {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .mchip {
+    height: 20px;
+    padding: 0 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    cursor: pointer;
+  }
+  .mchip:hover {
+    color: var(--text);
+    background: var(--hover);
+  }
+  .mchip.on {
+    color: var(--text);
+    background: var(--sel-fill);
+    border-color: var(--separator);
+  }
+</style>

@@ -1,0 +1,3 @@
+{"method":"textDocument/hover","result":{"contents":{"kind":"markdown","value":"### function `target`  \n\n---\n→ `int`  \n\n---\n```cpp\nint target()\n```"},"range":{"end":{"character":34,"line":3},"start":{"character":28,"line":3}}}}
+{"method":"textDocument/definition","result":[{"range":{"end":{"character":10,"line":1},"start":{"character":4,"line":1}},"uri":"file:///fixture-root/sample.cpp"}]}
+{"method":"textDocument/completion","result":{"isIncomplete":false,"items":[{"detail":"int","filterText":"target","insertText":"target()","insertTextFormat":2,"kind":3,"label":" target()","score":2.5733315944671631,"sortText":"3fdb4e89target","textEdit":{"newText":"target()","range":{"end":{"character":31,"line":3},"start":{"character":28,"line":3}}}}]}}

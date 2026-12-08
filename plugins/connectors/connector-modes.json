@@ -1,0 +1,10 @@
+[
+  "clickhouse",
+  "kafka",
+  "mongodb",
+  "mysql",
+  "postgres",
+  "redis",
+  "sftp",
+  "ssh"
+]

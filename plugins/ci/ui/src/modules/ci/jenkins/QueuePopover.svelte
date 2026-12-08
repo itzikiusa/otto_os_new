@@ -1,0 +1,217 @@
+<script lang="ts">
+  // The queue / agents popover the list pane's strip opens (design §3):
+  // what is waiting and why ("Waiting for next available executor on
+  // ‘linux’"), and every agent with its state. Anchored above the strip,
+  // clamped into the window, height capped against window.innerHeight;
+  // Esc, an outside click and Close return focus to the strip.
+  import { untrack } from 'svelte';
+  import { dialogFocus } from '../../../lib/dialogFocus';
+  import { ui } from '../../../lib/stores/ui.svelte';
+  import Icon from '../../../lib/components/Icon.svelte';
+  import LoadState from '../../../lib/components/LoadState.svelte';
+  import type { JenkinsStatusExt } from '../../../lib/api/types';
+  import { computePopoverPlacement } from './jenkinsModel';
+  import { plural } from '../../../lib/plural';
+
+  interface Props {
+    status: JenkinsStatusExt | null;
+    loading?: boolean;
+    error?: string;
+    onretry?: () => void;
+    onmorequeue?: () => void;
+    onmoreagents?: () => void;
+    loadingMore?: boolean;
+    anchor: HTMLElement;
+    onclose: () => void;
+  }
+  let {
+    status,
+    loading = false,
+    error = '',
+    onretry,
+    onmorequeue,
+    onmoreagents,
+    loadingMore = false,
+    anchor,
+    onclose,
+  }: Props = $props();
+
+  const W = 340;
+  let el = $state<HTMLDivElement | null>(null);
+  let x = $state(8);
+  let y = $state(8);
+  let maxH = $state(320);
+
+  function updatePlacement(): void {
+    const r = anchor.getBoundingClientRect();
+    const placed = computePopoverPlacement(
+      { left: r.left, top: r.top, bottom: r.bottom },
+      { width: window.innerWidth, height: window.innerHeight },
+      el?.offsetHeight ?? 0,
+      W,
+    );
+    x = placed.x;
+    y = placed.y;
+    maxH = placed.maxH;
+  }
+
+  $effect(() => {
+    void status;
+    void error;
+    void loading;
+    const node = el;
+    let raf = 0;
+    const schedule = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        updatePlacement();
+      });
+    };
+    updatePlacement();
+    schedule();
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, true);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    ro?.observe(anchor);
+    if (node) ro?.observe(node);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', schedule, true);
+      ro?.disconnect();
+    };
+  });
+  $effect(() => {
+    untrack(() => ui.pushModal());
+    return () => untrack(() => ui.popModal());
+  });
+  const detailsReady = $derived(!!status && !status.summary_only);
+  const queueTotal = $derived(status ? (status.queue_count ?? status.queue.length) : 0);
+  const agentsTotal = $derived(status ? (status.agents_total ?? status.agents.agents.length) : 0);
+  const online = $derived(status ? (status.agents_online ?? status.agents.agents.filter((a) => !a.offline).length) : 0);
+</script>
+
+<button type="button" class="pop-backdrop" aria-label="Close" onclick={onclose}></button>
+<div class="pop" role="dialog" aria-modal="true" aria-label="Queue and agents" use:dialogFocus={onclose} bind:this={el} style="left: {x}px; top: {y}px; max-height: {maxH}px;" data-testid="jk-queue-popover">
+  <header class="pop-head">
+    <h2>{status ? `Queue ${queueTotal}` : 'Queue and agents'}</h2>
+    <button type="button" class="icon-btn" aria-label="Close" title="Close" onclick={onclose}><Icon name="x" size={14} /></button>
+  </header>
+  {#if error}
+    <div class="pop-err">
+      <LoadState variant="compact" what="queue and agents" {error} empty={!detailsReady} {onretry} />
+    </div>
+  {/if}
+  {#if loading && !detailsReady}
+    <div class="pop-err">
+      <LoadState variant="compact" what="queue and agents" loading empty rows={3} />
+    </div>
+  {:else if detailsReady && status}
+    {#if status.queue.length === 0}
+      <p class="none">Nothing is waiting.</p>
+    {:else}
+      <ul>
+        {#each status.queue as q (q.id)}
+          <li>
+            <span class="name">{q.task}</span>
+            <span class="why">{q.why ?? 'Waiting'}{q.stuck ? ' · stuck' : q.blocked ? ' · blocked' : ''}</span>
+          </li>
+        {/each}
+      </ul>
+      {#if status.queue_has_more && onmorequeue}
+        <button type="button" class="btn link small more-btn" disabled={loadingMore} onclick={onmorequeue}>
+          {loadingMore ? 'Loading more queue items…' : `Load more queue items (${status.queue.length} of ${queueTotal})`}
+        </button>
+      {/if}
+    {/if}
+    <h2 class="sub">Agents {online}/{agentsTotal} online · {status.agents.busy_executors}/{status.agents.total_executors} executors busy</h2>
+    <ul>
+      {#each status.agents.agents as a (a.name)}
+        <li>
+          <span class="name">{a.name}</span>
+          <span class="why" class:bad={a.offline}>
+            {a.offline ? (a.temporarily_offline ? 'Marked offline' : 'Offline') : a.idle ? 'Idle' : 'Busy'} · {plural(a.executors, 'executor')}{a.labels.length ? ` · ${a.labels.join(', ')}` : ''}{a.offline_reason ? ` · ${a.offline_reason}` : ''}
+          </span>
+        </li>
+      {/each}
+    </ul>
+    {#if status.agents_has_more && onmoreagents}
+      <button type="button" class="btn link small more-btn" disabled={loadingMore} onclick={onmoreagents}>
+        {loadingMore ? 'Loading more agents…' : `Load more agents (${status.agents.agents.length} of ${agentsTotal})`}
+      </button>
+    {/if}
+  {/if}
+</div>
+
+<style>
+  .pop-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-popover-backdrop);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: default;
+  }
+  .pop {
+    position: fixed;
+    z-index: var(--z-popover);
+    width: min(340px, calc(100vw - 16px));
+    overflow-y: auto;
+    padding: 8px 12px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    box-shadow: var(--glass-shadow);
+  }
+  .pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pop-err {
+    margin-block: 6px;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--fs-s);
+    font-weight: 600;
+  }
+  .sub {
+    margin-top: 10px;
+  }
+  ul {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--separator);
+  }
+  li:last-child {
+    border-bottom: 0;
+  }
+  .name {
+    font-size: var(--fs-s);
+    font-weight: 500;
+  }
+  .why,
+  .none {
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+  }
+  .none {
+    margin: 4px 0 0;
+  }
+  .why.bad {
+    color: var(--danger);
+  }
+  .more-btn {
+    margin-top: 4px;
+    padding-inline: 0;
+  }
+</style>

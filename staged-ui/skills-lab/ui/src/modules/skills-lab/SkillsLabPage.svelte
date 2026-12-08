@@ -1,0 +1,158 @@
+<script lang="ts">
+  // Skills Lab — the umbrella page. Three sections (routes):
+  //   • Skills    `#/skills-eval`           — every skill grouped by name across
+  //                                            Library / Claude / Codex / Bundled,
+  //                                            with Overview · Edit · Evals · Usage
+  //   • Review    `#/skills-eval/review`    — multi-agent skill review
+  //   • Evaluator `#/skills-eval/evaluator` — the Skills Evaluator (Runs /
+  //                                            Golden Tasks / Matrix), unchanged
+  import { onTabKey } from '../../lib/tabKeys';
+  import { ws } from '../../lib/stores/workspace.svelte';
+  import { router } from '../../lib/router.svelte';
+  import { auth } from '../../lib/stores/auth.svelte';
+  import LoadState from '../../lib/components/LoadState.svelte';
+  import { lazyComponent } from '../../lib/lazy-component.svelte';
+  const SkillsBrowserLazy = lazyComponent(() => import('./SkillsBrowser.svelte'));
+  import PageHeader from '../../lib/components/PageHeader.svelte';
+  import PageBody from '../../lib/components/PageBody.svelte';
+  import Icon from '../../lib/components/Icon.svelte';
+
+  type Tab = 'skills' | 'review' | 'evaluator';
+  const tab = $derived<Tab>(router.parts[1] === 'review' ? 'review' : router.parts[1] === 'evaluator' ? 'evaluator' : 'skills');
+  function go(t: Tab): void {
+    if (t === tab) return;
+    // Leaving Skills unmounts an open editor with unsaved edits: the editor's
+    // router leave-guard (guardUnsaved) asks once — no second local prompt.
+    router.go(t === 'skills' ? 'skills-eval' : `skills-eval/${t}`);
+  }
+  const TABS: { id: Tab; label: string }[] = [
+    { id: 'skills', label: 'Skills' },
+    { id: 'review', label: 'Review' },
+    { id: 'evaluator', label: 'Evaluator' },
+  ];
+  // The Evaluator's own views ride in the SAME header tab row (after the
+  // section tabs) instead of a second strip inside the body. Routed as
+  // `#/skills-eval/evaluator[/golden|/matrix]`; SkillsEvalPage reads it.
+  type EvalView = 'runs' | 'golden' | 'matrix';
+  const EVAL_VIEWS: { id: EvalView; label: string; icon: 'zap' | 'target' | 'grid' }[] = [
+    { id: 'runs', label: 'Runs', icon: 'zap' },
+    { id: 'golden', label: 'Golden tasks', icon: 'target' },
+    { id: 'matrix', label: 'Matrix', icon: 'grid' },
+  ];
+  const evalView = $derived<EvalView>(router.parts[2] === 'golden' ? 'golden' : router.parts[2] === 'matrix' ? 'matrix' : 'runs');
+  function goEval(v: EvalView): void {
+    if (v === evalView) return;
+    router.go(v === 'runs' ? 'skills-eval/evaluator' : `skills-eval/evaluator/${v}`);
+  }
+
+  // Cross-tab intent: "Review this skill" from the Skills tab pre-fills the
+  // Review form and switches tabs.
+  let reviewTarget = $state<{ name: string; source: string } | null>(null);
+  function reviewSkill(name: string, source: string): void {
+    reviewTarget = { name, source };
+    reviewOpen = null;
+    go('review');
+  }
+  // "Reviews" on a skill's Usage tab: open that skill's latest review.
+  let reviewOpen = $state<string | null>(null);
+  function openReview(id: string): void {
+    reviewTarget = null;
+    reviewOpen = id;
+    go('review');
+  }
+  // "Evaluate <skill>" opens the Evaluator's start form with that skill
+  // pre-selected (it used to land on the form with whatever came first).
+  let evalTarget = $state<{ name: string; source: string } | null>(null);
+  function evaluateSkill(name: string, source: string): void {
+    evalTarget = { name, source };
+    go('evaluator');
+  }
+
+  // "Open run" from a skill's Evals tab: the Evaluator opens on that run.
+  let runTarget = $state<string | null>(null);
+  function openRun(id: string): void {
+    runTarget = id;
+    go('evaluator');
+  }
+
+  // The Evaluator's ⋯: Skills Lab being the one home for skills, what used
+  // to be Settings → Skills evaluator (the defaults sheet, owned by
+  // SkillsEvalPage), behind the same settings-admin gate as that section.
+  // (Skills' New, Import and Install all bundled live in its list pane.)
+  const admin = $derived(auth.can('settings', 'admin'));
+  const pageMore = $derived(tab === 'evaluator' && admin ? () => [{ label: 'Evaluator defaults…', icon: 'gear' as const, action: () => evalPage?.openDefaults() }] : undefined);
+
+  const wsId = $derived(ws.currentId ?? '');
+  // Review and the Evaluator are tabs most visits never open: their chunks
+  // (run detail, matrix, start form) load on first open.
+  const ReviewLazy = lazyComponent(() => import('./SkillReviewPanel.svelte'));
+  const EvalLazy = lazyComponent(() => import('../skills-eval/SkillsEvalPage.svelte'));
+  let evalPage = $state<{ openDefaults(): void } | null>(null);
+</script>
+
+<div class="skills-lab">
+  <PageHeader title="Skills Lab" subtitle={tab === 'skills' ? 'Every skill your agents can load, in one place' : undefined} tabsPlacement="below" more={pageMore}>
+    {#snippet tabs()}
+      <div class="lab-tabs">
+        <div class="segmented" role="tablist" aria-label="Skills Lab section" data-testid="lab-tabs" tabindex="-1" onkeydown={onTabKey}>
+          {#each TABS as t (t.id)}
+            <button
+              role="tab"
+              aria-selected={tab === t.id}
+              tabindex={tab === t.id ? 0 : -1}
+              class:active={tab === t.id}
+              onclick={() => go(t.id)}
+              data-testid="tab-{t.id}">{t.label}</button>
+          {/each}
+        </div>
+        {#if tab === 'evaluator'}
+          <span class="lab-tabs-sep" aria-hidden="true"><Icon name="chevronRight" size={12} /></span>
+          <div class="segmented" role="tablist" aria-label="Evaluator view" data-testid="eval-tabs" tabindex="-1" onkeydown={onTabKey}>
+            {#each EVAL_VIEWS as v (v.id)}
+              <button role="tab" aria-selected={evalView === v.id} aria-controls="eval-panel" tabindex={evalView === v.id ? 0 : -1} class:active={evalView === v.id} onclick={() => goEval(v.id)} data-testid="tab-{v.id}">
+                <Icon name={v.icon} size={12} /> {v.label}
+              </button>
+            {/each}
+          </div>
+        {/if}
+      </div>
+    {/snippet}
+  </PageHeader>
+
+  <PageBody fill padded={false}>
+  <div class="lab-body">
+    {#if tab === 'skills'}
+      {#if SkillsBrowserLazy.component}{@const SkillsBrowser = SkillsBrowserLazy.component}<SkillsBrowser onreview={reviewSkill} onevaluate={evaluateSkill} onopenrun={openRun} onopenreview={openReview} />{:else}<LoadState what="skills" variant="page" empty loading={!SkillsBrowserLazy.error} error={SkillsBrowserLazy.error} onretry={() => SkillsBrowserLazy.retry()} />{/if}
+    {:else if tab === 'review'}
+      {#if ReviewLazy.component}{@const SkillReviewPanel = ReviewLazy.component}<SkillReviewPanel {wsId} initialTarget={reviewTarget} onconsumed={() => (reviewTarget = null)} initialReview={reviewOpen} onreviewconsumed={() => (reviewOpen = null)} />{:else}<LoadState what="the review" variant="page" empty loading={!ReviewLazy.error} error={ReviewLazy.error} onretry={() => ReviewLazy.retry()} />{/if}
+    {:else}
+      {#if EvalLazy.component}{@const SkillsEvalPage = EvalLazy.component}<SkillsEvalPage bind:this={evalPage} initialSkill={evalTarget} onconsumed={() => (evalTarget = null)} initialRun={runTarget} onrunconsumed={() => (runTarget = null)} />{:else}<LoadState what="the evaluator" variant="page" empty loading={!EvalLazy.error} error={EvalLazy.error} onretry={() => EvalLazy.retry()} />{/if}
+    {/if}
+  </div>
+  </PageBody>
+</div>
+
+<style>
+  .skills-lab {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  /* Section tabs, then (on the Evaluator) its views: one header tab row. */
+  .lab-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .lab-tabs-sep {
+    display: inline-flex;
+    color: var(--text-dim);
+  }
+  .lab-body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+</style>

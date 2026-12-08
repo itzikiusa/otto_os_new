@@ -1,0 +1,9 @@
+{
+  "plugin": "ci",
+  "owned": [
+    "modules/ci/"
+  ],
+  "routes": {
+    "ci": "modules/ci/CiPage.svelte"
+  }
+}

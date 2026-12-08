@@ -1,0 +1,293 @@
+<script lang="ts">
+  import { announceShown } from '../../lib/announce.svelte';
+  // One file's history, opened from a diff header's ⋯ menu (via `gitBridge`)
+  // in History's Detail pane (its header carries the title and Close).
+  // `follow=true` walks THROUGH renames — a history that stops at the rename is
+  // the reason the flag exists. Clicking a commit selects it in the graph.
+  import type { CommitInfo } from '../../lib/api/types';
+  import { api } from '../../lib/api/client';
+  import { copyWithToast } from '../../lib/clipboard';
+  import { rel } from '../../lib/stores/now.svelte';
+  import { gitBridge } from '../../lib/diff/gitBridge.svelte';
+  import Icon from '../../lib/components/Icon.svelte';
+  import LoadState from '../../lib/components/LoadState.svelte';
+  import { loadErrorText } from '../../lib/loadError';
+  import Skeleton from '../../lib/components/Skeleton.svelte';
+
+  interface Props {
+    repoId: string;
+    path: string;
+  }
+  let { repoId, path }: Props = $props();
+
+  let commits = $state.raw<CommitInfo[]>([]);
+  let filter = $state('');
+  let loading = $state(true);
+  let error = $state<string | null>(null);
+  let retryRev = $state(0);
+  /** One page of the log. A full page means there may be more — say so and
+   *  offer "Load more" instead of silently stopping at the page size. */
+  const PAGE = 200;
+  let hasMore = $state(false);
+  let moreBusy = $state(false);
+  let moreError = $state<string | null>(null);
+  const logUrl = (id: string, p: string, skip: number): string =>
+    `/repos/${id}/log?all=true&limit=${PAGE}&skip=${skip}&follow=true&path=${encodeURIComponent(p)}`;
+
+  const filteredCommits = $derived.by(() => {
+    const q = filter.trim().toLowerCase();
+    if (!q) return commits;
+    return commits.filter(
+      (c) =>
+        c.subject.toLowerCase().includes(q) ||
+        c.author.toLowerCase().includes(q) ||
+        c.short_sha.toLowerCase().includes(q) ||
+        c.sha.toLowerCase().includes(q),
+    );
+  });
+
+  $effect(() => {
+    void retryRev;
+    const id = repoId;
+    const p = path;
+    filter = '';
+    loading = true;
+    error = null;
+    hasMore = false;
+    moreError = null;
+    // Switching files aborts the previous request; a late response is dropped.
+    const ctl = new AbortController();
+    api
+      .get<CommitInfo[]>(logUrl(id, p, 0), ctl.signal)
+      .then((rows) => {
+        if (ctl.signal.aborted) return;
+        commits = rows;
+        hasMore = rows.length >= PAGE;
+      })
+      .catch((e: unknown) => {
+        if (ctl.signal.aborted) return;
+        commits = [];
+        error = loadErrorText(e);
+      })
+      .finally(() => {
+        if (!ctl.signal.aborted) loading = false;
+      });
+    return () => ctl.abort();
+  });
+
+  async function loadMore(): Promise<void> {
+    if (moreBusy) return;
+    const id = repoId;
+    const p = path;
+    moreBusy = true;
+    moreError = null;
+    try {
+      const rows = await api.get<CommitInfo[]>(logUrl(id, p, commits.length));
+      if (id !== repoId || p !== path) return;
+      const seen = new Set(commits.map((c) => c.sha));
+      commits = [...commits, ...rows.filter((c) => !seen.has(c.sha))];
+      hasMore = rows.length >= PAGE;
+    } catch (e) {
+      if (id === repoId && p === path) moreError = loadErrorText(e);
+    } finally {
+      moreBusy = false;
+    }
+  }
+
+  function when(date: string): string {
+    const d = new Date(date);
+    return Number.isNaN(d.getTime()) ? '' : d.toLocaleString();
+  }
+
+  function copySha(e: MouseEvent, c: CommitInfo): void {
+    e.stopPropagation();
+    const val = e.shiftKey ? c.sha : c.short_sha;
+    void copyWithToast(val, e.shiftKey ? 'full commit SHA' : 'commit SHA');
+  }
+</script>
+
+<section class="fh" aria-label="File history">
+  <header class="fh-head">
+    <Icon name="clock" size={13} />
+    <span class="fh-title mono" title={path}>{path}</span>
+    <span class="grow"></span>
+    <button
+      type="button"
+      class="btn small ghost"
+      onclick={() => gitBridge.openFileTool({ kind: 'blame', repoId, path })}
+      title="Open git blame for {path}"
+      aria-label="Open git blame for {path}"
+    >
+      <Icon name="user" size={12} /> Blame
+    </button>
+  </header>
+
+  {#if !loading && !error && commits.length > 0}
+    <div class="fh-filter-bar">
+      <input
+        type="search"
+        class="fh-filter"
+        dir="auto"
+        placeholder="Filter commits by message, author, or SHA…"
+        aria-label="Filter file history"
+        bind:value={filter}
+      />
+    </div>
+  {/if}
+
+  <div class="fh-body">
+    {#if loading}
+      <div class="fh-pad"><Skeleton rows={4} height={30} /></div>
+    {:else if error}
+      <div class="fh-pad"><LoadState what="this file’s history" {error} empty onretry={() => retryRev++} variant="compact" /></div>
+    {:else if commits.length === 0}
+      <p class="fh-msg">No commits touch this file.</p>
+    {:else}
+      {#if filteredCommits.length === 0}
+        <p class="fh-msg">No loaded commits match “{filter}”.</p>
+      {:else}
+        <ul class="fh-list">
+          {#each filteredCommits as c (c.sha)}
+            <li class="fh-item">
+              <button type="button" class="fh-row" onclick={() => gitBridge.focusCommit(repoId, c.sha)}>
+                <span class="fh-subject" title={c.subject}>{c.subject}</span>
+                <span class="fh-meta">
+                  <span class="mono">{c.short_sha}</span>
+                  · {c.author} · <span title={when(c.date)}>{rel(c.date, { compact: true })}</span>
+                </span>
+              </button>
+              <button
+                type="button"
+                class="icon-btn fh-copy"
+                onclick={(e) => copySha(e, c)}
+                title="Copy SHA ({c.short_sha}) — Shift-click for full SHA"
+                aria-label="Copy commit SHA {c.short_sha}"
+              >
+                <Icon name="copy" size={12} />
+              </button>
+            </li>
+          {/each}
+        </ul>
+      {/if}
+      {#if hasMore}
+        <div class="fh-pad fh-more">
+          <span class="dim">Showing the latest {commits.length} commits.</span>
+          <button class="btn small" disabled={moreBusy} onclick={() => void loadMore()}>
+            {moreBusy ? 'Loading older commits…' : 'Load more'}
+          </button>
+          {#if moreError}<span class="fh-more-err" use:announceShown={{ text: `Couldn’t load more: ${moreError}`, assertive: true }}>Couldn’t load more: {moreError}</span>{/if}
+        </div>
+      {/if}
+    {/if}
+  </div>
+</section>
+
+<style>
+  .fh-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-xs);
+  }
+  .fh-more-err {
+    color: var(--danger);
+  }
+  .fh {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .fh-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .fh-title {
+    font-size: var(--fs-s);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .grow {
+    flex: 1;
+  }
+  .fh-filter-bar {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .fh-filter {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 8px;
+    font-size: var(--fs-xs);
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+  }
+  .fh-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .fh-pad {
+    padding: 10px;
+  }
+  .fh-msg {
+    padding: 14px 12px;
+    margin: 0;
+    font-size: var(--fs-s);
+    color: var(--text-dim);
+  }
+  .fh-list {
+    list-style: none;
+    margin: 0;
+    padding: 4px;
+  }
+  .fh-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: var(--radius-s);
+  }
+  .fh-item:hover {
+    background: var(--hover);
+  }
+  .fh-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border: none;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--text);
+    text-align: start;
+    cursor: pointer;
+  }
+  .fh-copy {
+    flex-shrink: 0;
+    margin-inline-end: 4px;
+    opacity: 0.65;
+  }
+  .fh-item:hover .fh-copy,
+  .fh-copy:focus-visible {
+    opacity: 1;
+  }
+  .fh-subject {
+    font-size: var(--fs-s);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fh-meta {
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+  }
+</style>

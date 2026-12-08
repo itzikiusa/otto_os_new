@@ -1,0 +1,60 @@
+[
+  {
+    "name": "article",
+    "html": "<!doctype html><title>  Guide &amp; Notes\n More </title><nav>Skip navigation</nav><main><h1>Install</h1><p>Follow the instructions.</p><img alt='Cover photo'><footer>Repeated footer</footer></main>",
+    "title": "Guide & Notes More",
+    "markdown": "Guide & Notes\nMore\n# Install\nFollow the instructions.\nCover photo",
+    "links": []
+  },
+  {
+    "name": "table_and_blocks",
+    "html": "<table><tr><th>Name</th>\n<th>Age</th></tr><tr><td>Ada</td><td>36</td></tr></table><blockquote>Quote</blockquote><section>Next<br>Line</section>",
+    "title": "",
+    "markdown": "Name\n| Age\nAda | 36\n\nQuote\nNext\nLine",
+    "links": []
+  },
+  {
+    "name": "relative_absolute_and_image_links",
+    "html": "<p>See <a href='../reference/'>[ref] <b>guide</b>\n now</a>, <a href='https://other.example/api?b=1&amp;c=2'>the API</a> and <a href='//cdn.example/x'><img alt='cover'></a>.</p>",
+    "title": "",
+    "markdown": "See [\\[ref\\] guide now](<https://docs.example/reference/>), [the API](<https://other.example/api?b=1&c=2>) and [cover](<https://cdn.example/x>).",
+    "links": [
+      {"href":"../reference/","resolved":"https://docs.example/reference/"},
+      {"href":"https://other.example/api?b=1&c=2","resolved":"https://other.example/api?b=1&c=2"},
+      {"href":"//cdn.example/x","resolved":"https://cdn.example/x"}
+    ]
+  },
+  {
+    "name": "no_clickable_nonweb_or_fragment",
+    "html": "<p><a href='#chapter'>jump</a> <a href='mailto:reader@example.test'>mail</a> <a href='file:///example.txt'>local</a> <a>plain</a> <a href='/unused'></a></p>",
+    "title": "",
+    "markdown": "jump mail local plain",
+    "links": [
+      {"href":"mailto:reader@example.test","resolved":null},
+      {"href":"file:///example.txt","resolved":null},
+      {"href":"/unused","resolved":"https://docs.example/unused"}
+    ]
+  },
+  {
+    "name": "html5_entity_and_implicit_paragraphs",
+    "html": "<title>Café&nbsp; 🌿</title><p>Use &lt;em&gt; &amp; stay.<p>Next paragraph<ul><li>One<li>Two</ul>",
+    "title": "Café 🌿",
+    "markdown": "Café  🌿Use <em> & stay.\nNext paragraph\n\n- One\n\n- Two",
+    "links": []
+  },
+  {
+    "name":"url_parser_difference_falls_back",
+    "html":"<p>See <a href='https://EXAMPLE.test/API'>API</a>.</p>",
+    "title":"",
+    "markdown":"See [API](<https://EXAMPLE.test/API>).",
+    "links":[{"href":"https://EXAMPLE.test/API","resolved":"https://EXAMPLE.test/API"}],
+    "rust_markdown":"See [API](<https://example.test/API>)."
+  },
+  {
+    "name":"empty_document",
+    "html":"<!-- no article -->",
+    "title":"",
+    "markdown":"",
+    "links":[]
+  }
+]

@@ -1,0 +1,375 @@
+<script lang="ts">
+  // A structured thread as an Agents pane (spec A2: terminals and chats tile
+  // together). ONE header line, the terminal pane's — status word · title ·
+  // folder or branch · ⋯ (· ✕ in a split) — over the Threads conversation and
+  // composer, imported through the runtime-thread port (EmbeddedRuntimeThread:
+  // approvals and questions are answered in it), never copied. Its own chunk:
+  // a canvas of terminals only never loads it. No pop-out (terminals only), no
+  // Terminal ⇄ Chat switch (a thread is only a chat).
+  import { onMount, tick, untrack } from 'svelte';
+  import { rowMenu } from '../../lib/rowMenu';
+  import { focusOnMount } from '../../lib/focusOnMount';
+  import { copyWithToast } from '../../lib/clipboard';
+  import { toastError } from '../../lib/toastError';
+  import Icon from '../../lib/components/Icon.svelte';
+  import LazyMount from '../../lib/components/LazyMount.svelte';
+  import { lazyComponent } from '../../lib/lazy-component.svelte';
+  import { loadRuntimeThreadView, type RuntimeEmbedStatus } from '../../lib/runtimeThreadPort';
+  import { ctxMenu, type MenuItem } from '../../lib/contextmenu.svelte';
+  import { events } from '../../lib/events.svelte';
+  import { router } from '../../lib/router.svelte';
+  import { sessionState } from '../../lib/status';
+  import { sessionWord } from '../../lib/statusWords';
+  import StatusDot from '../../lib/components/StatusDot.svelte';
+  import { cwdLabel } from '../../lib/paneHeader';
+  import { ws, SCRATCH_WORKSPACE_ID } from '../../lib/stores/workspace.svelte';
+  import { viewport } from '../../lib/stores/viewport.svelte';
+  import { rightPanel } from '../../lib/stores/rightPanel.svelte';
+  import PanePhoneRow from './PanePhoneRow.svelte';
+  import { asThreadSession, runtimeThreads } from '../threads/runtime/runtimeThreads.svelte'; // ui-guards: allow — the thread's own row (one store with Threads)
+
+  interface Props {
+    threadId: string;
+    focused: boolean;
+    /** In a split: ✕ closes the pane (the thread keeps running); ⋯ › Close pane always. */
+    showClose: boolean;
+    /** In tiled view: maximize / restore zoom button. */
+    showZoom?: boolean;
+    onfocus: () => void;
+    onclose: () => void;
+    /** The title is the split / tiled drag handle, as on a terminal pane. */
+    showGrip?: boolean;
+    dragKey?: string;
+    ondragpane?: (phase: 'start' | 'end') => void;
+  }
+  let { threadId, focused, showClose, showZoom = false, onfocus, onclose, showGrip = false, dragKey, ondragpane }: Props = $props();
+  const maximized = $derived(ws.maximizedId === threadId);
+
+  const View = lazyComponent(() => loadRuntimeThreadView());
+  const row = $derived(runtimeThreads.get(threadId));
+  const s = $derived(row ? asThreadSession(row) : null);
+  /** The embed's own reading (a pending approval or question is "needs you" at once). */
+  let embed = $state<RuntimeEmbedStatus>('idle');
+  const st = $derived(sessionState(s, s?.status ?? 'idle', embed === 'needs-you', { stale: events.state !== 'connected' }));
+  const word = $derived(sessionWord(st));
+  const where = $derived.by(() => {
+    const m = s?.meta as Record<string, unknown> | undefined;
+    const b = [m?.git_branch, m?.branch, m?.worktree_branch].find((v): v is string => typeof v === 'string' && v.trim() !== '');
+    return b ?? (s?.cwd ? cwdLabel(s.cwd) : null);
+  });
+  const current = $derived(focused || ws.activeSessionId === threadId);
+  // The side panel's Git / Files follow this pane's folder while it is focused.
+  $effect(() => {
+    const cwd = s?.cwd;
+    const id = threadId;
+    if (!cwd) return;
+    rightPanel.paneFolders.set(id, cwd);
+    return () => void rightPanel.paneFolders.delete(id);
+  });
+  let paneW = $state(0);
+  let compactMarkerWidth = $state(0);
+  let headEl = $state<HTMLElement | null>(null);
+  let titleBtnEl = $state<HTMLButtonElement | null>(null);
+  let renaming = $state(false);
+  let draftTitle = $state('');
+  const gripOn = $derived(showGrip && dragKey != null && !viewport.isPhone);
+  function startRename(): void {
+    if (ws.myRole === 'viewer') return;
+    draftTitle = s?.title ?? '';
+    renaming = true;
+  }
+  function cancelRename(): void {
+    renaming = false;
+    void tick().then(() => titleBtnEl?.focus());
+  }
+  async function commitRename(): Promise<void> {
+    if (!renaming) return;
+    renaming = false;
+    const next = draftTitle.trim();
+    if (!next || next === (s?.title ?? '')) {
+      void tick().then(() => titleBtnEl?.focus());
+      return;
+    }
+    try {
+      await runtimeThreads.rename(threadId, next);
+      void tick().then(() => titleBtnEl?.focus());
+    } catch (e) {
+      toastError('Couldn’t rename thread', e);
+      draftTitle = next;
+      renaming = true;
+    }
+  }
+
+  // A thread that is gone (or belongs to another workspace, e.g. persisted in
+  // tabs before cross-workspace clicks switched workspaces) leaves the canvas.
+  let seen = false;
+  $effect(() => {
+    if (row) {
+      seen = true;
+      if (
+        ws.layoutReady &&
+        ws.currentId &&
+        row.workspace_id &&
+        row.workspace_id !== ws.currentId &&
+        row.workspace_id !== SCRATCH_WORKSPACE_ID
+      ) {
+        untrack(() => ws.closeTab(threadId));
+      }
+    } else if (seen) {
+      untrack(() => ws.closeTab(threadId));
+    }
+  });
+  onMount(() => {
+    if (runtimeThreads.get(threadId)) return;
+    runtimeThreads.loadOne(threadId).catch((e: unknown) => {
+      if ((e as { status?: unknown } | null)?.status === 404) ws.closeTab(threadId);
+    });
+  });
+
+  /** The thread's own menu (Threads' runtimeMenu) without what belongs to
+   *  the Threads page (its pins, its "beside", its terminal drawer, its
+   *  Active / History tidy — Agents' History is Close thread's, so "Move to
+   *  History" beside it was a near-duplicate that changed nothing here). */
+  const THREADS_ONLY = new Set(['Open beside', 'Terminal drawer', 'Pin thread', 'Unpin thread', 'Move to History', 'Move back to Active']);
+  const narrow = $derived(paneW > 0 && paneW < 240);
+  const tight = $derived(paneW > 0 && paneW < 180);
+  function openMenu(e: MouseEvent): void {
+    e.preventDefault();
+    e.stopPropagation();
+    const trigger = e.currentTarget instanceof HTMLElement ? e.currentTarget : null;
+    const isContext = e.type === 'contextmenu' && (e.clientX !== 0 || e.clientY !== 0);
+    void import('../threads/runtime/runtimeMenu').then((m) => { // ui-guards: allow — a thread's own menu
+      const own = m.runtimeThreadMenu(threadId).filter((i) => !THREADS_ONLY.has(i.label ?? ''));
+      const sep = { separator: true } as MenuItem;
+      const items: MenuItem[] = [
+        { label: 'Open in Threads', icon: 'threads', action: () => router.go(`threads/${threadId}`) },
+        ...(showZoom ? [{ label: maximized ? 'Restore layout' : 'Zoom in on this thread', icon: (maximized ? 'minimize' : 'maximize') as MenuItem['icon'], action: () => ws.toggleMaximize(threadId) }] : []),
+        ...own,
+        // Always: a lone chat tab has no strip ✕ (only ⌘W).
+        sep,
+        { label: 'Close pane', icon: 'x', title: 'The thread keeps running', action: onclose } as MenuItem,
+      ];
+      if (!isContext && trigger) ctxMenu.showAt(trigger, items);
+      else ctxMenu.show(e, items);
+    });
+  }
+  function onDragStart(e: DragEvent): void {
+    if (!dragKey) return;
+    e.dataTransfer?.setData('text/plain', dragKey);
+    e.dataTransfer?.setData('application/x-otto-pane', dragKey);
+    if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+    ondragpane?.('start');
+  }
+</script>
+
+<section
+  class="tpane"
+  class:focused
+  class:current
+  aria-label="Thread {s?.title ?? ''}"
+  data-testid="thread-pane-{threadId}"
+  bind:clientWidth={paneW}
+  onpointerdown={() => { if (!focused) onfocus(); }}
+>
+  <header class="tpane-head" class:touch={!viewport.isDesktop} bind:this={headEl}>
+    <PanePhoneRow part="lead" />
+    <StatusDot state={st} />
+    {#if !tight}<span class="tpane-word {word.tone}" data-testid="pane-status" data-state={st.key} title={st.hint ?? st.label}>{word.word}</span>
+    {/if}
+    {#if renaming}
+      <input
+        dir="auto"
+        class="tpane-rename"
+        aria-label="Thread name"
+        bind:value={draftTitle}
+        use:focusOnMount
+        onblur={() => void commitRename()}
+        onkeydown={(e) => {
+          if (e.key === 'Enter') void commitRename();
+          else if (e.key === 'Escape') { e.preventDefault(); cancelRename(); }
+        }}
+        onmousedown={(e) => e.stopPropagation()}
+      />
+    {:else}
+      <button
+        use:rowMenu
+        bind:this={titleBtnEl}
+        type="button"
+        class="tpane-title"
+        class:draggable={gripOn}
+        draggable={gripOn ? 'true' : undefined}
+        dir="auto"
+        title="{s?.title ?? 'Thread'} — double-click to rename, right-click for options"
+        ondblclick={startRename}
+        ondragstart={gripOn ? onDragStart : undefined}
+        ondragend={gripOn ? () => ondragpane?.('end') : undefined}
+        oncontextmenu={(e) => { e.preventDefault(); openMenu(e); }}
+        onkeydown={(e) => {
+          if (e.key === 'F2') { e.preventDefault(); startRename(); }
+        }}
+      >{s?.title ?? 'Thread'}</button>
+    {/if}
+    {#if where && !narrow}<button type="button" class="tpane-where mono" dir="ltr" title="Copy {s?.cwd ?? where}" onclick={() => void copyWithToast(s?.cwd ?? where, 'folder path')}>{where}</button>{/if}
+    <span class="grow"></span>
+    {#if showZoom && !narrow}
+      <button
+        type="button"
+        class="icon-btn tpane-zoom"
+        aria-pressed={maximized}
+        onmousedown={(e) => e.stopPropagation()}
+        onclick={() => ws.toggleMaximize(threadId)}
+        title={maximized ? 'Restore layout' : 'Zoom in on this thread'}
+        aria-label={maximized ? 'Restore layout' : 'Zoom in on this thread'}
+      ><Icon name={maximized ? 'minimize' : 'maximize'} size={13} /></button>
+    {/if}
+    <button type="button" class="icon-btn tpane-more" title="More…" aria-label="More… — {s?.title ?? 'thread'}" aria-haspopup="menu" onclick={openMenu}><Icon name="more" size={13} /></button>
+    {#if showClose && !narrow}<button type="button" class="icon-btn tpane-close" title="Close pane (the thread keeps running)" aria-label="Close pane" onclick={onclose}><Icon name="x" size={12} /></button>{/if}
+    <PanePhoneRow part="trail" head={headEl} />
+  </header>
+  <PanePhoneRow part="below" head={headEl} />
+  <div class="tpane-body">
+    <!-- Pass the container query result to the embedded conversation's compact prop. -->
+    <div class="compact-marker" aria-hidden="true" bind:clientWidth={compactMarkerWidth}></div>
+    <LazyMount lazy={View} what="the conversation" variant="panel" props={{ sessionId: threadId, workspaceId: row?.workspace_id ?? '', compact: Boolean(compactMarkerWidth), hideEmbedBarWhenUnlinked: true, onstatus: (x: RuntimeEmbedStatus) => (embed = x) }} />
+  </div>
+</section>
+
+<style>
+  /* The terminal pane's frame and header (SessionView), over the reading surface. */
+  .tpane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background: var(--bg);
+    transition: border-color var(--dur-fast) ease-out;
+  }
+  .tpane.focused {
+    border-color: var(--border-strong);
+  }
+  .tpane-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--chrome-row-h);
+    padding-inline: 10px 4px;
+    background: var(--bg-sidebar);
+    border-block-end: 1px solid var(--separator);
+    flex-shrink: 0;
+    overflow: clip;
+  }
+  .tpane-head.touch {
+    height: var(--mobile-topbar-h);
+  }
+  /* Phone / tablet: ⋯ is finger-sized (44 px), as on a terminal pane. */
+  .tpane-head.touch > .tpane-more {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+  /* As a terminal pane's word: a calm one gives way before the title (M7). */
+  .tpane-word {
+    flex: 0 100 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--fs-s);
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .tpane-word:is(.warning, .danger, .success) {
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .tpane-word.warning {
+    color: var(--warning);
+  }
+  .tpane-word.danger {
+    color: var(--danger);
+  }
+  .tpane-word.success {
+    color: var(--success);
+  }
+  .tpane-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--fs-s);
+    font-weight: 600;
+    color: var(--text);
+    text-align: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: var(--radius-s);
+    padding-inline: 2px;
+    cursor: default;
+  }
+  .tpane-title.draggable {
+    cursor: grab;
+  }
+  .tpane:not(.current) .tpane-title {
+    color: color-mix(in srgb, var(--text) 82%, transparent);
+  }
+  .tpane-rename {
+    flex: 0 1 180px;
+    min-width: 80px;
+    height: 22px;
+    padding: 0 6px;
+    border: 1px solid var(--accent-line-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-s);
+  }
+  .tpane-where {
+    flex: 0 1000 auto;
+    min-width: 0;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: transparent;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .tpane-where:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+  .tpane-where::before { content: '·'; margin-inline-end: var(--sp-3); }
+  .grow {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .tpane-zoom,
+  .tpane-more,
+  .tpane-close {
+    flex-shrink: 0;
+  }
+  .tpane-body {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    container: thread-pane / inline-size;
+  }
+  .tpane-body > :global(*) {
+    flex: 1;
+    min-height: 0;
+  }
+  .compact-marker { position: absolute; visibility: hidden; inline-size: 0; block-size: 0; }
+  @container thread-pane (0px < inline-size < 520px) {
+    .compact-marker { inline-size: 2px; }
+  }
+</style>

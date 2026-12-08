@@ -1,0 +1,88 @@
+{
+  "plugin": "threads",
+  "owned": ["modules/threads/"],
+  "routes": {
+    "threads": "modules/threads/ThreadsPage.svelte"
+  },
+  "embeds": {
+    "threadsSettings": {
+      "source": "modules/threads/ThreadsSettings.svelte",
+      "export": "default",
+      "file": "threads-settings.mjs"
+    },
+    "runtimeThreadView": {
+      "source": "modules/threads/runtime/EmbeddedRuntimeThread.svelte",
+      "export": "default",
+      "file": "runtime-thread-view.mjs"
+    },
+    "runtimeMentionMenu": {
+      "source": "modules/threads/runtime/RuntimeMentionMenu.svelte",
+      "export": "default",
+      "file": "runtime-mention-menu.mjs"
+    },
+    "ideRuntimeBridge": {
+      "source": "modules/threads/runtime/ideRuntimeBridge.svelte.ts",
+      "export": "ideRuntimeBridge",
+      "file": "ide-runtime-bridge.mjs"
+    },
+    "agentsRuntime": {
+      "source": "modules/threads/agentsRuntime.ts",
+      "export": "agentsRuntime",
+      "file": "agents-runtime.mjs"
+    },
+    "threadDetails": {
+      "source": "modules/threads/ThreadDetailsCard.svelte",
+      "export": "default",
+      "file": "thread-details.mjs"
+    },
+    "threadUsage": {
+      "source": "modules/threads/ThreadUsageMeter.svelte",
+      "export": "default",
+      "file": "thread-usage.mjs"
+    },
+    "runtimeMenu": {
+      "source": "modules/threads/runtime/runtimeMenu.ts",
+      "export": "runtimeThreadMenu",
+      "file": "runtime-menu.mjs"
+    },
+    "runtimeThreads": {
+      "source": "modules/threads/runtime/runtimeThreads.svelte.ts",
+      "export": "runtimeThreads",
+      "file": "runtime-threads.mjs"
+    },
+    "threadFamilies": {
+      "source": "modules/threads/threadFamilies.ts",
+      "export": "inboxOrder",
+      "file": "thread-families.mjs"
+    },
+    "threadInbox": {
+      "source": "modules/threads/threadInbox.svelte.ts",
+      "export": "inboxLive",
+      "file": "thread-inbox.mjs"
+    },
+    "threadNav": {
+      "source": "modules/threads/threadNav.svelte.ts",
+      "export": "threadNav",
+      "file": "thread-nav.mjs"
+    }
+  },
+  "host": [
+    "modules/agents/conversation/ConversationView.svelte",
+    "modules/agents/conversation/Markdown.svelte",
+    "modules/agents/conversation/chatMarkdown.ts",
+    "modules/agents/conversation/context.ts",
+    "modules/agents/conversation/format.ts",
+    "modules/agents/conversation/inlineDiffLazy.ts",
+    "modules/git/CommitCard.svelte",
+    "modules/git/CreatePr.svelte",
+    "modules/git/pushFlow.ts",
+    "modules/rooms/StartRoomModal.svelte",
+    "modules/rooms/room-access.ts",
+    "modules/rooms/room-window.ts",
+    "modules/settings/Settings.svelte",
+    "modules/settings/sections.ts",
+    "modules/usage/UsagePage.svelte",
+    "modules/usage/limitsText.ts",
+    "shell/triageModel.ts"
+  ]
+}

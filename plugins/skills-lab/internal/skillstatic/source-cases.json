@@ -1,0 +1,356 @@
+{
+  "source_revision": "1f2ef5417569cd885d4768c34f10deca770c4b6d",
+  "source_file": "crates/otto-server/src/skill_review_static.rs",
+  "source_sha256": "93339cf8daf1e2b106b757345cf7a3681dd0f554d0424fa1364a77d61c514a23",
+  "scope": "Static deterministic reviewer only; no review orchestration/agent/HTTP certification. Exact source assertion text retained; Go counterparts enforce the same obligations.",
+  "case_count": 14,
+  "assertion_macro_count": 27,
+  "cases": [
+    {
+      "source_test": "good_focused_is_ready",
+      "source_line": 1056,
+      "source_assertions": [
+        {
+          "line": 1060,
+          "expression": "assert_eq!(r.verdict, \"Ready\", \"codes={:?}\", codes(&r))"
+        },
+        {
+          "line": 1061,
+          "expression": "assert!(r.average_score >= 4.0)"
+        },
+        {
+          "line": 1062,
+          "expression": "assert!(!codes(&r).contains(&\"NO_EXAMPLES\".to_string()))"
+        }
+      ],
+      "go_test": "TestSourceGoodFocusedIsReady",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 37
+    },
+    {
+      "source_test": "bad_bloated_do_not_publish",
+      "source_line": 1065,
+      "source_assertions": [
+        {
+          "line": 1069,
+          "expression": "assert_eq!(r.verdict, \"Do not publish\", \"codes={:?}\", codes(&r))"
+        },
+        {
+          "line": 1070,
+          "expression": "assert!(codes(&r).contains(&\"SKILL_MD_TOO_LONG\".to_string()))"
+        },
+        {
+          "line": 1071,
+          "expression": "assert!(codes(&r).contains(&\"GENERIC_DESCRIPTION\".to_string()))"
+        }
+      ],
+      "go_test": "TestSourceBadBloatedDoNotPublish",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 48
+    },
+    {
+      "source_test": "bad_conflicts_do_not_publish",
+      "source_line": 1074,
+      "source_assertions": [
+        {
+          "line": 1078,
+          "expression": "assert_eq!(r.verdict, \"Do not publish\", \"codes={:?}\", codes(&r))"
+        },
+        {
+          "line": 1079,
+          "expression": "assert!(codes(&r).contains(&\"ASK_CONFLICT\".to_string()))"
+        }
+      ],
+      "go_test": "TestSourceBadConflictsDoNotPublish",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 56
+    },
+    {
+      "source_test": "bad_no_examples_ready_with_fixes",
+      "source_line": 1082,
+      "source_assertions": [
+        {
+          "line": 1086,
+          "expression": "assert_eq!(r.verdict, \"Ready with fixes\", \"codes={:?}\", codes(&r))"
+        },
+        {
+          "line": 1087,
+          "expression": "assert!(codes(&r).contains(&\"NO_EXAMPLES\".to_string()))"
+        }
+      ],
+      "go_test": "TestSourceBadNoExamplesReadyWithFixes",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 63
+    },
+    {
+      "source_test": "bad_script_risk_do_not_publish",
+      "source_line": 1090,
+      "source_assertions": [
+        {
+          "line": 1094,
+          "expression": "assert_eq!(r.verdict, \"Do not publish\", \"codes={:?}\", codes(&r))"
+        },
+        {
+          "line": 1095,
+          "expression": "assert!(codes(&r).contains(&\"RISKY_SCRIPT_PATTERN\".to_string()))"
+        }
+      ],
+      "go_test": "TestSourceBadScriptRiskDoNotPublish",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 70
+    },
+    {
+      "source_test": "missing_skill_md_is_critical",
+      "source_line": 1098,
+      "source_assertions": [
+        {
+          "line": 1102,
+          "expression": "assert_eq!(r.verdict, \"Do not publish\")"
+        },
+        {
+          "line": 1103,
+          "expression": "assert!(codes(&r).contains(&\"MISSING_SKILL_MD\".to_string()))"
+        }
+      ],
+      "go_test": "TestSourceMissingSkillMDIsCritical",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 77
+    },
+    {
+      "source_test": "cited_reference_that_exists_is_not_flagged",
+      "source_line": 1124,
+      "source_assertions": [
+        {
+          "line": 1130,
+          "expression": "assert!(\n            !codes(&r).contains(&\"CITED_REFERENCE_MISSING\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )"
+        }
+      ],
+      "go_test": "TestSourceCitedReferenceThatExistsIsNotFlagged",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 84
+    },
+    {
+      "source_test": "cited_reference_that_is_absent_is_high",
+      "source_line": 1137,
+      "source_assertions": [
+        {
+          "line": 1148,
+          "expression": "assert_eq!(f.severity, \"High\")"
+        },
+        {
+          "line": 1149,
+          "expression": "assert_eq!(f.evidence, \"references/gone.md\")"
+        }
+      ],
+      "go_test": "TestSourceCitedReferenceThatIsAbsentIsHigh",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 88
+    },
+    {
+      "source_test": "paths_inside_code_fences_are_ignored",
+      "source_line": 1153,
+      "source_assertions": [
+        {
+          "line": 1157,
+          "expression": "assert!(\n            !codes(&r).contains(&\"DEAD_PATH\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )"
+        }
+      ],
+      "go_test": "TestSourcePathsInsideCodeFencesAreIgnored",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 103
+    },
+    {
+      "source_test": "dead_absolute_path_in_prose_is_flagged",
+      "source_line": 1164,
+      "source_assertions": [
+        {
+          "line": 1173,
+          "expression": "assert_eq!(f.severity, \"Medium\")"
+        },
+        {
+          "line": 1174,
+          "expression": "assert!(f.evidence.contains(\"/nope/does-not-exist-xyz/file.md\"))"
+        }
+      ],
+      "go_test": "TestSourceDeadAbsolutePathInProseIsFlagged",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 107
+    },
+    {
+      "source_test": "api_route_fragments_are_not_paths",
+      "source_line": 1179,
+      "source_assertions": [
+        {
+          "line": 1186,
+          "expression": "assert!(\n            !codes(&r).contains(&\"DEAD_PATH\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )"
+        }
+      ],
+      "go_test": "TestSourceAPIRouteFragmentsAreNotPaths",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 122
+    },
+    {
+      "source_test": "placeholder_and_url_paths_are_ignored",
+      "source_line": 1194,
+      "source_assertions": [
+        {
+          "line": 1201,
+          "expression": "assert!(\n            !codes(&r).contains(&\"DEAD_PATH\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )"
+        }
+      ],
+      "go_test": "TestSourcePlaceholderAndURLPathsAreIgnored",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 126
+    },
+    {
+      "source_test": "prohibition_heavy_fires_low_without_moving_the_score",
+      "source_line": 1208,
+      "source_assertions": [
+        {
+          "line": 1217,
+          "expression": "assert!(\n            codes(&heavy).contains(&\"PROHIBITION_HEAVY\".to_string()),\n            \"codes={:?}\",\n            codes(&heavy)\n        )"
+        },
+        {
+          "line": 1222,
+          "expression": "assert!(!codes(&light).contains(&\"PROHIBITION_HEAVY\".to_string()))"
+        },
+        {
+          "line": 1231,
+          "expression": "assert_eq!(bloat(&heavy), bloat(&light))"
+        },
+        {
+          "line": 1232,
+          "expression": "assert_eq!(heavy.verdict, light.verdict)"
+        }
+      ],
+      "go_test": "TestSourceProhibitionHeavyFiresLowWithoutMovingScore",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 130
+    },
+    {
+      "source_test": "directives_with_reasons_do_not_fire",
+      "source_line": 1236,
+      "source_assertions": [
+        {
+          "line": 1246,
+          "expression": "assert!(\n            !codes(&r).contains(&\"PROHIBITION_HEAVY\".to_string()),\n            \"codes={:?}\",\n            codes(&r)\n        )"
+        }
+      ],
+      "go_test": "TestSourceDirectivesWithReasonsDoNotFire",
+      "go_file": "internal/skillstatic/source_test.go",
+      "go_line": 153
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "internal/skillstatic/testdata/bad-bloated/SKILL.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/bad-bloated/SKILL.md",
+      "sha256": "5da444825c541c7013215c19711dc55c143eae41b6330b2c935835986fa9d65d"
+    },
+    {
+      "path": "internal/skillstatic/testdata/bad-conflicts/SKILL.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/bad-conflicts/SKILL.md",
+      "sha256": "4480b949c934165d872cf4d7c87f0408c836483ac7661de5abca39cf6b77db17"
+    },
+    {
+      "path": "internal/skillstatic/testdata/bad-no-examples/README.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/bad-no-examples/README.md",
+      "sha256": "9f3539849c3374a03c447606dba055f380d7318038e73c3f35145a1bcb8b84ad"
+    },
+    {
+      "path": "internal/skillstatic/testdata/bad-no-examples/SKILL.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/bad-no-examples/SKILL.md",
+      "sha256": "5fbbdbc1550ee535bad26892db88e4e779e060a7bceef1820f567a9c38adbb99"
+    },
+    {
+      "path": "internal/skillstatic/testdata/bad-no-examples/evals/evals.json",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/bad-no-examples/evals/evals.json",
+      "sha256": "b152c41747a15880fea243cc7efa759fed41a57878a37e576d4e3be55c40aaf7"
+    },
+    {
+      "path": "internal/skillstatic/testdata/bad-no-examples/references/sql-review.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/bad-no-examples/references/sql-review.md",
+      "sha256": "ec2617a7c70b387dd97528431454861808443090ce91f88df4a3212878ef5906"
+    },
+    {
+      "path": "internal/skillstatic/testdata/bad-script-risk/SKILL.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/bad-script-risk/SKILL.md",
+      "sha256": "61b9b06c054df051d549ff2ef7043902c866bb26f15a74689aa8558ae40df3f5"
+    },
+    {
+      "path": "internal/skillstatic/testdata/bad-script-risk/scripts/cleanup.py",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/bad-script-risk/scripts/cleanup.py",
+      "sha256": "3d8ceb8621efd91fd33901d76b8d12e96b9b4534ea3cbdb4d24f8f1ff717aef7"
+    },
+    {
+      "path": "internal/skillstatic/testdata/good-focused/README.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/good-focused/README.md",
+      "sha256": "98f02df9472f6a441f922b64752c808b243aca61f9ea4855ddf4388306889363"
+    },
+    {
+      "path": "internal/skillstatic/testdata/good-focused/SKILL.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/good-focused/SKILL.md",
+      "sha256": "70d417596b28fdb2d5208a2ff44f95970c9c7e07e51cb934d32caf41a69943be"
+    },
+    {
+      "path": "internal/skillstatic/testdata/good-focused/evals/evals.json",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/good-focused/evals/evals.json",
+      "sha256": "d9e715db920900488909fd47e1727251d27a3393dcadcc951132567d5c6a9420"
+    },
+    {
+      "path": "internal/skillstatic/testdata/good-focused/examples/basic.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/good-focused/examples/basic.md",
+      "sha256": "7b8b3185ce2dde658f3ed7a305a421c2ee316e849445bf6db62658e736afdd8b"
+    },
+    {
+      "path": "internal/skillstatic/testdata/good-focused/references/d2-review-notes.md",
+      "source": "crates/otto-skills/assets/skills/review/skills-reviewer/evals/cases/good-focused/references/d2-review-notes.md",
+      "sha256": "1ecbcb26e5031dd34afd6b14f709e9ebb2f5b97ce40cbd5d5b01a230c31ca84b"
+    }
+  ],
+  "source_fixture_setup": {
+    "source_line": 1047,
+    "expression": "assert!(otto_skills::install_into(&lib, \"skills-reviewer\").unwrap())",
+    "scope": "External fixture-library setup; not counted among14 static reviewer test groups. This port copies the five bundled input packages byte-for-byte and validates every copied fixture SHA; it does not claim the skills installer."
+  },
+  "verification": {
+    "red": "/tmp/otto-skillstatic-missing-api-red.log",
+    "command": "GOMAXPROCS=2 dev/go test -p 2 -race ./internal/skillstatic",
+    "green": "/tmp/otto-skillstatic-first-race.log",
+    "seconds": 2.004,
+    "original_groups": 14,
+    "additional_semantic_groups": 5,
+    "ledger_integrity_tests": 1,
+    "scope": "Private filesystem fixtures only; no orchestration/HTTP/native/provider/network certification."
+  },
+  "implementation_snapshots": [
+    {
+      "path": "internal/skillstatic/doc.go",
+      "sha256": "1de8b127e40ca5824f21690941100c5c262f60be5885ade446f536b87625e221"
+    },
+    {
+      "path": "internal/skillstatic/findings.go",
+      "sha256": "837a9edf5b24fe9987b6eb768eb23c1dea0f6f0f21b5104f15b3d3bc2f677ea1"
+    },
+    {
+      "path": "internal/skillstatic/helpers.go",
+      "sha256": "1a4bfc364e5d280eb6688086df9a4697abfc644b295ed39bce0d76be410c50bf"
+    },
+    {
+      "path": "internal/skillstatic/ledger_test.go",
+      "sha256": "e69edf61ada8b98d8062f0a593ef9f9bdfcebf9eb096c54ce076657d8f693d01"
+    },
+    {
+      "path": "internal/skillstatic/review.go",
+      "sha256": "5cee2b2ade497b526905caa28a3e6d7e265e4ebac7829fda4efc0ff716fb534d"
+    },
+    {
+      "path": "internal/skillstatic/semantics_test.go",
+      "sha256": "4ea818b89c5f7ffec4a8f0a7a94e13af7e30287eaede39c01d06d9affe252354"
+    },
+    {
+      "path": "internal/skillstatic/source_test.go",
+      "sha256": "637e904c664038a05086abc024e55be5bb08a856baa499ca3371b7a85cdf2054"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+<script lang="ts">
+  // One inbox row (T3 Code / Orca) on the shared lib/components/InboxRow:
+  // three lines, the whole row one button —
+  //   1. the project's badge and name … the status WORD, else the time;
+  //   2. the title, bold while it needs you or finished unread;
+  //   3. the branch (worktree icon in a worktree) … the agent's glyph.
+  // A subagent (a thread working under this one, folded under it by default)
+  // is two lines: title, then its word · glyph. The words are fixed
+  // (threadInbox.ts): Approval · Question · Failed · Done · Working 18s for a
+  // thread; Working · Needs you · Done · Failed · Stopped for a subagent — and
+  // a thread whose subagent needs you says "Needs you" itself.
+  // Pin / beside / ⋯ appear on hover or focus over line 3's end; on touch they
+  // live in the row's long-press menu (use:rowMenu).
+  import { getContext } from 'svelte';
+  import Badge from '../../lib/components/Badge.svelte';
+  import { scrollBehavior } from '../../lib/motion';
+  import Icon from '../../lib/components/Icon.svelte';
+  import { git } from '../../lib/stores/git.svelte';
+  import { now, rel } from '../../lib/stores/now.svelte';
+  import { ws } from '../../lib/stores/workspace.svelte';
+  import type { Session } from '../../lib/api/types';
+  import { agentThreadBadge, personalAgentName } from '../../lib/personalAgentBadges';
+  import { harnessLabel, projectName } from './threadsHelpers';
+  import { worktreeProjects } from './worktreeProjects.svelte';
+  import { threads } from './threadsStore.svelte';
+  import { isRuntimeThread, runtimeThreads } from './runtime/runtimeThreads.svelte';
+  import ProviderIcon, { hasProviderIcon } from '../../lib/components/ProviderIcon.svelte';
+  import InboxRow from '../../lib/components/InboxRow.svelte';
+  import { councilOf } from './runtime/council';
+  import { inboxClass, statusWord, subagentWord, threadInboxClass } from './threadInbox';
+  import { flowPresetName, isFlowRootSession, threadParentId } from './threadOrigins';
+  import { flowRunState } from './flows/flowRunState.svelte';
+  import { threadsChrome } from './threadsChrome.svelte';
+  import { wordTone } from '../../lib/statusWords';
+  import { childRollup, familyCountLabel } from './runtime/childThreads';
+  import { inboxLive } from './threadInbox.svelte';
+  import { threadMeta } from './threadMeta.svelte';
+  import { threadRepos } from './threadRepos.svelte';
+  import { knownThread, THREAD_FOLDS, type ThreadFolds } from './threadReveal';
+  import { THREAD_SELECTION, type ThreadSelection } from './threadSidebarSelection.svelte';
+  import { threadRowState, threadStateById } from './threadNav.svelte';
+  import { externalSessionKind, nativeTaskKind } from './threadDelegation';
+  import { openThreadNativeTask, threadNativeTasks } from './threadDelegation.svelte';
+  import { openFlowThread } from './flows/flowNav';
+
+  interface Props {
+    session: Session;
+    variant: 'pinned' | 'active' | 'history';
+    child?: boolean;
+    onrowclick: (e: MouseEvent, s: Session) => void;
+    onreopen: (s: Session, beside: boolean) => void;
+    onmenu: (e: MouseEvent, s: Session) => void;
+    onselect?: () => void;
+    /** Threads nested under this one (threadFamilies.ts): fold, count, aggregate status; or detached from its parent. */
+    family?: { kids: string[]; detached: boolean; folded: boolean; ontoggle: () => void };
+  }
+
+  let { session: s, variant, child = false, onrowclick, onreopen, onmenu, onselect, family }: Props = $props();
+
+  const folds = getContext<ThreadFolds>(THREAD_FOLDS);
+  const selection = getContext<ThreadSelection>(THREAD_SELECTION);
+  const checked = $derived(selection?.checked(s));
+  const history = $derived(variant === 'history' || s.archived);
+  let rowEl = $state<HTMLDivElement | null>(null);
+  $effect(() => {
+    const node = rowEl;
+    if (!node || threadsChrome.threadReveal?.id !== s.id || threads.focusedSessionId !== s.id) return;
+    const frame = requestAnimationFrame(() => {
+      if (node.getClientRects().length) node.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: scrollBehavior() });
+    });
+    return () => cancelAnimationFrame(frame);
+  });
+  const st = $derived(threadRowState(s));
+  const pinned = $derived(threads.isPinned(s.id));
+  const selected = $derived(threads.focusedSessionId === s.id && !threads.newDraftMode);
+  const inPane = $derived(threads.paneIds.includes(s.id) && !threads.newDraftMode);
+  /** Finished a turn while you looked elsewhere (cleared when focused). */
+  const unread = $derived(!selected && st.key !== 'needs-you' && threadMeta.unread(s.id, ws.unread[s.id] === true || runtimeThreads.unread[s.id] === true));
+
+  const native = threadNativeTasks(() => s.id, () => inPane);
+  const nativeTasks = $derived(native.tasks);
+  const parentId = $derived(child ? threadParentId(s) : null);
+  const external = $derived(child ? externalSessionKind(s.provider, parentId ? knownThread(parentId)?.provider : undefined) : null);
+  const folded = $derived(family?.folded ?? folds.isFolded(s.id));
+  const foldFamily = (): void => {
+    if (family) family.ontoggle();
+    else folds.toggleFamily(s.id);
+  };
+  const toggleFromRow = (e: MouseEvent): void => {
+    if (e.target instanceof Element && e.target.closest('[data-family-count]')) foldFamily();
+    else onrowclick(e, s);
+  };
+
+  function openNative(id: string, label: string): void {
+    openThreadNativeTask(s.id, id, label);
+    onselect?.();
+  }
+
+  const kids = $derived(family ? family.kids : []);
+  /** Its subagents rolled up (runtime/childThreads.ts `childRollup`, the one source). */
+  const subs = $derived(
+    kids.length === 0
+      ? null
+      : childRollup(kids.map((id) => ({ title: ws.getSession(id)?.title ?? runtimeThreads.get(id)?.title ?? '', word: subagentWord(threadStateById(id)?.key, { limited: threadStateById(id)?.label === 'Limited' }) }))),
+  );
+  const subNeeds = $derived(!history && !!subs && subs.needsYou > 0);
+  const flowRun = $derived(flowRunState.forSession(s.id));
+  const flowStatus = $derived(flowRun?.rootSessionId === s.id ? flowRun.status : undefined);
+  const cls = $derived(history ? 'rest' : threadInboxClass(
+    subNeeds ? 'needs' : inboxClass(st.key, unread, inboxLive.kindsOf(s.id).length),
+    flowStatus,
+    native.hasAgentWork,
+  ));
+  const runtime = $derived(isRuntimeThread(s));
+  $effect(() => {
+    // Approval vs Question needs the request's kind (one queued read); a
+    // working row's start comes from the row itself (inboxLive.workingSince).
+    if (runtime && cls === 'needs') inboxLive.ensure(s.id);
+  });
+  const word = $derived(
+    s.archived ? 'Closed' :
+    !history && flowStatus === 'waiting_input' ? 'Question' :
+    !history && flowStatus === 'failed' ? 'Failed' :
+    child ? subagentWord(cls === 'working' ? 'working' : st.key, { limited: st.label === 'Limited' }) :
+    subNeeds ? 'Needs you' : statusWord(cls, {
+      kinds: inboxLive.kindsOf(s.id),
+      workingSince: cls === 'working' ? inboxLive.workingSince(s.id, s.meta as Record<string, unknown> | null) : null,
+      now: cls === 'working' ? now() : 0,
+      limited: st.label === 'Limited',
+    }),
+  );
+  const tone = $derived(wordTone(word));
+
+  const meta = $derived(s.meta as Record<string, unknown> | undefined);
+  /** A personal agent's thread is under the agent's name, never its folder's id. */
+  const agentName = $derived(personalAgentName(meta, s.title));
+  /** (Its folder is `…/personal/<agent id>`: never shown.) */
+  const project = $derived(agentName ?? projectName(s.cwd));
+  /** A personal agent's thread says what started it (lib/personalAgentBadges.ts). */
+  const badge = $derived(agentThreadBadge(meta));
+  const isFlowRoot = $derived(isFlowRootSession(s) || flowRun?.rootSessionId === s.id);
+  const flowPresetLabel = $derived(flowRun?.presetName ?? flowPresetName(s) ?? 'Flow');
+  const isFlowWorker = $derived(!isFlowRoot && meta?.source === 'thread_flow');
+  // The branch: the thread's own (a worktree's), else its repo's checked-out
+  // one. History rows ask for nothing.
+  // A worktree (worktreeProjects) says its branch with the worktree icon.
+  const linked = $derived(worktreeProjects.of(s.cwd));
+  const worktreeBranch = $derived(typeof meta?.worktree_branch === 'string' && meta.worktree_branch.trim() ? meta.worktree_branch.trim() : (linked?.branch ?? null));
+  const repo = $derived(history || worktreeBranch ? null : threadRepos.repoFor(s.cwd, s.workspace_id));
+  $effect(() => {
+    if (repo) git.ensureStatus(repo.id);
+  });
+  const branch = $derived(
+    worktreeBranch ??
+      (['git_branch', 'branch'].map((k) => meta?.[k]).find((v): v is string => typeof v === 'string' && v.trim() !== '') ||
+        (repo ? (git.statusById[repo.id]?.branch ?? null) : null)),
+  );
+
+  // A council seat nested under seat 1 reads as its agent ("… · codex").
+  const label = $derived(child && councilOf(runtimeThreads.get(s.id)) ? s.title.replace(/^.* · /, '') : s.title);
+  const tip = $derived([s.title, project, external?.title ?? harnessLabel(s.provider), isFlowWorker ? 'Flow worker' : null, branch ? `on ${branch}` : null, subNeeds ? `Needs you: ${subs?.needing || 'a subagent'}` : st.key !== 'idle' ? st.hint ?? st.label : null].filter(Boolean).join(' · '));
+
+  const testid = $derived(
+    variant === 'pinned' ? `thread-pinned-${s.id}` : variant === 'history' ? `thread-history-${s.id}` : `thread-row-${s.id}`,
+  );
+</script>
+
+{#snippet providerMark()}
+  {#if hasProviderIcon(s.provider)}
+    <span class="tr-prov" title={harnessLabel(s.provider)}><ProviderIcon provider={s.provider} size={12} /></span>
+  {:else}
+    <span class="tr-prov tr-prov-name">{harnessLabel(s.provider)}</span>
+  {/if}
+{/snippet}
+
+<div class="tsr-wrap" bind:this={rowEl} data-thread-row-id={s.id} data-thread-nav-id={s.archived ? undefined : s.id}>
+  <InboxRow
+  compact
+  title={label}
+  project={child ? null : project}
+  {word}
+  {tone}
+  time={rel(s.last_active_at)}
+  {tip}
+  childKind={external?.kind}
+  strong={cls === 'needs' || cls === 'done'}
+  {selected}
+  inPane={inPane || (!threads.newDraftMode && folded && folds.holdsFocus(s.id))}
+  gutter
+  {checked}
+  {testid}
+  statusTestid="thread-status-{s.id}"
+  state={history ? 'history' : cls === 'working' && st.key !== 'stale' ? 'working' : st.key}
+  {cls}
+  fold={kids.length + nativeTasks.length > 0 ? { folded, label: `the subagents of ${s.title}`, testid: `thread-family-fold-${s.id}`, ontoggle: foldFamily } : undefined}
+  onclick={toggleFromRow}
+  oncontextmenu={(e) => onmenu(e, s)}
+>
+  {#snippet context()}
+    {#if badge}<span class="tr-context-tag"><Badge label={badge.label} title={badge.title} testid="thread-badge-{s.id}" /></span>{/if}
+    {#if isFlowRoot}<span class="tr-context-tag"><Badge label={flowPresetLabel} title="Thread Flow: {flowPresetLabel}" testid="thread-flow-badge-{s.id}" /></span>{/if}
+    {#if isFlowWorker}<Badge label="Flow" />{/if}
+    {#if family?.detached}<span class="tr-context-tag"><Badge label="detached" title="The thread that started it is closed or archived" testid="thread-detached-{s.id}" /></span>{/if}
+  {/snippet}
+  {#snippet titleEnd()}
+    {#if kids.length + nativeTasks.length > 0}<span class="tr-kids" dir="auto" data-family-count title={folded ? 'Show subagents' : 'Fold subagents'} data-testid="thread-family-count-{s.id}">{familyCountLabel([...kids.map((id) => !!councilOf(runtimeThreads.get(id))), ...nativeTasks.map(() => false)])}</span>{/if}
+  {/snippet}
+  {#snippet line3()}
+    {#if !child && branch}
+      <Icon name={worktreeBranch ? 'worktree' : 'branch'} size={12} />
+      <span class="tr-branch ellipsis" dir="ltr" data-worktree={worktreeBranch ? '' : undefined}>{branch}</span>
+    {/if}
+    {#if external}
+      <span class="tr-child-kind" title={external.title}>
+        <ProviderIcon provider={s.provider} size={12} />
+        <span class="ellipsis">{external.sidebarLabel}</span>
+      </span>
+    {:else}
+      {@render providerMark()}
+    {/if}
+  {/snippet}
+  {#snippet actions()}
+    {#if checked === undefined}
+    <button
+      type="button"
+      class="icon-btn"
+      class:tr-pin-on={pinned}
+      aria-label="{pinned ? 'Unpin' : 'Pin'} {s.title}"
+      title={pinned ? 'Unpin thread' : 'Pin thread'}
+      data-testid="thread-pin-{s.id}"
+      onclick={() => threads.togglePin(s.id)}
+    >
+      <Icon name="star" size={12} />
+    </button>
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="Open {s.title} beside"
+      title="Open beside (Split)"
+      data-testid="thread-split-{s.id}"
+      onclick={() => {
+        if (external) {
+          const id = s.id;
+          void openFlowThread(id, { split: true }).then(() => {
+            if (threads.focusedSessionId === id) onselect?.();
+          });
+        } else if (history) onreopen(s, true);
+        else {
+          threads.openBeside(s.id);
+          onselect?.();
+        }
+      }}
+    >
+      <Icon name="split" size={12} />
+    </button>
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="More actions for {s.title}"
+      title="More actions"
+      aria-haspopup="menu"
+      onclick={(e) => onmenu(e, s)}
+    >
+      <Icon name="more" size={12} />
+    </button>
+    {/if}
+  {/snippet}
+  </InboxRow>
+</div>
+
+{#if !folded}
+  {#each nativeTasks as task (task.id)}
+    <InboxRow
+      compact
+      gutter
+      childKind={nativeTaskKind.kind}
+      title={task.label}
+      word={task.word}
+      tone={wordTone(task.word)}
+      tip={`${nativeTaskKind.title} · ${task.label}`}
+      testid={`thread-native-task-${s.id}-${task.id}`}
+      onclick={() => openNative(task.itemId ?? task.id, task.label)}
+    >
+      {#snippet line3()}<span class="tr-child-kind">{nativeTaskKind.sidebarLabel}</span>{/snippet}
+    </InboxRow>
+  {/each}
+{/if}
+
+<style>
+  .tsr-wrap {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .tsr-wrap > :global(.tr-row) {
+    flex: 1;
+    min-width: 0;
+  }
+  .tr-branch {
+    min-width: 0;
+  }
+  .tr-prov { display: inline-flex; flex-shrink: 0; }
+  .tr-child-kind {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    flex: none;
+    max-inline-size: 40%;
+    padding-inline: var(--sp-2);
+    border-radius: var(--radius-s);
+    background: var(--hover);
+    color: var(--text-dim);
+    font-size: var(--fs-xs);
+  }
+  .tr-context-tag {
+    display: inline-flex;
+    min-inline-size: 0;
+    max-inline-size: 45%;
+  }
+  .tr-kids {
+    flex: none;
+    cursor: pointer;
+    border-radius: var(--radius-s);
+    padding-inline: var(--sp-2);
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .tr-kids:hover { background: var(--hover); color: var(--text); }
+  .tsr-wrap :global(.tr-row.in-pane) { --tr-tint: var(--hover); }
+  .tsr-wrap :global(.tr-row.child) { --tr-rail-color: var(--border-strong); }
+  .tr-pin-on {
+    color: var(--warning);
+  }
+  .tr-pin-on :global(svg path) {
+    fill: currentColor;
+  }
+</style>

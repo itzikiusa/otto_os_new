@@ -1,0 +1,17 @@
+{
+  "plugin": "kubernetes",
+  "owned": [
+    "modules/kubernetes/"
+  ],
+  "routes": {
+    "kubernetes": "modules/kubernetes/KubernetesPage.svelte"
+  },
+  "embeds": {
+    "k8sResourceFormat": { "source": "modules/kubernetes/k8s-util.ts", "export": "formatBytes", "file": "k8s-resource-format.mjs" },
+    "k8sMonitorUtils": { "source": "modules/kubernetes/monitor/monitor-util.ts", "export": "WINDOWS", "file": "k8s-monitor-utils.mjs" }
+  },
+  "host": [
+    "modules/settings/SettingToggle.svelte",
+    "shell/kubernetesMonitorInsights.ts"
+  ]
+}
