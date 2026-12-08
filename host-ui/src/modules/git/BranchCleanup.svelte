@@ -1,0 +1,421 @@
+<script lang="ts">
+  import { untrack } from 'svelte';
+  // Bulk branch delete: tick many local branches (optionally with their
+  // upstream copies) or remote branches and delete them in one go. The
+  // checked-out branch, the default branch (main / master / the repo's base)
+  // and branches held by another worktree can't be ticked. Unmerged locals get
+  // their own force warning; any remote deletion confirms the exact
+  // `remote: branch` list first (outward-facing). Results are reported per
+  // branch, inline and in a toast.
+  import Modal from '../../lib/components/Modal.svelte';
+  import Icon from '../../lib/components/Icon.svelte';
+  import EmptyState from '../../lib/components/EmptyState.svelte';
+  import Tabs from '../../lib/components/Tabs.svelte';
+  import { api } from '../../lib/api/client';
+  import type { BranchDeleteItem, BranchDeleteResp, BranchDeleteResult, RefBranch, RefsResp, RepoStatusResp } from '../../lib/api/types';
+  import { confirmer } from '../../lib/confirm.svelte';
+  import { confirmOutward } from '../../lib/confirmOutward';
+  import { toasts } from '../../lib/toast.svelte';
+  import { toastError } from '../../lib/toastError';
+  import { plural } from '../../lib/plural';
+  import {
+    describeRemoteTargets,
+    isUnmerged,
+    planBranchDelete,
+    protectionReason,
+    resultLine,
+    summarizeDelete,
+    type ProtectContext,
+  } from './gitopsPlan';
+
+  interface Props {
+    repoId: string;
+    refs: RefsResp;
+    currentBranch: string | null;
+    /** Branches checked out in another worktree. */
+    inWorktree: Set<string>;
+    /** Pre-ticked branch names (local names, or `remote/branch` for remote refs). */
+    preselect?: string[];
+    /** The list it opens on (the REMOTE header's trash opens on Remote). */
+    initialTab?: 'local' | 'remote';
+    onclose: () => void;
+    ondone: (status: RepoStatusResp) => void;
+  }
+  let { repoId, refs, currentBranch, inWorktree, preselect = [], initialTab = 'local', onclose, ondone }: Props = $props();
+
+  const branchKey = (b: Pick<RefBranch, 'remote' | 'name'>): string => `${b.remote ? 'remote' : 'local'}:${b.name}`;
+
+  type Tab = 'local' | 'remote';
+  let tab = $state<Tab>(untrack(() => initialTab));
+  let filter = $state('');
+  let alsoRemote = $state(false);
+  let picked = $state(
+    untrack(
+      () =>
+        new Set<string>(
+          preselect.map((n) => (n.startsWith('local:') || n.startsWith('remote:') ? n : `${initialTab}:${n}`)),
+        ),
+    ),
+  );
+  let busy = $state(false);
+  let results = $state<BranchDeleteResult[] | null>(null);
+  /** What each row of `results` sent (the daemon answers in item order) — a
+   *  "force" follow-up re-sends those rows; a name alone can be local AND remote. */
+  let sent = $state.raw<BranchDeleteItem[]>([]);
+
+  const ctx = $derived<ProtectContext>({ current: currentBranch, base: refs.base_branch ?? null, inWorktree });
+  const remoteNames = $derived(new Set(refs.remote.map((b) => b.name)));
+  const isGone = (b: RefBranch): boolean => !b.remote && !!b.upstream && !remoteNames.has(b.upstream);
+  const rows = $derived(tab === 'local' ? refs.local : refs.remote);
+  const visible = $derived(
+    rows.filter((b) => !filter.trim() || b.name.toLowerCase().includes(filter.trim().toLowerCase())),
+  );
+  const selectable = $derived(visible.filter((b) => protectionReason(b, ctx) === null));
+  const mergedSelectable = $derived(
+    selectable.filter((b) => b.merged_into_base || (b.merged_into?.length ?? 0) > 0),
+  );
+  const goneSelectable = $derived(selectable.filter(isGone));
+  const allBranches = $derived([...refs.local, ...refs.remote]);
+  const selected = $derived(allBranches.filter((b) => picked.has(branchKey(b)) && protectionReason(b, ctx) === null));
+  const selLocal = $derived(selected.filter((b) => !b.remote));
+  const selRemote = $derived(selected.filter((b) => b.remote));
+  const withUpstream = $derived(selLocal.filter((b) => !!b.upstream).length);
+  const allVisiblePicked = $derived(selectable.length > 0 && selectable.every((b) => picked.has(branchKey(b))));
+
+  function toggle(key: string): void {
+    const next = new Set(picked);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    picked = next;
+  }
+  function toggleAllVisible(): void {
+    const next = new Set(picked);
+    for (const b of selectable) {
+      const k = branchKey(b);
+      if (allVisiblePicked) next.delete(k);
+      else next.add(k);
+    }
+    picked = next;
+  }
+  function selectMerged(): void {
+    const next = new Set(picked);
+    for (const b of mergedSelectable) next.add(branchKey(b));
+    picked = next;
+  }
+  function selectGone(): void {
+    const next = new Set(picked);
+    for (const b of goneSelectable) next.add(branchKey(b));
+    picked = next;
+  }
+  function clearSelection(): void {
+    picked = new Set();
+  }
+
+  async function send(items: BranchDeleteItem[]): Promise<BranchDeleteResult[] | null> {
+    busy = true;
+    try {
+      const resp = await api.post<BranchDeleteResp>(`/repos/${repoId}/branches/delete`, { items });
+      ondone(resp.status);
+      return resp.results;
+    } catch (e) {
+      toastError('Couldn’t delete the branches', e);
+      return null;
+    } finally {
+      busy = false;
+    }
+  }
+
+  function report(rs: BranchDeleteResult[]): void {
+    const s = summarizeDelete(rs);
+    if (s.failed.length === 0) toasts.success(`Deleted ${plural(s.okCount, 'branch', 'branches')}`);
+    else if (s.okCount > 0) toasts.warn(`Deleted ${s.okCount} of ${rs.length}`, `${plural(s.failed.length, 'branch', 'branches')} failed — see the list`);
+    else toasts.error('No branches deleted', `${plural(s.failed.length, 'branch', 'branches')} failed — see the list`);
+  }
+
+  async function deleteSelected(): Promise<void> {
+    if (selected.length === 0) return;
+    const unmerged = selLocal.filter(isUnmerged).map((b) => b.name);
+    let forceUnmerged = false;
+    if (unmerged.length > 0) {
+      forceUnmerged = await confirmer.ask(
+        `${plural(unmerged.length, 'branch', 'branches')} ${unmerged.length === 1 ? 'has' : 'have'} commits that aren’t in ${refs.base_branch ?? 'the default branch'} or any integration branch:\n\n${unmerged.map((n) => `• ${n}`).join('\n')}\n\nForce-deleting drops those commits from this repo. This cannot be undone.`,
+        { title: 'Force-delete unmerged branches', confirmLabel: `Force delete ${unmerged.length}`, danger: true },
+      );
+      if (!forceUnmerged) return;
+    }
+    const plan = planBranchDelete(selected, { alsoRemote, forceUnmerged });
+    const remoteCount = [...plan.remoteTargets.values()].reduce((n, l) => n + l.length, 0);
+    if (remoteCount > 0) {
+      const ok = await confirmOutward({
+        verb: `Delete ${plural(remoteCount, 'remote branch', 'remote branches')}`,
+        where: describeRemoteTargets(plan.remoteTargets),
+        what: selLocal.length > 0 ? `Also deletes ${plural(selLocal.length, 'local branch', 'local branches')}: ${selLocal.map((b) => b.name).join(', ')}` : undefined,
+        who: 'Everyone with access to the remote loses these branches; open pull requests from them may close.',
+        danger: true,
+      });
+      if (!ok) return;
+    } else if (unmerged.length === 0) {
+      const names = selLocal.map((b) => b.name);
+      const ok = await confirmer.ask(
+        `Delete ${plural(names.length, 'local branch', 'local branches')}?\n\n${names.map((n) => `• ${n}`).join('\n')}`,
+        { title: 'Delete branches', confirmLabel: `Delete ${names.length}`, danger: true },
+      );
+      if (!ok) return;
+    }
+    const rs = await send(plan.items);
+    if (!rs) return;
+    sent = plan.items;
+    results = rs;
+    report(rs);
+  }
+
+  async function forceRetry(): Promise<void> {
+    const prev = results;
+    if (!prev) return;
+    const idx = prev.flatMap((r, i) => (r.error && r.needs_force ? [i] : []));
+    const names = idx.map((i) => prev[i].name);
+    if (names.length === 0) return;
+    const ok = await confirmer.ask(
+      `Git refused to delete ${names.length === 1 ? 'this branch' : 'these branches'} because ${names.length === 1 ? 'it isn’t' : 'they aren’t'} fully merged:\n\n${names.map((n) => `• ${n}`).join('\n')}\n\nForce-delete and drop the unmerged commits? This cannot be undone.`,
+      { title: 'Force-delete unmerged branches', confirmLabel: `Force delete ${names.length}`, danger: true },
+    );
+    if (!ok) return;
+    const items = idx.map((i) => ({ ...sent[i], force: true }));
+    const rs = await send(items);
+    if (!rs) return;
+    const next = [...prev];
+    idx.forEach((i, k) => { next[i] = rs[k]; sent[i] = items[k]; });
+    results = next;
+    report(rs);
+  }
+
+  function badge(b: RefBranch): string {
+    if (b.merged_into_base || (b.merged_into?.length ?? 0) > 0) {
+      return `in ${(b.merged_into?.length ? b.merged_into : [refs.base_branch ?? 'base']).join(', ')}`;
+    }
+    return b.remote ? '' : 'unmerged';
+  }
+</script>
+
+<Modal title="Delete branches" width={620} height={640} {onclose} dismissable={!busy}>
+  {#if results}
+    <div class="results" role="list" aria-label="Delete results">
+      {#each results as r, i (i)}
+        <div class="res" role="listitem" class:fail={!!r.error}>
+          <Icon name={r.error ? 'warning' : 'check'} size={12} />
+          <span class="mono name">{sent[i]?.local === false ? `${r.remote}/${r.name}` : r.name}</span>
+          <span class="dim line">{resultLine(r)}</span>
+        </div>
+      {/each}
+    </div>
+  {:else}
+    <div class="body">
+      <div class="bar">
+        <Tabs
+          label="Branch kind"
+          size="s"
+          tabs={[{ id: 'local', label: 'Local', count: refs.local.length }, { id: 'remote', label: 'Remote', count: refs.remote.length }]}
+          value={tab}
+          onchange={(id) => (tab = id as Tab)}
+        />
+        <input class="filter" dir="ltr" type="search" placeholder="Filter branches" aria-label="Filter branches" bind:value={filter} />
+      </div>
+      <div class="bar small">
+        <label class="chk"><input type="checkbox" checked={allVisiblePicked} disabled={selectable.length === 0} onchange={toggleAllVisible} /> Select all shown</label>
+        <div class="quick-picks">
+          <button
+            type="button"
+            class="btn small ghost"
+            onclick={selectMerged}
+            disabled={mergedSelectable.length === 0}
+            title="Tick every shown branch already contained in an integration branch"
+          >Select merged ({mergedSelectable.length})</button>
+          {#if tab === 'local'}
+            <button
+              type="button"
+              class="btn small ghost"
+              onclick={selectGone}
+              disabled={goneSelectable.length === 0}
+              title="Tick every shown local branch whose upstream remote branch is gone"
+            >Select gone ({goneSelectable.length})</button>
+          {/if}
+          {#if selected.length > 0}
+            <button
+              type="button"
+              class="btn small ghost"
+              onclick={clearSelection}
+              title="Clear all selected branches"
+            >Clear ({selected.length})</button>
+          {/if}
+        </div>
+      </div>
+      <div class="list" role="list">
+        {#each visible as b (branchKey(b))}
+          {@const key = branchKey(b)}
+          {@const why = protectionReason(b, ctx)}
+          {@const mark = badge(b)}
+          {@const gone = isGone(b)}
+          <label class="bc-row" class:locked={!!why} role="listitem" title={why ? `${b.name} — ${why}, can’t be deleted here` : b.name}>
+            <input type="checkbox" checked={!why && picked.has(key)} disabled={!!why || busy} onchange={() => toggle(key)} aria-label={`Select ${b.remote ? 'remote ' : 'local '}${b.name}`} />
+            <span class="mono name">{b.name}</span>
+            {#if why}
+              <span class="tag dim"><Icon name="lock" size={12} />{why}</span>
+            {:else if mark}
+              <span class="tag" class:warn={mark === 'unmerged'} class:ok={mark !== 'unmerged'}>{mark}</span>
+            {/if}
+            {#if gone}
+              <span class="tag warn" title="Upstream {b.upstream} no longer exists on the remote">gone</span>
+            {/if}
+            {#if !b.remote && ((b.ahead ?? 0) > 0 || (b.behind ?? 0) > 0)}
+              <span class="tag dim">{#if (b.ahead ?? 0) > 0}↑{b.ahead}{/if}{#if (b.behind ?? 0) > 0} ↓{b.behind}{/if}</span>
+            {/if}
+            {#if !b.remote && b.upstream}<span class="tag dim mono">{b.upstream}</span>{/if}
+          </label>
+        {:else}
+          <EmptyState icon="branch" title={filter ? 'No branches match' : tab === 'local' ? 'No local branches' : 'No remote branches'} variant="panel" headingLevel={4} />
+        {/each}
+      </div>
+      {#if selLocal.length > 0}
+        <label class="chk opt">
+          <input type="checkbox" bind:checked={alsoRemote} disabled={withUpstream === 0 || busy} />
+          Also delete their remote branches ({withUpstream} of {selLocal.length} have an upstream)
+        </label>
+      {/if}
+    </div>
+  {/if}
+
+  {#snippet footer()}
+    {#if results}
+      {@const needForce = summarizeDelete(results).needForce}
+      {#if needForce.length > 0}
+        <button class="btn danger" disabled={busy} onclick={forceRetry}>Force delete {needForce.length} unmerged…</button>
+      {/if}
+      <button class="btn primary" disabled={busy} onclick={onclose}>Done</button>
+    {:else}
+      <span class="dim summary">
+        {plural(selLocal.length, 'local')}{selRemote.length ? ` · ${plural(selRemote.length, 'remote')}` : ''}{alsoRemote && withUpstream ? ` · ${withUpstream} upstream` : ''}
+      </span>
+      <button class="btn ghost" onclick={onclose} disabled={busy}>Cancel</button>
+      <button class="btn danger" disabled={busy || selected.length === 0} onclick={deleteSelected}>
+        {busy ? `Deleting ${plural(selected.length, 'branch', 'branches')}…` : `Delete ${plural(selected.length, 'branch', 'branches')}…`}
+      </button>
+    {/if}
+  {/snippet}
+</Modal>
+
+<style>
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    min-height: 0;
+    height: 100%;
+  }
+  .bar {
+    display: flex;
+    gap: var(--sp-2);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .bar.small {
+    font-size: var(--fs-xs);
+    justify-content: space-between;
+  }
+  .quick-picks {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    flex-wrap: wrap;
+  }
+  .filter {
+    flex: 1;
+    min-width: 140px;
+  }
+  .list {
+    flex: 1;
+    min-height: 160px;
+    max-height: 50vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+  }
+  .bc-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-1) var(--sp-2);
+    font-size: var(--fs-s);
+    cursor: pointer;
+  }
+  .bc-row:hover {
+    background: var(--hover);
+  }
+  .bc-row.locked {
+    cursor: default;
+    color: var(--text-dim);
+  }
+  .name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+    font-size: var(--fs-xs);
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tag.warn {
+    color: var(--warning);
+  }
+  .tag.ok {
+    color: var(--success);
+  }
+  .chk {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    font-size: var(--fs-xs);
+  }
+  .opt {
+    font-size: var(--fs-s);
+  }
+  .summary {
+    margin-inline-end: auto;
+    font-size: var(--fs-xs);
+  }
+  .results {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .res {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-s);
+    color: var(--success);
+    padding: var(--sp-1) 0;
+  }
+  .res.fail {
+    color: var(--danger);
+  }
+  .res .name {
+    color: var(--text);
+    flex: 0 1 auto;
+  }
+  .res .line {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

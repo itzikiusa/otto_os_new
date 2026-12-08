@@ -1,0 +1,291 @@
+// SQL-engine edit adapter (MySQL / Postgres / ClickHouse): statement parsing
+// plus the UPDATE / DELETE / INSERT builders the edit flow used to inline. The
+// literal/identifier helpers are exported on their own because ResultsGrid's
+// FK navigation and the "WHERE pk IN (…)" copy build predicates with them too.
+import type { DbEngine } from '../../lib/api/types';
+import { backslashEscapes, binaryLiteral, boolLiteral, escapeSqlText, isBinaryType, quoteIdent } from '../../lib/database/sql-dialect.ts';
+import { cellStr, compactJson, isComplex, SET_EMPTY, SET_NULL } from './results-format';
+import type { DiffLine, EditAdapter, EditCtx, TypedValue } from './edit-types';
+import { plural } from '../../lib/plural';
+
+/** Quote a SQL identifier for the active engine — double-quotes for Postgres
+ *  (backticks are invalid there), backticks for MySQL/ClickHouse. The rule
+ *  lives in `sql-dialect.ts` (shared with the filter chips and the splitter). */
+export function qid(engine: DbEngine | null, name: string): string {
+  return quoteIdent(engine, name);
+}
+
+/** SQL-quote a scalar value typed into the cell editor: numbers bare (when
+ * the previous value was numeric), empty → NULL, else 'escaped'. */
+export function sqlLiteral(engine: DbEngine | null, raw: string, asNumber: boolean): string {
+  if (raw === '' || raw === SET_NULL) return 'NULL';
+  if (raw === SET_EMPTY) return "''";
+  if (asNumber && /^-?\d+(\.\d+)?$/.test(raw)) return raw;
+  return `'${escapeSqlText(raw, backslashEscapes(engine))}'`;
+}
+/** An integer column type (MySQL `BIGINT UNSIGNED`, Postgres `INT8`,
+ *  ClickHouse `Nullable(UInt64)`, …) — never `POINT` / `INTERVAL`. */
+export function isIntegerType(typeHint: string | null | undefined): boolean {
+  return !!typeHint && /(^|[^a-z])u?(tiny|small|medium|big)?int(eger|[0-9]*)?([^a-z]|$)/i.test(typeHint);
+}
+/** An integer cell that arrived as its exact decimal STRING: the daemon sends
+ *  64-bit values beyond ±(2^53 − 1) as digits, because `JSON.parse` would
+ *  round the number — and a rounded key targets a different row. */
+export function isExactIntegerCell(v: unknown, typeHint: string | null | undefined): v is string {
+  return typeof v === 'string' && /^-?\d+$/.test(v) && isIntegerType(typeHint);
+}
+/** Whether an edited cell's previous value was numeric (its draft is then
+ *  emitted bare) — including an exact-digits 64-bit integer. */
+function isNumericCell(v: unknown, typeHint: string | null | undefined): boolean {
+  return typeof v === 'number' || isExactIntegerCell(v, typeHint);
+}
+/** SQL-quote an existing typed value (for WHERE / INSERT values). `typeHint`
+ *  is the column's type: an integer column's exact-digits string is emitted
+ *  BARE — quoted, MySQL would compare it to the column as a double and match
+ *  neighbouring rows. A binary column's base64 cell becomes the engine's
+ *  decode of it (`FROM_BASE64('…')`): quoted, the base64 TEXT would be stored
+ *  or compared instead of the bytes (a `BINARY(16)` key then matches nothing). */
+export function valueLiteral(engine: DbEngine | null, v: unknown, typeHint?: string | null): string {
+  if (v === null || v === undefined) return 'NULL';
+  if (typeof v === 'number' || typeof v === 'bigint') return String(v);
+  if (isExactIntegerCell(v, typeHint)) return v;
+  if (typeof v === 'string' && isBinaryType(typeHint)) {
+    const bytes = binaryLiteral(engine, v);
+    if (bytes) return bytes;
+  }
+  if (typeof v === 'boolean') return boolLiteral(engine, v);
+  if (isComplex(v)) return `'${escapeSqlText(compactJson(v), backslashEscapes(engine))}'`;
+  return `'${escapeSqlText(String(v), backslashEscapes(engine))}'`;
+}
+/** The cell DRAFT a typed value (Vertical editor) parks for a SQL column — the
+ *  same raw text the grid's inline input would have produced, so it flows
+ *  through `sqlLiteral` unchanged: NULL / '' as the sentinels, booleans as the
+ *  engine's literal form (`valueLiteral`'s), everything else as typed. */
+export function typedCellDraft(engine: DbEngine | null, tv: TypedValue): string {
+  switch (tv.kind) {
+    case 'null':
+      return SET_NULL;
+    case 'bool':
+      return boolLiteral(engine, tv.raw === 'true');
+    case 'number':
+      // Keep integer digits verbatim — `Number()` rounds beyond 2^53.
+      return /^\s*-?\d+\s*$/.test(tv.raw) ? tv.raw.trim() : String(Number(tv.raw));
+    default:
+      return tv.raw === '' ? SET_EMPTY : tv.raw;
+  }
+}
+/** Qualified `db.table` (db optional), quoted for the active engine. */
+export function tableRef(ctx: EditCtx): string {
+  const t = ctx.qid(ctx.target.table);
+  return ctx.target.db ? `${ctx.qid(ctx.target.db)}.${t}` : t;
+}
+/** `\`pk1\` = v1 AND \`pk2\` = v2` targeting one row by its primary key. */
+export function whereByPk(ctx: EditCtx, rowIdx: number): string {
+  return ctx.target.pkCols
+    .map((pk) => {
+      const ci = ctx.columns.findIndex((c) => c.name === pk);
+      return `${ctx.qid(pk)} = ${valueLiteral(ctx.engine, ctx.liveRows[rowIdx][ci], ctx.columns[ci]?.type_hint)}`;
+    })
+    .join(' AND ');
+}
+
+/** The database/schema a scope node names — mirrors the daemon's `Scope`
+ *  parse: a `db:<name>/…` tree path yields its name, a Redis keyspace
+ *  (`kdb:N`) is not a database, anything else is a plain name taken verbatim
+ *  (so a database literally called `db` keeps its scope). Used for every
+ *  engine whose edits need the database a result ran in (SQL and Mongo). */
+export function scopeDatabase(node: string | null | undefined): string | null {
+  const n = node?.trim();
+  if (!n) return null;
+  if (n.startsWith('kdb:')) return null;
+  if (n.startsWith('db:')) return n.split('/')[0].slice(3).trim() || null;
+  return n;
+}
+
+/** Parse a simple SELECT … FROM <table>. Returns {db, table} or null. */
+export function parseSimpleSelect(sql: string, engine: DbEngine | null = null): { db: string | null; table: string } | null {
+  const s = sql.trim().replace(/;\s*$/, '');
+  // This is a deliberately small grammar, not a general SQL parser. Editing
+  // requires a proven base-column name for BOTH SET and the primary-key WHERE.
+  // Aliases, expressions, comments and table modifiers remain read-only.
+  if (/;|--|\/\*|\bjoin\b|\bgroup\s+by\b|\bunion\b|\bdistinct\b|\bhaving\b/i.test(s)) return null;
+  const ident = engine === 'postgres'
+    ? '(?:[A-Za-z_$][\\w$]*|"[\\w$]+")'
+    : '(?:[A-Za-z_$][\\w$]*|`[\\w$]+`|"[\\w$]+")';
+  const match = s.match(new RegExp(`^select\\s+(.+?)\\s+from\\s+(${ident})(?:\\s*\\.\\s*(${ident}))?(?=\\s|$)([\\s\\S]*)$`, 'i'));
+  if (!match) return null;
+  const unquote = (v: string) => engine === 'postgres' && !v.startsWith('"')
+    ? v.toLowerCase()
+    : v.replace(/^[`"]|[`"]$/g, '');
+  const projection = match[1].trim();
+  // MySQL's default mode treats "id" as a string literal, whose result
+  // column is also named id. Only PostgreSQL proves identifier semantics.
+  if (engine !== 'postgres' && projection.includes('"')) return null;
+  if (projection !== '*') {
+    const names = projection.split(',').map((part) => part.trim());
+    const direct = new RegExp(`^${ident}$`);
+    if (!names.every((name) => direct.test(name))) return null;
+    if (new Set(names.map((name) => unquote(name).toLowerCase())).size !== names.length) return null;
+  }
+  // Consume the complete FROM source. A second table, alias, subquery, FINAL,
+  // SAMPLE, etc. cannot sneak past a match of only the first table token.
+  const tail = match[4].trim();
+  if (tail && !/^(?:where\s+|order\s+by\s+|limit\s+|offset\s+)/i.test(tail)) return null;
+  return match[3]
+    ? { db: unquote(match[2]), table: unquote(match[3]) }
+    : { db: null, table: unquote(match[2]) };
+}
+
+/** Display form of a stored value for a diff line. */
+function shown(v: unknown): string {
+  return v === null || v === undefined ? 'NULL' : cellStr(v);
+}
+/** Display form of a parked cell draft (the Set NULL / Set empty sentinels). */
+function draftShown(raw: string): string {
+  return raw === '' || raw === SET_NULL ? 'NULL' : raw === SET_EMPTY ? "''" : raw;
+}
+
+export const sqlAdapter: EditAdapter = {
+  target(statement, columnNames = [], ctx = { engine:null, activeDb:null }) {
+    const parsed = parseSimpleSelect(statement, ctx.engine);
+    if (!parsed || new Set(columnNames.map((name) => name.toLowerCase())).size !== columnNames.length) {
+      return {
+        target: null,
+        reason: 'Editing needs a single-table SELECT of unique, direct columns or * (no aliases or expressions).',
+      };
+    }
+    // `db` stays null when the SQL omits it — EditFlow defaults it from the
+    // scope the query RAN in; `pkCols` is filled by the async object_detail lookup.
+    return { target: { db: parsed.db, table: parsed.table, pkCols: [] }, reason: null };
+  },
+
+  /** ONE statement per pending row — every parked column in a single SET.
+   * Multiple rows become a batch (each driver runs statements in order).
+   * ClickHouse is excluded because its keys do not enforce uniqueness. */
+  buildUpdate(rows, ctx) {
+    if (ctx.engine === 'clickhouse') return null; // Sorting keys do not enforce row uniqueness.
+    const stmts: string[] = [];
+    const stmtRows: number[] = [];
+    const diff: DiffLine[] = [];
+    for (const { rowIdx, patch } of rows) {
+      const entries = [...patch.cells.entries()].sort((a, b) => a[0] - b[0]);
+      if (entries.length === 0) continue;
+      const sets = entries
+        .map(([ci, value]) =>
+          `${ctx.qid(ctx.columns[ci].name)} = ${sqlLiteral(ctx.engine, value, isNumericCell(ctx.liveRows[rowIdx][ci], ctx.columns[ci].type_hint))}`)
+        .join(', ');
+      const where = whereByPk(ctx, rowIdx);
+      stmts.push(`UPDATE ${tableRef(ctx)} SET ${sets} WHERE ${where};`);
+      stmtRows.push(rowIdx);
+      for (const [ci, value] of entries) {
+        diff.push({
+          row: rowIdx,
+          path: ctx.columns[ci].name,
+          op: 'cell',
+          before: shown(ctx.liveRows[rowIdx][ci]),
+          after: draftShown(value),
+        });
+      }
+    }
+    if (stmts.length === 0) return null;
+    return {
+      title: 'Review UPDATE',
+      sql: stmts.join('\n'),
+      diff,
+      stmtRows,
+    };
+  },
+
+  /** Build a DELETE targeting the given rows (by liveRows index). */
+  buildDelete(idxs, ctx) {
+    if (ctx.engine === 'clickhouse') return null; // Sorting keys do not enforce row uniqueness.
+    if (idxs.length === 0) return null;
+    const n = idxs.length;
+    const noun = `${plural(n, 'row')}`;
+    let where: string;
+    if (ctx.target.pkCols.length === 1) {
+      const pk = ctx.target.pkCols[0];
+      const ci = ctx.columns.findIndex((c) => c.name === pk);
+      const list = idxs.map((i) => valueLiteral(ctx.engine, ctx.liveRows[i][ci], ctx.columns[ci]?.type_hint)).join(', ');
+      where = `${ctx.qid(pk)} IN (${list})`;
+    } else {
+      // Composite key: OR a per-row AND of every key column.
+      where = idxs.map((i) => `(${whereByPk(ctx, i)})`).join(' OR ');
+    }
+    const sql = `DELETE FROM ${tableRef(ctx)} WHERE ${where};`;
+    return {
+      title: `Review DELETE (${noun})`,
+      sql,
+    };
+  },
+
+  /** `INSERT INTO … VALUES` per row, all result columns (ClickHouse included —
+   *  it accepts the same backtick quoting). */
+  buildInsert(idxs, ctx) {
+    if (idxs.length === 0) return null;
+    const ref = tableRef(ctx);
+    const cols = ctx.columns.map((c) => ctx.qid(c.name)).join(', ');
+    return idxs
+      .map((i) => {
+        const vals = ctx.columns.map((c, ci) => valueLiteral(ctx.engine, ctx.liveRows[i][ci], c.type_hint)).join(', ');
+        return `INSERT INTO ${ref} (${cols}) VALUES (${vals});`;
+      })
+      .join('\n');
+  },
+
+  /** Build an INSERT cloning a row. With a single (likely auto-increment) PK we
+   * omit it so identity regenerates; with a composite key we include every
+   * column so the user can adjust the key in the review SQL. */
+  buildDuplicate(rowIdx, ctx) {
+    const omitPk = ctx.target.pkCols.length === 1;
+    const cols: string[] = [];
+    const vals: string[] = [];
+    ctx.columns.forEach((c, i) => {
+      if (omitPk && ctx.target.pkCols.includes(c.name)) return; // single PK → regenerate
+      cols.push(ctx.qid(c.name));
+      vals.push(valueLiteral(ctx.engine, ctx.liveRows[rowIdx][i], c.type_hint));
+    });
+    const sql = `INSERT INTO ${tableRef(ctx)} (${cols.join(', ')}) VALUES (${vals.join(', ')});`;
+    return { title: 'Review INSERT (duplicate row)', sql };
+  },
+
+  /** `INSERT INTO … VALUES` from a user-typed JSON object (the "Insert
+   *  document…" editor): only keys that name a result column are used, in
+   *  column order; unknown keys are ignored. Null when nothing matches. */
+  buildInsertDoc(doc, ctx) {
+    const cols: string[] = [];
+    const vals: string[] = [];
+    for (const c of ctx.columns) {
+      if (!(c.name in doc)) continue;
+      cols.push(ctx.qid(c.name));
+      vals.push(valueLiteral(ctx.engine, doc[c.name], c.type_hint));
+    }
+    if (cols.length === 0) return null;
+    return `INSERT INTO ${tableRef(ctx)} (${cols.join(', ')}) VALUES (${vals.join(', ')});`;
+  },
+
+  /** Whole-document save: SET only the columns whose value actually changed.
+   *  Null when nothing changed (the caller just closes the editor). */
+  buildReplace(rowIdx, doc, ctx) {
+    if (ctx.engine === 'clickhouse') return null; // Sorting keys do not enforce row uniqueness.
+    const sets: string[] = [];
+    const diff: DiffLine[] = [];
+    ctx.columns.forEach((c, i) => {
+      if (ctx.target.pkCols.includes(c.name)) return; // key is the row's identity
+      if (!(c.name in doc)) return;
+      const prev = ctx.liveRows[rowIdx]?.[i];
+      const next = doc[c.name];
+      if (compactJson(prev ?? null) === compactJson(next ?? null)) return;
+      sets.push(`${ctx.qid(c.name)} = ${valueLiteral(ctx.engine, next, c.type_hint)}`);
+      diff.push({ row: rowIdx, path: c.name, op: 'cell', before: shown(prev), after: shown(next) });
+    });
+    if (sets.length === 0) return null;
+    const where = whereByPk(ctx, rowIdx);
+    const sql = `UPDATE ${tableRef(ctx)} SET ${sets.join(', ')} WHERE ${where};`;
+    return {
+      title: 'Review UPDATE',
+      sql,
+      diff,
+    };
+  },
+};

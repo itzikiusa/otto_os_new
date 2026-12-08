@@ -1,0 +1,10 @@
+/* The Wails macOS window extends web content behind the AppKit title bar.
+   Reserve the physical top edge in both directions. Compact shell already
+   consumes --safe-top, so only the desktop layout needs its own declaration. */
+html:root {
+  --safe-top: max(40px, env(safe-area-inset-top, 0px));
+}
+
+#app > .shell:not(.mobile, .embedded) {
+  padding-block-start: var(--safe-top);
+}

@@ -1,0 +1,342 @@
+<script lang="ts">
+  // The commit card (split out of WipPanel.svelte): the message — typed, or
+  // drafted by an agent only when the person presses "Draft with agent" — and ONE primary that
+  // commits and pushes when there is somewhere to push ("Commit only" is the
+  // secondary). Amend / Sign live in ⋯ and show as chips only when on.
+  // Rendering only — the panel owns the message state, the draft lifecycle
+  // (commitComposer.ts) and the commit itself.
+  import type { Snippet } from 'svelte';
+  import type { CommitConfig } from '../../../lib/api/types';
+  import Icon from '../../../lib/components/Icon.svelte';
+  import LoadState from '../../../lib/components/LoadState.svelte';
+  import { ctxMenu } from '../../../lib/contextmenu.svelte';
+
+  interface Props {
+    subject: string;
+    body: string;
+    amend: boolean;
+    signOn: boolean;
+    amendSubject: string;
+    amendPublished: string | null;
+    drafting: boolean;
+    draftElapsed: number;
+    draftable: boolean;
+    draftedAt: number | null;
+    /** The draft so far, while it streams (shown under fields that held text). */
+    draftPreview: string;
+    /** Why the last draft failed — one line, with Retry. */
+    draftError: string | null;
+    committing: boolean;
+    canCommit: boolean;
+    commitHint: string;
+    stagedCount: number;
+    /** Every change in the tree (the "N of M included" line). */
+    totalCount: number;
+    /** Where "Commit and push" pushes ("origin/feat/x"); null → no push. */
+    pushTo: string | null;
+    signCfg: CommitConfig | null;
+    /** The "couldn't read signing settings" note + its Retry (panel-owned). */
+    signError?: Snippet;
+    onkey: (e: KeyboardEvent) => void;
+    ondraft: () => void;
+    onstopdraft?: () => void;
+    oncommit: (push: boolean) => void;
+    /** Before ⋯ opens (the panel reads the signing default then). */
+    onoptions?: () => Promise<void> | void;
+  }
+  let {
+    subject = $bindable(), body = $bindable(), amend = $bindable(), signOn = $bindable(),
+    amendSubject, amendPublished, drafting, draftElapsed, draftable, draftedAt, draftPreview, draftError, committing, canCommit,
+    commitHint, stagedCount, totalCount, pushTo, signCfg, signError, onkey, ondraft, onstopdraft, oncommit, onoptions,
+  }: Props = $props();
+
+  /** git's 50/72 convention: a quiet count from 50, warning past 72. */
+  const len = $derived(subject.trim().length);
+  const included = $derived(
+    stagedCount === totalCount
+      ? 'all files included'
+      : `${stagedCount} of ${totalCount} included`,
+  );
+  const verb = $derived(amend ? 'Amend' : 'Commit');
+  /** Why "Draft with agent" is off ('' when it can run). */
+  const draftOff = $derived(
+    stagedCount === 0
+      ? 'Include a file to draft a message'
+      : !draftable
+        ? 'New files aren’t in the diff yet — stage them to draft a message'
+        : committing
+          ? 'Committing…'
+          : '',
+  );
+
+  async function moreMenu(e: MouseEvent): Promise<void> {
+    const target = e.currentTarget as HTMLElement;
+    await onoptions?.();
+    ctxMenu.showAt(target, [
+      { label: 'Amend the last commit', checked: amend, action: () => (amend = !amend) },
+      {
+        label: 'Sign this commit',
+        checked: signOn,
+        title: signCfg?.signing_key ? `Sign with ${signCfg.format ?? 'gpg'} key ${signCfg.signing_key}` : undefined,
+        action: () => (signOn = !signOn),
+      },
+    ], { align: 'end' });
+  }
+</script>
+
+<div class="wp-composer" data-testid="commit-card">
+  <div class="wc-row">
+    <div class="wc-text">
+      <div class="wc-subject">
+        <input dir="auto"
+          class="input subject-input"
+          bind:value={subject}
+          placeholder={amend
+            ? amendSubject
+              ? `Keep “${amendSubject}” — or type a new message`
+              : 'Keep the previous message — or type a new one'
+            : drafting
+              ? 'Drafting the message from the diff…'
+              : 'Commit message'}
+          aria-label="Commit summary"
+          spellcheck="false"
+          onkeydown={onkey}
+        />
+        {#if len > 50}
+          <span class="wc-len" class:over={len > 72} title="Summaries read best under 72 characters">{len}</span>
+        {/if}
+      </div>
+      <p class="wc-sub">
+        {#if drafting}
+          <span class="spinner" style="--spinner-size: 10px" aria-hidden="true"></span>
+          <span data-testid="commit-card-drafting">Agent drafting…{draftElapsed > 0 ? ` · ${draftElapsed}s` : ''}</span>
+          {#if onstopdraft}<button type="button" class="wc-link" onclick={onstopdraft} title="Stop the agent; keep what it wrote so far">Cancel</button>{/if}
+          <span aria-hidden="true">·</span>
+        {:else if draftedAt && (subject.trim() || body.trim())}
+          <span title="Drafted by the agent from the diff — edit it before you commit">Drafted from the diff ·</span>
+        {/if}
+        <span data-testid="commit-card-included">{included}</span>
+        {#if pushTo}<span>· pushes to <span class="mono" dir="ltr">{pushTo}</span></span>{/if}
+        {#if amend}<span class="chip wc-chip">Amend</span>{/if}
+        {#if signOn}<span class="chip wc-chip">Signed</span>{/if}
+        {#if !drafting && !draftError}
+          <!-- The one way to get a drafted message: an agent turn, on request only. -->
+          <button type="button" class="wc-link draft-btn" data-testid="commit-card-draft" aria-disabled={draftOff ? 'true' : undefined}
+            title={draftOff || 'An agent writes a draft message from the included changes — you edit it before committing'}
+            onclick={() => { if (!draftOff) ondraft(); }}><Icon name="sparkle" size={12} /> Draft with agent</button>
+        {/if}
+      </p>
+      {#if draftError && !drafting}
+        <LoadState variant="compact" what="the message" errorTitle="Couldn’t draft the message" error={draftError} empty onretry={ondraft} />
+      {/if}
+      <!-- The description belongs to the message: under it, before the actions. -->
+      <textarea dir="auto"
+        class="input body-input"
+        rows="2"
+        bind:value={body}
+        placeholder="Description (optional) — why this change"
+        aria-label="Commit description (optional)"
+        spellcheck="false"
+        onkeydown={onkey}
+      ></textarea>
+    </div>
+    <div class="wc-actions">
+      <button type="button" class="icon-btn wc-more" aria-haspopup="menu" aria-label="Commit options" title="Amend, sign" onclick={(e) => void moreMenu(e)}>
+        <Icon name="more" size={16} />
+      </button>
+      {#if pushTo}
+        <button class="btn wc-btn wc-commit-only" disabled={!canCommit} onclick={() => oncommit(false)} title={commitHint || `${verb} without pushing`}>
+          {committing ? `${verb === 'Amend' ? 'Amending' : 'Committing'}…` : `${verb} only`}
+        </button>
+      {/if}
+      <button
+        class="btn primary small wc-btn wc-commit"
+        disabled={!canCommit}
+        onclick={() => oncommit(!!pushTo)}
+        title={commitHint || (pushTo ? `${verb}, then push to ${pushTo} (⌘↵)` : `${verb} (⌘↵)`)}
+        aria-describedby={commitHint ? 'wp-commit-hint' : undefined}
+      >
+        <Icon name={pushTo ? 'arrowUp' : 'commit'} size={14} />
+        {committing
+          ? `${verb === 'Amend' ? 'Amending' : 'Committing'}…`
+          : pushTo
+            ? `${verb} and push`
+            : `${verb}${stagedCount > 0 ? ` (${stagedCount})` : ''}`}
+      </button>
+    </div>
+  </div>
+  {#if drafting && draftPreview}
+    <p class="wc-preview" dir="auto" data-testid="commit-card-draft-preview">{draftPreview}</p>
+  {/if}
+  {#if amendPublished}
+    <div class="amend-warn" role="note">
+      <Icon name="warning" size={12} />
+      <span>This commit is already on {amendPublished}. Amending rewrites it — the next push will need a force push with lease.</span>
+    </div>
+  {/if}
+  {@render signError?.()}
+  {#if commitHint}<span id="wp-commit-hint" class="wp-commit-hint">{commitHint}</span>{/if}
+</div>
+
+<style>
+  /* The card: pinned above the file list, the message reads as the page's
+     title, the one primary at its end. */
+  .wp-composer {
+    container: wc / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    background: var(--surface-2);
+  }
+  .wc-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .wc-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .wc-subject {
+    position: relative;
+  }
+  .subject-input {
+    width: 100%;
+    height: 34px;
+    font-size: var(--fs-l);
+    font-weight: 600;
+  }
+  .wc-subject:has(.wc-len) .subject-input {
+    padding-inline-end: 36px;
+  }
+  .wc-len {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 8px;
+    display: grid;
+    place-items: center;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .wc-len.over {
+    color: var(--warning);
+  }
+  .wc-sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin: 0;
+    font-size: var(--fs-s);
+    color: var(--text-dim);
+  }
+  .wc-chip {
+    font-size: var(--fs-xs);
+  }
+  .wc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent-text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .wc-link:hover:not([aria-disabled='true']) {
+    text-decoration: underline;
+  }
+  .wc-link[aria-disabled='true'] {
+    color: var(--text-dim);
+    cursor: default;
+  }
+  .wc-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .wc-commit {
+    gap: 6px;
+  }
+  .body-input {
+    width: 100%;
+    min-height: 40px;
+    resize: vertical;
+  }
+  .wc-preview {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: var(--fs-s);
+    color: var(--text-dim);
+  }
+  .amend-warn {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: var(--radius-s);
+    background: var(--warning-soft);
+    color: var(--text);
+    font-size: var(--fs-s);
+  }
+  .amend-warn :global(svg) {
+    flex-shrink: 0;
+    margin-block-start: 2px;
+    color: var(--warning);
+  }
+  .wp-commit-hint {
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+  }
+  /* A narrow card (the side panel, the graph's detail pane, a phone): the
+     primary takes its own full-width row under the message, ⋯ and "Commit
+     only" the row under it — on one row they overflowed the card and clipped
+     ⋯ to a stray dot. */
+  @container wc (max-width: 520px) {
+    .wc-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .wc-actions {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .wc-commit {
+      flex: 1 1 100%;
+      order: -1;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .subject-input {
+      font-size: 16px; /* ui-guards: allow — 16px stops iOS zoom-on-focus */
+      height: 44px;
+    }
+    .body-input {
+      font-size: 16px; /* ui-guards: allow — 16px stops iOS zoom-on-focus */
+      line-height: 1.45;
+    }
+    .wc-btn,
+    .wc-more {
+      min-height: 44px;
+    }
+    .wc-btn {
+      font-size: var(--fs-l);
+    }
+    .wc-more {
+      min-width: 44px;
+    }
+  }
+</style>

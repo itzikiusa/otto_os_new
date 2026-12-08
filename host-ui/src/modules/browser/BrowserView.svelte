@@ -1,0 +1,875 @@
+<script lang="ts">
+  import { untrack } from 'svelte';
+  import { toastError } from '../../lib/toastError';
+  import { loadErrorText } from '../../lib/loadError';
+  import { pollWhileVisible } from '../../lib/poll';
+  import { ws } from '../../lib/stores/workspace.svelte';
+  import { router } from '../../lib/router.svelte';
+  import { ui } from '../../lib/stores/ui.svelte';
+  import { browser } from '../../lib/stores/browser.svelte';
+  import { toasts } from '../../lib/toast.svelte';
+  import { isAbortError } from '../../lib/api/client';
+  import { ctxMenu, type MenuItem } from '../../lib/contextmenu.svelte';
+  import { registry } from '../../lib/commands.svelte';
+  import { keyContext } from '../../lib/keys';
+  import { nativeBrowser, nativeBrowserAvailable, type Rect } from '../../lib/nativeBrowser';
+  import * as browserApi from '../../lib/api/browser';
+  import type { BrowserCredential, BrowserInspectedElement, SimDevice } from '../../lib/api/types';
+  import TabStrip from './TabStrip.svelte';
+  import Modal from '../../lib/components/Modal.svelte';
+  let showCredentials = $state(false);
+  let credentialsPanel = $state<Promise<typeof import('./CredentialsPanel.svelte')> | null>(null);
+  function openCredentials(): void {
+    credentialsPanel = import('./CredentialsPanel.svelte');
+    showCredentials = true;
+  }
+  let showSimulators = $state(false);
+  let simulatorsPanel = $state<Promise<typeof import('./simulators/SimulatorPanel.svelte')> | null>(null);
+  function openSimulators(): void {
+    simulatorsPanel = import('./simulators/SimulatorPanel.svelte');
+    showSimulators = true;
+  }
+  import CustomizeViewButton from '../../lib/components/CustomizeViewButton.svelte';
+  import { browserView, opensNewTabLive } from './browserView';
+  import PageHeader from '../../lib/components/PageHeader.svelte';
+  import PageBody from '../../lib/components/PageBody.svelte';
+  import Notice from '../../lib/components/Notice.svelte';
+  import BrowserMenu from './BrowserMenu.svelte';
+  import LoadState from '../../lib/components/LoadState.svelte';
+  import ReaderView from './ReaderView.svelte';
+  import NotesRail from './NotesRail.svelte';
+  import DetailPane from '../../lib/components/side/DetailPane.svelte';
+  import Tabs from '../../lib/components/Tabs.svelte';
+  import AskBar from './AskBar.svelte';
+  import BrowserUrlBar from './BrowserUrlBar.svelte';
+  import type LiveBrowserStageView from './live/LiveBrowserStage.svelte';
+  import type { LiveViewState } from './live/protocol';
+  import { lazyComponent } from '../../lib/lazy-component.svelte';
+  const AgentDockChunk = lazyComponent(() => import('./AgentDock.svelte'));
+  const BrowserSummaryChunk = lazyComponent(() => import('./BrowserSummary.svelte'));
+  import LazyMount from '../../lib/components/LazyMount.svelte';
+  const LiveBrowserStage = lazyComponent(() => import('./live/LiveBrowserStage.svelte'));
+  const LiveEngineSetup = lazyComponent(() => import('./live/LiveEngineSetup.svelte')); // only before the engine is ready
+  const SimulatorView = lazyComponent(() => import('./simulators/SimulatorView.svelte')); // rare: loads on first use
+  import {
+    DEFAULT_EMULATION_STATE,
+    stateForPreset,
+    type DeviceEmulationState,
+  } from './live/devicePresets';
+  import { consumeBrowserDeepLink } from './deepLink';
+  import { browserBookmarks } from './bookmarks.svelte';
+  import { browserLive } from '../../lib/stores/browserLive.svelte';
+  import * as liveApi from '../../lib/api/browserLive';
+  import { fillAllowedForUrl, hostOf, matchDomain } from './autofill';
+  import { drainOverlayTick, injectLiveOverlay, runLiveAutofill } from './autofillRunner';
+  import { liveWebviews, nativeEventHub, NATIVE_NAV_JS, type LiveNav } from './liveWebviews';
+
+  interface Props {
+    /** Hosted inside the agent-mode right panel (the "v2" Browser tab): no
+     *  embedded agent dock — the session is the main pane — just the ask bar
+     *  targeting `targetSessionId`. */
+    embedded?: boolean;
+    /** The session the embedded ask bar submits to (the active agent session). */
+    targetSessionId?: string | null;
+  }
+  let { embedded = false, targetSessionId = null }: Props = $props();
+
+  let urlInput = $state('');
+  let vaultSaving = $state(false);
+  let urlFocused = $state(false);
+  let emulation = $state<DeviceEmulationState>({ ...DEFAULT_EMULATION_STATE });
+  let inspectorOpen = $state(false);
+  let mirroredSim = $state<SimDevice | null>(null);
+  let simSplit = $state(true);
+
+  $effect(() => {
+    const id = ws.currentId;
+    if (id) {
+      void browser.loadTabs(id);
+      browserBookmarks.load(id);
+    }
+  });
+
+  // Single unified handler for `#/browser?...` deep-links (Git PR previews,
+  // IDE dev-server chips, device presets, and simulator handoffs).
+  $effect(() => {
+    if (embedded || !ws.currentId) return;
+    void router.parts;
+    const run = () =>
+      void consumeBrowserDeepLink({
+        setUrlInput: (u) => (urlInput = u),
+        setEmulation: (emu) => (emulation = emu),
+        onSimulator: (dev, split) => { mirroredSim = dev; simSplit = split; },
+        onSimulatorMissing: openSimulators,
+        liveCapable: untrack(() => liveCapable),
+      });
+    run();
+    window.addEventListener('hashchange', run);
+    return () => window.removeEventListener('hashchange', run);
+  });
+
+  // Sync URL bar only when the active tab ID or URL changes (keep draft on blur — Codex UX #119).
+  let lastSyncedTabId: string | null = null;
+  let lastSyncedTabUrl: string | null = null;
+  $effect(() => {
+    const id = browser.activeTab?.id ?? null;
+    const url = browser.activeTab?.url ?? null;
+    if (id === lastSyncedTabId && url === lastSyncedTabUrl) return;
+    lastSyncedTabId = id; lastSyncedTabUrl = url;
+    if (!urlFocused && url !== null) urlInput = url;
+  });
+
+  // Per-tab Reader Back/Forward history (Codex UX #118).
+  const readerHistory = new Map<string, { stack: string[]; idx: number }>();
+  let readerHistoryTick = $state(0);
+  function recordReaderVisit(tabId: string, url: string): void {
+    if (!tabId || !url) return;
+    const e = readerHistory.get(tabId);
+    if (!e) { readerHistory.set(tabId, { stack: [url], idx: 0 }); readerHistoryTick++; return; }
+    if (e.stack[e.idx] === url) return;
+    e.stack.splice(e.idx + 1);
+    e.stack.push(url);
+    if (e.stack.length > 50) e.stack.shift();
+    e.idx = e.stack.length - 1;
+    readerHistoryTick++;
+  }
+  $effect(() => {
+    const tab = browser.activeTab;
+    if (tab && tab.mode === 'reader' && tab.url) untrack(() => recordReaderVisit(tab.id, tab.url));
+  });
+  const activeReaderEntry = $derived.by(() => {
+    void readerHistoryTick;
+    const tab = browser.activeTab;
+    return tab && tab.mode === 'reader' ? (readerHistory.get(tab.id) ?? null) : null;
+  });
+  const readerCanBack = $derived(!!activeReaderEntry && activeReaderEntry.idx > 0);
+  const readerCanForward = $derived(!!activeReaderEntry && activeReaderEntry.idx < activeReaderEntry.stack.length - 1);
+  async function readerNav(nav: 'back' | 'forward' | 'reload'): Promise<void> {
+    const tab = browser.activeTab;
+    if (!tab) return;
+    if (nav === 'reload') {
+      if (tab.url) await browser.loadPage(tab.url, { fresh: true }).catch((e) => { if (!browser.pageError) toastError('Couldn’t reload page', e); });
+      return;
+    }
+    const entry = readerHistory.get(tab.id);
+    const nextIdx = entry ? (nav === 'back' ? entry.idx - 1 : entry.idx + 1) : -1;
+    if (!entry || nextIdx < 0 || nextIdx >= entry.stack.length) return;
+    entry.idx = nextIdx; readerHistoryTick++;
+    urlInput = entry.stack[nextIdx];
+    try { await browser.navigate(urlInput); browser.summary = ''; }
+    catch (e) { if (!browser.pageError) toastError('Couldn’t load page', e); }
+  }
+
+  // Live tab renderers: native (desktop Tauri child webview) or remote
+  // (daemon-owned Chromium streamed into RemoteLiveView).
+  let liveHostEl = $state<HTMLDivElement | null>(null);
+  const fullSimActive = $derived(!!mirroredSim && !simSplit);
+  const activeLive = $derived(
+    !fullSimActive && nativeBrowserAvailable && browserLive.renderer === 'native' && browser.activeTab?.mode === 'live'
+      ? browser.activeTab
+      : null,
+  );
+  const activeRemote = $derived(
+    !fullSimActive && browserLive.renderer === 'remote' && browserLive.supported !== false && browser.activeTab?.mode === 'live'
+      ? browser.activeTab
+      : null,
+  );
+
+  // Learn whether the daemon engine exists once a live tab needs it — on the
+  // web at once, so a first address can open live. Never installs anything;
+  // after a failed read only the setup pane's Retry asks again (no loop).
+  $effect(() => {
+    if (!activeRemote && nativeBrowserAvailable) return;
+    if (browserLive.status || browserLive.loading || browserLive.loadError || browserLive.supported === false) return;
+    void browserLive.load();
+  });
+
+  // The daemon turned out to predate live streaming: the active live tab
+  // needs its reader page after all (the store skipped it while unknown).
+  $effect(() => {
+    const tab = browser.activeTab;
+    if (browserLive.supported !== false || !tab || tab.mode !== 'live' || activeLive) return;
+    if (!browser.page && !browser.loadingPage && !browser.pageError) void browser.loadPage(tab.url);
+  });
+
+  // Live tabs skip `loadPage()`, so load the active live URL's marks here on
+  // tab selection, mode switch, and in-page navigation (both native & remote).
+  $effect(() => {
+    const liveTab = activeLive ?? activeRemote;
+    const _ws = ws.currentId;
+    const _id = liveTab?.id;
+    const url = liveTab?.url;
+    if (!_ws || !_id || !url) return;
+    void browser.loadAnnotations(url);
+  });
+
+  // Detail pane: Marks (auto when it fits inline) and the Agent (remembered; first while open).
+  let marksRailOverride = $state<boolean | null>(null);
+  let marksSheet = $state(false);
+  let lastMarksTabId = $state<string | null>(null);
+  $effect(() => {
+    const id = browser.activeId;
+    if (id !== lastMarksTabId) {
+      lastMarksTabId = id;
+      marksRailOverride = null;
+    }
+  });
+  const canShowMarksRail = $derived(
+    !!activeLive || (!!activeRemote && browserLive.ready) || !!browser.page,
+  );
+  const showMarksRail = $derived(
+    canShowMarksRail && (marksRailOverride ?? (browser.annotations.length > 0 && !marksSheet)),
+  );
+  let paneView = $state<'marks' | 'agent'>('agent');
+  let agentPicked = $state(false); // a sheet (no room inline) opens only when asked for
+  const agentShown = $derived(!embedded && ui.browserAgentOpen && (!marksSheet || agentPicked));
+  const view = $derived(agentShown && (paneView === 'agent' || !showMarksRail) ? 'agent' : 'marks');
+  function showView(v: 'marks' | 'agent', on = true): void {
+    if (v === 'marks') marksRailOverride = on; else ui.setBrowserAgentOpen((agentPicked = on));
+    paneView = v;
+  }
+  const toggleView = (v: 'marks' | 'agent') => showView(v, !(view === v && (v === 'marks' ? showMarksRail : agentShown)));
+  function closePane(): void {
+    marksRailOverride = false; if (!embedded) ui.setBrowserAgentOpen(false);
+    urlBar?.focusMarksToggle();
+  }
+
+  // ── Remote live view state (nav buttons, ⌘L) ───────────────────────────
+  // Element picking has no remote counterpart in the live protocol yet, so
+  // the target button is simply absent for a remote tab (no dead control).
+  let remoteView = $state<ReturnType<typeof LiveBrowserStageView> | null>(null);
+  const detailTabsId = $props.id();
+  let readerView = $state<ReturnType<typeof ReaderView> | null>(null);
+  let remoteState: LiveViewState | null = $state(null);
+  let urlBar = $state<ReturnType<typeof BrowserUrlBar> | null>(null);
+  // A primitive, so a nav that replaces the tab object (trackLiveNav) doesn't
+  // look like a tab switch.
+  const activeRemoteId = $derived(activeRemote?.id ?? null);
+  $effect(() => {
+    // The reported state belongs to one tab's session.
+    const _id = activeRemoteId;
+    remoteState = null;
+  });
+
+  function onRemoteNav(url: string, title: string): void {
+    const tab = activeRemote;
+    if (!tab) return;
+    browser.trackLiveNav(tab.id, url, title);
+    if (!urlFocused) urlInput = url;
+  }
+
+  function focusUrl(): void {
+    urlBar?.focusUrl();
+  }
+
+  function chooseRenderer(anchor: HTMLElement): void {
+    const cur = browserLive.renderer;
+    ctxMenu.showAt(anchor, [
+      {
+        label: "This Mac’s web view",
+        icon: cur === 'native' ? 'check' : 'globe',
+        action: () => browserLive.setPref('native'),
+      },
+      {
+        label: "Otto’s Chromium (streams anywhere, agents can drive it)",
+        icon: cur === 'remote' ? 'check' : 'compass',
+        action: () => browserLive.setPref('remote'),
+      },
+    ]);
+  }
+  function hostRect(): Rect | null {
+    if (!liveHostEl) return null;
+    const r = liveHostEl.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return null;
+    // The native WKWebView page-zoom magnifies the whole SPA from the
+    // window's top-left without reflowing, so getBoundingClientRect() (CSS
+    // px) must be scaled by the zoom factor to land in window-logical points,
+    // which is what the child webview is positioned in.
+    const z = ui.zoom || 1;
+    return { x: r.left * z, y: r.top * z, width: r.width * z, height: r.height * z };
+  }
+
+  // Show active live webview; hide only previously shown native webview (no broadcast hide IPC).
+  let shownNativeId: string | null = null;
+  $effect(() => {
+    if (!nativeBrowserAvailable) return;
+    const active = activeLive;
+    const overlay = ui.overlayOpen || ctxMenu.open;
+    const targetId = active && !overlay ? active.id : null;
+    if (shownNativeId && shownNativeId !== targetId) { void nativeBrowser.hide(shownNativeId); shownNativeId = null; }
+    if (!active || overlay) return;
+    const r = hostRect();
+    if (!r) return;
+    shownNativeId = active.id;
+    if (liveWebviews.action(active.id, active.url) === 'navigate') {
+      liveWebviews.set(active.id, active.url);
+      void nativeBrowser.open(active.id, active.url, r).then(() => injectOverlay(active.id));
+    } else {
+      void nativeBrowser.open(active.id, active.url, r);
+    }
+  });
+
+  // Coalesce native webview bounds IPC to at most once per animation frame.
+  $effect(() => {
+    if (!nativeBrowserAvailable || !activeLive || !liveHostEl) return;
+    const id = activeLive.id;
+    const _z = ui.zoom;
+    let rafId = 0;
+    const sync = (): void => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => { rafId = 0; const r = hostRect(); if (r) void nativeBrowser.bounds(id, r); });
+    };
+    const ro = new ResizeObserver(sync);
+    ro.observe(liveHostEl);
+    window.addEventListener('resize', sync);
+    sync();
+    return () => { if (rafId) cancelAnimationFrame(rafId); ro.disconnect(); window.removeEventListener('resize', sync); };
+  });
+
+  let pickMode = $state(false);
+  const injectOverlay = (id: string) => injectLiveOverlay(id, pickMode && id === activeLive?.id);
+
+  function togglePick(): void {
+    const active = activeLive;
+    if (!active) return;
+    pickMode = !pickMode;
+    void nativeBrowser.eval(active.id, `window.__ottoOverlay && window.__ottoOverlay.setPicking(${pickMode})`);
+  }
+
+  // Reset picking when the active live TAB changes — by id, not object
+  // identity (every annotation update replaces the object).
+  let lastLiveId: string | null = null;
+  $effect(() => {
+    const id = activeLive?.id ?? null;
+    if (id !== lastLiveId) {
+      lastLiveId = id;
+      pickMode = false;
+    }
+  });
+
+  let pollInFlight = false;
+  async function pollOverlay(id: string, url: string): Promise<void> {
+    if (pollInFlight) return;
+    pollInFlight = true;
+    try {
+      await drainOverlayTick(id, url);
+    } finally {
+      pollInFlight = false;
+    }
+  }
+
+  // Poll while picking or while this page has marks to keep highlighted.
+  $effect(() => {
+    const active = activeLive;
+    // Idle (not picking, no marks on this page): nothing to drain or draw.
+    if (!active || !(pickMode || browser.annotations.some((a) => a.url === active.url))) return;
+    const id = active.id;
+    const url = active.url;
+    // Shared poll chain: never overlaps a stalled `browser_eval`, and pauses
+    // while the Otto window is hidden (SB-14) — one catch-up tick on return.
+    const p = pollWhileVisible(() => untrack(() => pollOverlay(id, url)), { ms: 700, floorMs: 500, maxBackoff: 4 });
+    return () => p.stop();
+  });
+
+  // ── Live tab: credential autofill (user-triggered, key icon) ───────────
+  // Not the agent's `browser_login` (off-screen CDP): this fills the visible
+  // native tab via `browser_eval` and NEVER submits. The key shows only when a
+  // stored credential matches the host, the page has a password field now,
+  // and it isn't plain http on a non-loopback host.
+  let credentials: BrowserCredential[] = $state([]);
+  $effect(() => {
+    const id = ws.currentId;
+    credentials = []; // never a previous workspace's accounts; autofill is native-only
+    if (!id || !nativeBrowserAvailable) return;
+    let aborted = false;
+    void browserApi
+      .listCredentials(id)
+      .then((c) => {
+        if (!aborted && ws.currentId === id) credentials = c;
+      })
+      .catch(() => {
+        if (!aborted && ws.currentId === id) credentials = [];
+      });
+    return () => {
+      aborted = true;
+    };
+  });
+
+  const matchedCredentials = $derived.by(() => {
+    const tab = activeLive;
+    if (!tab) return [] as BrowserCredential[];
+    const host = hostOf(tab.url);
+    if (!host || !fillAllowedForUrl(tab.url)) return [] as BrowserCredential[];
+    return credentials.filter((c) => matchDomain(host, c.domain));
+  });
+  const matchedCredential = $derived(matchedCredentials[0] ?? null);
+
+  // Whether the CURRENT page has a password field — polled only while a
+  // stored credential matches the domain.
+  let hasLoginForm = $state(false);
+  $effect(() => {
+    if (!nativeBrowserAvailable) return;
+    const cred = matchedCredential;
+    const active = activeLive;
+    if (!cred || !active) {
+      hasLoginForm = false;
+      return;
+    }
+    const id = active.id;
+    let stopped = false;
+    const check = async (): Promise<void> => {
+      const raw = await nativeBrowser.eval(
+        id,
+        "window.__ottoOverlay && window.__ottoOverlay.hasLoginForm ? window.__ottoOverlay.hasLoginForm() : false",
+      );
+      if (!stopped) hasLoginForm = raw === 'true';
+    };
+    // In-flight guard + hidden pause (SB-14): a stalled `browser_eval` used to
+    // stack one more call every second.
+    const p = pollWhileVisible(() => untrack(() => check()), { ms: 1000, maxBackoff: 4 });
+    return () => {
+      stopped = true;
+      p.stop();
+    };
+  });
+
+  const canAutofill = $derived(!!activeLive && matchedCredentials.length > 0 && hasLoginForm);
+  let filling = $state(false);
+
+  function onAutofillClick(anchor: HTMLElement): void {
+    if (matchedCredentials.length === 0 || filling) return;
+    if (matchedCredentials.length === 1) {
+      void autofill(matchedCredentials[0]);
+      return;
+    }
+    ctxMenu.showAt(
+      anchor,
+      matchedCredentials.map((c) => ({
+        label: `${c.username} (${c.domain})`,
+        icon: 'key',
+        action: () => void autofill(c),
+      })),
+    );
+  }
+
+  async function autofill(cred: BrowserCredential): Promise<void> {
+    if (filling) return;
+    filling = true;
+    try {
+      await runLiveAutofill(cred, () => activeLive);
+    } finally {
+      filling = false;
+    }
+  }
+
+  // In-page navigations and `window.open()` via one ref-counted native event
+  // hub, so several mounted BrowserViews never duplicate tabs or overlays.
+  $effect(() => {
+    if (!nativeBrowserAvailable) return;
+    return nativeEventHub.attach(nativeBrowser, {
+      onUrlChange(id, url) {
+        liveWebviews.set(id, url); // keep the driver effect from re-navigating (loop)
+        browser.trackLiveNav(id, url);
+        void injectOverlay(id); // in-page nav reloaded the DOM — re-arm the picker
+      },
+      onLocalUrlChange(id, url) {
+        if (!urlFocused && id === browser.activeId) urlInput = url;
+      },
+      onNewTab(url) {
+        void browser.openLiveTab(url);
+      },
+    });
+  });
+
+  // Destroy the native webview of a live tab closed via ✕. Never closeAll()/
+  // hideAll(): another native-browser host (right panel) shares the window.
+  let knownLiveIds = new Set<string>();
+  $effect(() => {
+    if (!nativeBrowserAvailable) return;
+    const current = new Set(browser.tabs.filter((t) => t.mode === 'live').map((t) => t.id));
+    for (const id of knownLiveIds) {
+      if (!current.has(id)) {
+        void nativeBrowser.close(id);
+        liveWebviews.forget(id);
+      }
+    }
+    knownLiveIds = current;
+  });
+
+  // Cap live native webviews (perf SB-14): keep the most recently shown few;
+  // a closed one re-opens at the tab's URL (in-page state lost, like Safari).
+  const MAX_LIVE_WEBVIEWS = 4;
+  $effect(() => {
+    if (!nativeBrowserAvailable) return;
+    const id = activeLive?.id;
+    if (!id) return;
+    untrack(() => liveWebviews.touch(id, MAX_LIVE_WEBVIEWS).forEach((old) => void nativeBrowser.close(old)));
+  });
+
+  // Back / Forward / Reload / Stop for whichever engine renders the live tab.
+  function liveNav(nav: LiveNav): void {
+    if (activeRemote) {
+      remoteView?.[nav]();
+    } else if (activeLive) {
+      if (nav === 'reload') void nativeBrowser.reload(activeLive.id);
+      else void nativeBrowser.eval(activeLive.id, NATIVE_NAV_JS[nav]);
+    }
+  }
+  const remoteDown = $derived.by(() => !!activeRemote && remoteState?.status !== 'live');
+
+  // Hide currently shown native webview on unmount; prune closed tabs' reader history.
+  $effect(() => () => { if (nativeBrowserAvailable && shownNativeId) { void nativeBrowser.hide(shownNativeId); shownNativeId = null; } });
+  $effect(() => { const alive = new Set(browser.tabs.map((t) => t.id)); for (const id of readerHistory.keys()) if (!alive.has(id)) readerHistory.delete(id); });
+
+  function normalize(raw: string): string {
+    const t = raw.trim();
+    return !t ? t : /^[a-z][a-z0-9+.-]*:\/\//i.test(t) ? t : `https://${t}`;
+  }
+  async function go(): Promise<void> {
+    if (/\s/.test(urlInput.trim())) { toasts.warn('Enter a web address', 'For example example.com/docs'); return; }
+    const url = normalize(urlInput);
+    if (!url) return;
+    urlInput = url;
+    try {
+      if (!browser.activeTab && opensNewTabLive(embedded, liveCapable, !nativeBrowserAvailable && browserLive.ready)) { await browser.openLiveTab(url); return; }
+      await browser.navigate(url);
+      const tab = browser.activeTab;
+      if (tab && tab.mode === 'reader') recordReaderVisit(tab.id, tab.url || url);
+      browser.summary = '';
+    } catch (e) { if (!browser.pageError) toastError('Couldn’t load page', e); }
+  }
+  function newTab(): void { urlInput = ''; browser.deselect(); requestAnimationFrame(focusUrl); }
+
+  const liveUnavailable = $derived(browser.activeTab?.mode === 'live' && !activeLive && !activeRemote);
+  const liveCapable = $derived(nativeBrowserAvailable || browserLive.supported !== false);
+  function openInOwnBrowser(): void { const url = browser.activeTab?.url; if (url) window.open(url, '_blank', 'noopener,noreferrer'); }
+
+  async function toggleMode(mode: 'reader' | 'live'): Promise<void> {
+    const tab = browser.activeTab;
+    if (!tab) return;
+    if (mode === 'live' && !liveCapable) { openInOwnBrowser(); return; }
+    const wasRemoteId = mode === 'reader' && activeRemote?.id === tab.id ? tab.id : null;
+    try { await browser.setMode(tab.id, mode); } catch (e) { toastError('Couldn’t switch mode', e); return; }
+    if (wasRemoteId) void liveApi.closeLive(wasRemoteId).catch(() => {});
+  }
+
+  async function doSummarize(): Promise<void> {
+    const url = browser.activeTab?.url;
+    if (!url) return;
+    try {
+      await browser.runSummarize(url);
+    } catch (e) {
+      if (isAbortError(e)) toasts.info('Summary stopped');
+      else toastError('Couldn’t summarize the page', e);
+    }
+  }
+
+  async function saveToVault(vaultId: number, url: string, derived: string): Promise<void> {
+    if (vaultSaving) return;
+    vaultSaving = true;
+    try {
+      // Always pass a summary — the prior /summarize output when present,
+      // else a slice of the already-fetched page markdown. Either way this
+      // keeps the daemon on the caller-supplied-summary path (no second page
+      // fetch); omitting it would make vault-save re-fetch the URL server-side.
+      const resp = await browser.vaultSave(url, vaultId, derived);
+      toasts.success('Saved to vault', resp.note_path);
+    } catch (e) {
+      toastError('Couldn’t save to the vault', e);
+    } finally {
+      vaultSaving = false;
+    }
+  }
+
+  async function doVaultSave(anchor: HTMLElement): Promise<void> {
+    // Snapshot the page now: picking a vault must not save a tab switched to meanwhile.
+    const url = browser.activeTab?.url;
+    if (!url) return;
+    const derived = browser.summary || browser.page?.markdown?.slice(0, 4000) || '';
+    const vault = await import('../../lib/vaultStorePort').then(({ loadVaultStore }) => loadVaultStore());
+    if (vault.vaults.length === 0) await vault.load();
+    if (vault.vaults.length === 0) {
+      toasts.warn('No vault registered', 'Open the Vault module and register one first.');
+      return;
+    }
+    if (vault.vaults.length === 1) {
+      await saveToVault(vault.vaults[0].id, url, derived);
+      return;
+    }
+    const items: MenuItem[] = vault.vaults.map((v) => ({
+      label: v.name,
+      icon: 'note',
+      action: () => void saveToVault(v.id, url, derived),
+    }));
+    ctxMenu.showAt(anchor, items);
+  }
+
+  function toggleDevicePreview(): void {
+    if (!emulation.enabled) {
+      browserLive.override = 'remote'; // for this preview only (cleared below)
+      if (browser.activeTab && browser.activeTab.mode !== 'live') {
+        void browser.setMode(browser.activeTab.id, 'live');
+      }
+      emulation = stateForPreset('iphone-16-pro', { colorScheme: emulation.colorScheme });
+    } else {
+      emulation = { ...DEFAULT_EMULATION_STATE };
+    }
+  }
+
+  function toggleInspector(): void {
+    if (!inspectorOpen) browserLive.override = 'remote';
+    inspectorOpen = !inspectorOpen;
+  }
+  // Preview and inspector borrow Otto's Chromium; the saved engine comes back when both are off.
+  $effect(() => { if (!emulation.enabled && !inspectorOpen) browserLive.override = null; });
+
+  async function markInspectedElement(el: BrowserInspectedElement): Promise<void> {
+    const url = browser.activeTab?.url;
+    if (!url) return;
+    try {
+      await browser.createAnnotation({
+        url,
+        selector: el.selector,
+        excerpt: el.outer_html.slice(0, 2000),
+        text: el.text.slice(0, 2000),
+        comment: '',
+      });
+      toasts.success('Marked element', el.selector);
+    } catch (e) {
+      toastError('Couldn’t save mark', e);
+    }
+  }
+
+  function mirrorSimulator(d: SimDevice, split: boolean): void {
+    mirroredSim = d;
+    simSplit = split && !!browser.activeTab;
+    showSimulators = false;
+  }
+
+  const isBookmarked = $derived(browserBookmarks.has(browser.activeTab?.url));
+
+  // ⌘L → address, ⌘R → reload the live or Reader page. The streamed page's own
+  // key sink handles both itself while it has focus.
+  $effect(() => {
+    if (embedded) return;
+    const claim = (e: KeyboardEvent): boolean => {
+      const k = e.key.toLowerCase();
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || (k !== 'l' && k !== 'r') || ui.overlayOpen) return false;
+      if ((document.activeElement as HTMLElement | null)?.matches('.web-pane textarea.sink')) return false;
+      e.preventDefault();
+      if (k === 'l') focusUrl(); else if (activeLive || activeRemote) liveNav('reload'); else void readerNav('reload');
+      return true;
+    };
+    keyContext.pageChords = claim;
+    return () => { if (keyContext.pageChords === claim) keyContext.pageChords = null; };
+  });
+
+  // ⌘K: the page's verbs (the module page only — the docked panel copy of this
+  // view would register the same commands twice).
+  $effect(() => {
+    if (embedded) return;
+    const tab = browser.activeTab;
+    const hasUrl = !!tab?.url;
+    return registry.register('browser', [
+      { id: 'browser.newTab', title: 'New browser tab', group: 'Browser', keywords: 'open url page', run: newTab },
+      { id: 'browser.address', title: 'Go to an address…', group: 'Browser', keywords: 'url location bar navigate', run: focusUrl },
+      { id: 'browser.summarize', title: 'Summarize this page', group: 'Browser', keywords: 'tl;dr digest ai', disabled: !hasUrl, run: () => void doSummarize() },
+      { id: 'browser.reader', title: 'Use Reader view', group: 'Browser', keywords: 'markdown text mode', disabled: !tab || tab.mode === 'reader', run: () => toggleMode('reader') },
+      { id: 'browser.live', title: 'Use Live view', group: 'Browser', keywords: 'chromium interactive mode', disabled: !tab || tab.mode === 'live', run: () => toggleMode('live') },
+      { id: 'browser.devicePreview', title: emulation.enabled ? 'Exit device preview' : 'Toggle device preview (mobile/tablet)', group: 'Browser', keywords: 'responsive iphone android ipad viewport emulate', disabled: !tab, run: toggleDevicePreview },
+      { id: 'browser.inspector', title: inspectorOpen ? 'Close page inspector' : 'Open page inspector (Console & Network)', group: 'Browser', keywords: 'devtools console network element inspect', disabled: !activeRemote, run: toggleInspector },
+      { id: 'browser.simulators', title: 'iOS Simulators & Android Emulators…', group: 'Browser', keywords: 'simulator emulator xcode ios android avd mobile', run: openSimulators },
+      { id: 'browser.screenshot', title: 'Capture live page screenshot (PNG)', group: 'Browser', keywords: 'screenshot capture image png', disabled: !(activeRemote && browserLive.ready), run: () => void remoteView?.captureScreenshot('viewport') },
+      { id: 'browser.bookmark', title: isBookmarked ? 'Remove page bookmark' : 'Bookmark this page', group: 'Browser', keywords: 'favorite pin url save', disabled: !hasUrl, run: () => { if (tab?.url) { const added = browserBookmarks.toggle(tab.url, tab.title); toasts.info(added ? 'Bookmarked' : 'Removed bookmark', tab.title || tab.url); } } },
+      { id: 'browser.external', title: 'Open this page in your browser', group: 'Browser', keywords: 'safari chrome external system', disabled: !hasUrl, run: openInOwnBrowser },
+    ]);
+  });
+</script>
+
+<div class="browser">
+  {#if embedded}
+    <TabStrip onnew={newTab} />
+  {:else}
+    <PageHeader title="Browser">
+      {#snippet actions()}
+        <CustomizeViewButton {...browserView} />
+        <BrowserMenu oncredentials={openCredentials} onsimulators={openSimulators} simActive={!!mirroredSim} />
+      {/snippet}
+      {#snippet tabs()}
+        <TabStrip onnew={newTab} inbar />
+      {/snippet}
+    </PageHeader>
+  {/if}
+  {#if embedded}
+    {@render browserContent()}
+    <AskBar sessionId={targetSessionId} unboundHint="Open an agent session to ask about this page." />
+  {:else}
+    <PageBody fill padded={false}>{@render browserContent()}</PageBody>
+  {/if}
+</div>
+
+{#snippet browserContent()}
+  <BrowserUrlBar
+    bind:this={urlBar}
+    {urlInput}
+    customizable={!embedded}
+    live={{
+      activeLive,
+      activeRemote,
+      remoteState,
+      remoteDown,
+      liveCapable,
+      pickMode: activeRemote ? !!remoteView?.elementPicking() : pickMode,
+      canAutofill,
+      matchedCredential,
+      matchedCredentialsCount: matchedCredentials.length,
+      filling,
+    }}
+    tools={{
+      vaultSaving,
+      emulationEnabled: emulation.enabled,
+      inspectorOpen,
+      mirroredSim,
+      canShowMarksRail,
+      showMarksRail: showMarksRail && view === 'marks',
+      showAgent: agentShown && view === 'agent',
+      readerCanBack,
+      readerCanForward,
+      readerMark: readerView?.markState(),
+    }}
+    actions={{
+      onUrlInput: (v) => (urlInput = v),
+      onUrlFocus: (f) => (urlFocused = f),
+      go: () => void go(),
+      liveNav,
+      readerNav: (nav) => void readerNav(nav),
+      toggleMode: (m) => void toggleMode(m),
+      chooseRenderer,
+      setGuard: (on) => remoteView?.setGuard(on) ?? false,
+      togglePick: () => activeRemote ? remoteView?.toggleElementPicker() : togglePick(),
+      autofill: onAutofillClick,
+      toggleDevice: toggleDevicePreview,
+      toggleInspector,
+      screenshot: () => void remoteView?.captureScreenshot('viewport'),
+      simulators: embedded ? openSimulators : undefined,
+      summarize: () => void doSummarize(),
+      vaultSave: (anchor) => void doVaultSave(anchor),
+      toggleReaderMark: () => void readerView?.toggleMark(),
+      openExternal: liveUnavailable ? openInOwnBrowser : undefined,
+      toggleMarksRail: () => toggleView('marks'),
+      toggleAgent: embedded ? undefined : () => toggleView('agent'),
+    }}
+  />
+
+  {#if browser.summarizing || browser.summary}<LazyMount lazy={BrowserSummaryChunk} what="page summary" quiet />{/if}
+
+  <div class="body" class:sim-split={!!mirroredSim && simSplit}>
+    {#if !fullSimActive}
+      <div class="web-pane" class:stack={!activeLive && !activeRemote} id="browser-tabpanel" role="tabpanel">
+        {#if browser.tabsError || (browser.loadingTabs && !browser.tabs.length)}
+          <LoadState what="browser tabs" variant="page" loading={browser.loadingTabs} error={browser.tabsError} empty
+            onretry={() => ws.currentId && void browser.loadTabs(ws.currentId)} />
+        {:else if activeLive}
+          <!-- The native child webview paints ABOVE this div's rect — the div
+               itself just holds the geometry the ResizeObserver above tracks. -->
+          <div class="live-host" bind:this={liveHostEl}></div>
+        {:else if activeRemote && browserLive.ready && !LiveBrowserStage.component}
+          <LoadState what="the live browser" variant="panel" empty loading={!LiveBrowserStage.error}
+            error={LiveBrowserStage.error} onretry={() => LiveBrowserStage.retry()} />
+        {:else if activeRemote && browserLive.ready}
+          {@const Stage = LiveBrowserStage.component}
+          <Stage
+            bind:this={remoteView}
+            tab={activeRemote}
+            {emulation}
+            onemulationchange={(next) => (emulation = next)}
+            {inspectorOpen}
+            oninspectorchange={(open) => (inspectorOpen = open)}
+            onmark={(el) => void markInspectedElement(el)}
+            onnav={onRemoteNav}
+            onstate={(st) => (remoteState = st)}
+            onfocusurl={focusUrl}
+            onnewtab={(url) => void browser.openLiveTab(url)}
+            onreader={() => toggleMode('reader')}
+          />
+        {:else if activeRemote}
+          <LazyMount lazy={LiveEngineSetup} what="live browsing setup" variant="panel" props={{ onreader: () => toggleMode('reader') }} />
+        {:else}
+          {#if liveUnavailable}
+            <Notice tone="info" title="Showing Reader view" action={{ label: 'Switch to Reader', onclick: () => void toggleMode('reader') }}>
+              Live browsing is unavailable on this daemon.
+            </Notice>
+          {/if}
+          <ReaderView
+            bind:this={readerView}
+            page={browser.page}
+            loading={browser.loadingPage}
+            error={browser.pageError}
+            onopenurl={focusUrl}
+            onfocusmarktoggle={() => urlBar?.focusReaderMark()}
+            onnavigate={(url) => { urlInput = url; void go(); }}
+            onretry={() => browser.activeTab?.url && void browser.loadPage(browser.activeTab.url, { fresh: true })}
+          />
+        {/if}
+      </div>
+    {/if}
+
+    {#if mirroredSim}
+      <LazyMount lazy={SimulatorView} what="the simulator view" variant="panel" props={{ device: mirroredSim, currentUrl: browser.activeTab?.url ?? '', split: simSplit, ontogglesplit: () => (simSplit = !simSplit), ondevicechange: (d: SimDevice) => (mirroredSim = d), onclose: () => (mirroredSim = null) }} />
+    {/if}
+    {#if canShowMarksRail || !embedded}
+      <DetailPane module="browser" pane="detail" title={view === 'agent' ? 'Agent' : 'Marks'} open={showMarksRail || agentShown} bind:sheet={marksSheet}
+        onclose={closePane} ontoggle={() => (showMarksRail || agentShown ? closePane() : showView(embedded ? 'marks' : 'agent'))} testid="browser-pane">
+        {#snippet views()}
+          <Tabs label="Marks or agent" value={view} onchange={(v) => showView(v)} idBase={detailTabsId}
+            tabs={[...(canShowMarksRail ? [{ id: 'marks' as const, label: 'Marks', count: browser.annotations.length }] : []), ...(embedded ? [] : [{ id: 'agent' as const, label: 'Agent' }])]} />
+        {/snippet}
+        <div class="pane-view" role="tabpanel" id="{detailTabsId}-panel-marks" aria-labelledby={canShowMarksRail ? `${detailTabsId}-tab-marks` : undefined} hidden={view !== 'marks'}><NotesRail annotations={browser.annotations} liveMode={!!activeLive || !!activeRemote} remote={!!activeRemote}
+          onfocusmark={!activeLive && !activeRemote && browser.page ? (sel) => readerView?.scrollToMark(sel) : undefined} /></div>
+        {#if !embedded && view === 'agent'}<div class="pane-view" role="tabpanel" id="{detailTabsId}-panel-agent" aria-labelledby="{detailTabsId}-tab-agent"><LazyMount lazy={AgentDockChunk} what="browser agent" quiet /></div>{/if}
+      </DetailPane>
+    {/if}
+  </div>
+
+{/snippet}
+
+{#if showCredentials && ws.currentId}
+  <Modal title="Site credentials" width={640} onclose={() => { showCredentials = false; const id = ws.currentId; if (id) void browserApi.listCredentials(id).then(c => { if (ws.currentId === id) credentials = c; }).catch(() => {}); }}>
+    {#await credentialsPanel}
+      <LoadState what="site credentials" loading />
+    {:then panel}
+      {#if panel}<panel.default workspaceId={ws.currentId} />{/if}
+    {:catch error}
+      <LoadState what="site credentials" error={loadErrorText(error)} onretry={openCredentials} />
+    {/await}
+  </Modal>
+{/if}
+
+{#if showSimulators}
+  <Modal title="iOS Simulators & Android Emulators" width={680} onclose={() => (showSimulators = false)}>
+    {#await simulatorsPanel}
+      <LoadState what="simulators" loading />
+    {:then panel}
+      {#if panel}
+        <panel.default
+          currentUrl={browser.activeTab?.url ?? ''}
+          onmirror={mirrorSimulator}
+        />
+      {/if}
+    {:catch error}
+      <LoadState what="simulators" error={loadErrorText(error)} onretry={openSimulators} />
+    {/await}
+  </Modal>
+{/if}
+<style>
+  .browser { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; font-variant-numeric: tabular-nums; }
+  .browser :global(.ph-title) { font-size: var(--fs-xl); font-weight: 600; }
+  .browser :global(.dp-views .otab.on) { background: var(--accent-soft); color: var(--accent-text); border-block-end-color: transparent; border-radius: var(--radius-s); }
+  .body, .web-pane { flex: 1; display: flex; min-height: 0; min-width: 0; position: relative; }
+  @media (max-width: 640px) { .body.sim-split { flex-direction: column; } }
+  @media (max-width: 640px), (max-height: 500px) { .web-pane { flex-direction: column; } }
+  .web-pane.stack { flex-direction: column; }
+  .pane-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .pane-view[hidden] { display: none; }
+  .live-host { flex: 1; min-width: 0; min-height: 0; }
+</style>

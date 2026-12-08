@@ -1,0 +1,117 @@
+<script lang="ts">
+  import LoadState from './LoadState.svelte';
+  import { announce, announceShown } from '../announce.svelte';
+  import { api } from '../api/client';
+  import type { Session, ProviderAccount } from '../api/types';
+  import { ws } from '../stores/workspace.svelte';
+  import LazyTerminal from './LazyTerminal.svelte';
+  import { loadErrorText } from '../loadError';
+  let { provider, value = '', workspaceId, onchange }: {
+    provider: string; value?: string; workspaceId: string; onchange: (id: string) => void;
+  } = $props();
+  let accounts = $state<ProviderAccount[]>([]);
+  let adding = $state(false);
+  let label = $state('');
+  let busy = $state(false);
+  let error = $state('');
+  let status = $state('');
+  let loginSession = $state<Session | null>(null);
+  let listLoading = $state(false);
+  let listError = $state('');
+  let accountLoadSeq = 0;
+  function cancelAccountLoad(): void { ++accountLoadSeq; }
+  async function loadAccounts(): Promise<void> {
+    const currentProvider = provider;
+    const seq = ++accountLoadSeq;
+    listLoading = true;
+    listError = '';
+    try {
+      const all = await api.get<ProviderAccount[]>('/auth/provider-accounts');
+      if (seq !== accountLoadSeq || provider !== currentProvider) return;
+      accounts = all.filter((a) => a.provider === currentProvider);
+    } catch (e) {
+      if (seq === accountLoadSeq && provider === currentProvider) listError = loadErrorText(e);
+    } finally {
+      if (seq === accountLoadSeq) listLoading = false;
+    }
+  }
+  $effect(() => {
+    void provider;
+    accounts = [];
+    void loadAccounts();
+    return cancelAccountLoad;
+  });
+  async function add() {
+    busy = true; error = '';
+    try {
+      const account = await api.post<ProviderAccount>('/auth/provider-accounts', { provider, label });
+      accounts = [...accounts, account]; onchange(account.id); label = ''; adding = false;
+      status = 'Profile created. Sign in to connect its subscription.';
+      announce(status);
+    } catch (e) { error = loadErrorText(e); }
+    finally { busy = false; }
+  }
+  async function login() {
+    busy = true; error = ''; status = '';
+    try {
+      loginSession = await api.post<Session>(`/auth/provider-accounts/${value}/login`, { workspace_id: workspaceId });
+      ws.addSession(loginSession);
+    } catch (e) { error = loadErrorText(e); }
+    finally { busy = false; }
+  }
+  async function check() {
+    busy = true; error = '';
+    try {
+      const result = await api.get<{signed_in: boolean}>(`/auth/provider-accounts/${value}/status`);
+      status = result.signed_in ? 'Signed in' : 'Sign-in required';
+      announce(status);
+    } catch (e) { error = loadErrorText(e); }
+    finally { busy = false; }
+  }
+</script>
+
+<div class="account-picker">
+  <!-- One row: the picker and its actions side by side (they used to stack,
+       leaving "Add account" stranded under the select). -->
+  <div class="actions">
+    <label>
+      <span>{provider} account</span>
+      <select class="input" value={value} disabled={busy} onchange={(e) => { onchange(e.currentTarget.value); status = ''; loginSession = null; }}>
+        <option value="">Default CLI account</option>
+        {#if value && !accounts.some((account) => account.id === value)}<option value={value}>Selected account</option>{/if}
+        {#each accounts as account (account.id)}<option value={account.id}>{account.label}</option>{/each}
+      </select>
+    </label>
+    <button class="btn small" type="button" disabled={busy} aria-expanded={adding} onclick={() => (adding = !adding)}>Add account…</button>
+    {#if value}
+      <button class="btn small" type="button" disabled={busy} onclick={login}>Sign in</button>
+      <button class="btn small" type="button" disabled={busy} onclick={check}>Check sign-in</button>
+    {/if}
+  </div>
+  {#if listLoading}<LoadState what="accounts" variant="compact" loading empty />{/if}
+  {#if listError}<p class="error" use:announceShown={{ text: listError, assertive: true }}>{listError} <button class="btn small" type="button" onclick={loadAccounts} disabled={listLoading}>Retry accounts</button></p>{/if}
+  {#if adding}
+    <div class="actions">
+      <input dir="auto" class="input" aria-label="Account label" placeholder="Personal, Work…" maxlength="80" bind:value={label} />
+      <button class="btn small" type="button" disabled={busy || !label.trim()} onclick={add}>Create profile</button>
+    </div>
+    <p>Each profile has its own subscription login. Your default CLI account stays available.</p>
+  {/if}
+  <!-- Spoken through announce() where it's set; this is the visible copy. -->
+  {#if status}<p>{status}</p>{/if}
+  {#if error}<p class="error" use:announceShown={{ text: error, assertive: true }}>{error}</p>{/if}
+  {#if loginSession}
+    <p>Complete the provider’s sign-in below, then check sign-in.</p>
+    <div class="login-terminal"><LazyTerminal sessionId={loginSession.id} /></div>
+  {/if}
+</div>
+
+<style>
+  .account-picker { display: flex; flex-direction: column; gap: 6px; margin-block: 10px; min-width: 0; }
+  label, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  label span { font-size: var(--fs-s); }
+  select, input { width: auto; min-width: 0; max-width: 100%; }
+  p { margin: 0; font-size: var(--fs-s); color: var(--text-dim); }
+  .error { color: var(--danger); }
+  .login-terminal { height: 260px; max-height: 260px; min-width: 0; overflow: hidden; }
+</style>

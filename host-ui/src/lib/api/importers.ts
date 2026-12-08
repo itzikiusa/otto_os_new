@@ -1,0 +1,494 @@
+// Import API collections from Postman (v2.1), OpenAPI 3, and HAR into Otto's
+// collection/request model. All parsing is client-side.
+
+import type { ApiAuth, ApiBodyMode, ApiKeyVal, ApiCollection, ApiRequest, ApiRequestExtras } from './types';
+import { isSecretRef } from './types';
+
+export interface ImportedRequest {
+  folderPath: string[];
+  name: string;
+  method: string;
+  url: string;
+  headers: ApiKeyVal[];
+  query: ApiKeyVal[];
+  body_mode: ApiBodyMode;
+  body: string;
+  auth: ApiAuth;
+  /** Durable extras (scripts / docs / settings / GraphQL variables) — round-
+   * trips through the Postman export so git-synced collections stay lossless. */
+  extras?: ApiRequestExtras | null;
+}
+
+export interface ImportedCollection {
+  name: string;
+  format: 'postman' | 'openapi' | 'har';
+  requests: ImportedRequest[];
+}
+
+/** A Postman environment export (`*.postman_environment.json`) — becomes an
+ * Otto API environment. File exports usually blank secret values, but the
+ * Postman ACCOUNT sync returns them: every `type: "secret"` variable (and any
+ * credential-named one, mirroring the daemon's `secret_shaped`) is listed in
+ * `secretKeys`, so the import stores it in the Keychain — never as a plain
+ * variable in the state DB. */
+export interface ImportedEnvironment {
+  format: 'postman-env';
+  name: string;
+  variables: Record<string, string>;
+  /** Keys of `variables` that are secrets (Keychain-backed on import). */
+  secretKeys?: string[];
+}
+
+/** Variable names that carry credentials — mirrors the daemon's
+ *  `api_secrets::secret_shaped`. */
+export function secretShapedName(key: string): boolean {
+  const k = key.toLowerCase();
+  return ['token', 'secret', 'passw', 'apikey', 'api_key', 'api-key', 'authorization', 'credential'].some((s) =>
+    k.includes(s),
+  );
+}
+
+export type ImportedDoc = ImportedCollection | ImportedEnvironment;
+
+export function isImportedEnvironment(d: ImportedDoc): d is ImportedEnvironment {
+  return d.format === 'postman-env';
+}
+
+const kv = (key: string, value: string): ApiKeyVal => ({ key, value, enabled: true });
+
+export function detectAndParse(input: string | Record<string, unknown>, filename: string): ImportedDoc {
+  let json: Record<string, unknown>;
+  if (typeof input === 'string') {
+    try {
+      json = JSON.parse(input);
+    } catch {
+      throw new Error('File is not valid JSON');
+    }
+  } else if (input && typeof input === 'object' && !Array.isArray(input)) {
+    json = input;
+  } else {
+    throw new Error('File is not valid JSON');
+  }
+  if (json.info && Array.isArray(json.item)) return parsePostman(json);
+  if (json.openapi || json.swagger) return parseOpenApi(json);
+  if (json.log && (json.log as { entries?: unknown }).entries) return parseHar(json, filename);
+  if (Array.isArray(json.values) && (json.name || json._postman_variable_scope)) {
+    return parsePostmanEnvironment(json);
+  }
+  throw new Error(
+    'Unrecognized format — expected Postman (collection or environment), OpenAPI, or HAR',
+  );
+}
+
+/** Postman environment export: `{ name, values: [{key, value, enabled}] }`.
+ * Disabled entries are skipped; values are coerced to strings. */
+function parsePostmanEnvironment(doc: Record<string, unknown>): ImportedEnvironment {
+  const variables: Record<string, string> = {};
+  const secretKeys: string[] = [];
+  for (const raw of doc.values as unknown[]) {
+    const v = raw as { key?: string; value?: unknown; enabled?: boolean; type?: string };
+    if (!v.key || v.enabled === false) continue;
+    const value = v.value == null ? '' : String(v.value);
+    variables[v.key] = value;
+    // An empty secret has nothing to protect; it stays a plain (blank) variable
+    // the user can fill in and mark secret later.
+    if (value !== '' && (v.type === 'secret' || secretShapedName(v.key)) && !secretKeys.includes(v.key)) {
+      secretKeys.push(v.key);
+    }
+  }
+  return {
+    format: 'postman-env',
+    name: String(doc.name ?? 'Imported Environment'),
+    variables,
+    secretKeys,
+  };
+}
+
+/** The environment-create request for an import: secret variables travel
+ *  ONLY in the write-only `secret_values` (the daemon moves them to the
+ *  Keychain and strips them from the row). */
+export function environmentUpsertFor(env: ImportedEnvironment): {
+  name: string;
+  variables: Record<string, string>;
+  secret_keys: string[];
+  secret_values: Record<string, string>;
+} {
+  const secretKeys = env.secretKeys ?? [];
+  const variables: Record<string, string> = {};
+  const secretValues: Record<string, string> = {};
+  for (const [key, value] of Object.entries(env.variables)) {
+    if (secretKeys.includes(key)) secretValues[key] = value;
+    else variables[key] = value;
+  }
+  return { name: env.name, variables, secret_keys: secretKeys, secret_values: secretValues };
+}
+
+// ── Postman v2.1 ────────────────────────────────────────────────────────────
+
+function parsePostman(doc: Record<string, unknown>): ImportedCollection {
+  const info = (doc.info ?? {}) as { name?: string };
+  const requests: ImportedRequest[] = [];
+  const walk = (items: unknown[], path: string[]): void => {
+    for (const raw of items) {
+      const item = raw as Record<string, unknown>;
+      if (Array.isArray(item.item)) {
+        walk(item.item, [...path, String(item.name ?? 'Folder')]);
+      } else if (item.request) {
+        requests.push(pmRequest(item, path));
+      }
+    }
+  };
+  walk(doc.item as unknown[], []);
+  return { name: info.name ?? 'Imported Collection', format: 'postman', requests };
+}
+
+function pmRequest(item: Record<string, unknown>, path: string[]): ImportedRequest {
+  const req = item.request as Record<string, unknown>;
+  const method = String(req.method ?? 'GET').toUpperCase();
+  const urlRaw = req.url;
+  let url = '';
+  const query: ApiKeyVal[] = [];
+  if (typeof urlRaw === 'string') url = urlRaw;
+  else if (urlRaw && typeof urlRaw === 'object') {
+    const u = urlRaw as { raw?: string; query?: { key?: string; value?: string; disabled?: boolean }[] };
+    url = u.raw ?? '';
+    for (const q of u.query ?? []) query.push({ key: q.key ?? '', value: q.value ?? '', enabled: !q.disabled });
+  }
+  // strip query string off raw url (Postman duplicates it in .query)
+  if (query.length && url.includes('?')) url = url.split('?')[0];
+
+  const headers: ApiKeyVal[] = [];
+  for (const h of (req.header as { key?: string; value?: string; disabled?: boolean }[]) ?? []) {
+    headers.push({ key: h.key ?? '', value: h.value ?? '', enabled: !h.disabled });
+  }
+
+  let body_mode: ApiBodyMode = 'none';
+  let body = '';
+  const b = req.body as Record<string, unknown> | undefined;
+  if (b) {
+    if (b.mode === 'raw') {
+      body = String(b.raw ?? '');
+      const lang = ((b.options as { raw?: { language?: string } })?.raw?.language ?? '').toLowerCase();
+      body_mode = lang === 'json' || body.trim().startsWith('{') || body.trim().startsWith('[') ? 'json' : 'raw';
+    } else if (b.mode === 'urlencoded') {
+      body_mode = 'form';
+      body = ((b.urlencoded as { key?: string; value?: string; disabled?: boolean }[]) ?? [])
+        .filter((p) => !p.disabled)
+        .map((p) => `${encodeURIComponent(p.key ?? '')}=${encodeURIComponent(p.value ?? '')}`).join('&');
+    } else if (b.mode === 'formdata') {
+      body_mode = 'multipart';
+      body = JSON.stringify(((b.formdata as { key?: string; value?: string; type?: string; src?: string; disabled?: boolean }[]) ?? [])
+        .filter((p) => !p.disabled)
+        .map((p) => {
+          if (p.type === 'file') {
+            const rawSrc = typeof p.src === 'string' ? p.src : '';
+            const filename = rawSrc.split(/[/\\]/).pop() || 'file';
+            return { key: p.key ?? '', type: 'file', value: '', filename, missing_content: true };
+          }
+          return { key: p.key ?? '', type: 'text', value: p.value ?? '' };
+        }));
+    } else if (b.mode === 'graphql') {
+      body_mode = 'graphql';
+      body = String((b.graphql as { query?: string })?.query ?? '');
+    }
+  }
+
+  return {
+    folderPath: path,
+    name: String(item.name ?? `${method} ${url}`),
+    method, url, headers, query, body_mode, body,
+    auth: pmAuth(req.auth),
+    extras: pmExtras(item, req, b),
+  };
+}
+
+/** Rebuild Otto's `extras` from a Postman item (events / description /
+ * graphql variables / protocolProfileBehavior), so an exported collection
+ * imports back without losing scripts, docs or settings. */
+function pmExtras(
+  item: Record<string, unknown>,
+  req: Record<string, unknown>,
+  body: Record<string, unknown> | undefined,
+): ApiRequestExtras | null {
+  const extras: ApiRequestExtras = { v: 1 };
+  let any = false;
+  for (const ev of (item.event as { listen?: string; script?: { exec?: string[] | string } }[]) ?? []) {
+    const exec = ev.script?.exec;
+    const code = Array.isArray(exec) ? exec.join('\n') : String(exec ?? '');
+    if (!code.trim()) continue;
+    extras.scripts = extras.scripts ?? {};
+    if (ev.listen === 'prerequest') { extras.scripts.pre = code; any = true; }
+    else if (ev.listen === 'test') { extras.scripts.post = code; any = true; }
+  }
+  const desc = req.description;
+  const descText = typeof desc === 'string' ? desc : String((desc as { content?: string })?.content ?? '');
+  if (descText.trim()) { extras.docs_md = descText; any = true; }
+  const gqlVars = (body?.graphql as { variables?: string })?.variables;
+  if (typeof gqlVars === 'string' && gqlVars.trim()) { extras.graphql_variables = gqlVars; any = true; }
+  const ppb = item.protocolProfileBehavior as { followRedirects?: boolean; strictSSL?: boolean } | undefined;
+  const otto = (item._otto as { settings?: ApiRequestExtras['settings'] })?.settings;
+  if (ppb || otto) {
+    extras.settings = {
+      timeout_ms: otto?.timeout_ms ?? null,
+      follow_redirects: ppb?.followRedirects ?? otto?.follow_redirects ?? true,
+      tls_verify: ppb?.strictSSL ?? otto?.tls_verify ?? true,
+    };
+    any = true;
+  }
+  return any ? extras : null;
+}
+
+function pmAuth(auth: unknown): ApiAuth {
+  const a = auth as {
+    type?: string;
+    bearer?: { key?: string; value?: string }[];
+    basic?: { key?: string; value?: string }[];
+    apikey?: { key?: string; value?: string }[];
+    oauth2?: { key?: string; value?: string }[];
+  } | undefined;
+  if (!a?.type) return { type: 'none' };
+  const field = (list: { key?: string; value?: string }[] | undefined, k: string) =>
+    String((list ?? []).find((x) => x.key === k)?.value ?? '');
+  if (a.type === 'bearer') {
+    const token = (a.bearer ?? []).find((x) => x.key === 'token' || x.value)?.value ?? '';
+    return { type: 'bearer', token: String(token) };
+  }
+  if (a.type === 'basic') {
+    return { type: 'basic', username: field(a.basic, 'username'), password: field(a.basic, 'password') };
+  }
+  if (a.type === 'apikey') {
+    const loc = field(a.apikey, 'in').toLowerCase() === 'query' ? 'query' : 'header';
+    return { type: 'api_key', in: loc, key: field(a.apikey, 'key'), value: field(a.apikey, 'value') };
+  }
+  if (a.type === 'oauth2') {
+    const accessToken = field(a.oauth2, 'accessToken');
+    const tokenType = field(a.oauth2, 'tokenType') || 'Bearer';
+    const tokenUrl = field(a.oauth2, 'accessTokenUrl');
+    const authUrl = field(a.oauth2, 'authUrl');
+    const clientId = field(a.oauth2, 'clientId');
+    const clientSecret = field(a.oauth2, 'clientSecret');
+    const scope = field(a.oauth2, 'scope');
+    const username = field(a.oauth2, 'username');
+    const password = field(a.oauth2, 'password');
+    const refreshToken = field(a.oauth2, 'refreshToken');
+    const rawGrant = field(a.oauth2, 'grant_type');
+    const grant = rawGrant === 'authorization_code' || rawGrant === 'password' || rawGrant === 'refresh_token' || rawGrant === 'client_credentials'
+      ? rawGrant
+      : 'client_credentials';
+    return {
+      type: 'oauth2',
+      grant,
+      ...(authUrl ? { authorization_url: authUrl } : {}),
+      token_url: tokenUrl,
+      client_id: clientId,
+      client_secret: clientSecret,
+      scope,
+      username,
+      password,
+      refresh_token: refreshToken,
+      access_token: accessToken,
+      token_type: tokenType,
+    };
+  }
+  return { type: 'none' };
+}
+
+// ── OpenAPI 3 ───────────────────────────────────────────────────────────────
+
+function parseOpenApi(doc: Record<string, unknown>): ImportedCollection {
+  const info = (doc.info ?? {}) as { title?: string };
+  const servers = (doc.servers as { url?: string }[]) ?? [];
+  const base = servers[0]?.url ?? '';
+  const paths = (doc.paths ?? {}) as Record<string, Record<string, unknown>>;
+  const requests: ImportedRequest[] = [];
+  const METHODS = ['get', 'post', 'put', 'patch', 'delete', 'head', 'options'];
+  for (const [path, ops] of Object.entries(paths)) {
+    for (const m of METHODS) {
+      const op = ops[m] as Record<string, unknown> | undefined;
+      if (!op) continue;
+      const headers: ApiKeyVal[] = [];
+      const query: ApiKeyVal[] = [];
+      for (const param of (op.parameters as { in?: string; name?: string }[]) ?? []) {
+        if (param.in === 'header') headers.push(kv(param.name ?? '', ''));
+        else if (param.in === 'query') query.push(kv(param.name ?? '', ''));
+      }
+      let body_mode: ApiBodyMode = 'none';
+      let body = '';
+      const rb = (op.requestBody as { content?: Record<string, { example?: unknown; schema?: unknown }> })?.content;
+      if (rb && rb['application/json']) {
+        body_mode = 'json';
+        const ex = rb['application/json'].example;
+        body = ex !== undefined ? JSON.stringify(ex, null, 2) : '{\n  \n}';
+        headers.push(kv('Content-Type', 'application/json'));
+      }
+      const tags = (op.tags as string[]) ?? [];
+      requests.push({
+        folderPath: tags.length ? [tags[0]] : [],
+        name: String(op.summary ?? op.operationId ?? `${m.toUpperCase()} ${path}`),
+        method: m.toUpperCase(),
+        url: base + path,
+        headers, query, body_mode, body, auth: { type: 'none' },
+      });
+    }
+  }
+  return { name: info.title ?? 'OpenAPI Import', format: 'openapi', requests };
+}
+
+// ── HAR ─────────────────────────────────────────────────────────────────────
+
+function parseHar(doc: Record<string, unknown>, filename: string): ImportedCollection {
+  const entries = ((doc.log as { entries?: unknown[] }).entries ?? []) as Record<string, unknown>[];
+  const requests: ImportedRequest[] = [];
+  for (const e of entries) {
+    const req = e.request as Record<string, unknown>;
+    if (!req) continue;
+    const url = String(req.url ?? '');
+    const headers: ApiKeyVal[] = ((req.headers as { name?: string; value?: string }[]) ?? [])
+      .filter((h) => !(h.name ?? '').startsWith(':'))
+      .map((h) => kv(h.name ?? '', h.value ?? ''));
+    const query: ApiKeyVal[] = ((req.queryString as { name?: string; value?: string }[]) ?? []).map((q) => kv(q.name ?? '', q.value ?? ''));
+    const post = req.postData as { text?: string; mimeType?: string } | undefined;
+    let body_mode: ApiBodyMode = 'none';
+    let body = '';
+    if (post?.text) {
+      body = post.text;
+      body_mode = (post.mimeType ?? '').includes('json') ? 'json' : (post.mimeType ?? '').includes('urlencoded') ? 'form' : 'raw';
+    }
+    let name = url;
+    try { name = `${req.method} ${new URL(url).pathname}`; } catch { /* keep */ }
+    requests.push({ folderPath: [], name: String(name), method: String(req.method ?? 'GET').toUpperCase(), url: url.split('?')[0], headers, query, body_mode, body, auth: { type: 'none' } });
+  }
+  return { name: filename.replace(/\.har$/i, '') || 'HAR Import', format: 'har', requests };
+}
+
+// ── Export → Postman v2.1 ─────────────────────────────────────────────────────
+
+/** Build a Postman v2.1 collection document for one root collection in O(C + R). */
+export function collectionToPostman(
+  rootId: string,
+  collections: ApiCollection[],
+  requests: ApiRequest[],
+): Record<string, unknown> {
+  const childrenByParent = new Map<string | null, ApiCollection[]>();
+  let root: ApiCollection | undefined;
+  for (const c of collections) {
+    if (c.id === rootId) root = c;
+    const pid = c.parent_id ?? null;
+    let bucket = childrenByParent.get(pid);
+    if (!bucket) { bucket = []; childrenByParent.set(pid, bucket); }
+    bucket.push(c);
+  }
+  const reqsByCol = new Map<string | null, ApiRequest[]>();
+  for (const r of requests) {
+    const cid = r.collection_id ?? null;
+    let bucket = reqsByCol.get(cid);
+    if (!bucket) { bucket = []; reqsByCol.set(cid, bucket); }
+    bucket.push(r);
+  }
+  const buildItems = (parentId: string): unknown[] => {
+    const folders = (childrenByParent.get(parentId) ?? []).map((c) => ({
+      name: c.name,
+      item: buildItems(c.id),
+    }));
+    const reqs = (reqsByCol.get(parentId) ?? []).map((r) => pmItem(r));
+    return [...folders, ...reqs];
+  };
+  return {
+    info: {
+      name: root?.name ?? 'Collection',
+      schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
+    },
+    item: buildItems(rootId),
+  };
+}
+
+function pmItem(r: ApiRequest): Record<string, unknown> {
+  const header = (r.headers as ApiKeyVal[]).map((h) => ({ key: h.key, value: h.value, disabled: h.enabled === false }));
+  const query = (r.query as ApiKeyVal[]).map((q) => ({ key: q.key, value: q.value, disabled: q.enabled === false }));
+  const rawUrl = query.length ? `${r.url}?${query.map((q) => `${q.key}=${q.value}`).join('&')}` : r.url;
+  const request: Record<string, unknown> = {
+    method: r.method,
+    header,
+    url: { raw: rawUrl, query },
+  };
+  if (r.body_mode !== 'none' && r.body) {
+    if (r.body_mode === 'json' || r.body_mode === 'raw') {
+      request.body = { mode: 'raw', raw: r.body, options: { raw: { language: r.body_mode === 'json' ? 'json' : 'text' } } };
+    } else if (r.body_mode === 'form') {
+      request.body = { mode: 'urlencoded', urlencoded: r.body.split('&').filter(Boolean).map((p) => {
+        const [k, v] = p.split('='); return { key: decodeURIComponent(k ?? ''), value: decodeURIComponent(v ?? '') };
+      }) };
+    } else if (r.body_mode === 'multipart') {
+      try {
+        const rows = JSON.parse(r.body) as { key?: string; type?: string; value?: string; filename?: string }[];
+        if (Array.isArray(rows)) {
+          request.body = {
+            mode: 'formdata',
+            formdata: rows.map((row) =>
+              row.type === 'file'
+                ? { key: row.key ?? '', type: 'file', src: row.filename || '' }
+                : { key: row.key ?? '', type: 'text', value: row.value ?? '' },
+            ),
+          };
+        }
+      } catch {
+        request.body = { mode: 'raw', raw: r.body };
+      }
+    } else if (r.body_mode === 'graphql') {
+      request.body = { mode: 'graphql', graphql: { query: r.body } };
+    }
+  }
+  const auth = r.auth as ApiAuth;
+  // Keychain-backed members export as the literal `{{otto:secret}}` placeholder
+  // — a git-synced collection must never contain a resolved secret.
+  const authVal = (v: unknown): string => (isSecretRef(v as never) ? '{{otto:secret}}' : String(v ?? ''));
+  if (auth.type === 'bearer') request.auth = { type: 'bearer', bearer: [{ key: 'token', value: authVal(auth.token) }] };
+  else if (auth.type === 'basic') request.auth = { type: 'basic', basic: [{ key: 'username', value: auth.username }, { key: 'password', value: authVal(auth.password) }] };
+  else if (auth.type === 'api_key') {
+    request.auth = {
+      type: 'apikey',
+      apikey: [
+        { key: 'key', value: auth.key },
+        { key: 'value', value: authVal(auth.value) },
+        { key: 'in', value: auth.in },
+      ],
+    };
+  } else if (auth.type === 'oauth2') {
+    const fields: { key: string; value: string }[] = [
+      { key: 'grant_type', value: auth.grant },
+      { key: 'accessTokenUrl', value: auth.token_url },
+      { key: 'clientId', value: auth.client_id },
+      { key: 'tokenType', value: auth.token_type || 'Bearer' },
+    ];
+    if (auth.authorization_url) fields.push({ key: 'authUrl', value: auth.authorization_url });
+    if (auth.scope) fields.push({ key: 'scope', value: auth.scope });
+    if (auth.client_secret) fields.push({ key: 'clientSecret', value: authVal(auth.client_secret) });
+    if (auth.access_token) fields.push({ key: 'accessToken', value: authVal(auth.access_token) });
+    request.auth = { type: 'oauth2', oauth2: fields };
+  }
+
+  const item: Record<string, unknown> = { name: r.name, request };
+
+  // Durable extras → native Postman fields where the format has them.
+  const extras = r.extras;
+  if (extras) {
+    if (extras.docs_md?.trim()) request.description = extras.docs_md;
+    if (r.body_mode === 'graphql' && extras.graphql_variables?.trim()) {
+      const gb = (request.body ?? { mode: 'graphql', graphql: {} }) as { graphql?: Record<string, unknown> };
+      gb.graphql = { ...(gb.graphql ?? {}), variables: extras.graphql_variables };
+      request.body = gb;
+    }
+    const events: unknown[] = [];
+    if (extras.scripts?.pre?.trim()) events.push({ listen: 'prerequest', script: { type: 'text/javascript', exec: extras.scripts.pre.split('\n') } });
+    if (extras.scripts?.post?.trim()) events.push({ listen: 'test', script: { type: 'text/javascript', exec: extras.scripts.post.split('\n') } });
+    if (events.length) item.event = events;
+    if (extras.settings) {
+      item.protocolProfileBehavior = {
+        followRedirects: extras.settings.follow_redirects ?? true,
+        strictSSL: extras.settings.tls_verify ?? true,
+      };
+      if (extras.settings.timeout_ms != null) item._otto = { settings: { timeout_ms: extras.settings.timeout_ms } };
+    }
+  }
+  return item;
+}

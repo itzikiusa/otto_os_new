@@ -1,0 +1,237 @@
+<script lang="ts">
+  import { untrack } from 'svelte';
+  import Icon from '../../../lib/components/Icon.svelte';
+  import { ctxMenu, type MenuItem } from '../../../lib/contextmenu.svelte';
+  import { plural } from '../../../lib/plural';
+  import { viewport } from '../../../lib/stores/viewport.svelte';
+  import { threads } from '../threadsStore.svelte';
+  import FlowBadge from './FlowBadge.svelte';
+  import { controlFlow, flowControlsPending, hasFlowReply } from './flowControls.svelte';
+  import { flowCounts, runIsLive, runMeta, stepMeta, type MonitorTab } from './flowModel';
+  import { openFlowThread } from './flowNav';
+  import { phaseAgentThreads } from './flowPhaseThreads';
+  import { threadFlows } from './threadFlowsStore.svelte';
+
+  let { sessionId, workspaceId }: { sessionId: string; workspaceId: string } = $props();
+
+  $effect(() => {
+    const wid = workspaceId;
+    const sid = sessionId;
+    untrack(() => void threadFlows.ensureForSession(wid, sid));
+  });
+
+  const found = $derived(threadFlows.snapshotFor(sessionId));
+  // A worker resolves its run for the Monitor. Only the root shows this bar.
+  const snap = $derived(found?.run.root_session_id === sessionId ? found : null);
+  const run = $derived(snap?.run ?? null);
+  const counts = $derived(snap ? flowCounts(snap) : null);
+  const phaseThreads = $derived(snap ? phaseAgentThreads(snap) : null);
+  const current = $derived(
+    snap?.steps.find((s) => s.id === run?.current_step_id)
+      ?? snap?.steps.find((s) => s.status === 'running' || s.status === 'waiting_input' || s.status === 'failed')
+      ?? null,
+  );
+  const live = $derived(run ? runIsLive(run.status) : false);
+  const failed = $derived(run?.status === 'failed');
+  const busy = $derived(run ? flowControlsPending.has(run.id) : false);
+  let collapsed = $state(untrack(() => viewport.isPhone || viewport.isShort));
+
+  function openMonitor(tab: MonitorTab = 'tasks'): void {
+    if (run) threadFlows.setTab(run.id, tab);
+    threads.setInspectorTab('flow');
+  }
+
+  function moreMenu(e: MouseEvent): void {
+    const target = run;
+    if (!target) return;
+    const step = current;
+    const spec = step && target.config.steps.find((s) => s.key === step.step_key);
+    const items: MenuItem[] = [];
+    if (counts?.openQuestions) items.push({ label: 'Questions', icon: 'help', hint: String(counts.openQuestions), action: () => openMonitor('questions') });
+    if (failed && hasFlowReply(target)) {
+      items.push({
+        label: 'Use last reply', icon: 'download',
+        title: 'Import this thread’s last JSON report into the failed step, then continue',
+        action: () => void controlFlow(target, 'resume', { adoptReply: true }),
+      });
+    }
+    if ((live || failed) && step && step.status !== 'completed' && step.status !== 'skipped' && spec?.skippable) {
+      items.push({ label: 'Skip step…', title: step.title, icon: 'stepOver', danger: true, action: () => void controlFlow(target, 'skip_step', { step }) });
+    }
+    if (live || failed) items.push({ label: failed ? 'Discard…' : 'Cancel flow…', icon: 'stop', danger: true, action: () => void controlFlow(target, 'cancel') });
+    ctxMenu.showAt(e.currentTarget as HTMLElement, items, { align: 'end' });
+  }
+</script>
+
+{#if run && snap && counts}
+  {@const activeRun = run}
+  <section class="tfb" aria-label="Flow: {run.preset_name}" data-testid="thread-flow-banner">
+    <div class="tfb-row">
+      <button type="button" class="icon-btn" aria-expanded={!collapsed} aria-label={collapsed ? 'Expand flow' : 'Collapse flow'} title={collapsed ? 'Expand flow' : 'Collapse flow'} onclick={() => (collapsed = !collapsed)}>
+        <Icon name={collapsed ? 'chevronRight' : 'chevronDown'} size={12} />
+      </button>
+      <strong class="tfb-name ellipsis" title={run.title}>{run.preset_name}</strong>
+      <span class="tfb-counts ellipsis num" data-testid="thread-flow-counts">
+        {counts.done}/{counts.tasks} tasks done · {counts.reviewing} reviewing · {plural(counts.openQuestions, 'open question')}
+      </span>
+      {#if run.error_message}
+        <button type="button" class="btn small ghost tfb-error" data-testid="thread-flow-error" aria-label="{runMeta(run.status).label}: Open flow details" title={run.error_message} onclick={() => openMonitor('summary')}>
+          <FlowBadge meta={runMeta(run.status)} testid="thread-flow-status" />
+          <span class="tfb-error-message ellipsis">{run.error_message}</span>
+        </button>
+      {:else}
+        <FlowBadge meta={runMeta(run.status)} testid="thread-flow-status" />
+      {/if}
+      {#if counts.openQuestions > 0}
+        <button
+          type="button"
+          class="btn small ghost tfb-alert"
+          data-testid="thread-flow-questions-alert"
+          aria-label={plural(counts.openQuestions, 'question waiting for you', 'questions waiting for you')}
+          title={plural(counts.openQuestions, 'question waiting for you', 'questions waiting for you')}
+          onclick={() => openMonitor('questions')}
+        ><Icon name="help" size={12} /><span class="num">{counts.openQuestions}</span></button>
+      {/if}
+      {#if run.status === 'paused'}
+        <button type="button" class="icon-btn" disabled={busy} aria-label="Resume flow" title="Resume flow" data-testid="thread-flow-resume" onclick={() => void controlFlow(activeRun, 'resume')}><Icon name="play" size={13} /></button>
+      {:else if live}
+        <button type="button" class="icon-btn" disabled={busy} aria-label="Pause flow" title="Pause flow" data-testid="thread-flow-pause" onclick={() => void controlFlow(activeRun, 'pause')}><Icon name="pause" size={13} /></button>
+      {:else if failed}
+        <button type="button" class="btn small ghost tfb-retry" disabled={busy} data-testid="thread-flow-retry" aria-label="Continue flow" title="Retry the failed step with a fresh budget" onclick={() => void controlFlow(activeRun, 'resume')}>
+          <span class="tfb-action-label">Continue</span><span class="tfb-action-icon"><Icon name="play" size={14} /></span>
+        </button>
+      {/if}
+      <button type="button" class="btn small ghost tfb-monitor" aria-label="Open Flow Monitor" title="Open Flow Monitor" data-testid="thread-flow-open-monitor" onclick={() => openMonitor()}>
+        <span class="tfb-action-label">Monitor</span><span class="tfb-action-icon"><Icon name="split" size={14} /></span>
+      </button>
+      {#if live || failed || counts.openQuestions}
+        <button type="button" class="icon-btn" disabled={busy} aria-haspopup="menu" aria-label="More flow actions" title="More flow actions" data-testid="thread-flow-more" onclick={moreMenu}><Icon name="more" size={13} /></button>
+      {/if}
+    </div>
+    {#if !collapsed}
+      <ol class="tfb-steps" aria-label="Phases">
+        {#each snap.steps as s (s.id)}
+          {@const sid = phaseThreads?.get(s.id)}
+          {@const sm = stepMeta(s.status)}
+          <li>
+            <button
+              type="button"
+              class="btn small ghost tfb-step"
+              aria-current={s.id === current?.id ? 'step' : undefined}
+              title="{s.title} · {sm.label} · {sid ? 'Open thread' : 'Open in Monitor'}"
+              onclick={() => sid ? void openFlowThread(sid) : openMonitor('agents')}
+            >
+              <span class="ellipsis">{s.title}</span><FlowBadge meta={sm} />
+            </button>
+          </li>
+        {/each}
+      </ol>
+    {/if}
+  </section>
+{/if}
+
+<style>
+  .tfb {
+    container: flow-banner / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 6px 10px 0;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    font-size: var(--fs-s);
+  }
+  .tfb-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-inline-size: 0;
+  }
+  .tfb-name {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 180px;
+    font-weight: 600;
+  }
+  .tfb-counts {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    font-size: var(--fs-xs);
+    color: var(--text-dim);
+  }
+  .tfb-error {
+    flex: 0 0 auto;
+    padding-inline: 2px;
+    color: var(--danger);
+  }
+  .tfb-error-message {
+    max-inline-size: 140px;
+    font-size: var(--fs-xs);
+  }
+  .tfb-alert {
+    color: var(--warning);
+  }
+  .tfb-retry {
+    color: var(--accent-text);
+  }
+  .tfb-action-icon {
+    display: none;
+  }
+  .tfb-steps {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+  }
+  .tfb-steps > li {
+    flex: 0 0 auto;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .tfb-step {
+    max-inline-size: 100%;
+    color: var(--text-dim);
+  }
+  .tfb :global(.badge) { max-inline-size: none; }
+  .tfb :global(.badge-label) { flex: none; }
+  .tfb-step[aria-current='step'] {
+    background: var(--sel-fill);
+    color: var(--text);
+  }
+  @container flow-banner (max-width: 440px) {
+    .tfb-counts,
+    .tfb-error-message {
+      display: none;
+    }
+    .tfb-name {
+      flex: 1 1 auto;
+    }
+  }
+  @container flow-banner (max-width: 340px) {
+    .tfb-row {
+      gap: 2px;
+    }
+    .tfb-action-label,
+    .tfb-alert {
+      display: none;
+    }
+    .tfb-action-icon {
+      display: inline-flex;
+    }
+  }
+  @media (pointer: coarse) {
+    .tfb-row > button,
+    .tfb-step {
+      min-block-size: var(--hit-min);
+    }
+    .tfb-row > :global(.icon-btn),
+    .tfb-monitor,
+    .tfb-retry {
+      min-inline-size: var(--hit-min);
+    }
+  }
+</style>
